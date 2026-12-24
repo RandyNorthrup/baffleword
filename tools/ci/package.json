@@ -5,7 +5,7 @@
     "katex": "0.19.1"
   },
   "devDependencies": {
-    "jscpd": "4.3.0",
+    "jscpd": "5.4.4",
     "markdownlint-cli2": "0.25.0"
   }
 }
