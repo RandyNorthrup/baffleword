@@ -90,7 +90,7 @@ public sealed class ArcadeBoard
     /// <param name="to">Second square.</param>
     /// <returns>Whether the squares touch or share a web bridge.</returns>
     public bool CanConnect(TilePosition from, TilePosition to) =>
-        from.IsAdjacentTo(to) || (Bridge is { } link && ((link.First == from && link.Second == to) || (link.Second == from && link.First == to)));
+        from.IsAdjacentTo(to) || Bridge == (from, to) || Bridge == (to, from);
 
     /// <summary>
     /// Gets the tile on a square.

@@ -126,7 +126,7 @@ public sealed class CipherBoard
     public static ulong SeedFor(GameRound round)
     {
         ArgumentNullException.ThrowIfNull(round);
-        return round.BoardSeed?.Value ?? HintService.SeedFor(round);
+        return round.BoardSeed is { } seed ? seed.Value : HintService.SeedFor(round);
     }
 
     /// <summary>

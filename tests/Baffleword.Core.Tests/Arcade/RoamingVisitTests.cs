@@ -51,6 +51,8 @@ public sealed class RoamingVisitTests
         var bridge = spider.Board.Bridge!.Value;
         bridge.First.IsAdjacentTo(bridge.Second).Should().BeFalse();
         spider.Board.CanConnect(bridge.First, bridge.Second).Should().BeTrue();
+        spider.Board.CanConnect(bridge.Second, bridge.First).Should().BeTrue();
+        spider.Board.CanConnect(bridge.First, bridge.First).Should().BeFalse();
         GameBoard board = spider.Board.ToGameBoard();
         board.GetNeighbors(board[bridge.First.Row, bridge.First.Column]).Should().Contain(board[bridge.Second.Row, bridge.Second.Column]);
     }

@@ -532,17 +532,12 @@ public sealed class ArcadeTileViewModel : ViewModelBase
             (_, _, true, "mole") => "mole_hole_tile",
             _ => null,
         };
-        IsFaded = blackout || (family == "bats" && VisitorMark) || (tile.Has(FadingModifier.ModifierId) && FadingModifier.HasFaded(tile.ModifierState, Tuning))
-            || (tile.Modifier is CampaignTile regional && regional.HidesFace(tile.ModifierState));
-        if (tile.Has("fog"))
-        {
-            IsFaded = true;
-        }
 
-        if (_mirageDispelled)
-        {
-            IsFaded = false;
-        }
+        // Anything that hides letters loses to a lantern, or to a visitor that shows them.
+        bool swarmed = family == "bats" && VisitorMark;
+        bool faded = tile.Has(FadingModifier.ModifierId) && FadingModifier.HasFaded(tile.ModifierState, Tuning);
+        bool hiddenByWorld = tile.Modifier is CampaignTile regional && regional.HidesFace(tile.ModifierState);
+        IsFaded = !_mirageDispelled && (blackout || swarmed || faded || hiddenByWorld || tile.Has("fog"));
 
         IsBlocked |= covered;
         string letter = IsWildcard || IsFaded ? WildcardText : TextOf(tile.Face);
