@@ -475,7 +475,7 @@ public sealed class GameFxRenderTests
             foreach ((Avalonia.Media.Imaging.Bitmap frame, long elapsed) in frames)
             {
                 string path = Path.Combine(RenderHost.CaptureDirectory, fileName(string.Create(CultureInfo.InvariantCulture, $"{label}-{elapsed:0000}ms")));
-                frame.Save(path);
+                frame.Save(path, Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);
                 saved.Add(path);
             }
         }

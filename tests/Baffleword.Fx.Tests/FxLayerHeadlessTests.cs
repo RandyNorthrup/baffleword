@@ -138,7 +138,7 @@ public sealed class FxLayerHeadlessTests
         }
 
         using var stream = new MemoryStream();
-        frame.Save(stream);
+        frame.Save(stream, PngBitmapEncoderOptions.Default);
         stream.Position = 0;
         using SKBitmap bitmap = SKBitmap.Decode(stream);
         int lit = 0;

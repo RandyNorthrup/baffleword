@@ -125,7 +125,7 @@ internal sealed class GameFxScene : IDisposable
     {
         ArgumentNullException.ThrowIfNull(frame);
         using var stream = new MemoryStream();
-        frame.Save(stream);
+        frame.Save(stream, PngBitmapEncoderOptions.Default);
         stream.Position = 0;
         return SKBitmap.Decode(stream);
     }
