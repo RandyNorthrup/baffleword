@@ -96,6 +96,59 @@ public sealed class DspTests
     }
 
     [Fact]
+    public void WaveDecoder_ReadsAnExtensibleFile_PastChunksItDoesntKnow()
+    {
+        byte[] file = Wave(("LIST", [1, 2, 3]), ("fmt ", Format(0xFFFE, 1, 48000, 16, subformat: 1)), ("data", [0x00, 0x40, 0x00, 0xC0]));
+
+        DecodedAudio audio = Decode(file);
+
+        (audio.Channels, audio.SampleRate).Should().Be((1, 48000));
+        audio.Samples.Should().Equal(0.5f, -0.5f);
+    }
+
+    [Fact]
+    public void WaveDecoder_ReadsDoubles_AndThirtyTwoBitIntegers()
+    {
+        Decode(Wave(("fmt ", Format(3, 1, 44100, 64)), ("data", BitConverter.GetBytes(0.25)))).Samples.Should().Equal(0.25f);
+        Decode(Wave(("fmt ", Format(1, 1, 44100, 32)), ("data", BitConverter.GetBytes(int.MinValue / 2)))).Samples.Should().Equal(-0.5f);
+    }
+
+    [Fact]
+    public void WaveDecoder_RefusesABrokenFile_WithAReason()
+    {
+        (byte[] File, string Reason)[] broken =
+        [
+            ("RIFX\0\0\0\0WAVE"u8.ToArray(), "Not a RIFF file."),
+            ("RIFF\0\0\0\0AVI "u8.ToArray(), "Not a WAVE file."),
+            ("RI"u8.ToArray(), "Unexpected end of WAVE file."),
+            (Wave(("data", [0, 0])), "The data chunk precedes the format chunk."),
+            (Wave(("fmt ", [1, 0, 1, 0])), "The WAVE format chunk is too short."),
+            (Wave(("fmt ", Format(1, 1, 44100, 16))), "The WAVE file has no data chunk."),
+            (Wave(("fmt ", Format(1, 1, 44100, 16)), ("data", new byte[64])), "The WAVE file is too long."),
+        ];
+
+        foreach ((byte[] file, string reason) in broken)
+        {
+            Action act = () => Decode(file, maxFrames: 16);
+            act.Should().Throw<InvalidDataException>().WithMessage(reason);
+        }
+    }
+
+    [Theory]
+    [InlineData(2, 1, 44100, 16)]
+    [InlineData(1, 1, 44100, 12)]
+    [InlineData(3, 1, 44100, 16)]
+    [InlineData(1, 0, 44100, 16)]
+    [InlineData(1, 1, 0, 16)]
+    [InlineData(1, 1, 768001, 16)]
+    public void WaveDecoder_RefusesAnEncodingItDoesntPlay(int tag, int channels, int sampleRate, int bits)
+    {
+        Action act = () => Decode(Wave(("fmt ", Format(tag, channels, sampleRate, bits)), ("data", new byte[16])));
+
+        act.Should().Throw<NotSupportedException>();
+    }
+
+    [Fact]
     public void Decoder_UnsupportedExtension_Throws()
     {
         using var directory = new TempDirectory();
@@ -135,6 +188,44 @@ public sealed class DspTests
 
         converted.Should().HaveCount(48000);
         SignalAnalysis.DominantFrequency(converted, 4000, 32768, 48000).Should().BeApproximately(1500.0, 1.0);
+    }
+
+    private static DecodedAudio Decode(byte[] file, long maxFrames = 1000)
+    {
+        using var stream = new MemoryStream(file);
+        return WaveDecoder.Decode(stream, maxFrames);
+    }
+
+    // A RIFF file of the chunks given, each padded to an even length as the format asks.
+    private static byte[] Wave(params (string Id, byte[] Body)[] chunks)
+    {
+        using var file = new MemoryStream();
+        file.Write("RIFF\0\0\0\0WAVE"u8);
+        foreach ((string id, byte[] body) in chunks)
+        {
+            file.Write(System.Text.Encoding.ASCII.GetBytes(id));
+            file.Write(BitConverter.GetBytes(body.Length));
+            file.Write(body);
+            file.Write(new byte[body.Length % 2]);
+        }
+
+        return file.ToArray();
+    }
+
+    private static byte[] Format(int tag, int channels, int sampleRate, int bits, int? subformat = null)
+    {
+        byte[] format = new byte[subformat is null ? 16 : 40];
+        Span<byte> span = format;
+        BinaryPrimitives.WriteUInt16LittleEndian(span, (ushort)tag);
+        BinaryPrimitives.WriteUInt16LittleEndian(span[2..], (ushort)channels);
+        BinaryPrimitives.WriteInt32LittleEndian(span[4..], sampleRate);
+        BinaryPrimitives.WriteUInt16LittleEndian(span[14..], (ushort)bits);
+        if (subformat is { } known)
+        {
+            BinaryPrimitives.WriteUInt16LittleEndian(span[24..], (ushort)known);
+        }
+
+        return format;
     }
 
     private static void WriteWav(string path, float[] values, int bits, bool isFloat)

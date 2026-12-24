@@ -107,6 +107,53 @@ public sealed class AchievementCatalogValidatorTests
     }
 
     [Fact]
+    public void AnAchievementsOwnMistakes_AreEachReported()
+    {
+        AchievementDefinition broken = Single("casual.a", 1) with { Key = "Casual A", Id = 0, Name = " ", BadgeSlug = "medal", TierGroup = "casual", Target = 0 };
+
+        Validate(broken).Should().Contain([
+            "achievement 'Casual A': the key must be lower-case words joined by '.' or '-'",
+            "achievement 'Casual A': the id must be 1 or more",
+            "achievement 'Casual A': needs a name and a description",
+            "achievement 'Casual A': badge 'medal' must be an 'ach_' slug",
+            "achievement 'Casual A': a tier needs a tier group and a tier group needs a tier",
+            "achievement 'Casual A': the target must be 1 or more",
+        ]);
+    }
+
+    [Fact]
+    public void ARoundChecksMistakes_AreEachReported()
+    {
+        AchievementDefinition round = Single("casual.a", 1) with { Counter = null };
+
+        Validate(round with { Round = new RoundCondition((RoundCheck)999, 1) }).Should().Contain("achievement 'casual.a': round check 999 has no predicate");
+        Validate(round with { Round = new RoundCondition(RoundCheck.Score, -1) }).Should().Contain(e => e.Contains("must not be negative", StringComparison.Ordinal));
+        Validate(round with { Round = new RoundCondition(RoundCheck.ValidWordsWithin, 5) }).Should().Contain(e => e.Contains("a time window needs seconds", StringComparison.Ordinal));
+        Validate(round with { Round = new RoundCondition(RoundCheck.Score, 100), Target = 3 }).Should().Contain("achievement 'casual.a': a round achievement has a target of 1");
+    }
+
+    [Fact]
+    public void ACountersMistakes_AreEachReported()
+    {
+        AchievementCounterDefinition broken = _thawed with { Id = "Ice Layers", Statistic = CounterStatistic.RoundsPlayed };
+
+        AchievementCatalogValidator.Validate([], [broken, broken]).Should().Contain([
+            "counter 'Ice Layers': the ID must be lower-case words joined by '.' or '-'",
+            "counter 'Ice Layers': duplicate counter ID",
+            "counter 'Ice Layers': a statistic counter, and only one, names the statistic it mirrors",
+            "counter 'Ice Layers': no achievement uses it",
+        ]).And.Contain(e => e.Contains("Steam stat 'STAT_ICE_LAYERS_THAWED' must be", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void TiersThatDontShareOneCounter_AreReported()
+    {
+        Validate(Tier("bronze", 1, 25), Tier("silver", 2, 100) with { Counter = null, Round = new RoundCondition(RoundCheck.Score, 100), Target = 1 })
+            .Should().Contain(e => e.Contains("every tier must share one counter", StringComparison.Ordinal))
+            .And.Contain(e => e.Contains("tiers unlock on a counter, not a round check", StringComparison.Ordinal));
+    }
+
+    [Fact]
     public void Constructor_RejectsAnInvalidCatalog_ListingTheProblem()
     {
         Action act = () => _ = new AchievementCatalog([Tier("silver", 1, 25)], [_thawed]);

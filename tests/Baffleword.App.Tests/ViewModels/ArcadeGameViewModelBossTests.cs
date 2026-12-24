@@ -80,7 +80,7 @@ public sealed class ArcadeGameViewModelBossTests
     {
         var host = new ArcadeTestHost(BossCatalog(hp: 6000), ArcadeLaunchRequest.LevelRun("meadow", ArcadeTestHost.Seed), [new("extra-life", 1)]);
         using ArcadeGameViewModel game = await host.GameAsync();
-        game.Geometry = new Geometry();
+        game.Geometry = new FixedOverlayGeometry { ClockRect = new FxRect(300f, 0f, 200f, 40f) };
         host.TraceFreshWord(game);
         int score = game.Session!.Score;
         int hp = game.Session.Boss!.Hp;
@@ -220,14 +220,5 @@ public sealed class ArcadeGameViewModelBossTests
         {
             await Task.Delay(10);
         }
-    }
-
-    private sealed class Geometry : IArcadeOverlayGeometry
-    {
-        public FxPoint? CoinCounter => new FxPoint(500f, 20f);
-
-        public FxRect? ClockRect => new FxRect(300f, 0f, 200f, 40f);
-
-        public FxRect? TileRect(TilePosition square) => new FxRect(square.Column * 100f, square.Row * 100f, 90f, 90f);
     }
 }

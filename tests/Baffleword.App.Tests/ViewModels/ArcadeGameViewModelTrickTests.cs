@@ -305,7 +305,7 @@ public sealed class ArcadeGameViewModelTrickTests
             []);
         using (game)
         {
-            game.Geometry = new Geometry();
+            game.Geometry = new FixedOverlayGeometry { ClockRect = _clock };
             var flips = new List<int>();
             game.TileMovesPlayed += (_, e) => flips.AddRange(e.Flipped);
             ArcadeTileViewModel spinner = game.Tiles.Single(tile => tile.IsSpinner);
@@ -351,16 +351,7 @@ public sealed class ArcadeGameViewModelTrickTests
         host.EconomyStore.State = host.EconomyStore.State! with { Loadout = [.. loadout.Cast<string?>().Concat(Enumerable.Repeat<string?>(null, 3)).Take(3)] };
         host.EffectsSettings.SetupGet(settings => settings.ReducedMotion).Returns(reducedMotion);
         ArcadeGameViewModel game = await host.GameAsync();
-        game.Geometry = new Geometry();
+        game.Geometry = new FixedOverlayGeometry { ClockRect = _clock };
         return (host, game);
-    }
-
-    private sealed class Geometry : IArcadeOverlayGeometry
-    {
-        public FxPoint? CoinCounter => new FxPoint(500f, 20f);
-
-        public FxRect? ClockRect => _clock;
-
-        public FxRect? TileRect(TilePosition square) => new FxRect(square.Column * 100f, square.Row * 100f, 90f, 90f);
     }
 }

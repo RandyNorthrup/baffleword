@@ -102,6 +102,37 @@ public sealed class MathBoardTests
     }
 
     [Fact]
+    public void ABoardCode_WithRulesTheGameDoesntPlay_IsRefused_ThoughItsCheckCharacterFits()
+    {
+        var seed = new BoardSeed(42);
+        MathBoardCode[] refused =
+        [
+            new(MathPuzzleMode.SumHunt, 3, MathDifficulty.Easy, MathPractice.None, seed),
+            new(MathPuzzleMode.SumHunt, 7, MathDifficulty.Easy, MathPractice.None, seed),
+            new(MathPuzzleMode.SumHunt, 5, MathDifficulty.Easy, MathPractice.MakeTen, seed),
+            new(MathPuzzleMode.SumHunt, 4, MathDifficulty.Hard, MathPractice.MakeTen, seed),
+            new(MathPuzzleMode.MakeTheTarget, 4, MathDifficulty.Easy, MathPractice.MakeTen, seed),
+            new(MathPuzzleMode.SumHunt, 4, MathDifficulty.Easy, MathPractice.TimesTables, seed),
+        ];
+
+        refused.Should().AllSatisfy(code => MathBoardCode.TryParse(code.ToString(), out _).Should().BeFalse($"{code} isn't a board the game deals"));
+        var practice = new MathBoardCode(MathPuzzleMode.MakeTheTarget, 4, MathDifficulty.Easy, MathPractice.TimesTables, seed);
+        MathBoardCode.TryParse($" {string.Concat(practice.ToString().Select(char.ToLowerInvariant))} ", out MathBoardCode? read).Should().BeTrue("a code is read however it is typed");
+        read.Should().Be(practice);
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("M1-S4EN")]
+    [InlineData("M2-S4EN-0000000000000-0")]
+    [InlineData("M1-S4EN-0000000000000-0-0")]
+    [InlineData("M1-S4E-0000000000000-0")]
+    [InlineData("M1-S4EN-000-0")]
+    [InlineData("M1-S4EN-0000000000000-00")]
+    public void ATextThatIsNoBoardCode_IsRefused(string? text) => MathBoardCode.TryParse(text, out _).Should().BeFalse();
+
+    [Fact]
     public void ARepeatedOrForeignTileCannotScore()
     {
         MathRound round = _factory.Create(MathPuzzleMode.SumHunt, 4, MathDifficulty.Easy, new BoardSeed(42));
