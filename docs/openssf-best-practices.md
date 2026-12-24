@@ -27,7 +27,7 @@ meets it, and says plainly where it doesn't.
 | Roadmap and architecture | [ROADMAP](../ROADMAP.md), [architecture](architecture.md) |
 | Accessibility and translation | Keyboard play, contrast tests, reduced motion, UI size. The game is in English only, because its word list is |
 | Dependencies | Listed in lock files and in each release's component list; Dependabot proposes updates |
-| Coverage | CI fails below 85% of lines and 75% of branches |
+| Coverage | CI fails below 90% of lines and 80% of branches |
 | Signed releases | Each file has a signed provenance statement, and release tags can't be moved; [how to check](../SECURITY.md#check-a-download) |
 | Input checks and hardening | [Assurance case](assurance-case.md) |
 
@@ -39,7 +39,7 @@ meets it, and says plainly where it doesn't.
 | Reproducible build | Met for the Linux download: [a workflow](../.github/workflows/reproducible.yml) builds it twice and compares |
 | Review rules, small tasks for newcomers | [CONTRIBUTING](../CONTRIBUTING.md) |
 | Two-factor sign-in | The maintainer's GitHub account uses it |
-| Coverage of 90% of statements and 80% of branches | See the coverage job in CI |
+| Coverage of 90% of statements and 80% of branches | Met: CI fails below 90% of lines and 80% of branches |
 | Dynamic analysis | Property-based fuzzing of [what players send to the online service](../server/test/fuzz.test.ts) and of [shared codes, saved setups and ranked runs](../tests/Baffleword.Core.Tests/Fuzzing), render tests, simulations of whole Arcade runs, and .NET's run-time checks |
 | Hardened website and downloads | Strict security headers on baffleword.com; GitHub for the source and downloads |
 | Two unassociated significant contributors | **Not met.** The project has one |
