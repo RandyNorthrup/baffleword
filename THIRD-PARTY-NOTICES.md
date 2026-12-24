@@ -46,7 +46,7 @@ license, in the Apache License 2.0 part near the end of this section.
 | System.Security.Cryptography.ProtectedData | 10.0.16 | MIT |
 | SQLitePCLRaw | 2.1.14 | Apache-2.0 |
 | SQLite | 3.54.0 | Public domain |
-| Serilog, Serilog.Sinks.File, Serilog.Sinks.Debug, Serilog.Extensions.Logging | 4.4.2, 7.0.0, 3.0.1, 10.0.0 | Apache-2.0 |
+| Serilog, Serilog.Sinks.File, Serilog.Sinks.Debug, Serilog.Extensions.Logging | 4.4.2, 8.0.0, 3.0.1, 10.0.0 | Apache-2.0 |
 | .NET 10 runtime | The .NET 10 release the build is made with | MIT |
 | Microsoft.Extensions libraries | 10.0.0 and 10.0.16 | MIT |
 
@@ -514,7 +514,7 @@ from the package metadata.
 
 - `Serilog` 4.4.2. Copyright line: "Copyright © Serilog Contributors". Source:
   <https://github.com/serilog/serilog>.
-- `Serilog.Sinks.File` 7.0.0. No copyright line; the package's authors are
+- `Serilog.Sinks.File` 8.0.0. No copyright line; the package's authors are
   "Serilog Contributors". Source:
   <https://github.com/serilog/serilog-sinks-file>.
 - `Serilog.Sinks.Debug` 3.0.1. No copyright line; the package's authors are

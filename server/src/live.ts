@@ -9,10 +9,11 @@ interface Seat {
     last: number;
 }
 
-export class MatchRoom {
+/** A Durable Object that answers a refusal as a message, like the public service does. */
+abstract class Room {
     constructor(
-        private readonly ctx: DurableObjectState,
-        private readonly env: Env,
+        protected readonly ctx: DurableObjectState,
+        protected readonly env: Env,
     ) {}
 
     async fetch(request: Request): Promise<Response> {
@@ -23,7 +24,12 @@ export class MatchRoom {
             throw error;
         }
     }
-    private async handle(request: Request): Promise<Response> {
+
+    protected abstract handle(request: Request): Promise<Response>;
+}
+
+export class MatchRoom extends Room {
+    protected async handle(request: Request): Promise<Response> {
         const match = request.headers.get("X-Game-Match")!,
             player = request.headers.get("X-Game-Player")!;
         const initial = await state(this.env, match, player);
@@ -105,20 +111,8 @@ export class MatchRoom {
     }
 }
 
-export class MatchmakingQueue {
-    constructor(
-        private readonly ctx: DurableObjectState,
-        private readonly env: Env,
-    ) {}
-    async fetch(request: Request): Promise<Response> {
-        try {
-            return await this.handle(request);
-        } catch (error) {
-            if (error instanceof ApiError) return respond({ message: error.message }, error.status);
-            throw error;
-        }
-    }
-    private async handle(request: Request): Promise<Response> {
+export class MatchmakingQueue extends Room {
+    protected async handle(request: Request): Promise<Response> {
         const player = request.headers.get("X-Game-Player")!;
         if (request.method === "GET") return this.inTurn(() => pollQueue(this.env, player));
         const body = await readBody(request, 1024);

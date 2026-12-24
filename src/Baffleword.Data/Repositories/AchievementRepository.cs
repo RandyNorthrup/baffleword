@@ -73,27 +73,7 @@ public sealed class AchievementRepository : IAchievementRepository
 
     /// <inheritdoc/>
     /// <remarks>Inserts or updates the row by ID. A <c>Key</c> already stored on the row is kept.</remarks>
-    public async Task SaveAsync(Achievement achievement)
-    {
-        ArgumentNullException.ThrowIfNull(achievement);
-
-        using SqliteConnection connection = _database.CreateConnection();
-        await connection.OpenAsync().ConfigureAwait(false);
-
-        using SqliteCommand command = connection.CreateCommand();
-        command.CommandText = """
-            INSERT INTO Achievements (Id, Name, Description, IsUnlocked, UnlockedAt)
-            VALUES (@Id, @Name, @Description, @IsUnlocked, @UnlockedAt)
-            ON CONFLICT(Id) DO UPDATE SET
-                Name = excluded.Name,
-                Description = excluded.Description,
-                IsUnlocked = excluded.IsUnlocked,
-                UnlockedAt = excluded.UnlockedAt
-            """;
-
-        AddAchievementParameters(command, achievement);
-        await command.ExecuteNonQueryAsync().ConfigureAwait(false);
-    }
+    public Task SaveAsync(Achievement achievement) => SaveAsync(achievement, null, keepsKey: true);
 
     /// <summary>
     /// Inserts or updates an achievement row by ID, including its string key.
@@ -101,29 +81,7 @@ public sealed class AchievementRepository : IAchievementRepository
     /// <param name="achievement">The achievement to save.</param>
     /// <param name="key">The string ID to store, or <see langword="null"/> to clear it.</param>
     /// <returns>A task representing the asynchronous operation.</returns>
-    public async Task SaveAsync(Achievement achievement, string? key)
-    {
-        ArgumentNullException.ThrowIfNull(achievement);
-
-        using SqliteConnection connection = _database.CreateConnection();
-        await connection.OpenAsync().ConfigureAwait(false);
-
-        using SqliteCommand command = connection.CreateCommand();
-        command.CommandText = """
-            INSERT INTO Achievements (Id, Name, Description, IsUnlocked, UnlockedAt, Key)
-            VALUES (@Id, @Name, @Description, @IsUnlocked, @UnlockedAt, @Key)
-            ON CONFLICT(Id) DO UPDATE SET
-                Name = excluded.Name,
-                Description = excluded.Description,
-                IsUnlocked = excluded.IsUnlocked,
-                UnlockedAt = excluded.UnlockedAt,
-                Key = excluded.Key
-            """;
-
-        AddAchievementParameters(command, achievement);
-        command.Parameters.AddWithValue("@Key", key is null ? DBNull.Value : key);
-        await command.ExecuteNonQueryAsync().ConfigureAwait(false);
-    }
+    public Task SaveAsync(Achievement achievement, string? key) => SaveAsync(achievement, key, keepsKey: false);
 
     /// <summary>
     /// Gets every persisted progress counter, ordered by ID.
@@ -231,18 +189,6 @@ public sealed class AchievementRepository : IAchievementRepository
         return Convert.ToInt64(result, CultureInfo.InvariantCulture);
     }
 
-    private static void AddAchievementParameters(SqliteCommand command, Achievement achievement)
-    {
-        command.Parameters.AddWithValue("@Id", achievement.Id);
-        command.Parameters.AddWithValue("@Name", achievement.Name);
-        command.Parameters.AddWithValue("@Description", achievement.Description);
-        command.Parameters.AddWithValue("@IsUnlocked", achievement.IsUnlocked ? 1 : 0);
-        object unlockedAtValue = achievement.UnlockedAt.HasValue
-            ? achievement.UnlockedAt.Value.ToString("O", CultureInfo.InvariantCulture)
-            : (object)DBNull.Value;
-        command.Parameters.AddWithValue("@UnlockedAt", unlockedAtValue);
-    }
-
     private static async Task<AchievementProgressRecord> ReadProgressAsync(SqliteDataReader reader)
     {
         bool isUpdatedAtNull = await reader.IsDBNullAsync(2).ConfigureAwait(false);
@@ -250,5 +196,34 @@ public sealed class AchievementRepository : IAchievementRepository
             ? null
             : DateTime.Parse(reader.GetString(2), CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind);
         return new AchievementProgressRecord(reader.GetString(0), reader.GetInt64(1), updatedAt);
+    }
+
+    private async Task SaveAsync(Achievement achievement, string? key, bool keepsKey)
+    {
+        ArgumentNullException.ThrowIfNull(achievement);
+
+        using SqliteConnection connection = _database.CreateConnection();
+        await connection.OpenAsync().ConfigureAwait(false);
+
+        using SqliteCommand command = connection.CreateCommand();
+        command.CommandText = """
+            INSERT INTO Achievements (Id, Name, Description, IsUnlocked, UnlockedAt, Key)
+            VALUES (@Id, @Name, @Description, @IsUnlocked, @UnlockedAt, @Key)
+            ON CONFLICT(Id) DO UPDATE SET
+                Name = excluded.Name,
+                Description = excluded.Description,
+                IsUnlocked = excluded.IsUnlocked,
+                UnlockedAt = excluded.UnlockedAt,
+                Key = CASE WHEN @KeepsKey THEN Achievements.Key ELSE excluded.Key END
+            """;
+
+        command.Parameters.AddWithValue("@Id", achievement.Id);
+        command.Parameters.AddWithValue("@Name", achievement.Name);
+        command.Parameters.AddWithValue("@Description", achievement.Description);
+        command.Parameters.AddWithValue("@IsUnlocked", achievement.IsUnlocked ? 1 : 0);
+        command.Parameters.AddWithValue("@UnlockedAt", achievement.UnlockedAt is { } unlockedAt ? unlockedAt.ToString("O", CultureInfo.InvariantCulture) : DBNull.Value);
+        command.Parameters.AddWithValue("@Key", key is null ? DBNull.Value : key);
+        command.Parameters.AddWithValue("@KeepsKey", keepsKey ? 1 : 0);
+        await command.ExecuteNonQueryAsync().ConfigureAwait(false);
     }
 }

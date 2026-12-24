@@ -272,27 +272,6 @@ public sealed partial class ArcadeGameView : UserControl, IArcadeOverlayGeometry
         return position.X >= marginX && position.X <= width - marginX && position.Y >= marginY && position.Y <= height - marginY;
     }
 
-    private static bool SameTiles(FxBoardLayout a, FxBoardLayout b)
-    {
-        if (a.Tiles.Length != b.Tiles.Length)
-        {
-            return false;
-        }
-
-        for (int i = 0; i < a.Tiles.Length; i++)
-        {
-            FxRect p = a.Tiles[i];
-            FxRect q = b.Tiles[i];
-            if (Math.Abs(p.X - q.X) > LayoutTolerance || Math.Abs(p.Y - q.Y) > LayoutTolerance
-                || Math.Abs(p.Width - q.Width) > LayoutTolerance || Math.Abs(p.Height - q.Height) > LayoutTolerance)
-            {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
     private (Visual? Face, Visual? Letter) TileVisuals(int tileId)
     {
         if (DataContext is not ArcadeGameViewModel viewModel || viewModel.Tiles.FirstOrDefault(tile => tile.Id == tileId) is not { } tile)
@@ -677,7 +656,7 @@ public sealed partial class ArcadeGameView : UserControl, IArcadeOverlayGeometry
         }
 
         var layout = new FxBoardLayout([.. tiles]);
-        if (SameTiles(layout, _publishedLayout))
+        if (layout.HasSameTiles(_publishedLayout, LayoutTolerance))
         {
             return;
         }

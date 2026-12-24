@@ -173,27 +173,6 @@ public sealed partial class GameView : UserControl
         return current is not null;
     }
 
-    private static bool SameTiles(FxBoardLayout a, FxBoardLayout b)
-    {
-        if (a.Tiles.Length != b.Tiles.Length)
-        {
-            return false;
-        }
-
-        for (int i = 0; i < a.Tiles.Length; i++)
-        {
-            FxRect p = a.Tiles[i];
-            FxRect q = b.Tiles[i];
-            if (Math.Abs(p.X - q.X) > LayoutTolerance || Math.Abs(p.Y - q.Y) > LayoutTolerance
-                || Math.Abs(p.Width - q.Width) > LayoutTolerance || Math.Abs(p.Height - q.Height) > LayoutTolerance)
-            {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
     private TileViewModel? GetTileAtPointer(PointerEventArgs e)
     {
         IInputElement? hitElement = BoardGrid.InputHitTest(e.GetPosition(BoardGrid));
@@ -475,7 +454,7 @@ public sealed partial class GameView : UserControl
             return;
         }
 
-        if (ReferenceEquals(viewModel, _publishedTo) && SameTiles(layout, _publishedLayout))
+        if (ReferenceEquals(viewModel, _publishedTo) && layout.HasSameTiles(_publishedLayout, LayoutTolerance))
         {
             return;
         }

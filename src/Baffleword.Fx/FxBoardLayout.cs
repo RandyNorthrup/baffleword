@@ -82,6 +82,34 @@ public sealed class FxBoardLayout
         return false;
     }
 
+    /// <summary>
+    /// Tells whether another layout puts the same number of tiles in the same places.
+    /// </summary>
+    /// <param name="other">The other layout.</param>
+    /// <param name="tolerance">How far apart two edges may be and still count as the same.</param>
+    /// <returns><see langword="true"/> when no tile differs by more than the tolerance.</returns>
+    public bool HasSameTiles(FxBoardLayout other, float tolerance)
+    {
+        ArgumentNullException.ThrowIfNull(other);
+        if (Tiles.Length != other.Tiles.Length)
+        {
+            return false;
+        }
+
+        for (int i = 0; i < Tiles.Length; i++)
+        {
+            FxRect a = Tiles[i];
+            FxRect b = other.Tiles[i];
+            if (Math.Abs(a.X - b.X) > tolerance || Math.Abs(a.Y - b.Y) > tolerance
+                || Math.Abs(a.Width - b.Width) > tolerance || Math.Abs(a.Height - b.Height) > tolerance)
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     private static float MeanTileSize(ImmutableArray<FxRect> tiles)
     {
         if (tiles.Length == 0)

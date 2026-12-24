@@ -27,7 +27,6 @@ internal sealed class SceneVisualHandler : CompositionCustomVisualHandler
     internal static readonly object ShutdownMessage = new();
 
     private const int AmbientCapacity = 1024;
-    private const float SizeTolerance = 0.01f;
 
     // Past this many particles a partial redraw saves nothing: the whole scene is redrawn.
     private const int MaxPartialRedraws = 48;
@@ -35,6 +34,7 @@ internal sealed class SceneVisualHandler : CompositionCustomVisualHandler
     // Anti-aliasing reaches a little past a particle's box.
     private const double RedrawMargin = 2;
 
+    private readonly RenderContextCache _contexts = new();
     private readonly SceneDiagnostics _diagnostics;
     private readonly bool _shadersOnRaster;
     private readonly FxRect[] _drawn = new FxRect[MaxPartialRedraws];
@@ -43,7 +43,6 @@ internal sealed class SceneVisualHandler : CompositionCustomVisualHandler
     private FxEngine? _ambient;
     private FxParticleSheet? _ambientSheet;
     private SceneTextureLease? _lease;
-    private FxRenderContext? _context;
     private FxQualityMode _quality;
     private bool _reducedMotion;
     private SceneAsset? _ambientAsset;
@@ -195,15 +194,6 @@ internal sealed class SceneVisualHandler : CompositionCustomVisualHandler
         engine.Apply(command);
     }
 
-    private static float PixelScaleOf(SKCanvas canvas)
-    {
-        SKMatrix matrix = canvas.TotalMatrix;
-        float scale = MathF.Sqrt((matrix.ScaleX * matrix.ScaleX) + (matrix.SkewY * matrix.SkewY));
-        return scale > 0f ? scale : 1f;
-    }
-
-    private static bool Near(float a, float b) => MathF.Abs(a - b) < SizeTolerance;
-
     private static Rect Grown(FxRect box) =>
         new Rect(box.X, box.Y, Math.Max(0, box.Width), Math.Max(0, box.Height)).Inflate(RedrawMargin);
 
@@ -239,7 +229,7 @@ internal sealed class SceneVisualHandler : CompositionCustomVisualHandler
         long allocated = GC.GetAllocatedBytesForCurrentThread();
         SKCanvas canvas = lease.SkCanvas;
         Vector size = EffectiveSize;
-        FxRenderContext context = ContextFor(lease.GrContext, (float)size.X, (float)size.Y, PixelScaleOf(canvas));
+        FxRenderContext context = _contexts.For(lease.GrContext, size, canvas);
         SceneAsset asset = scene.Asset;
         SceneTextures textures = scene.Textures;
         ScenePolicy policy = ScenePolicy.Resolve(_quality, _reducedMotion, context.HasGpu, _shadersOnRaster, textures.Depth is not null);
@@ -298,7 +288,7 @@ internal sealed class SceneVisualHandler : CompositionCustomVisualHandler
         });
         _ambientSheet = sheet;
 
-        if (!ReferenceEquals(asset, _ambientAsset) || !Near(area.Width, _ambientArea.Width) || !Near(area.Height, _ambientArea.Height))
+        if (!ReferenceEquals(asset, _ambientAsset) || !RenderContextCache.Near(area.Width, _ambientArea.Width) || !RenderContextCache.Near(area.Height, _ambientArea.Height))
         {
             _ambientAsset = asset;
             _ambientArea = area;
@@ -307,19 +297,6 @@ internal sealed class SceneVisualHandler : CompositionCustomVisualHandler
         }
 
         return engine;
-    }
-
-    private FxRenderContext ContextFor(GRRecordingContext? gpu, float width, float height, float pixelScale)
-    {
-        FxRenderContext? current = _context;
-        if (current is null || !ReferenceEquals(current.Gpu, gpu) || !Near(current.Width, width)
-            || !Near(current.Height, height) || !Near(current.PixelScale, pixelScale))
-        {
-            current = new FxRenderContext(gpu, width, height, pixelScale);
-            _context = current;
-        }
-
-        return current;
     }
 
     private void Swap(SceneTextureLease? lease)
@@ -378,7 +355,7 @@ internal sealed class SceneVisualHandler : CompositionCustomVisualHandler
         _ambient = null;
         _ambientSheet = null;
         _ambientAsset = null;
-        _context = null;
+        _contexts.Clear();
         _ticking = false;
         _drawnCount = -1;
     }
