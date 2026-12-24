@@ -96,7 +96,7 @@ public sealed class ArcadeGameViewModelFlowTests
 
         game.ShopMessage.Should().Be($"{dearest.Name} costs {dearest.Offer.Price} coins; you have {game.Coins}.");
         dearest.CanBuy.Should().BeFalse();
-        host.EconomyStore.State!.Bank.Should().BeEmpty();
+        host.EconomyStore.State.Bank.Should().BeEmpty();
     }
 
     [Fact]

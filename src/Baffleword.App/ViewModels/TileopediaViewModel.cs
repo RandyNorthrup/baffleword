@@ -76,7 +76,11 @@ public sealed partial class TileopediaViewModel : ViewModelBase, IEscapeHandler,
     /// <summary>Gets or sets the name filter.</summary>
     public string Filter
     {
-        get => _filter;
+        get
+        {
+            return _filter;
+        }
+
         set
         {
             if (SetProperty(ref _filter, value ?? string.Empty))
@@ -92,7 +96,11 @@ public sealed partial class TileopediaViewModel : ViewModelBase, IEscapeHandler,
     /// <summary>Gets or sets the page being read.</summary>
     public IntroCard? Selected
     {
-        get => _selected;
+        get
+        {
+            return _selected;
+        }
+
         set
         {
             if (SetProperty(ref _selected, value))
@@ -188,12 +196,7 @@ public sealed partial class TileopediaViewModel : ViewModelBase, IEscapeHandler,
             int total = cards.Length;
             bool Known(IntroCard card) => _discovered.Contains(_worldPrefix + card.Id);
             int known = cards.Count(Known);
-            ordered = cards.Select(card => Known(card) ? card : card with
-            {
-                Name = card.Clue ?? "Hidden Spell",
-                Does = $"Trace the {card.Name.Length}-letter answer on the board in {WorldName}. The spell casts as soon as you finish the word.",
-                Tip = string.Empty,
-            }).OrderByDescending(Known).ThenBy(card => card.Name, StringComparer.OrdinalIgnoreCase);
+            ordered = cards.Select(card => Known(card) ? card : Hide(card)).OrderByDescending(Known).ThenBy(card => card.Name, StringComparer.OrdinalIgnoreCase);
             Progress = $"{known} of {total} discovered";
             OnPropertyChanged(nameof(Progress));
         }
@@ -204,6 +207,13 @@ public sealed partial class TileopediaViewModel : ViewModelBase, IEscapeHandler,
         OnPropertyChanged(nameof(Pages));
         Selected = next;
     }
+
+    private IntroCard Hide(IntroCard card) => card with
+    {
+        Name = card.Clue ?? "Hidden Spell",
+        Does = $"Trace the {card.Name.Length}-letter answer on the board in {WorldName}. The spell casts as soon as you finish the word.",
+        Tip = string.Empty,
+    };
 
     private int Category(IntroCard card) => card.Id switch
     {

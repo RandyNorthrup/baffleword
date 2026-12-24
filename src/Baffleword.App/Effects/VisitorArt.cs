@@ -8,6 +8,10 @@ using Baffleword.Core.Arcade;
 using Baffleword.Fx.Engine;
 
 /// <summary>The visitor's authored approach, interaction, strike and departure.</summary>
+/// <param name="Approach">The sheet that plays as it arrives.</param>
+/// <param name="Active">The sheet that plays while it stays.</param>
+/// <param name="Strike">The sheet that plays when it acts.</param>
+/// <param name="Leave">The sheet that plays as it goes.</param>
 public sealed record VisitorArt(string Approach, string Active, string Strike, string Leave)
 {
     /// <summary>Finds the appropriate motion for this visitor.</summary>

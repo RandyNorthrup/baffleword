@@ -40,9 +40,6 @@ public sealed class ArcadeBoardAnimator
     /// <summary>Gets or sets the clock motions are timed on; the system clock when <see langword="null"/>.</summary>
     public TimeProvider? TimeProvider { get; set; }
 
-    /// <summary>Gets the motions still playing.</summary>
-    public ImmutableArray<ArcadeTileMotion> Motions => [.. _playing.Select(item => item.Motion)];
-
     /// <summary>Gets a value indicating whether anything still moves.</summary>
     public bool IsPlaying => _playing.Count > 0;
 

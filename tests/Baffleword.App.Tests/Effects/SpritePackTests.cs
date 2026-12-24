@@ -113,9 +113,11 @@ public sealed class SpritePackTests
         using ArcadeGameViewModel game = await host.GameAsync();
         library.TryGet(BossArt.For("steampunk-robot")!.Idle, out _).Should().BeTrue("the first boss is on its stage");
 
-        ArcadeTileViewModel[] row = [.. Enumerable.Range(0, game.Rows)
-            .Select(index => game.Tiles.Where(tile => tile.Row == index).OrderBy(tile => tile.Column).ToArray())
-            .First(tiles => tiles.All(tile => !tile.IsWildcard && !tile.IsBlocked))];
+        ArcadeTileViewModel[] row = [
+            .. Enumerable.Range(0, game.Rows)
+                .Select(index => game.Tiles.Where(tile => tile.Row == index).OrderBy(tile => tile.Column).ToArray())
+                .First(tiles => tiles.All(tile => !tile.IsWildcard && !tile.IsBlocked))
+        ];
         host.Words.LoadWords([string.Concat(row.Select(tile => tile.Face))]);
         ArcadeTestHost.Trace(game, row);
         await host.PlayForAsync(game, TimeSpan.FromSeconds(6));
@@ -127,7 +129,7 @@ public sealed class SpritePackTests
         }
 
         game.Phase.Should().Be(ArcadePhase.Playing);
-        BossArt.For("sphinx")!.Sheets.Should().BeSubsetOf(library.Names, "the second boss is on its stage");
+        BossArt.For("sphinx")!.Sheets.Should().BeSubsetOf(library.LoadedNames(), "the second boss is on its stage");
         library.TryGet(BossArt.For("steampunk-robot")!.Idle, out _).Should().BeFalse("the first gave its memory back");
     }
 

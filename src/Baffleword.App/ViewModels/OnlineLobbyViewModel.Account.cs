@@ -4,7 +4,7 @@
 
 namespace Baffleword.App.ViewModels;
 
-/// <summary>Account recovery and data options offered by this server.</summary>
+/// <content>Account recovery and data options offered by this server.</content>
 public sealed partial class OnlineLobbyViewModel
 {
     private bool _recoveryOpen;

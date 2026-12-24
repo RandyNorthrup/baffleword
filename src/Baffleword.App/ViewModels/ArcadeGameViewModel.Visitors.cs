@@ -11,7 +11,7 @@ using Baffleword.Core.Arcade;
 using Microsoft.Data.Sqlite;
 using Microsoft.Extensions.Logging;
 
-/// <summary>Visitor visuals, audio, discoveries and durable loot for the running stage.</summary>
+/// <content>Visitor visuals, audio, discoveries and durable loot for the running stage.</content>
 public sealed partial class ArcadeGameViewModel
 {
     private readonly HashSet<WeatherKind> _experiencedWeather = [];

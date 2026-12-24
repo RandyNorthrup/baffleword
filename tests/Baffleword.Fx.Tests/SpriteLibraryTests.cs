@@ -66,7 +66,7 @@ public sealed class SpriteLibraryTests : IDisposable
 
         using SpriteLibrary library = SpriteLibrary.LoadFolder(_folder, out _);
 
-        library.Names.Should().Equal("always");
+        library.LoadedNames().Should().Equal("always");
         library.Packs.Should().Equal("storm");
         library.PacksFor(["always", "storm_cloud", "nothing"]).Should().Equal("storm");
         library.TryGet("storm_cloud", out _).Should().BeFalse("its pack isn't held");

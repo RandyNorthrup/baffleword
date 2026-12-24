@@ -84,9 +84,9 @@ public sealed class SpriteAssetTests
         string enragedName = prefix == "dragon" ? "fire_dragon_enraged" : prefix + "_enraged";
         library.TryGet(enragedName, out SpriteSheet? enraged).Should().BeTrue();
         enraged!.Aura.Should().BeNull("the enraged sheet has its glow baked in");
-        library.PacksFor(library.Names.Where(name => name.StartsWith(prefix, StringComparison.Ordinal))).Should().Equal(pack);
+        library.PacksFor(library.LoadedNames().Where(name => name.StartsWith(prefix, StringComparison.Ordinal))).Should().Equal(pack);
         library.DecodedBytes.Should().BeLessThanOrEqualTo(library.BudgetBytes, "only this boss's pack is loaded beside the shared sheets");
-        string[] loaded = [.. library.Names.Where(name => library.TryGet(name, out SpriteSheet? _))];
+        string[] loaded = [.. library.LoadedNames().Where(name => library.TryGet(name, out SpriteSheet? _))];
         others.Should().HaveCount(11);
         library.PacksFor(loaded).Should().NotIntersectWith(others, "only the current boss's pack is loaded");
     }
@@ -97,7 +97,7 @@ public sealed class SpriteAssetTests
         using SpriteLibrary library = SpriteLibrary.LoadFolder(ShippedSprites.SheetsFolder, out IReadOnlyList<string> problems);
 
         problems.Should().BeEmpty();
-        library.Names.Should().BeEquivalentTo(
+        library.LoadedNames().Should().BeEquivalentTo(
         [
             FxSpriteNames.GoldShimmer,
             FxSpriteNames.GoldBurst,
@@ -122,7 +122,7 @@ public sealed class SpriteAssetTests
         library.Packs.Should().Equal(expectedPacks);
         library.PacksFor([.. _weatherSheets, .. _stormPack]).Should().Equal("storm");
         _trickSheets.Should().AllSatisfy(sheet => library.PacksFor([sheet.Sheet]).Should().Equal([sheet.Pack], sheet.Sheet));
-        foreach (string name in library.Names)
+        foreach (string name in library.LoadedNames())
         {
             library.TryGet(name, out SpriteSheet? sheet).Should().BeTrue();
             if (sheet!.Manifest.Atlas is { } atlas)
@@ -147,7 +147,7 @@ public sealed class SpriteAssetTests
             manifest.Atlas.Should().NotBeNull(name);
             manifest.Image.Should().BeNull("a trimmed sheet names its pages, not a grid image");
             manifest.Pack.Should().Be(_stormPack.Contains(name) ? "storm" : null, $"{name}: the tiles are always loaded, the storm's bands with its level");
-            foreach (SpriteAtlasPage page in manifest.Atlas!.Pages)
+            foreach (SpriteAtlasPage page in manifest.Atlas.Pages)
             {
                 byte[] bytes = File.ReadAllBytes(Path.Combine(folder, page.File));
                 bytes.AsSpan(0, 4).ToArray().Should().Equal("RIFF"u8.ToArray(), page.File);
@@ -227,7 +227,7 @@ public sealed class SpriteAssetTests
 
             using SpriteLibrary library = SpriteLibrary.LoadFolder(folder, out IReadOnlyList<string> problems);
 
-            library.Names.Should().Equal(FxSpriteNames.CoinSpin);
+            library.LoadedNames().Should().Equal(FxSpriteNames.CoinSpin);
             problems.Should().HaveCount(2);
             problems[0].Should().StartWith("Sprite sheet 'broken' was left out");
             problems[1].Should().StartWith("Sprite sheet 'garbled' was left out", "a manifest the reader can't take is a problem like any other");

@@ -10,6 +10,9 @@ using Baffleword.Core.Random;
 using Baffleword.Core.Services;
 
 /// <summary>Deals seeded math boards and chooses targets only from verified solutions on the deal.</summary>
+/// <param name="words">Deals the letters of Word Sums.</param>
+/// <param name="solver">Finds the words on a deal.</param>
+/// <param name="scoring">Scores the words found.</param>
 public sealed class MathBoardFactory(IBoardGenerator words, IBoardSolver solver, IScoringService scoring)
 {
     private const int Attempts = 64;

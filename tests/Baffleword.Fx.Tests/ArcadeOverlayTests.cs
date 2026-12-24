@@ -298,7 +298,7 @@ public sealed class ArcadeOverlayTests : IDisposable
         FxWarmupReport report = engine.Warmup(FxTestScene.RasterContext());
 
         report.PresetIds.Should().Equal(FxPresetIds.CoinSparkle, FxPresetIds.BombBlast, FxPresetIds.BossImpact, FxPresetIds.VineLeaves, FxPresetIds.GustLeaves);
-        report.SpriteSheets.Should().Equal(_sprites.Names.Order(StringComparer.Ordinal), "every sheet is uploaded and drawn once");
+        report.SpriteSheets.Should().Equal(_sprites.LoadedNames().Order(StringComparer.Ordinal), "every sheet is uploaded and drawn once");
         engine.SpriteCount.Should().Be(0);
         engine.IsIdle.Should().BeTrue();
     }

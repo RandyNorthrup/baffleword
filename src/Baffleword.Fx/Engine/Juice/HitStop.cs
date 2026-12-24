@@ -19,7 +19,11 @@ public sealed class HitStop
     /// <summary>Gets or sets a value indicating whether hit-stop may change time; disabling ends any hit-stop.</summary>
     public bool IsEnabled
     {
-        get => _isEnabled;
+        get
+        {
+            return _isEnabled;
+        }
+
         set
         {
             _isEnabled = value;

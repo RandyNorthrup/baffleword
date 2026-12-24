@@ -78,7 +78,11 @@ public sealed class SoundFlowMusicPlayer : IMusicPlayer
     /// <inheritdoc/>
     public bool IsMuted
     {
-        get => _isMuted;
+        get
+        {
+            return _isMuted;
+        }
+
         set
         {
             _isMuted = value;
@@ -89,7 +93,11 @@ public sealed class SoundFlowMusicPlayer : IMusicPlayer
     /// <inheritdoc/>
     public float Volume
     {
-        get => _volume;
+        get
+        {
+            return _volume;
+        }
+
         set
         {
             _volume = Math.Clamp(value, 0f, 1f);
@@ -137,7 +145,11 @@ public sealed class SoundFlowMusicPlayer : IMusicPlayer
     /// <inheritdoc/>
     public float DuckingDb
     {
-        get => _duckingDb;
+        get
+        {
+            return _duckingDb;
+        }
+
         set
         {
             _duckingDb = Math.Clamp(value, -60f, 0f);
@@ -148,7 +160,11 @@ public sealed class SoundFlowMusicPlayer : IMusicPlayer
     /// <inheritdoc/>
     public TimeSpan DuckAttack
     {
-        get => _duckAttack;
+        get
+        {
+            return _duckAttack;
+        }
+
         set
         {
             _duckAttack = value < TimeSpan.Zero ? TimeSpan.Zero : value;
@@ -159,7 +175,11 @@ public sealed class SoundFlowMusicPlayer : IMusicPlayer
     /// <inheritdoc/>
     public TimeSpan DuckRelease
     {
-        get => _duckRelease;
+        get
+        {
+            return _duckRelease;
+        }
+
         set
         {
             _duckRelease = value < TimeSpan.Zero ? TimeSpan.Zero : value;

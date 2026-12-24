@@ -262,7 +262,11 @@ public sealed class PlayViewModel : ViewModelBase, IDisposable, IEscapeHandler
     /// </summary>
     public ScapePickerViewModel? OpenPicker
     {
-        get => _openPicker;
+        get
+        {
+            return _openPicker;
+        }
+
         private set
         {
             if (SetProperty(ref _openPicker, value))

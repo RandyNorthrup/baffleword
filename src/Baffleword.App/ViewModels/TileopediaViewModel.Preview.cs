@@ -10,7 +10,7 @@ using Baffleword.App.Services;
 using Baffleword.Core.Arcade;
 using Baffleword.Fx.Engine;
 
-/// <summary>Short, replayable field-guide previews. Only the open page owns a sprite pack.</summary>
+/// <content>Short, replayable field-guide previews. Only the open page owns a sprite pack.</content>
 public sealed partial class TileopediaViewModel
 {
     private readonly DispatcherTimer _previewClock = new() { Interval = TimeSpan.FromSeconds(1.1) };
@@ -179,7 +179,8 @@ public sealed partial class TileopediaViewModel
         }
 
         PreviewAct = _previewSprites?.TryGet(sheet, out _) == true
-            ? new BossAct(BossActKind.Idle, sheet!, clip, ++_actionNumber, 0) : null;
+            ? new BossAct(BossActKind.Idle, sheet!, clip, ++_actionNumber, 0)
+            : null;
 
         // Example dice stand in for a page with no sheet, never for one whose sheet is on its way.
         bool isComing = sheet is not null && _previewPacks.IsLoading;

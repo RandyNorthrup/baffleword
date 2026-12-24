@@ -95,7 +95,7 @@ public sealed class GameSetupJsonTests
             .Should().BeTrue();
 
         custom.Should().Be(GameSetup.Custom(GameMode.SuperBoard, TimeSpan.FromMinutes(10), 5, hintsEnabled: true));
-        custom!.DailyDate.Should().BeNull();
+        custom.DailyDate.Should().BeNull();
     }
 
     [Theory]

@@ -44,8 +44,10 @@ public sealed class AdventureTile : TileModifier
             "magnet" or "echo" => [cue],
             "thorn" => [new TimeChangeEffect(TimeSpan.FromSeconds(-2)), cue],
             "firefly" => [new TimeChangeEffect(TimeSpan.FromSeconds(2)), cue],
-            "prism" => [new ScoreBonusEffect(15 * context.Path.Count * context.Board.NeighborsOf(context.Position).Count),
-                .. context.Board.NeighborsOf(context.Position).Select(p => new AdventureActionEffect(p, Id))],
+            "prism" => [
+                new ScoreBonusEffect(15 * context.Path.Count * context.Board.NeighborsOf(context.Position).Count),
+                .. context.Board.NeighborsOf(context.Position).Select(p => new AdventureActionEffect(p, Id))
+            ],
             _ => [],
         };
     }

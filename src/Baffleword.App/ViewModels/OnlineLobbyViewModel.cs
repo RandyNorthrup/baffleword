@@ -110,7 +110,11 @@ public sealed partial class OnlineLobbyViewModel : ViewModelBase, IEscapeHandler
     /// <summary>Gets or sets the open section.</summary>
     public int Tab
     {
-        get => _tab;
+        get
+        {
+            return _tab;
+        }
+
         set
         {
             if (value >= 0 && SetProperty(ref _tab, value))
@@ -152,7 +156,11 @@ public sealed partial class OnlineLobbyViewModel : ViewModelBase, IEscapeHandler
     /// <summary>Gets or sets the selected social contact.</summary>
     public OnlineContactChoice? SelectedContact
     {
-        get => _selectedContact;
+        get
+        {
+            return _selectedContact;
+        }
+
         set
         {
             if (SetProperty(ref _selectedContact, value))
@@ -193,7 +201,11 @@ public sealed partial class OnlineLobbyViewModel : ViewModelBase, IEscapeHandler
     /// <summary>Gets or sets the deliberate account-deletion confirmation.</summary>
     public string DeleteConfirmation
     {
-        get => _deleteConfirmation;
+        get
+        {
+            return _deleteConfirmation;
+        }
+
         set
         {
             if (SetProperty(ref _deleteConfirmation, value ?? string.Empty))
@@ -218,7 +230,11 @@ public sealed partial class OnlineLobbyViewModel : ViewModelBase, IEscapeHandler
     /// <summary>Gets or sets the width of a ranked board.</summary>
     public int Size
     {
-        get => _size;
+        get
+        {
+            return _size;
+        }
+
         set
         {
             if (SetProperty(ref _size, value))
@@ -231,7 +247,11 @@ public sealed partial class OnlineLobbyViewModel : ViewModelBase, IEscapeHandler
     /// <summary>Gets or sets the chosen board's place in <see cref="Sizes"/>.</summary>
     public int SizeIndex
     {
-        get => Size - SmallestBoard;
+        get
+        {
+            return Size - SmallestBoard;
+        }
+
         set
         {
             if (value >= 0 && value < Sizes.Count)
@@ -244,7 +264,11 @@ public sealed partial class OnlineLobbyViewModel : ViewModelBase, IEscapeHandler
     /// <summary>Gets or sets the game type.</summary>
     public int Style
     {
-        get => _style;
+        get
+        {
+            return _style;
+        }
+
         set
         {
             if (value >= 0 && SetProperty(ref _style, value))
@@ -372,7 +396,8 @@ public sealed partial class OnlineLobbyViewModel : ViewModelBase, IEscapeHandler
         catch (Exception error) when (error is HttpRequestException or OperationCanceledException or IOException or UnauthorizedAccessException or JsonException or ArgumentException or InvalidOperationException)
         {
             Status = error is HttpRequestException { StatusCode: null } or OperationCanceledException
-                ? "Online play can't be reached right now. Everything else works offline." : error.Message;
+                ? "Online play can't be reached right now. Everything else works offline."
+                : error.Message;
         }
         finally
         {
@@ -456,7 +481,8 @@ public sealed partial class OnlineLobbyViewModel : ViewModelBase, IEscapeHandler
         string key = UsesCode ? "&code=" + Uri.EscapeDataString(Code) : string.Empty;
         string query = $"size={board.Width}&style={board.Kind}&scope={scope}&period={period}{key}";
         string arcadeKind = Style == 3 ? "endless" : "weekly";
-        Entries = UsesWidth ? (await _service.StandingsAsync(query).ConfigureAwait(true)).Entries
+        Entries = UsesWidth
+            ? (await _service.StandingsAsync(query).ConfigureAwait(true)).Entries
             : (await _service.ArcadeTableAsync($"kind={arcadeKind}&scope={scope}&period={period}").ConfigureAwait(true)).Entries;
         Status = Entries.Count == 0 ? "No verified scores in this table yet." : string.Empty;
     }
@@ -480,18 +506,20 @@ public sealed partial class OnlineLobbyViewModel : ViewModelBase, IEscapeHandler
     private void Present(FriendList social)
     {
         string? previous = SelectedContact?.Handle;
-        Contacts = [.. social.Friends.Select(contact =>
-        {
-            bool incoming = contact.Accepted == 0 && contact.Requester != _service.Player?.Id;
-            string status = (contact.Accepted, contact.Online) switch
+        Contacts = [
+            .. social.Friends.Select(contact =>
             {
-                (1, 1) => "Online",
-                (1, _) => "Offline",
-                _ when incoming => "Friend request",
-                _ => "Request sent",
-            };
-            return new OnlineContactChoice(contact.Handle, status, contact.Accepted == 1, incoming, false);
-        }), .. social.Blocked.Select(contact => new OnlineContactChoice(contact.Handle, "Blocked", false, false, true))];
+                bool incoming = contact.Accepted == 0 && contact.Requester != _service.Player?.Id;
+                string status = (contact.Accepted, contact.Online) switch
+                {
+                    (1, 1) => "Online",
+                    (1, _) => "Offline",
+                    _ when incoming => "Friend request",
+                    _ => "Request sent",
+                };
+                return new OnlineContactChoice(contact.Handle, status, contact.Accepted == 1, incoming, false);
+            }), .. social.Blocked.Select(contact => new OnlineContactChoice(contact.Handle, "Blocked", false, false, true))
+        ];
         SelectedContact = Contacts.FirstOrDefault(contact => contact.Handle == previous) ?? (Contacts.Count == 0 ? null : Contacts[0]);
         Status = Contacts.Count == 0 ? "Your friends list is empty." : string.Empty;
     }
@@ -516,12 +544,14 @@ public sealed partial class OnlineLobbyViewModel : ViewModelBase, IEscapeHandler
                 break;
             case "backup":
                 Status = await _clipboard.SetTextAsync(_service.RecoveryKey()).ConfigureAwait(true)
-                    ? "Device recovery key copied. Keep it private." : "The clipboard is unavailable.";
+                    ? "Device recovery key copied. Keep it private."
+                    : "The clipboard is unavailable.";
                 break;
             case "replace-key":
                 await _service.ReplaceKeyAsync().ConfigureAwait(true);
                 Status = await _clipboard.SetTextAsync(_service.RecoveryKey()).ConfigureAwait(true)
-                    ? "New recovery key copied. The old one no longer works." : "Recovery key replaced. Back up the new one; the old one no longer works.";
+                    ? "New recovery key copied. The old one no longer works."
+                    : "Recovery key replaced. Back up the new one; the old one no longer works.";
                 break;
             case "rename":
                 await _service.RenameAsync(Handle).ConfigureAwait(true);

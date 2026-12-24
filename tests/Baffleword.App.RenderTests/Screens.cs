@@ -758,17 +758,19 @@ internal static class Screens
         service.Setup(s => s.GetTopScoresAsync(HighScoreTable.Tournament(GameMode.Standard), It.IsAny<int>())).ReturnsAsync(entries);
 
         // The Seeded table: the same rows played from board codes, each keeping its seed.
-        List<HighScoreEntry> seeded = [.. entries.Select((entry, i) => new HighScoreEntry
-        {
-            Score = entry.Score,
-            WordsFound = entry.WordsFound,
-            LongestWord = entry.LongestWord,
-            CompletionPercentage = entry.CompletionPercentage,
-            GameMode = entry.GameMode,
-            TimerDuration = entry.TimerDuration,
-            AchievedAt = entry.AchievedAt,
-            Seed = new Core.Random.BoardSeed(unchecked(0x9E3779B97F4A7C15UL * (ulong)(i + 1))).Code,
-        })];
+        List<HighScoreEntry> seeded = [
+            .. entries.Select((entry, i) => new HighScoreEntry
+            {
+                Score = entry.Score,
+                WordsFound = entry.WordsFound,
+                LongestWord = entry.LongestWord,
+                CompletionPercentage = entry.CompletionPercentage,
+                GameMode = entry.GameMode,
+                TimerDuration = entry.TimerDuration,
+                AchievedAt = entry.AchievedAt,
+                Seed = new Core.Random.BoardSeed(unchecked(0x9E3779B97F4A7C15UL * (ulong)(i + 1))).Code,
+            })
+        ];
         service.Setup(s => s.GetTopScoresAsync(HighScoreTable.Seeded(GameMode.Standard), It.IsAny<int>())).ReturnsAsync(seeded);
         var viewModel = new HighScoresViewModel(service.Object, Daily(), Navigation(), NullLogger<HighScoresViewModel>.Instance);
         RenderHost.PumpUntil(() => viewModel.Scores.Count == entries.Count, "high scores");

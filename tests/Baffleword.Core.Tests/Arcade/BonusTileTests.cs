@@ -97,7 +97,7 @@ public sealed class BonusTileTests
     [Fact]
     public void TheSameSeedAndMoves_ChargeTheSameConsumable()
     {
-        string? Play()
+        static string? Play()
         {
             ArcadeEconomy economy = ArcadeCatalog.Default.Economy;
             var bank = new ConsumableBank(economy.StackCap);

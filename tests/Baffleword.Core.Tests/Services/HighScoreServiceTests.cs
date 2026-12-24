@@ -41,7 +41,7 @@ public sealed class HighScoreServiceTests
         HighScoreEntry? result = await _sut.TryRecordScoreAsync(round);
 
         result.Should().NotBeNull();
-        result!.Score.Should().Be(100);
+        result.Score.Should().Be(100);
         result.LongestWord.Should().Be("TESTING");
         result.GameMode.Should().Be(GameMode.Standard);
         result.TimerDuration.Should().Be(TimeSpan.FromMinutes(3));
@@ -179,7 +179,7 @@ public sealed class HighScoreServiceTests
         HighScoreEntry? result = await _sut.TryRecordScoreAsync(round);
 
         result.Should().NotBeNull();
-        result!.CompletionPercentage.Should().Be(round.CompletionPercentage);
+        result.CompletionPercentage.Should().Be(round.CompletionPercentage);
     }
 
     [Fact]

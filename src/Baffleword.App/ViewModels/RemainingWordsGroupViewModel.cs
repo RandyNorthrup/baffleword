@@ -43,7 +43,11 @@ public sealed class RemainingWordsGroupViewModel : ViewModelBase
     /// </summary>
     public int Found
     {
-        get => _found;
+        get
+        {
+            return _found;
+        }
+
         private set
         {
             if (SetProperty(ref _found, value))

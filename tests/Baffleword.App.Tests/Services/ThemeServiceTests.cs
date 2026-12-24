@@ -48,7 +48,7 @@ public sealed class ThemeServiceTests
 
         sut.CurrentPreference.Should().Be(stored);
         _target.RequestedThemeVariant.Should().NotBeNull();
-        _target.RequestedThemeVariant!.Key.Should().Be(expectedVariant);
+        _target.RequestedThemeVariant.Key.Should().Be(expectedVariant);
     }
 
     [Fact]

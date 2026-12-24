@@ -68,11 +68,6 @@ public sealed class CipherBoard
     public IReadOnlyList<char> StartReveals => _startReveals;
 
     /// <summary>
-    /// Gets the letters revealed so far, A to Z.
-    /// </summary>
-    public IReadOnlyList<char> Revealed => [.. _boardLetters.Where(_revealed.Contains)];
-
-    /// <summary>
     /// Gets the number of letters revealed so far.
     /// </summary>
     public int RevealedCount => _revealed.Count;
@@ -153,14 +148,22 @@ public sealed class CipherBoard
     public static IReadOnlyList<char> LettersOn(GameBoard board)
     {
         ArgumentNullException.ThrowIfNull(board);
-        return [.. board.AllCells
-            .Where(cell => !cell.IsBlocked)
-            .SelectMany(cell => cell.Letter)
-            .Select(char.ToUpperInvariant)
-            .Where(char.IsAsciiLetterUpper)
-            .Distinct()
-            .Order()];
+        return [
+            .. board.AllCells
+                .Where(cell => !cell.IsBlocked)
+                .SelectMany(cell => cell.Letter)
+                .Select(char.ToUpperInvariant)
+                .Where(char.IsAsciiLetterUpper)
+                .Distinct()
+                .Order()
+        ];
     }
+
+    /// <summary>
+    /// Lists the letters revealed so far, A to Z.
+    /// </summary>
+    /// <returns>The letters.</returns>
+    public IReadOnlyList<char> RevealedLetters() => [.. _boardLetters.Where(_revealed.Contains)];
 
     /// <summary>
     /// Gets a value indicating whether a letter is on the board.

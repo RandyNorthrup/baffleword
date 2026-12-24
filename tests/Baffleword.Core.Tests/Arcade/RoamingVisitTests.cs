@@ -104,8 +104,8 @@ public sealed class RoamingVisitTests
         TilePosition[] path = [.. game.Board.Positions.Take(word.Length)];
         Counters(game.Visits!.Accept(word, path, game.Board, game.Timer)).Should().BeEmpty("nobody is here yet");
         Approach(game);
-        Counters(game.Visits!.Accept(word, path, game.Board, game.Timer)).Should().ContainSingle(id == "sloth" ? "sloth.word-spelled" : "dragon.word-spelled");
-        Counters(game.Visits!.Accept("OTHER", path, game.Board, game.Timer)).Should().BeEmpty();
+        Counters(game.Visits.Accept(word, path, game.Board, game.Timer)).Should().ContainSingle(id == "sloth" ? "sloth.word-spelled" : "dragon.word-spelled");
+        Counters(game.Visits.Accept("OTHER", path, game.Board, game.Timer)).Should().BeEmpty();
 
         static IEnumerable<string> Counters(IEnumerable<VisitNotice> notices) =>
             notices.SelectMany(notice => notice.Counters).Select(counter => counter.CounterId).Where(counter => counter.EndsWith(".word-spelled", StringComparison.Ordinal));

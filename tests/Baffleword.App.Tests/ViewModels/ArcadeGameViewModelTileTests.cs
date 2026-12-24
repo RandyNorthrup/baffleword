@@ -28,7 +28,7 @@ public sealed class ArcadeGameViewModelTileTests
     {
         var host = new ArcadeTestHost(ArcadeTestHost.ShortWorld("[]"));
         using ArcadeGameViewModel game = await host.GameAsync();
-        AppliedModifierEffect Gem(string tool, bool applied = true) =>
+        static AppliedModifierEffect Gem(string tool, bool applied = true) =>
             new(default, "gem", ModifierTrigger.Used, new ConsumableChargedEffect(tool), applied);
         game.ChargedText([Gem("shake"), Gem("hint"), Gem("shake"), Gem("hint", false)])
             .Should().Be(" · +2 Shake · +1 Hint");

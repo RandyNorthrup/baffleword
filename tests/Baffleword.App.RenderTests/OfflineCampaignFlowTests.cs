@@ -57,9 +57,9 @@ public sealed class OfflineCampaignFlowTests
                     boot.GetAwaiter().GetResult();
                     INavigationService navigation = services.GetRequiredService<INavigationService>();
                     ((MainMenuViewModel)navigation.CurrentViewModel!).PlayCommand.Execute(null);
-                    var play = (PlayViewModel)navigation.CurrentViewModel!;
+                    var play = (PlayViewModel)navigation.CurrentViewModel;
                     play.ArcadeCommand.Execute(null);
-                    var hub = (ArcadeHubViewModel)navigation.CurrentViewModel!;
+                    var hub = (ArcadeHubViewModel)navigation.CurrentViewModel;
                     hub.Initialization.GetAwaiter().GetResult();
                     hub.Worlds.Should().HaveCount(12);
                     hub.WeeklyCommand.Execute(null);
@@ -68,7 +68,7 @@ public sealed class OfflineCampaignFlowTests
                         hub.ContinueFromPrimerCommand.Execute(null);
                     }
 
-                    var game = (ArcadeGameViewModel)navigation.CurrentViewModel!;
+                    var game = (ArcadeGameViewModel)navigation.CurrentViewModel;
                     bool showedShop = false;
                     game.PropertyChanged += (_, change) =>
                     {
@@ -97,12 +97,12 @@ public sealed class OfflineCampaignFlowTests
                     showedShop.Should().BeFalse("Weekly stages advance without opening the shop");
                     game.CanShareChallenge.Should().BeTrue();
                     game.BackToArcadeCommand.Execute(null);
-                    var finished = (ArcadeHubViewModel)navigation.CurrentViewModel!;
+                    var finished = (ArcadeHubViewModel)navigation.CurrentViewModel;
                     finished.Initialization.GetAwaiter().GetResult();
                     finished.WeeklyScores.Should().Contain("#1");
                     finished.TotalStars.Should().Be(0, "a weekly course does not award campaign stars");
                     finished.JournalCommand.Execute(null);
-                    var journal = (TileopediaViewModel)navigation.CurrentViewModel!;
+                    var journal = (TileopediaViewModel)navigation.CurrentViewModel;
                     journal.Group = 2;
                     journal.Pages.Should().HaveCount(12);
                     journal.Filter = "octopus";
@@ -144,11 +144,11 @@ public sealed class OfflineCampaignFlowTests
 
         hub.BackCommand.Execute(null);
         ((PlayViewModel)navigation.CurrentViewModel!).ArcadeCommand.Execute(null);
-        var returningHub = (ArcadeHubViewModel)navigation.CurrentViewModel!;
+        var returningHub = (ArcadeHubViewModel)navigation.CurrentViewModel;
         returningHub.Initialization.GetAwaiter().GetResult();
         returningHub.Worlds[^1].CanPlay.Should().BeTrue();
         returningHub.Worlds[^1].PlayCommand.Execute(null);
-        var game = (ArcadeGameViewModel)navigation.CurrentViewModel!;
+        var game = (ArcadeGameViewModel)navigation.CurrentViewModel;
         RenderHost.PumpUntil(() => game.Initialization.IsCompleted, "the final world to open");
         game.Initialization.GetAwaiter().GetResult();
         for (int level = 1; level <= worlds[^1].Levels.Count; level++)
@@ -175,7 +175,7 @@ public sealed class OfflineCampaignFlowTests
         game.TrophyHeading.Should().Be("Twelve Worlds Cleared!");
         game.ResultDetailText.Should().Contain("132 levels cleared");
         game.BackToArcadeCommand.Execute(null);
-        var complete = (ArcadeHubViewModel)navigation.CurrentViewModel!;
+        var complete = (ArcadeHubViewModel)navigation.CurrentViewModel;
         complete.Initialization.GetAwaiter().GetResult();
         complete.CampaignProgress.Should().Be("Campaign Complete!");
     }

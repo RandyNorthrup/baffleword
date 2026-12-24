@@ -39,11 +39,13 @@ public sealed class VariantCardViewModel : ViewModelBase
         Variant = variant;
         Title = VariantRules.NameOf(variant);
         Description = description;
-        Boards = [.. _boards.Select(board => new SetupChoiceViewModel(
-            (int)board,
-            BoardLabel(board),
-            string.Create(CultureInfo.InvariantCulture, $"{Title} on the {GameViewModel.GetModeDisplayName(board)} board, {BoardLabel(board)}"),
-            OnBoardChosen))];
+        Boards = [
+            .. _boards.Select(board => new SetupChoiceViewModel(
+                (int)board,
+                BoardLabel(board),
+                string.Create(CultureInfo.InvariantCulture, $"{Title} on the {GameViewModel.GetModeDisplayName(board)} board, {BoardLabel(board)}"),
+                OnBoardChosen))
+        ];
         Boards[0].SetSelectedQuietly(true);
         PlayCommand = new RelayCommand(() => _ = launch(Setup));
     }
@@ -69,7 +71,11 @@ public sealed class VariantCardViewModel : ViewModelBase
     /// <summary>Gets the chosen board.</summary>
     public GameMode Board
     {
-        get => _board;
+        get
+        {
+            return _board;
+        }
+
         private set
         {
             if (SetProperty(ref _board, value))

@@ -108,10 +108,12 @@ public sealed class WordResolver
             return new WordResolution(ArcadeWordStatus.NotAWord, traced, []);
         }
 
-        List<(string Word, char[] Letters, int Points)> ranked = [.. candidates
-            .Select(candidate => (candidate.Word, candidate.Letters, Points: rank(candidate.Word)))
-            .OrderByDescending(candidate => candidate.Points)
-            .ThenBy(candidate => candidate.Word, StringComparer.Ordinal)];
+        List<(string Word, char[] Letters, int Points)> ranked = [
+            .. candidates
+                .Select(candidate => (candidate.Word, candidate.Letters, Points: rank(candidate.Word)))
+                .OrderByDescending(candidate => candidate.Points)
+                .ThenBy(candidate => candidate.Word, StringComparer.Ordinal)
+        ];
         foreach ((string word, char[] letters, _) in ranked)
         {
             if (!found.Contains(word))

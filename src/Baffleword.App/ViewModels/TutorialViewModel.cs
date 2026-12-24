@@ -86,7 +86,11 @@ public sealed class TutorialViewModel : ViewModelBase, IEscapeHandler
     /// </summary>
     public TutorialStep Step
     {
-        get => _step;
+        get
+        {
+            return _step;
+        }
+
         private set
         {
             if (SetProperty(ref _step, value))

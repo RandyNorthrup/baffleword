@@ -9,7 +9,7 @@ using System.Text.Json;
 using Baffleword.Core.Arcade;
 using Baffleword.Core.Random;
 
-/// <summary>Server-issued Arcade courses verified by replaying the desktop engine.</summary>
+/// <content>Server-issued Arcade courses verified by replaying the desktop engine.</content>
 public sealed partial class OnlineService
 {
     // The verifier replays the whole run, which may take it a minute.
@@ -75,7 +75,8 @@ public sealed partial class OnlineService
         catch (Exception error) when (error is HttpRequestException or TaskCanceledException or JsonException or InvalidDataException)
         {
             Result = error is HttpRequestException { StatusCode: { } status } && status < System.Net.HttpStatusCode.InternalServerError
-                ? error.Message : "The online score couldn't be verified, so it isn't in the standings. Your local result is saved.";
+                ? error.Message
+                : "The online score couldn't be verified, so it isn't in the standings. Your local result is saved.";
         }
 
         return Result;

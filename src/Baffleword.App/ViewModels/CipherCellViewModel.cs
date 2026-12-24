@@ -62,7 +62,11 @@ public sealed class CipherCellViewModel : ViewModelBase
     /// </summary>
     public bool IsRevealed
     {
-        get => _isRevealed;
+        get
+        {
+            return _isRevealed;
+        }
+
         internal set
         {
             if (SetProperty(ref _isRevealed, value))

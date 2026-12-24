@@ -44,6 +44,12 @@ public sealed record Hint
         Word = word;
         Tier = tier;
         Path = path;
+        RevealedPath = tier switch
+        {
+            HintTier.StartTile => [path[0]],
+            HintTier.Opening => [.. path.Take(OpeningTiles)],
+            _ => path,
+        };
     }
 
     /// <summary>
@@ -79,10 +85,5 @@ public sealed record Hint
     /// <summary>
     /// Gets the tiles this tier shows: the start tile, then the first two tiles, then the whole path.
     /// </summary>
-    public IReadOnlyList<BoardCell> RevealedPath => Tier switch
-    {
-        HintTier.StartTile => [Path[0]],
-        HintTier.Opening => [.. Path.Take(OpeningTiles)],
-        _ => Path,
-    };
+    public IReadOnlyList<BoardCell> RevealedPath { get; }
 }

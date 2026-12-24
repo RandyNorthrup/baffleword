@@ -486,6 +486,7 @@ public sealed partial class RoamingVisit
         }
     }
 
-    private RoamingCreature ChooseVisitor() => _scheduled == "roaming" ? RoamingCreature.All[_random.NextInt(RoamingCreature.All.Count)] :
-        RoamingCreature.Find(_scheduled) ?? throw new InvalidOperationException($"Unknown roaming creature '{_scheduled}'.");
+    private RoamingCreature ChooseVisitor() => _scheduled == "roaming"
+        ? RoamingCreature.All[_random.NextInt(RoamingCreature.All.Count)]
+        : RoamingCreature.Find(_scheduled) ?? throw new InvalidOperationException($"Unknown roaming creature '{_scheduled}'.");
 }

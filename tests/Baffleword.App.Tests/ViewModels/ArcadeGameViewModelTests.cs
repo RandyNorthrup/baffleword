@@ -59,7 +59,7 @@ public sealed class ArcadeGameViewModelTests
         (game.IsFeedbackGood, game.IsFeedbackBad).Should().Be((true, false));
         game.ComboText.Should().Be("×1.25");
         cascade.Should().NotBeNull();
-        cascade!.Cascade.Burst.Select(burst => burst.TileId).Should().BeEquivalentTo(traced.Select(tile => tile.Id));
+        cascade.Cascade.Burst.Select(burst => burst.TileId).Should().BeEquivalentTo(traced.Select(tile => tile.Id));
         traced.Should().AllSatisfy(tile => tile.IsBursting.Should().BeTrue("the used tiles pop before they leave"));
         game.Tiles.Count(tile => !tile.IsBursting).Should().Be(16, "the new tiles drop into the gaps");
         host.Effects.Commands.Should().ContainSingle(command => command.Kind == FxCommandKind.WordAccepted);

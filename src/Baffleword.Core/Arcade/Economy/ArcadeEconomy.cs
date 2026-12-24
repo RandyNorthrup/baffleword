@@ -13,6 +13,9 @@ using System.Diagnostics.CodeAnalysis;
 /// </summary>
 public sealed record ArcadeEconomy
 {
+    /// <summary>Gets the shipped economy.</summary>
+    public static ArcadeEconomy Shipped => ArcadeCatalog.Default.Economy;
+
     /// <summary>Gets the coins a new wallet holds.</summary>
     public required int StartingCoins { get; init; }
 
@@ -51,9 +54,6 @@ public sealed record ArcadeEconomy
 
     /// <summary>Gets the Extra Lives a boss's first defeat adds to the bank.</summary>
     public int BossLootExtraLives { get; init; }
-
-    /// <summary>Gets the shipped economy.</summary>
-    public static ArcadeEconomy Shipped => ArcadeCatalog.Default.Economy;
 
     /// <summary>
     /// Finds a consumable.

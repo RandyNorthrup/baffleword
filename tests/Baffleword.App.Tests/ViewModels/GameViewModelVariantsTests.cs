@@ -180,13 +180,13 @@ public sealed class GameViewModelVariantsTests : IDisposable
     public void AnInvalidTrace_RevealsNothing()
     {
         GameViewModel sut = Start(GameSetup.Tournament(GameMode.Standard, GameVariants.Cipher), _cipherBoard, ["TRADE"], seed: 0UL);
-        string before = string.Concat(sut.Cipher!.Revealed);
+        string before = string.Concat(sut.Cipher!.RevealedLetters());
         _effects.Clear();
 
         Trace(sut, _tin);
 
         sut.LastSubmissionFeedback.Should().Be("Not a word!");
-        string.Concat(sut.Cipher.Revealed).Should().Be(before, "a trace that isn't a word reveals no letter");
+        string.Concat(sut.Cipher.RevealedLetters()).Should().Be(before, "a trace that isn't a word reveals no letter");
         _effects.CommandsOf<TilesRevealedCommand>().Should().BeEmpty();
         _effects.CommandsOf<WordRejectedCommand>().Should().ContainSingle("an invalid trace shakes as it always has");
         sut.Tiles.Count(tile => tile.HasHiddenLetter).Should().Be(12);
@@ -212,7 +212,7 @@ public sealed class GameViewModelVariantsTests : IDisposable
     public void Hints_PointAtAWord_ButNeverRevealALetter()
     {
         GameViewModel sut = Start(GameSetup.Custom(GameMode.Standard, null, 3, hintsEnabled: true, GameVariants.Cipher), _cipherBoard, ["TRADE", "LOP"], seed: 0UL);
-        string before = string.Concat(sut.Cipher!.Revealed);
+        string before = string.Concat(sut.Cipher!.RevealedLetters());
         int hidden = sut.Tiles.Count(tile => tile.HasHiddenLetter);
         _effects.Clear();
 
@@ -222,8 +222,8 @@ public sealed class GameViewModelVariantsTests : IDisposable
 
         sut.HintsUsed.Should().Be(3);
         sut.CurrentHint.Should().NotBeNull();
-        sut.CurrentHint!.Tier.Should().Be(HintTier.FullPath);
-        string.Concat(sut.Cipher.Revealed).Should().Be(before, "a hint never reveals a letter for free");
+        sut.CurrentHint.Tier.Should().Be(HintTier.FullPath);
+        string.Concat(sut.Cipher.RevealedLetters()).Should().Be(before, "a hint never reveals a letter for free");
         sut.Tiles.Count(tile => tile.HasHiddenLetter).Should().Be(hidden);
         _effects.CommandsOf<TilesRevealedCommand>().Should().BeEmpty();
         _effects.CommandsOf<HintPulseCommand>().Should().NotBeEmpty("the hint still points at a word");

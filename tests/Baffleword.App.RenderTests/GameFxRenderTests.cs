@@ -260,7 +260,7 @@ public sealed class GameFxRenderTests
         {
             motion.Whooshes.Should().Be(1, "the toast arrives with a whoosh");
             motion.Sparkle.Should().NotBeNull("a gold sparkle bursts over the toast's badge");
-            motion.Badge.Contains(new Point(motion.Sparkle!.Position.X, motion.Sparkle.Position.Y)).Should().BeTrue(
+            motion.Badge.Contains(new Point(motion.Sparkle.Position.X, motion.Sparkle.Position.Y)).Should().BeTrue(
                 $"the sparkle at {motion.Sparkle.Position} should be over the badge {motion.Badge}");
         }
     }
@@ -637,12 +637,12 @@ public sealed class GameFxRenderTests
             }
 
             toast.Should().NotBeNull();
-            Image badge = RenderHost.Find<Image>(toast!, i => i.Classes.Contains("badge"));
+            Image badge = RenderHost.Find<Image>(toast, i => i.Classes.Contains("badge"));
             Point badgeOrigin = badge.TranslatePoint(default, window)!.Value;
             int whooshes = audio.Object.SoundEffects is { } sfx
                 ? Mock.Get(sfx).Invocations.Count(i => i.Method.Name == nameof(ISoundEffectPlayer.Play) && Equals(i.Arguments[0], SoundEffect.ToastWhoosh))
                 : 0;
-            return new ToastMotion(maxOffset, toast!.Opacity, toast.Classes.Contains(MotionAwareTemplate.StillClass), whooshes, spy.Sparkle, new Rect(badgeOrigin, badge.Bounds.Size));
+            return new ToastMotion(maxOffset, toast.Opacity, toast.Classes.Contains(MotionAwareTemplate.StillClass), whooshes, spy.Sparkle, new Rect(badgeOrigin, badge.Bounds.Size));
         }
         finally
         {

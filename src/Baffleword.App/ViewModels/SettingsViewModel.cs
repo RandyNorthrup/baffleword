@@ -253,7 +253,11 @@ public sealed class SettingsViewModel : ViewModelBase, IDisposable, IEscapeHandl
     /// </summary>
     public bool IsReducedMotion
     {
-        get => _effectsSettings.ReducedMotion;
+        get
+        {
+            return _effectsSettings.ReducedMotion;
+        }
+
         set
         {
             if (!_disposed && _effectsSettings.ReducedMotion != value)
@@ -269,7 +273,11 @@ public sealed class SettingsViewModel : ViewModelBase, IDisposable, IEscapeHandl
     /// </summary>
     public double SfxVolume
     {
-        get => _audioManager.SoundEffects.IsMuted ? 0.0 : _sfxVolume;
+        get
+        {
+            return _audioManager.SoundEffects.IsMuted ? 0.0 : _sfxVolume;
+        }
+
         set
         {
             if (!_disposed && !_audioManager.SoundEffects.IsMuted)
@@ -297,7 +305,11 @@ public sealed class SettingsViewModel : ViewModelBase, IDisposable, IEscapeHandl
     /// </summary>
     public double MusicVolume
     {
-        get => _audioManager.Music.IsMuted ? 0.0 : _musicVolume;
+        get
+        {
+            return _audioManager.Music.IsMuted ? 0.0 : _musicVolume;
+        }
+
         set
         {
             if (!_disposed && !_audioManager.Music.IsMuted)
@@ -324,7 +336,11 @@ public sealed class SettingsViewModel : ViewModelBase, IDisposable, IEscapeHandl
     /// </summary>
     public bool IsSfxMuted
     {
-        get => _audioManager.SoundEffects.IsMuted;
+        get
+        {
+            return _audioManager.SoundEffects.IsMuted;
+        }
+
         set
         {
             if (!_disposed && _audioManager.SoundEffects.IsMuted != value)
@@ -344,7 +360,11 @@ public sealed class SettingsViewModel : ViewModelBase, IDisposable, IEscapeHandl
     /// </summary>
     public bool IsMusicMuted
     {
-        get => _audioManager.Music.IsMuted;
+        get
+        {
+            return _audioManager.Music.IsMuted;
+        }
+
         set
         {
             if (!_disposed && _audioManager.Music.IsMuted != value)

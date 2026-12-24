@@ -161,7 +161,11 @@ public sealed class DailyCardViewModel : ViewModelBase
     /// </summary>
     public string ShareStatusText
     {
-        get => _shareStatusText;
+        get
+        {
+            return _shareStatusText;
+        }
+
         private set
         {
             if (SetProperty(ref _shareStatusText, value))

@@ -183,7 +183,7 @@ public sealed class VisitorAndWardrobeRenderTests
                     sprite.Act.Should().NotBeNull();
 
                     // The clock ran far faster than real time here, so the artwork may still be decoding on its worker.
-                    RenderHost.PumpUntil(() => ArcadeStage.Sprites.TryGet(sprite.Act!.Sheet, out _) && sprite.LastPlacement is not null, "the visitor's artwork");
+                    RenderHost.PumpUntil(() => ArcadeStage.Sprites.TryGet(sprite.Act.Sheet, out _) && sprite.LastPlacement is not null, "the visitor's artwork");
                     sprite.LastPlacement.Should().NotBeNull();
                     (Point _, double tileSize, Rect art) = sprite.LastPlacement!.Value;
                     art.Center.X.Should().BeApproximately(sprite.Bounds.Width / 2, 0.5, "the visitor is centered on its space");
@@ -209,7 +209,7 @@ public sealed class VisitorAndWardrobeRenderTests
                     {
                         sprite.Act = new BossAct(BossActKind.Idle, sheet, SpriteClip.Loop, ++number, 0);
                         RenderHost.Pump(2);
-                        sprite.LastPlacement!.Value.TileSize.Should().BeApproximately(tileSize, 0.01, $"{sheet} is drawn at the visitor's size");
+                        sprite.LastPlacement.Value.TileSize.Should().BeApproximately(tileSize, 0.01, $"{sheet} is drawn at the visitor's size");
                     }
                 }
                 finally

@@ -66,9 +66,11 @@ public sealed class KeyboardTraceTests
                 Window window = RenderHost.Show(view, ThemeVariant.Dark, 1280, 800);
                 try
                 {
-                    ArcadeTileViewModel[] row = [.. game.Tiles.GroupBy(tile => tile.Row)
-                        .Select(group => group.OrderBy(tile => tile.Column).Take(3).ToArray())
-                        .First(group => group.Length == 3 && group.All(tile => !tile.IsBlocked && !tile.IsWildcard))];
+                    ArcadeTileViewModel[] row = [
+                        .. game.Tiles.GroupBy(tile => tile.Row)
+                            .Select(group => group.OrderBy(tile => tile.Column).Take(3).ToArray())
+                            .First(group => group.Length == 3 && group.All(tile => !tile.IsBlocked && !tile.IsWildcard))
+                    ];
                     string word = string.Concat(row.Select(tile => tile.Face));
                     stage.Words.LoadWords([word]);
                     view.GetVisualDescendants().OfType<NineSliceFrame>().Single(f => f.Tag == row[0]).Focus(NavigationMethod.Tab).Should().BeTrue();
@@ -153,7 +155,7 @@ public sealed class KeyboardTraceTests
                             RenderHost.Pump(1);
                             var focused = window.FocusManager?.GetFocusedElement() as Control;
                             focused.Should().NotBeNull();
-                            dialog.IsVisualAncestorOf(focused!).Should().BeTrue($"{screenId} must keep focus inside {dialogName}");
+                            dialog.IsVisualAncestorOf(focused).Should().BeTrue($"{screenId} must keep focus inside {dialogName}");
                         }
                     }
                 }

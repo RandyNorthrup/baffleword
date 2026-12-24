@@ -121,7 +121,8 @@ public sealed class ContinueTests
         pure.Should().Contain([
             new ArcadeCounterEvent("glacier.boss-defeats", CounterKind.Total, 1),
             new ArcadeCounterEvent("glacier.boss-pure-defeats", CounterKind.Total, 1),
-            new ArcadeCounterEvent(ArcadeEvents.ThreeLetterBossWins, CounterKind.Total, 1)]);
+            new ArcadeCounterEvent(ArcadeEvents.ThreeLetterBossWins, CounterKind.Total, 1)
+        ]);
         helped.Should().Contain([new ArcadeCounterEvent("glacier.boss-defeats", CounterKind.Total, 1), new ArcadeCounterEvent(ArcadeEvents.ContinueClears, CounterKind.Total, 1)]);
         helped.Should().NotContain(e => e.CounterId == "glacier.boss-pure-defeats" || e.CounterId == ArcadeEvents.ThreeLetterBossWins, "a consumable was used, and a five-letter word");
         ArcadeEvents.ForLevel(beaten with { BossDefeated = false }, 22).Should().NotContain(e => e.CounterId.Contains("boss", StringComparison.Ordinal));

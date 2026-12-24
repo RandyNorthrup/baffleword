@@ -221,7 +221,8 @@ public sealed class FxEngine : IDisposable
             case SetTrailColorsCommand trail:
                 _world.TrailColors = trail.Colors;
                 _equippedBurst = trail.Colors is { Finish: not TrailFinish.World } colors && Presets.TryGet(_options.Bindings.WordAccepted, out FxEffectPreset? burst)
-                    ? StyleBurst(burst, colors) : null;
+                    ? StyleBurst(burst, colors)
+                    : null;
                 break;
             case SetQualityCommand quality:
                 _qualityMode = quality.Mode;
@@ -553,8 +554,8 @@ public sealed class FxEngine : IDisposable
         }
 
         var box = new SKRect(0f, 0f, _lastUnit, _lastUnit);
-        ImmutableArray<string>.Builder warmed = ImmutableArray.CreateBuilder<string>(sprites.Names.Count);
-        foreach (string name in sprites.Names.Order(StringComparer.Ordinal))
+        ImmutableArray<string>.Builder warmed = ImmutableArray.CreateBuilder<string>();
+        foreach (string name in sprites.LoadedNames().Order(StringComparer.Ordinal))
         {
             if (sprites.TryGet(name, out SpriteSheet? sheet))
             {

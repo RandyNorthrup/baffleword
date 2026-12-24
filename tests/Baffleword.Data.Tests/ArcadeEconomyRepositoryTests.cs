@@ -82,7 +82,7 @@ public sealed class ArcadeEconomyRepositoryTests : IDisposable
         ArcadeEconomyState? loaded = await (await RepositoryAsync()).LoadAsync();
 
         loaded.Should().NotBeNull();
-        (loaded!.Coins, loaded.TotalEarned, loaded.TotalSpent).Should().Be((140, 200L, 60L));
+        (loaded.Coins, loaded.TotalEarned, loaded.TotalSpent).Should().Be((140, 200L, 60L));
         loaded.Bank.Should().BeEquivalentTo(new Dictionary<string, int> { ["hint"] = 5, ["slow-mo"] = 2 });
         loaded.Loadout.Should().Equal("slow-mo", null, "hint");
     }

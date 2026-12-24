@@ -45,7 +45,7 @@ public sealed class CipherBoardTests
         CipherBoard cipher = CipherBoard.Start(Board(_board4), seed);
 
         string.Concat(cipher.StartReveals).Should().Be(revealed);
-        string.Concat(cipher.Revealed).Should().Be(revealed);
+        string.Concat(cipher.RevealedLetters()).Should().Be(revealed);
     }
 
     [Theory]
@@ -172,7 +172,7 @@ public sealed class CipherBoardTests
 
         CipherBoard cipher = CipherBoard.Replay(round);
 
-        string.Concat(cipher.Revealed).Should().Be("ADEGINRSTU", "the start reveals and STRAINED, nothing from the invalid traces");
+        string.Concat(cipher.RevealedLetters()).Should().Be("ADEGINRSTU", "the start reveals and STRAINED, nothing from the invalid traces");
         cipher.IsRevealed('C').Should().BeFalse();
         cipher.IsRevealed('H').Should().BeFalse();
     }

@@ -220,7 +220,8 @@ public sealed class LookAssets : IDisposable
         foreach ((string token, Color color) in colors)
         {
             Color ink = TileLook is not null && token is "TileText" or "TileTextHalo" or "SelectedTileText" or "SelectedTileTextHalo"
-                ? TileLook.Colors[TileLook.VariantFor(variant)][token] : color;
+                ? TileLook.Colors[TileLook.VariantFor(variant)][token]
+                : color;
             if (Mastery && token is "TileText" or "SelectedTileText" or "TileTextHalo" or "SelectedTileTextHalo")
             {
                 // The traced die turns sky blue, so its letter's halo does too.

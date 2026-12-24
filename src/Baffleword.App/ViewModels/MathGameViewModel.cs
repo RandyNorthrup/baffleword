@@ -173,12 +173,14 @@ public sealed class MathGameViewModel : ViewModelBase, IEscapeHandler, IPausesWh
     public string Rules => Instructions(ActiveChoice);
 
     /// <summary>Gets settings that apply to the selected start.</summary>
-    public string SetupNote => !StandardRules ? "Easy · 4 × 4 · Untimed · Hints on" : StyleIndex switch
-    {
-        1 => $"Medium · {OfficialMinutes(SizeIndex + 4)} minutes · Ranked locally",
-        2 => "Your rules · Hints on · Unranked",
-        _ => "Untimed · Hints on · Unranked",
-    };
+    public string SetupNote => !StandardRules
+        ? "Easy · 4 × 4 · Untimed · Hints on"
+        : StyleIndex switch
+        {
+            1 => $"Medium · {OfficialMinutes(SizeIndex + 4)} minutes · Ranked locally",
+            2 => "Your rules · Hints on · Unranked",
+            _ => "Untimed · Hints on · Unranked",
+        };
 
     /// <summary>Gets the conditions for today's ranked or practice start.</summary>
     public string DailyDescription => _dailyPlayed ? "You’ve used today’s ranked attempt. Practice the same target at your own pace." : "Find as many exact expressions as you can in three minutes. Your first start today counts.";
@@ -221,7 +223,7 @@ public sealed class MathGameViewModel : ViewModelBase, IEscapeHandler, IPausesWh
     public IReadOnlyList<MathTileViewModel> Path => _path;
 
     /// <summary>Gets each target as a separately marked chip.</summary>
-    public IReadOnlyList<string> TargetLabels => _round is null ? [] : [.. _round.Targets.Select(t => _round.HasMatched(t) ? $"✓ {t}" : t.ToString(CultureInfo.CurrentCulture))];
+    public IReadOnlyList<string> TargetLabels { get; private set; } = [];
 
     /// <summary>Gets the live trace and its value.</summary>
     public string Trace
@@ -247,7 +249,11 @@ public sealed class MathGameViewModel : ViewModelBase, IEscapeHandler, IPausesWh
     /// <summary>Gets the most recent action feedback.</summary>
     public string Feedback
     {
-        get => _feedback;
+        get
+        {
+            return _feedback;
+        }
+
         private set
         {
             if (SetProperty(ref _feedback, value))
@@ -778,5 +784,9 @@ public sealed class MathGameViewModel : ViewModelBase, IEscapeHandler, IPausesWh
         _ = RefreshDailyAsync();
     }
 
-    private void Notify() => OnPropertyChanged(string.Empty);
+    private void Notify()
+    {
+        TargetLabels = _round is null ? [] : [.. _round.Targets.Select(t => _round.HasMatched(t) ? $"✓ {t}" : t.ToString(CultureInfo.CurrentCulture))];
+        OnPropertyChanged(string.Empty);
+    }
 }

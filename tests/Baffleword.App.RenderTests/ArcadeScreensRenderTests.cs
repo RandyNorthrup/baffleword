@@ -296,8 +296,10 @@ public sealed class ArcadeScreensRenderTests
                 {
                     RenderHost.SettleUntilStill(window, Screens.SettleTime);
                     List<string> shown = [.. RenderHost.FindAll<TextBlock>(window, text => text.IsEffectivelyVisible && !string.IsNullOrEmpty(text.Text)).Select(text => text.Text!)];
-                    List<(string, bool, bool)> offers = [.. RenderHost.FindAll<Button>(window, button => button.IsEffectivelyVisible && button.DataContext is ArcadeShopOfferViewModel)
-                        .Select(button => (((ArcadeShopOfferViewModel)button.DataContext!).Name, button.Classes.Contains("primary"), button.Classes.Contains("unbuyable")))];
+                    List<(string, bool, bool)> offers = [
+                        .. RenderHost.FindAll<Button>(window, button => button.IsEffectivelyVisible && button.DataContext is ArcadeShopOfferViewModel)
+                            .Select(button => (((ArcadeShopOfferViewModel)button.DataContext!).Name, button.Classes.Contains("primary"), button.Classes.Contains("unbuyable")))
+                    ];
                     return (shown, offers);
                 }
                 finally

@@ -39,16 +39,18 @@ public sealed class SkslShaderEffect : IFxShaderEffect
         _bind = bind;
         _effect = SKRuntimeEffect.CreateShader(source, out string? errors)
             ?? throw new InvalidOperationException($"SkSL effect '{name}' failed to compile: {errors}");
+        UniformNames = [.. _effect.Uniforms];
+        ChildNames = [.. _effect.Children];
     }
 
     /// <inheritdoc/>
     public string Name { get; }
 
     /// <summary>Gets the names of the program's uniforms.</summary>
-    public IReadOnlyList<string> UniformNames => [.. _effect.Uniforms];
+    public IReadOnlyList<string> UniformNames { get; }
 
     /// <summary>Gets the names of the program's child shaders.</summary>
-    public IReadOnlyList<string> ChildNames => [.. _effect.Children];
+    public IReadOnlyList<string> ChildNames { get; }
 
     /// <inheritdoc/>
     public SKShader CreateShader(in FxShaderParameters parameters)

@@ -62,7 +62,11 @@ public sealed class ArcadeWeatherViewModel : ViewModelBase
     /// <summary>Gets the banner's event, while it shows.</summary>
     public WeatherKind? Banner
     {
-        get => _banner;
+        get
+        {
+            return _banner;
+        }
+
         private set
         {
             if (SetProperty(ref _banner, value))
@@ -93,7 +97,11 @@ public sealed class ArcadeWeatherViewModel : ViewModelBase
     /// <summary>Gets the event whose tint the sky shows: the one announced or playing most recently.</summary>
     public WeatherKind? Sky
     {
-        get => _sky;
+        get
+        {
+            return _sky;
+        }
+
         private set
         {
             if (SetProperty(ref _sky, value))
@@ -136,7 +144,11 @@ public sealed class ArcadeWeatherViewModel : ViewModelBase
     /// <summary>Gets the line a coming or blowing Wind Gust has marked, or <see langword="null"/>.</summary>
     public WeatherLine? MarkedLine
     {
-        get => _markedLine;
+        get
+        {
+            return _markedLine;
+        }
+
         private set
         {
             if (SetProperty(ref _markedLine, value))

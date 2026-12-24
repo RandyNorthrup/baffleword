@@ -62,7 +62,7 @@ public sealed class ArcadeIntroCardTests
         game.PauseCommand.CanExecute(null).Should().BeFalse("the card is the topmost layer");
 
         game.Intro.CloseCommand.Execute(null);
-        game.Intro!.Name.Should().Be("Clock Tile");
+        game.Intro.Name.Should().Be("Clock Tile");
         game.Intro.CloseText.Should().Be("Play");
         game.Intro.CloseCommand.Execute(null);
 
@@ -196,7 +196,7 @@ public sealed class ArcadeIntroCardTests
             game.Session!.Rules.SpawnsFor(2).Select(spawn => spawn.ModifierId), new HashSet<string>(StringComparer.Ordinal));
         game.Session.Wave.Should().Be(2);
         game.Intro.Should().NotBeNull("the reset reached the run in progress, so wave 2's tiles show their cards");
-        (game.Intro!.Name, game.Intro.Count).Should().Be((expected[0].Name, expected.Count));
+        (game.Intro.Name, game.Intro.Count).Should().Be((expected[0].Name, expected.Count));
     }
 
     [Fact]

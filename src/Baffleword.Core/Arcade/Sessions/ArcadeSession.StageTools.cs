@@ -4,7 +4,7 @@
 
 namespace Baffleword.Core.Arcade;
 
-/// <summary>Stage-wide visibility and protection tools.</summary>
+/// <content>Stage-wide visibility and protection tools.</content>
 public sealed partial class ArcadeSession
 {
     private bool _wardReady;

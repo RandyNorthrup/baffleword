@@ -844,8 +844,10 @@ public sealed partial class ArcadeSession
             }
         }
 
-        TilePosition[] holes = [.. Board.Positions.Where(square => Board.TileAt(square).Modifier?.Id == HoleModifier.ModifierId
-            && path.Any(used => Board.NeighborsOf(used).Contains(square)))];
+        TilePosition[] holes = [
+            .. Board.Positions.Where(square => Board.TileAt(square).Modifier?.Id == HoleModifier.ModifierId
+                && path.Any(used => Board.NeighborsOf(used).Contains(square)))
+        ];
         foreach (TilePosition hole in holes)
         {
             var returned = new ClearModifierEffect(hole);

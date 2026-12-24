@@ -43,7 +43,11 @@ public sealed class ArcadeTargetingViewModel : ViewModelBase
     /// <summary>Gets the consumable being targeted, or <see langword="null"/> when nothing is.</summary>
     public ConsumableDefinition? Consumable
     {
-        get => _consumable;
+        get
+        {
+            return _consumable;
+        }
+
         private set
         {
             if (SetProperty(ref _consumable, value))
@@ -77,9 +81,6 @@ public sealed class ArcadeTargetingViewModel : ViewModelBase
         _ => "Pick its tiles",
     };
 
-    /// <summary>Gets the squares the picked tiles stand on now, in the order they were picked.</summary>
-    public IReadOnlyList<TilePosition> Picked => [.. _picked.Select(id => _squares[id])];
-
     /// <summary>Gets a value indicating whether enough tiles are picked to use it (Done).</summary>
     public bool CanConfirm => Consumable is { } consumable && _picked.Count >= ConsumableTarget.PicksOf(consumable.Kind).Fewest;
 
@@ -88,6 +89,10 @@ public sealed class ArcadeTargetingViewModel : ViewModelBase
 
     /// <summary>Gets the command that cancels and keeps the consumable.</summary>
     public RelayCommand CancelCommand { get; }
+
+    /// <summary>Lists the squares the picked tiles stand on now, in the order they were picked.</summary>
+    /// <returns>The squares.</returns>
+    public TilePosition[] PickedSquares() => [.. _picked.Select(id => _squares[id])];
 
     /// <summary>
     /// Gets a value indicating whether the consumable can take a square now.
@@ -170,7 +175,7 @@ public sealed class ArcadeTargetingViewModel : ViewModelBase
             return;
         }
 
-        TilePosition[] picks = [.. Picked];
+        TilePosition[] picks = PickedSquares();
         Stop();
         Confirmed?.Invoke(this, new ArcadeTargetsPickedEventArgs(consumable, picks));
     }
@@ -206,7 +211,6 @@ public sealed class ArcadeTargetingViewModel : ViewModelBase
 
     private void Changed()
     {
-        OnPropertyChanged(nameof(Picked));
         OnPropertyChanged(nameof(Prompt));
         OnPropertyChanged(nameof(CanConfirm));
         ConfirmCommand.RaiseCanExecuteChanged();

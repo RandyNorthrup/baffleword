@@ -223,9 +223,11 @@ public sealed class BoardLayoutRenderTests
                     }
 
                     ItemsControl faces = Named<ItemsControl>(view, "BoardGrid");
-                    List<Rect> marked = [.. game.Tiles
-                        .Where(tile => line.IsRow ? tile.Position.Row == line.Index : tile.Position.Column == line.Index)
-                        .Select(tile => InWindow(Face(faces.ContainerFromIndex(game.Tiles.IndexOf(tile))!), window))];
+                    List<Rect> marked = [
+                        .. game.Tiles
+                            .Where(tile => line.IsRow ? tile.Position.Row == line.Index : tile.Position.Column == line.Index)
+                            .Select(tile => InWindow(Face(faces.ContainerFromIndex(game.Tiles.IndexOf(tile))!), window))
+                    ];
                     Rect along = marked.Aggregate((a, b) => a.Union(b));
                     Rect band = InWindow(Named<ArcadeSheetView>(view, "WindBand"), window);
                     double tile = marked[0].Width;

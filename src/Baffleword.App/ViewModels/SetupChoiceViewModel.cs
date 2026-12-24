@@ -54,7 +54,11 @@ public sealed class SetupChoiceViewModel : ViewModelBase
     /// </summary>
     public string Detail
     {
-        get => _detail;
+        get
+        {
+            return _detail;
+        }
+
         internal set
         {
             if (SetProperty(ref _detail, value))
@@ -74,7 +78,11 @@ public sealed class SetupChoiceViewModel : ViewModelBase
     /// </summary>
     public bool IsSelected
     {
-        get => _isSelected;
+        get
+        {
+            return _isSelected;
+        }
+
         set
         {
             if (SetProperty(ref _isSelected, value) && value)

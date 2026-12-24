@@ -9,7 +9,7 @@ using System.Net.WebSockets;
 using System.Text.Json;
 using Baffleword.Core.Setup;
 
-/// <summary>The same device session for match streams and scheduled events.</summary>
+/// <content>The same device session for match streams and scheduled events.</content>
 public sealed partial class OnlineService
 {
     /// <summary>Opens one of the cup's three scored boards.</summary>

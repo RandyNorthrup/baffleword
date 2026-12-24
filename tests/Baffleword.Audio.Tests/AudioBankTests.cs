@@ -98,7 +98,7 @@ public sealed class AudioBankTests : IDisposable
 
         found.Should().NotBeNull();
         using var copy = new MemoryStream();
-        found!.CopyTo(copy);
+        found.CopyTo(copy);
         copy.ToArray().Should().Equal(bytes);
         missing.Should().BeNull();
     }

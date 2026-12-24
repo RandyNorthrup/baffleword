@@ -146,7 +146,11 @@ public sealed class TileViewModel : ViewModelBase
     /// </summary>
     public bool IsSelected
     {
-        get => _isSelected;
+        get
+        {
+            return _isSelected;
+        }
+
         set
         {
             if (SetProperty(ref _isSelected, value))
@@ -192,7 +196,11 @@ public sealed class TileViewModel : ViewModelBase
     /// </summary>
     public bool IsHintStart
     {
-        get => _isHintStart;
+        get
+        {
+            return _isHintStart;
+        }
+
         set
         {
             if (SetProperty(ref _isHintStart, value))
@@ -207,7 +215,11 @@ public sealed class TileViewModel : ViewModelBase
     /// </summary>
     public bool IsHintNext
     {
-        get => _isHintNext;
+        get
+        {
+            return _isHintNext;
+        }
+
         set
         {
             if (SetProperty(ref _isHintNext, value))
@@ -286,12 +298,14 @@ public sealed class TileViewModel : ViewModelBase
         bool pair = letters.Length > 1;
         double symbolSize = pair ? display.PairSymbolSize : display.SymbolSize;
         double markSize = pair ? display.PairMarkSize : display.MarkSize;
-        return [.. letters.Select(letter => new CipherCellViewModel(
-            letter,
-            cipher.Key.SymbolOf(letter),
-            cipher.IsRevealed(letter),
-            symbolSize,
-            markSize,
-            display.FontSize))];
+        return [
+            .. letters.Select(letter => new CipherCellViewModel(
+                letter,
+                cipher.Key.SymbolOf(letter),
+                cipher.IsRevealed(letter),
+                symbolSize,
+                markSize,
+                display.FontSize))
+        ];
     }
 }

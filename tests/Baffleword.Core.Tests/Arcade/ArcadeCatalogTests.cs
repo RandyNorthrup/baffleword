@@ -157,8 +157,10 @@ public sealed class ArcadeCatalogTests
         ArcadeSessionRules rules = ArcadeSessionRules.ForEndless(ArcadeCatalog.Default.Endless);
         string[] Tiles(int wave) => [.. rules.SpawnsFor(wave).Select(spawn => spawn.ModifierId)];
         WeatherKind[] Events(int wave) => [.. rules.WeatherFor(wave).Select(scheduled => scheduled.Kind)];
-        string[] every = [.. ModifierCatalog.Default.All.Where(modifier => modifier is not (CampaignTile or AdventureTile)).Select(modifier => modifier.Id)
-            .Except([WildcardModifier.ModifierId, GoldModifier.ModifierId, BurningModifier.ModifierId, AshModifier.ModifierId, StunnedModifier.ModifierId, HoleModifier.ModifierId, FlamingModifier.ModifierId])];
+        string[] every = [
+            .. ModifierCatalog.Default.All.Where(modifier => modifier is not (CampaignTile or AdventureTile)).Select(modifier => modifier.Id)
+                .Except([WildcardModifier.ModifierId, GoldModifier.ModifierId, BurningModifier.ModifierId, AshModifier.ModifierId, StunnedModifier.ModifierId, HoleModifier.ModifierId, FlamingModifier.ModifierId])
+        ];
 
         Tiles(8).Should().NotContain([SpinnerModifier.ModifierId, FadingModifier.ModifierId, LockedModifier.ModifierId], "the tricks come after the middle waves");
         Tiles(9).Should().Contain([SpinnerModifier.ModifierId, FadingModifier.ModifierId], "wave 9 brings the Spinner and the Fading tile").And.NotContain(LockedModifier.ModifierId);

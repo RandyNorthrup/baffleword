@@ -55,12 +55,14 @@ public sealed class CustomSetupViewModel : ViewModelBase, IEscapeHandler
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
         _errors = errors;
 
-        Boards = [.. _boards.Select(board => new SetupChoiceViewModel(
-            (int)board,
-            BoardLabel(board),
-            string.Create(CultureInfo.InvariantCulture, $"{GameViewModel.GetModeDisplayName(board)} board, {BoardLabel(board)}"),
-            OnBoardChosen,
-            GameViewModel.GetModeDisplayName(board)))];
+        Boards = [
+            .. _boards.Select(board => new SetupChoiceViewModel(
+                (int)board,
+                BoardLabel(board),
+                string.Create(CultureInfo.InvariantCulture, $"{GameViewModel.GetModeDisplayName(board)} board, {BoardLabel(board)}"),
+                OnBoardChosen,
+                GameViewModel.GetModeDisplayName(board)))
+        ];
         Timers =
         [
             new SetupChoiceViewModel(NoTimer, "Off", "No timer", OnTimerChosen),
@@ -70,12 +72,14 @@ public sealed class CustomSetupViewModel : ViewModelBase, IEscapeHandler
                 minutes == 1 ? "1-minute timer" : string.Create(CultureInfo.InvariantCulture, $"{minutes}-minute timer"),
                 OnTimerChosen)),
         ];
-        Lengths = [.. Enumerable.Range(CustomRules.ShortestMinimumWordLength, CustomRules.LongestMinimumWordLength - CustomRules.ShortestMinimumWordLength + 1)
-            .Select(length => new SetupChoiceViewModel(
-                length,
-                string.Create(CultureInfo.InvariantCulture, $"{length}+"),
-                string.Create(CultureInfo.InvariantCulture, $"Words of {length} or more letters"),
-                OnLengthChosen))];
+        Lengths = [
+            .. Enumerable.Range(CustomRules.ShortestMinimumWordLength, CustomRules.LongestMinimumWordLength - CustomRules.ShortestMinimumWordLength + 1)
+                .Select(length => new SetupChoiceViewModel(
+                    length,
+                    string.Create(CultureInfo.InvariantCulture, $"{length}+"),
+                    string.Create(CultureInfo.InvariantCulture, $"Words of {length} or more letters"),
+                    OnLengthChosen))
+        ];
 
         StartCommand = new RelayCommand(() => _ = StartAsync(), () => IsValid && !_isStarting);
         BackCommand = new RelayCommand(OnBack);
@@ -130,7 +134,11 @@ public sealed class CustomSetupViewModel : ViewModelBase, IEscapeHandler
     /// </summary>
     public bool HintsEnabled
     {
-        get => _hintsEnabled;
+        get
+        {
+            return _hintsEnabled;
+        }
+
         set
         {
             if (SetProperty(ref _hintsEnabled, value))
@@ -145,7 +153,11 @@ public sealed class CustomSetupViewModel : ViewModelBase, IEscapeHandler
     /// </summary>
     public bool NumbersEnabled
     {
-        get => _numbersEnabled;
+        get
+        {
+            return _numbersEnabled;
+        }
+
         set
         {
             if (SetProperty(ref _numbersEnabled, value))
@@ -160,7 +172,11 @@ public sealed class CustomSetupViewModel : ViewModelBase, IEscapeHandler
     /// </summary>
     public bool CipherEnabled
     {
-        get => _cipherEnabled;
+        get
+        {
+            return _cipherEnabled;
+        }
+
         set
         {
             if (SetProperty(ref _cipherEnabled, value))

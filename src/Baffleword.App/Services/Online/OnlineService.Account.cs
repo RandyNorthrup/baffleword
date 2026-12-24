@@ -6,7 +6,7 @@ namespace Baffleword.App.Services.Online;
 
 using System.Text.Json;
 
-/// <summary>Account capabilities and recovery, requested explicitly by the player.</summary>
+/// <content>Account capabilities and recovery, requested explicitly by the player.</content>
 public sealed partial class OnlineService
 {
     /// <summary>Gets a value indicating whether this online service sends recovery email.</summary>

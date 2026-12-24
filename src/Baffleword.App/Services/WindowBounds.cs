@@ -17,12 +17,6 @@ using System.Globalization;
 public readonly record struct WindowBounds(int X, int Y, double Width, double Height)
 {
     /// <summary>
-    /// Formats the bounds for the settings table: "x,y,width,height", invariant.
-    /// </summary>
-    /// <returns>The stored form.</returns>
-    public string Format() => string.Create(CultureInfo.InvariantCulture, $"{X},{Y},{Width:0.##},{Height:0.##}");
-
-    /// <summary>
     /// Parses the stored form; anything else (a missing part, a non-number, a size not above zero) is refused.
     /// </summary>
     /// <param name="value">The stored value.</param>
@@ -45,4 +39,10 @@ public readonly record struct WindowBounds(int X, int Y, double Width, double He
         bounds = new WindowBounds(x, y, width, height);
         return true;
     }
+
+    /// <summary>
+    /// Formats the bounds for the settings table: "x,y,width,height", invariant.
+    /// </summary>
+    /// <returns>The stored form.</returns>
+    public string Format() => string.Create(CultureInfo.InvariantCulture, $"{X},{Y},{Width:0.##},{Height:0.##}");
 }

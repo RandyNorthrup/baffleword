@@ -108,9 +108,11 @@ public sealed class AchievementBadgesTests
     [Fact]
     public void EveryCatalogEntry_HasAnExistingBadgeFile()
     {
-        List<string> missing = [.. _catalog.Achievements
-            .Where(a => !File.Exists(Path.Combine(BadgeFolder, AchievementBadges.GetBadgeFileName(a))))
-            .Select(a => $"{a.Key} -> {AchievementBadges.GetBadgeFileName(a)}")];
+        List<string> missing = [
+            .. _catalog.Achievements
+                .Where(a => !File.Exists(Path.Combine(BadgeFolder, AchievementBadges.GetBadgeFileName(a))))
+                .Select(a => $"{a.Key} -> {AchievementBadges.GetBadgeFileName(a)}")
+        ];
 
         missing.Should().BeEmpty();
         File.Exists(Path.Combine(BadgeFolder, AchievementBadges.LockedBadgeFile)).Should().BeTrue();

@@ -8,6 +8,8 @@ using System.Globalization;
 using Baffleword.Core.Models;
 
 /// <summary>One traceable face and its position in a math path.</summary>
+/// <param name="cell">The board cell.</param>
+/// <param name="letters">Whether the board shows letters, each worth its place in the alphabet.</param>
 public sealed class MathTileViewModel(BoardCell cell, bool letters) : ViewModelBase
 {
     private int _step;
@@ -35,7 +37,11 @@ public sealed class MathTileViewModel(BoardCell cell, bool letters) : ViewModelB
     /// <summary>Gets or sets the one-based trace order, or zero for an unused tile.</summary>
     public int Step
     {
-        get => _step;
+        get
+        {
+            return _step;
+        }
+
         set
         {
             if (SetProperty(ref _step, value))
@@ -49,7 +55,11 @@ public sealed class MathTileViewModel(BoardCell cell, bool letters) : ViewModelB
     /// <summary>Gets or sets a value indicating whether the tile starts a hinted path.</summary>
     public bool Hint
     {
-        get => _hint;
+        get
+        {
+            return _hint;
+        }
+
         set
         {
             if (SetProperty(ref _hint, value))

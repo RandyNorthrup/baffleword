@@ -70,13 +70,15 @@ public sealed class AchievementService : IAchievementService
         _catalog = catalog ?? AchievementCatalog.Default;
         _timeProvider = timeProvider ?? TimeProvider.System;
 
-        List<Achievement> achievements = [.. _catalog.Achievements.Select(definition => new Achievement
-        {
-            Id = definition.Id,
-            Name = definition.Name,
-            Description = definition.Description,
-            Definition = definition,
-        })];
+        List<Achievement> achievements = [
+            .. _catalog.Achievements.Select(definition => new Achievement
+            {
+                Id = definition.Id,
+                Name = definition.Name,
+                Description = definition.Description,
+                Definition = definition,
+            })
+        ];
         _available = [.. achievements.Where(a => a.Definition!.IsAvailable(_features))];
         _availableCounters = _available.Select(a => a.Definition!.Counter).OfType<string>().ToHashSet(StringComparer.Ordinal);
         _byKey = achievements.ToDictionary(a => a.Key, StringComparer.Ordinal);

@@ -9,6 +9,8 @@ using Baffleword.Core.Numeracy;
 using Baffleword.Core.Services;
 
 /// <summary>Records a scored math goal once and presents its newly earned badges.</summary>
+/// <param name="achievements">Counts the goals toward achievements.</param>
+/// <param name="toasts">Shows the new badges.</param>
 public sealed class MathAwards(IAchievementService achievements, IToastService toasts)
 {
     /// <summary>Handles an accepted scoring path that advances the board objective.</summary>

@@ -34,7 +34,7 @@ public sealed class ArcadeTargetingViewModelTests
         targeting.Pick(_squares[0]);
         string second = targeting.Prompt;
         targeting.Pick(_squares[0]);
-        int afterLettingGo = targeting.Picked.Count;
+        int afterLettingGo = targeting.PickedSquares().Length;
         targeting.Pick(_squares[1]);
         targeting.Pick(_squares[2]);
 
@@ -78,7 +78,7 @@ public sealed class ArcadeTargetingViewModelTests
         targeting.Pick(_squares[1]);
 
         targeting.Follow([_targets[1], _targets[2]]);
-        IReadOnlyList<TilePosition> followed = [.. targeting.Picked];
+        IReadOnlyList<TilePosition> followed = targeting.PickedSquares();
         bool lit = targeting.CanTake(_squares[2]) && !targeting.CanTake(_squares[0]);
         targeting.CancelCommand.Execute(null);
 
@@ -112,10 +112,10 @@ public sealed class ArcadeTargetingViewModelTests
 
         // The board turns: tile 10 moves to (0, 3), tile 11 to (1, 3); a newcomer, tile 99, stands on (0, 0).
         targeting.Follow([new(10, new(0, 3)), new(11, new(1, 3)), new(99, new(0, 0)), _targets[2]]);
-        IReadOnlyList<TilePosition> followed = [.. targeting.Picked];
+        IReadOnlyList<TilePosition> followed = targeting.PickedSquares();
         bool newcomerPicked = targeting.IsPicked(new(0, 0));
         targeting.Follow([new(11, new(1, 3)), new(99, new(0, 0)), _targets[2]]);
-        IReadOnlyList<TilePosition> afterTheTileWent = [.. targeting.Picked];
+        IReadOnlyList<TilePosition> afterTheTileWent = targeting.PickedSquares();
         targeting.Pick(_squares[2]);
         targeting.ConfirmCommand.Execute(null);
 

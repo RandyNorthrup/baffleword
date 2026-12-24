@@ -230,6 +230,34 @@ public sealed record SpriteSheetManifest
     public bool SegmentsAreZeroBased => Segments is not null && Segments.Values.Any(range => range.Length == 2 && range[0] == 0);
 
     /// <summary>
+    /// Parses and validates a manifest.
+    /// </summary>
+    /// <param name="json">The manifest JSON.</param>
+    /// <returns>The manifest.</returns>
+    /// <exception cref="InvalidDataException">The JSON is malformed or describes an invalid sheet; the message lists every problem.</exception>
+    public static SpriteSheetManifest Parse(string json)
+    {
+        ArgumentNullException.ThrowIfNull(json);
+        SpriteSheetManifest? manifest;
+        try
+        {
+            manifest = JsonSerializer.Deserialize(json, SpriteSheetJsonContext.Default.SpriteSheetManifest);
+        }
+        catch (JsonException ex)
+        {
+            throw new InvalidDataException($"Invalid sprite-sheet manifest: {ex.Message}", ex);
+        }
+
+        if (manifest is null)
+        {
+            throw new InvalidDataException("Invalid sprite-sheet manifest: empty document.");
+        }
+
+        manifest.Validate();
+        return manifest;
+    }
+
+    /// <summary>
     /// Gets the manifest the aura's masks are drawn with: their atlas and frame box, at half the sheet's tile size, the
     /// sheet's placement point moved into the padded, halved box, so a mask drawn at the same target and tile size as
     /// its frame lies exactly behind it.
@@ -260,34 +288,6 @@ public sealed record SpriteSheetManifest
             Anchor = new SpriteAnchor((point.X + aura.PadPx) / aura.Scale, (point.Y + aura.PadPx) / aura.Scale, "aura"),
             TileSizePxValue = TileSizePxValue is { } tile ? tile / aura.Scale : null,
         };
-    }
-
-    /// <summary>
-    /// Parses and validates a manifest.
-    /// </summary>
-    /// <param name="json">The manifest JSON.</param>
-    /// <returns>The manifest.</returns>
-    /// <exception cref="InvalidDataException">The JSON is malformed or describes an invalid sheet; the message lists every problem.</exception>
-    public static SpriteSheetManifest Parse(string json)
-    {
-        ArgumentNullException.ThrowIfNull(json);
-        SpriteSheetManifest? manifest;
-        try
-        {
-            manifest = JsonSerializer.Deserialize(json, SpriteSheetJsonContext.Default.SpriteSheetManifest);
-        }
-        catch (JsonException ex)
-        {
-            throw new InvalidDataException($"Invalid sprite-sheet manifest: {ex.Message}", ex);
-        }
-
-        if (manifest is null)
-        {
-            throw new InvalidDataException("Invalid sprite-sheet manifest: empty document.");
-        }
-
-        manifest.Validate();
-        return manifest;
     }
 
     /// <summary>

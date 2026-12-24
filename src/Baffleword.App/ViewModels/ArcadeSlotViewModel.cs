@@ -38,7 +38,11 @@ public sealed class ArcadeSlotViewModel : ViewModelBase
     /// <summary>Gets the consumable in the slot, or <see langword="null"/> for an empty slot.</summary>
     public ConsumableDefinition? Consumable
     {
-        get => _consumable;
+        get
+        {
+            return _consumable;
+        }
+
         private set
         {
             if (SetProperty(ref _consumable, value))
@@ -57,7 +61,11 @@ public sealed class ArcadeSlotViewModel : ViewModelBase
     /// <summary>Gets how many of the slot's consumable the bank holds.</summary>
     public int Count
     {
-        get => _count;
+        get
+        {
+            return _count;
+        }
+
         private set
         {
             if (SetProperty(ref _count, value))

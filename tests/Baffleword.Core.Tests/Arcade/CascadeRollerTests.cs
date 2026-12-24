@@ -86,7 +86,7 @@ public sealed class CascadeRollerTests
     [Fact]
     public void TheSameSeedAndBursts_GiveTheSameBoard()
     {
-        string[] Play()
+        static string[] Play()
         {
             ArcadeBoard board = ArcadeBoardFactory.Deal(GameMode.Standard, new BoardSeed(5));
             CascadeRoller roller = Roller(new BoardSeed(5));

@@ -200,8 +200,10 @@ internal sealed class ArcadeTestHost
         await game.Initialization;
 
         // The screen publishes where each square is; effects raised by square need it.
-        game.UpdateBoardLayout(new FxBoardLayout([.. Enumerable.Range(0, game.Rows * game.Columns)
-            .Select(i => new FxRect((i % game.Columns) * 100f, (i / game.Columns) * 100f, 90f, 90f))]));
+        game.UpdateBoardLayout(new FxBoardLayout([
+            .. Enumerable.Range(0, game.Rows * game.Columns)
+                .Select(i => new FxRect((i % game.Columns) * 100f, (i / game.Columns) * 100f, 90f, 90f))
+        ]));
         return game;
     }
 

@@ -14,6 +14,7 @@ using SkiaSharp;
 /// native library. It is enabled only for the native version it was validated against; any other version, or a
 /// missing export, falls back to the managed overload.
 /// </summary>
+[System.Diagnostics.CodeAnalysis.SuppressMessage("Security", "S6640:Using unsafe code blocks is security-sensitive", Justification = "Calling Skia directly needs pointers. They point into arrays this class pins, with counts it checks.")]
 internal static unsafe class SkiaVertexInterop
 {
     /// <summary>The native Skia milestone whose C signatures this was validated against.</summary>
@@ -21,16 +22,16 @@ internal static unsafe class SkiaVertexInterop
 
     private const string SkiaLibraryName = "libSkiaSharp";
 
-    private static readonly IntPtr _library = LoadSkia();
+    private static readonly nint _library = LoadSkia();
 
-    private static readonly delegate* unmanaged<SKVertexMode, int, SKPoint*, SKPoint*, uint*, int, ushort*, IntPtr> _makeCopy =
-        (delegate* unmanaged<SKVertexMode, int, SKPoint*, SKPoint*, uint*, int, ushort*, IntPtr>)Export("sk_vertices_make_copy");
+    private static readonly delegate* unmanaged<SKVertexMode, int, SKPoint*, SKPoint*, uint*, int, ushort*, nint> _makeCopy =
+        (delegate* unmanaged<SKVertexMode, int, SKPoint*, SKPoint*, uint*, int, ushort*, nint>)Export("sk_vertices_make_copy");
 
-    private static readonly delegate* unmanaged<IntPtr, IntPtr, SKBlendMode, IntPtr, void> _drawVertices =
-        (delegate* unmanaged<IntPtr, IntPtr, SKBlendMode, IntPtr, void>)Export("sk_canvas_draw_vertices");
+    private static readonly delegate* unmanaged<nint, nint, SKBlendMode, nint, void> _drawVertices =
+        (delegate* unmanaged<nint, nint, SKBlendMode, nint, void>)Export("sk_canvas_draw_vertices");
 
-    private static readonly delegate* unmanaged<IntPtr, void> _unref =
-        (delegate* unmanaged<IntPtr, void>)Export("sk_vertices_unref");
+    private static readonly delegate* unmanaged<nint, void> _unref =
+        (delegate* unmanaged<nint, void>)Export("sk_vertices_unref");
 
     /// <summary>Gets a value indicating whether the allocation-free native path is in use.</summary>
     public static bool IsNativePathAvailable => _makeCopy != null && _drawVertices != null && _unref != null;
@@ -51,8 +52,8 @@ internal static unsafe class SkiaVertexInterop
 
         int vertexCount = batch.QuadCount * 4;
         int indexCount = batch.QuadCount * 6;
-        IntPtr vertices = MakeVertices(batch, vertexCount, indexCount);
-        if (vertices == IntPtr.Zero)
+        nint vertices = MakeVertices(batch, vertexCount, indexCount);
+        if (vertices == nint.Zero)
         {
             return false;
         }
@@ -64,7 +65,7 @@ internal static unsafe class SkiaVertexInterop
         return true;
     }
 
-    private static IntPtr MakeVertices(VertexBatch batch, int vertexCount, int indexCount)
+    private static nint MakeVertices(VertexBatch batch, int vertexCount, int indexCount)
     {
         // sk_vertices_make_copy copies the data, so the arrays only need pinning for the duration of the call.
         fixed (SKPoint* positions = batch.Positions)
@@ -82,17 +83,17 @@ internal static unsafe class SkiaVertexInterop
         }
     }
 
-    private static IntPtr LoadSkia()
+    private static nint LoadSkia()
     {
         if (SkiaSharpVersion.Native.Major != ValidatedNativeMajor)
         {
-            return IntPtr.Zero;
+            return nint.Zero;
         }
 
         // Resolve exactly as SkiaSharp does, so this is the library instance SkiaSharp already loaded.
-        return NativeLibrary.TryLoad(SkiaLibraryName, typeof(SKCanvas).Assembly, null, out IntPtr handle) ? handle : IntPtr.Zero;
+        return NativeLibrary.TryLoad(SkiaLibraryName, typeof(SKCanvas).Assembly, null, out nint handle) ? handle : nint.Zero;
     }
 
-    private static IntPtr Export(string name) =>
-        _library != IntPtr.Zero && NativeLibrary.TryGetExport(_library, name, out IntPtr address) ? address : IntPtr.Zero;
+    private static nint Export(string name) =>
+        _library != nint.Zero && NativeLibrary.TryGetExport(_library, name, out nint address) ? address : nint.Zero;
 }

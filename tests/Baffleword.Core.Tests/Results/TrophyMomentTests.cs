@@ -57,7 +57,7 @@ public sealed class TrophyMomentTests
         TrophyMoment? moment = TrophyMoment.ForRound(firstInTable: false, Completion(days, recorded: true, grew: true));
 
         moment.Should().NotBeNull();
-        moment!.Kind.Should().Be(TrophyMomentKind.DailyStreak);
+        moment.Kind.Should().Be(TrophyMomentKind.DailyStreak);
         moment.Heading.Should().Be($"{days}-Day Streak!");
     }
 

@@ -82,7 +82,11 @@ public sealed class ArcadeTileViewModel : ViewModelBase
     /// <summary>Gets the tile's row (where it rests; it may still be falling there).</summary>
     public int Row
     {
-        get => _row;
+        get
+        {
+            return _row;
+        }
+
         private set
         {
             if (SetProperty(ref _row, value))
@@ -96,7 +100,11 @@ public sealed class ArcadeTileViewModel : ViewModelBase
     /// <summary>Gets the tile's column.</summary>
     public int Column
     {
-        get => _column;
+        get
+        {
+            return _column;
+        }
+
         private set
         {
             if (SetProperty(ref _column, value))
@@ -134,7 +142,8 @@ public sealed class ArcadeTileViewModel : ViewModelBase
             }
 
             return ModifierId == "mirage" && !_mirageDispelled && !IsFaded && !IsSelected && Face.Length > 0
-                ? ((char)('A' + ((Face[0] - 'A' + 7) % 26))).ToString(CultureInfo.InvariantCulture) : _letter;
+                ? ((char)('A' + ((Face[0] - 'A' + 7) % 26))).ToString(CultureInfo.InvariantCulture)
+                : _letter;
         }
 
         private set
@@ -170,7 +179,11 @@ public sealed class ArcadeTileViewModel : ViewModelBase
     /// <summary>Gets or sets a value indicating whether the tile is on the path being traced.</summary>
     public bool IsSelected
     {
-        get => _isSelected;
+        get
+        {
+            return _isSelected;
+        }
+
         set
         {
             if (SetProperty(ref _isSelected, value) && ModifierId is "mirror" or "mirage")
@@ -192,7 +205,11 @@ public sealed class ArcadeTileViewModel : ViewModelBase
     /// <summary>Gets a value indicating whether the tile burst and is popping before it leaves the board.</summary>
     public bool IsBursting
     {
-        get => _isBursting;
+        get
+        {
+            return _isBursting;
+        }
+
         private set
         {
             if (SetProperty(ref _isBursting, value) && IsTelevision)
@@ -227,7 +244,11 @@ public sealed class ArcadeTileViewModel : ViewModelBase
     /// <summary>Gets a value indicating whether the flood's water covers the tile, so it can't be traced.</summary>
     public bool IsSubmerged
     {
-        get => _isSubmerged;
+        get
+        {
+            return _isSubmerged;
+        }
+
         private set
         {
             if (SetProperty(ref _isSubmerged, value))
@@ -338,7 +359,11 @@ public sealed class ArcadeTileViewModel : ViewModelBase
     /// <summary>Gets the tile's modifier id, or <see langword="null"/> for a plain tile.</summary>
     public string? ModifierId
     {
-        get => _modifierId;
+        get
+        {
+            return _modifierId;
+        }
+
         private set
         {
             if (SetProperty(ref _modifierId, value))
@@ -385,7 +410,11 @@ public sealed class ArcadeTileViewModel : ViewModelBase
     /// <summary>Gets the tile modifier's count: a frozen tile's layers left.</summary>
     public int Charges
     {
-        get => _charges;
+        get
+        {
+            return _charges;
+        }
+
         private set
         {
             if (SetProperty(ref _charges, value))

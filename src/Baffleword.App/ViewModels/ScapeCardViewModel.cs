@@ -61,7 +61,11 @@ public sealed class ScapeCardViewModel : ViewModelBase, IDisposable
     /// <summary>Gets a value indicating whether the card is the scape the play style shows now.</summary>
     public bool IsChosen
     {
-        get => _isChosen;
+        get
+        {
+            return _isChosen;
+        }
+
         internal set
         {
             if (SetProperty(ref _isChosen, value))

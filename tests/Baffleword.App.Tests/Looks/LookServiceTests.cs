@@ -104,7 +104,7 @@ public sealed class LookServiceTests : IDisposable
 
         _sut.Show(LookContext.Round(PlayStyle.Casual));
 
-        var round = (ResourceDictionary)_sut.Active!.Resources.ThemeDictionaries[ThemeVariant.Light];
+        var round = (ResourceDictionary)_sut.Active.Resources.ThemeDictionaries[ThemeVariant.Light];
         round.ContainsKey(LookResourceKeys.Title).Should().BeTrue("every look provides the key");
         round[LookResourceKeys.Title].Should().BeNull("a scape has no title");
         _loader.Titles.Should().OnlyContain(title => !title.IsDisposed, "the menu look's title art stays for the menus to come back to");
@@ -626,7 +626,7 @@ public sealed class LookServiceTests : IDisposable
         sut.ScapeFor(ScapeFamily.Casual)!.Id.Should().Be("casual-cafe", "the window has closed");
         sut.Show(LookContext.Menus);
         sut.Show(LookContext.Round(PlayStyle.Casual));
-        sut.Current!.Id.Should().Be("casual-cafe", "the next rounds started from the menus take today's scape");
+        sut.Current.Id.Should().Be("casual-cafe", "the next rounds started from the menus take today's scape");
     }
 
     [Fact]

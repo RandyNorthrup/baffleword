@@ -31,7 +31,11 @@ public sealed class FxClock
     /// <summary>Gets or sets the world-time multiplier for slow motion; 1 is real time and 0 freezes the world.</summary>
     public float TimeScale
     {
-        get => _timeScale;
+        get
+        {
+            return _timeScale;
+        }
+
         set
         {
             ArgumentOutOfRangeException.ThrowIfNegative(value);

@@ -53,7 +53,11 @@ public sealed class WordsLeftViewModel : ViewModelBase
     /// </summary>
     public int FoundCount
     {
-        get => _foundCount;
+        get
+        {
+            return _foundCount;
+        }
+
         private set
         {
             if (SetProperty(ref _foundCount, value))

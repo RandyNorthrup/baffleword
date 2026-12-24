@@ -51,7 +51,8 @@ internal static class Program
                 using JsonDocument message = await JsonDocument.ParseAsync(context.Request.Body, cancellationToken: context.RequestAborted).ConfigureAwait(false);
                 JsonElement body = message.RootElement;
                 DateOnly? week = body.TryGetProperty("week", out JsonElement date) && date.ValueKind == JsonValueKind.String
-                    ? DateOnly.ParseExact(date.GetString()!, "yyyy-MM-dd", CultureInfo.InvariantCulture) : null;
+                    ? DateOnly.ParseExact(date.GetString()!, "yyyy-MM-dd", CultureInfo.InvariantCulture)
+                    : null;
                 if (body.GetProperty("action").GetString() == "course" && week is { } day)
                 {
                     ArcadeChallenge course = ArcadeChallenge.Weekly(ArcadeCatalog.Default, day);

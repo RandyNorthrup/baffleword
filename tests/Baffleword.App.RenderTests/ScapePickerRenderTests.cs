@@ -154,17 +154,17 @@ public sealed class ScapePickerRenderTests
                     string? afterLeft = FocusedCard(window);
                     Press(window, Key.Tab);
                     string? afterTab = FocusedCard(window);
-                    var focused = (Button)window.FocusManager!.GetFocusedElement()!;
+                    var focused = (Button)window.FocusManager.GetFocusedElement()!;
                     string? ring = FocusRings.Problem(window, RenderHost.Find<NineSliceFrame>(focused, f => f.Name == "ButtonBorder"), ThemeVariant.Light);
                     Press(window, Key.Right);
                     Press(window, Key.Enter);
-                    string? afterPick = (window.FocusManager!.GetFocusedElement() as Button)?.Content as string;
+                    string? afterPick = (window.FocusManager.GetFocusedElement() as Button)?.Content as string;
 
                     // Open it again and leave with Escape: nothing more is chosen, and the focus is back on the button.
                     Press(window, Key.Enter);
                     Press(window, Key.Escape);
                     bool open = RenderHost.Find<Grid>(window, g => g.Name == "PickerOverlay").IsVisible;
-                    string? afterEscape = (window.FocusManager!.GetFocusedElement() as Button)?.Content as string;
+                    string? afterEscape = (window.FocusManager.GetFocusedElement() as Button)?.Content as string;
                     return (onOpen, afterRight, afterLeft, afterTab, ring, settings.GetAsync(LookService.SettingKey(ScapeFamily.Tournament)).Result, afterPick, open, afterEscape);
                 }
                 finally
@@ -336,7 +336,7 @@ public sealed class ScapePickerRenderTests
     // A controller's D-pad press, as the platform reports it: a key from the gamepad.
     private static void Pad(Window window, Key key)
     {
-        var focused = (Interactive)window.FocusManager!.GetFocusedElement()!;
+        var focused = (Interactive)window.FocusManager.GetFocusedElement()!;
         focused.RaiseEvent(new KeyEventArgs { RoutedEvent = InputElement.KeyDownEvent, Key = key, KeyDeviceType = KeyDeviceType.Gamepad, Source = focused });
         focused.RaiseEvent(new KeyEventArgs { RoutedEvent = InputElement.KeyUpEvent, Key = key, KeyDeviceType = KeyDeviceType.Gamepad, Source = focused });
         RenderHost.Pump(4);

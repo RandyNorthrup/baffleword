@@ -18,7 +18,7 @@ public sealed class SceneDiagnostics
 
     private const int Unknown = -1;
 
-    private readonly object _gate = new();
+    private readonly Lock _gate = new();
     private readonly double[] _frameMilliseconds = new double[RecentFrameCount];
     private readonly long[] _frameAllocations = new long[RecentFrameCount];
     private int _frameCursor;

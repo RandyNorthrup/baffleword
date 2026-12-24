@@ -29,11 +29,13 @@ public sealed class AchievementStateStore : IAchievementStore
     public async Task<IReadOnlyList<StoredAchievement>> GetAchievementsAsync()
     {
         IReadOnlyList<AchievementRecord> records = await _repository.GetAllWithKeysAsync().ConfigureAwait(false);
-        return [.. records.Select(record => new StoredAchievement(
-            record.Achievement.Id,
-            record.Key,
-            record.Achievement.IsUnlocked,
-            record.Achievement.UnlockedAt))];
+        return [
+            .. records.Select(record => new StoredAchievement(
+                record.Achievement.Id,
+                record.Key,
+                record.Achievement.IsUnlocked,
+                record.Achievement.UnlockedAt))
+        ];
     }
 
     /// <inheritdoc/>
