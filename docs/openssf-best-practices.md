@@ -40,7 +40,7 @@ meets it, and says plainly where it doesn't.
 | Review rules, small tasks for newcomers | [CONTRIBUTING](../CONTRIBUTING.md) |
 | Two-factor sign-in | The maintainer's GitHub account uses it |
 | Coverage of 90% of statements and 80% of branches | See the coverage job in CI |
-| Dynamic analysis | [Property-based fuzzing](../server/test/fuzz.test.ts) of what players send to the online service, render tests, simulations of whole Arcade runs, and .NET's run-time checks |
+| Dynamic analysis | Property-based fuzzing of [what players send to the online service](../server/test/fuzz.test.ts) and of [shared codes, saved setups and ranked runs](../tests/Baffleword.Core.Tests/Fuzzing), render tests, simulations of whole Arcade runs, and .NET's run-time checks |
 | Hardened website and downloads | Strict security headers on baffleword.com; GitHub for the source and downloads |
 | Two unassociated significant contributors | **Not met.** The project has one |
 | Two people who can carry on (bus factor) | **Not met.** One maintainer |
