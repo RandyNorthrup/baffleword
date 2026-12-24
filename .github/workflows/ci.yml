@@ -33,16 +33,16 @@ jobs:
     name: Test (${{ matrix.os }}, ${{ matrix.shard }})
     runs-on: ${{ matrix.os }}-latest
     # The render tests run one at a time on one UI thread, so they are split across parallel jobs by the work they do.
-    # Together the four filters select every test exactly once.
+    # Together the five filters select every test exactly once.
     timeout-minutes: ${{ inputs.look-gates == 'full' && 210 || 75 }}
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu, macos, windows]
-        shard: [gates-round, gates-other, effects, rest]
+        shard: [gates-round, gates-other, effects, layouts, rest]
     env:
       # The look gates draw the same screens again in every look, so they would only add time.
-      COVERAGE: ${{ matrix.os == 'ubuntu' && (matrix.shard == 'effects' || matrix.shard == 'rest') }}
+      COVERAGE: ${{ matrix.os == 'ubuntu' && !startsWith(matrix.shard, 'gates') }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -73,17 +73,23 @@ jobs:
           gates='FullyQualifiedName~Baffleword.App.RenderTests.ReadabilityGateRenderTests'
           round="${gates}.EveryLooksRoundAndArcadeScreens"
           render='tests/Baffleword.App.RenderTests/Baffleword.App.RenderTests.csproj'
-          effects=''
           others=''
-          for group in Weather BossStage Tricks GameFx; do
-            effects="${effects:+$effects|}FullyQualifiedName~Baffleword.App.RenderTests.${group}"
-            others="${others}&FullyQualifiedName!~Baffleword.App.RenderTests.${group}"
-          done
+          any_of() {
+            local group either=''
+            for group in "$@"; do
+              either="${either:+$either|}FullyQualifiedName~Baffleword.App.RenderTests.${group}"
+              others="${others}&FullyQualifiedName!~Baffleword.App.RenderTests.${group}"
+            done
+            picked="($either)"
+          }
+          any_of Weather BossStage Tricks GameFx; effects="$picked"
+          any_of BoardLayout Theme Visitor GameplayLook MathGame Arcade; layouts="$picked"
           project=()
           case "$SHARD" in
             gates-round) project=("$render"); filter="$round" ;;
             gates-other) project=("$render"); filter="${gates}&FullyQualifiedName!~Baffleword.App.RenderTests.ReadabilityGateRenderTests.EveryLooksRoundAndArcadeScreens" ;;
-            effects) project=("$render"); filter="(${effects})" ;;
+            effects) project=("$render"); filter="$effects" ;;
+            layouts) project=("$render"); filter="$layouts" ;;
             rest) filter="FullyQualifiedName!~Baffleword.App.RenderTests.ReadabilityGateRenderTests${others}" ;;
             *) echo "unknown shard $SHARD" >&2; exit 2 ;;
           esac
