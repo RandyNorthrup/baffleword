@@ -122,7 +122,7 @@ public sealed class AudioBank
 
         return new AudioBank(effects, music, file =>
         {
-            string path = Path.Combine(directory, file);
+            string path = Path.Join(directory, file);
             return File.Exists(path) ? File.OpenRead(path) : null;
         });
     }

@@ -31,7 +31,7 @@ internal static class Program
         builder.WebHost.ConfigureKestrel(options => options.Limits.MaxRequestBodySize = 20 * 1024 * 1024);
         using WebApplication app = builder.Build();
         var dictionary = new TrieDictionaryProvider();
-        using (var stream = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "english.txt")))
+        using (var stream = File.OpenRead(Path.Join(AppContext.BaseDirectory, "english.txt")))
         {
             dictionary.LoadWords(new WordListLoader(app.Services.GetRequiredService<ILogger<WordListLoader>>()).LoadFromStream(stream));
         }

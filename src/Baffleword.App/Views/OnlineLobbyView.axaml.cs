@@ -42,7 +42,7 @@ public partial class OnlineLobbyView : UserControl
         {
             if (file.TryGetLocalPath() is { } path && Path.GetDirectoryName(path) is { } directory)
             {
-                string temporary = Path.Combine(directory, Path.GetRandomFileName());
+                string temporary = Path.Join(directory, Path.GetRandomFileName());
                 try
                 {
                     var output = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None, 81920, useAsync: true);

@@ -289,7 +289,7 @@ public sealed class SpriteLibrary : IDisposable
         }
     }
 
-    private static string ManifestPath(string folder) => Path.Combine(folder, Path.GetFileName(folder) + ".json");
+    private static string ManifestPath(string folder) => Path.Join(folder, Path.GetFileName(folder) + ".json");
 
     // Reads one sheet's folder: a sheet in a pack gives its manifest, any other its decoded sheet, and one that can't be
     // read the reason. A folder with no manifest of its own name gives nothing.

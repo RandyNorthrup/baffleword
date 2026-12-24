@@ -63,14 +63,12 @@ public sealed class TileViewModel : ViewModelBase
         bool hasLetters = !isBlocked && letter.Length > 0;
         IsNumbers = display.Variant == GameVariants.Numbers && hasLetters;
         IsCipher = display.Variant == GameVariants.Cipher && hasLetters && display.Cipher is not null;
-        if (IsNumbers)
+        DisplayText = (IsNumbers, IsCipher) switch
         {
-            DisplayText = NumbersVariant.FaceText(letter);
-        }
-        else
-        {
-            DisplayText = IsCipher ? string.Empty : letter;
-        }
+            (true, _) => NumbersVariant.FaceText(letter),
+            (_, true) => string.Empty,
+            _ => letter,
+        };
 
         CipherCells = IsCipher ? CreateCells(letter, display) : [];
     }

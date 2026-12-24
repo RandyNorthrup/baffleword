@@ -55,9 +55,13 @@ jobs:
           languages: ${{ matrix.language }}
           build-mode: ${{ matrix.build-mode }}
           queries: security-and-quality
+          # Rules that would make this code worse: the sound, effects and solver loops may not allocate, which LINQ does,
+          # and the handlers that catch everything are the ones that keep a drawing or sound fault from ending the game.
           config: |
-            paths-ignore:
-              - "**/obj/**"
+            query-filters:
+              - exclude: { id: cs/linq/missed-where }
+              - exclude: { id: cs/linq/missed-select }
+              - exclude: { id: cs/catch-of-all-exceptions }
 
       # The shipped code only: the tests are checked by the compiler and the analyzers.
       - name: Build
@@ -71,3 +75,22 @@ jobs:
         uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           category: /language:${{ matrix.language }}
+          output: ${{ runner.temp }}/results
+          upload: ${{ matrix.language == 'csharp' && 'failure-only' || 'always' }}
+
+      # The compiler writes code of its own into obj/, which nobody here can fix, and a built language can't leave a
+      # folder out.
+      - name: Leave out generated code
+        if: matrix.language == 'csharp'
+        env:
+          RESULTS: ${{ runner.temp }}/results/csharp.sarif
+        run: |
+          jq '.runs[].results |= map(select(.locations[0].physicalLocation.artifactLocation.uri | test("(^|/)obj/") | not))' \
+            "$RESULTS" > "$RUNNER_TEMP/csharp.sarif"
+
+      - name: Upload the results
+        if: matrix.language == 'csharp'
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          sarif_file: ${{ runner.temp }}/csharp.sarif
+          category: /language:csharp

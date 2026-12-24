@@ -80,7 +80,7 @@ public sealed class ArcadeTimer
         get => _drainRate;
         set
         {
-            if (!(value >= 0) || !double.IsFinite(value))
+            if (value < 0 || !double.IsFinite(value))
             {
                 throw new ArgumentOutOfRangeException(nameof(value), value, "The drain rate must be zero or more.");
             }

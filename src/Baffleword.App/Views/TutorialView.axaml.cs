@@ -61,7 +61,7 @@ public sealed partial class TutorialView : UserControl
 
     private void OnBoardMoved(object? sender, PointerEventArgs e)
     {
-        if (Tutorial is { } tutorial && e.Pointer == _pointer && TileAt(e.GetPosition(Board)) is { } tile)
+        if (Tutorial is { } tutorial && ReferenceEquals(e.Pointer, _pointer) && TileAt(e.GetPosition(Board)) is { } tile)
         {
             tutorial.ExtendTrace(tile);
         }
@@ -69,7 +69,7 @@ public sealed partial class TutorialView : UserControl
 
     private void OnBoardReleased(object? sender, PointerReleasedEventArgs e)
     {
-        if (e.Pointer == _pointer)
+        if (ReferenceEquals(e.Pointer, _pointer))
         {
             _pointer = null;
             e.Pointer.Capture(null);
@@ -80,7 +80,7 @@ public sealed partial class TutorialView : UserControl
 
     private void OnBoardCaptureLost(object? sender, PointerCaptureLostEventArgs e)
     {
-        if (e.Pointer == _pointer)
+        if (ReferenceEquals(e.Pointer, _pointer))
         {
             _pointer = null;
             Tutorial?.CancelTrace();

@@ -131,17 +131,10 @@ public static class GameSetupJson
             setup = Read(document.RootElement);
             return setup is not null;
         }
-        catch (JsonException)
+        catch (Exception error) when (error is JsonException or InvalidOperationException or ArgumentException or OverflowException)
         {
-            return false;
-        }
-        catch (ArgumentException)
-        {
-            // GameSetup validation: a well-formed document that describes an invalid setup.
-            return false;
-        }
-        catch (OverflowException)
-        {
+            // Broken JSON, a string with half a character in it, a setup that GameSetup's own checks refuse, or a timer
+            // too long to hold.
             return false;
         }
     }

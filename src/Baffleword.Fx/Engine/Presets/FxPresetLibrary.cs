@@ -25,14 +25,7 @@ public sealed class FxPresetLibrary
     public void Register(FxEffectPreset preset)
     {
         ArgumentNullException.ThrowIfNull(preset);
-        if (_byId.TryGetValue(preset.Id, out FxEffectPreset? existing))
-        {
-            _all = _all.Replace(existing, preset);
-        }
-        else
-        {
-            _all = _all.Add(preset);
-        }
+        _all = _byId.TryGetValue(preset.Id, out FxEffectPreset? existing) ? _all.Replace(existing, preset) : _all.Add(preset);
 
         _byId[preset.Id] = preset;
     }

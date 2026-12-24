@@ -40,8 +40,9 @@ def test_only_the_program_is_marked_as_one(build, tmp_path):
     package.archive(build.parent, target, "linux-x64", WHEN)
     with tarfile.open(target) as pack:
         modes = {entry.name: entry.mode for entry in pack}
-    assert modes.pop("Baffleword/Baffleword") == 0o755
-    assert set(modes.values()) == {0o644}
+    programs = [name for name, mode in modes.items() if mode == 0o755]
+    assert programs == ["Baffleword/Baffleword"]
+    assert set(modes.values()) == {0o755, 0o644}
 
 
 def test_a_mac_zip_keeps_the_program_runnable(build, tmp_path):

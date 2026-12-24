@@ -23,7 +23,7 @@ public sealed class OnlineVault
         ArgumentNullException.ThrowIfNull(endpoint);
         string tag = Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(endpoint.AbsoluteUri + "\n" + Path.GetFullPath(directory))))[..16];
         _service = "Baffleword.Online." + tag;
-        _file = Path.Combine(directory, "online-device-" + tag + ".bin");
+        _file = Path.Join(directory, "online-device-" + tag + ".bin");
     }
 
     /// <summary>Opens the device proof for this server.</summary>

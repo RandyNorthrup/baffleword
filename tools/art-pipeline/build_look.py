@@ -726,7 +726,7 @@ class Builder:
             result["ambient"] = look["ambient"]
         else:
             particles = m.data["particles"]
-            result["particles"] = {"image": per_variant(lambda v: self.particle_file(v)),
+            result["particles"] = {"image": per_variant(self.particle_file),
                                    "columns": particles["columns"], "rows": particles["rows"],
                                    "emitters": particles["emitters"]}
         result.update({"scene": scene_json, "frames": frames_json, "colors": m.data["colors"]})

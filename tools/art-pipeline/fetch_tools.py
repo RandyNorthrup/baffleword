@@ -160,7 +160,7 @@ def downloads_folders() -> list[Path]:
                 value, _ = winreg.QueryValueEx(key, DOWNLOADS_FOLDER_ID)
             folders.append(Path(os.path.expandvars(value)))
         except OSError:
-            pass
+            pass  # no such setting: the default folder is the only one
     return [folder.resolve() for folder in folders]
 
 

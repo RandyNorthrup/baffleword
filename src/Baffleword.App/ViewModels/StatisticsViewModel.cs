@@ -329,17 +329,12 @@ public sealed class StatisticsViewModel : ViewModelBase, IEscapeHandler
         IsLoading = true;
         try
         {
-            GameStatistics statistics;
-            if (_variant is { } variant)
+            GameStatistics statistics = await ((_style, _board, _variant) switch
             {
-                statistics = await _statisticsService.GetStatisticsAsync(_style, _board, variant).ConfigureAwait(true);
-            }
-            else
-            {
-                statistics = _style is null && _board is null
-                    ? await _statisticsService.GetStatisticsAsync().ConfigureAwait(true)
-                    : await _statisticsService.GetStatisticsAsync(_style, _board).ConfigureAwait(true);
-            }
+                (_, _, { } variant) => _statisticsService.GetStatisticsAsync(_style, _board, variant),
+                (null, null, null) => _statisticsService.GetStatisticsAsync(),
+                _ => _statisticsService.GetStatisticsAsync(_style, _board),
+            }).ConfigureAwait(true);
 
             if (generation != _loadGeneration)
             {

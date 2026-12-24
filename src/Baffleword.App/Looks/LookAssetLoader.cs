@@ -103,7 +103,7 @@ public sealed class LookAssetLoader : ILookAssetLoader
         string? sheetPath = particles?.Image.For(variant);
         Color tint = look.Scene.Tint.TryGetValue(variant, out Color own) ? own : Colors.Transparent;
         var skiaTint = new SKColor(tint.R, tint.G, tint.B, tint.A);
-        string largePath = Path.Combine(Path.GetDirectoryName(imagePath)!, "large", Path.GetFileNameWithoutExtension(imagePath) + ".jpg");
+        string largePath = Path.Join(Path.GetDirectoryName(imagePath)!, "large", Path.GetFileNameWithoutExtension(imagePath) + ".jpg");
         Func<SceneTextures>? decodeLarge = File.Exists(largePath) ? () => Decode(largePath) : null;
         SceneTextures Decode(string painting)
         {
@@ -181,9 +181,9 @@ public sealed class LookAssetLoader : ILookAssetLoader
         Justification = "The pictures pass to the set, which the loader keeps for the game's lifetime.")]
     private static CelebrationArt ReadCelebration(string folder)
     {
-        using System.Text.Json.JsonDocument document = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(folder, "celebration.json")));
+        using System.Text.Json.JsonDocument document = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Join(folder, "celebration.json")));
         System.Text.Json.JsonElement root = document.RootElement;
-        Bitmap Open(string name) => new(Path.Combine(folder, name));
+        Bitmap Open(string name) => new(Path.Join(folder, name));
         var ribbons = new Dictionary<CelebrationColourway, RibbonArt>();
         var rosettes = new Dictionary<CelebrationColourway, IImage>();
         foreach (CelebrationColourway colourway in Enum.GetValues<CelebrationColourway>())

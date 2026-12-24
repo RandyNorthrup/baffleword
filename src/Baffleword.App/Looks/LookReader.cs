@@ -59,7 +59,7 @@ internal sealed partial class LookReader
     public LookDefinition? Read()
     {
         int before = _problems.Count;
-        string file = Path.Combine(_folder, LookCatalogLoader.FileName);
+        string file = Path.Join(_folder, LookCatalogLoader.FileName);
         if (!File.Exists(file))
         {
             Problem($"has no {LookCatalogLoader.FileName}.");
@@ -834,7 +834,7 @@ internal sealed partial class LookReader
             return null;
         }
 
-        string path = Path.GetFullPath(Path.Combine(_folder, relative));
+        string path = Path.GetFullPath(Path.Join(_folder, relative));
         if (!File.Exists(path))
         {
             Problem($"is missing the file '{relative}' for its {what}.");

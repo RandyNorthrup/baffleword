@@ -124,7 +124,7 @@ public sealed partial class MathGameView : UserControl
 
     private void OnMoved(object? sender, PointerEventArgs e)
     {
-        if (e.Pointer == _pointer && TileAt(e.GetPosition(Board)) is { } tile)
+        if (ReferenceEquals(e.Pointer, _pointer) && TileAt(e.GetPosition(Board)) is { } tile)
         {
             _game?.Extend(tile);
         }
@@ -132,7 +132,7 @@ public sealed partial class MathGameView : UserControl
 
     private void OnReleased(object? sender, PointerReleasedEventArgs e)
     {
-        if (_pointer == e.Pointer)
+        if (ReferenceEquals(e.Pointer, _pointer))
         {
             if (TileAt(e.GetPosition(Board)) is { } tile)
             {
@@ -148,7 +148,7 @@ public sealed partial class MathGameView : UserControl
 
     private void OnLost(object? sender, PointerCaptureLostEventArgs e)
     {
-        if (e.Pointer == _pointer)
+        if (ReferenceEquals(e.Pointer, _pointer))
         {
             _pointer = null;
             _game?.CancelTrace();

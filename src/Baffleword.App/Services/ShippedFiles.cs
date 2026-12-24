@@ -19,7 +19,7 @@ public static class ShippedFiles
     /// <summary>Gets a shipped file's or folder's full path.</summary>
     /// <param name="parts">Its path under the shipped files' folder.</param>
     /// <returns>The full path.</returns>
-    public static string PathTo(params ReadOnlySpan<string> parts) => Path.Combine([Folder, .. parts]);
+    public static string PathTo(params ReadOnlySpan<string> parts) => Path.Join([Folder, .. parts]);
 
     /// <summary>Finds the shipped files' folder for a program in a given folder.</summary>
     /// <param name="programFolder">The folder the program is in.</param>
@@ -27,7 +27,7 @@ public static class ShippedFiles
     internal static string FolderFor(string programFolder)
     {
         string folder = Path.TrimEndingDirectorySeparator(Path.GetFullPath(programFolder));
-        string resources = Path.Combine(Path.GetDirectoryName(folder) ?? folder, "Resources");
+        string resources = Path.Join(Path.GetDirectoryName(folder) ?? folder, "Resources");
         return Path.GetFileName(folder) == "MacOS" && Directory.Exists(resources) ? resources : folder;
     }
 }

@@ -17,6 +17,7 @@ public sealed class ArcadeIntroCardRepository : IIntroCardStore
     private const string RoundTripFormat = "O";
 
     private const string LoadSql = "SELECT CardId FROM ArcadeIntroCards ORDER BY CardId";
+    private const string LoadDiscoveriesSql = "SELECT CardId FROM ArcadeJournal ORDER BY CardId";
 
     private const string MarkSql = "INSERT INTO ArcadeIntroCards (CardId, SeenAt) VALUES (@CardId, @SeenAt) ON CONFLICT(CardId) DO NOTHING";
 
@@ -34,10 +35,10 @@ public sealed class ArcadeIntroCardRepository : IIntroCardStore
     }
 
     /// <inheritdoc/>
-    public Task<IReadOnlySet<string>> LoadSeenAsync() => ReadIdsAsync(discoveries: false);
+    public Task<IReadOnlySet<string>> LoadSeenAsync() => ReadIdsAsync(static command => command.CommandText = LoadSql);
 
     /// <inheritdoc/>
-    public Task<IReadOnlySet<string>> LoadDiscoveriesAsync() => ReadIdsAsync(discoveries: true);
+    public Task<IReadOnlySet<string>> LoadDiscoveriesAsync() => ReadIdsAsync(static command => command.CommandText = LoadDiscoveriesSql);
 
     /// <inheritdoc/>
     public async Task MarkSeenAsync(string cardId, DateTime seenAtUtc)
@@ -62,19 +63,12 @@ public sealed class ArcadeIntroCardRepository : IIntroCardStore
         await command.ExecuteNonQueryAsync().ConfigureAwait(false);
     }
 
-    private async Task<IReadOnlySet<string>> ReadIdsAsync(bool discoveries)
+    private async Task<IReadOnlySet<string>> ReadIdsAsync(Action<SqliteCommand> choose)
     {
         using SqliteConnection connection = _database.CreateConnection();
         await connection.OpenAsync().ConfigureAwait(false);
         using SqliteCommand command = connection.CreateCommand();
-        if (discoveries)
-        {
-            command.CommandText = "SELECT CardId FROM ArcadeJournal ORDER BY CardId";
-        }
-        else
-        {
-            command.CommandText = LoadSql;
-        }
+        choose(command);
 
         var seen = new HashSet<string>(StringComparer.Ordinal);
         using SqliteDataReader reader = await command.ExecuteReaderAsync().ConfigureAwait(false);

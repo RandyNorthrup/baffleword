@@ -730,7 +730,7 @@ public sealed partial class ArcadeGameView : UserControl, IArcadeOverlayGeometry
 
     private void OnTraceCaptureLost(object? sender, PointerCaptureLostEventArgs e)
     {
-        if (e.Pointer == _tracePointer)
+        if (ReferenceEquals(e.Pointer, _tracePointer))
         {
             _tracePointer = null;
             (DataContext as ArcadeGameViewModel)?.CancelTrace();
@@ -774,7 +774,7 @@ public sealed partial class ArcadeGameView : UserControl, IArcadeOverlayGeometry
 
     private void OnBoardPointerMoved(object? sender, PointerEventArgs e)
     {
-        if (DataContext is not ArcadeGameViewModel viewModel || e.Pointer != _tracePointer || !viewModel.IsDragging)
+        if (DataContext is not ArcadeGameViewModel viewModel || !ReferenceEquals(e.Pointer, _tracePointer) || !viewModel.IsDragging)
         {
             return;
         }
@@ -798,7 +798,7 @@ public sealed partial class ArcadeGameView : UserControl, IArcadeOverlayGeometry
 
     private void EndDragSelection(PointerEventArgs e)
     {
-        if (e.Pointer == _tracePointer && DataContext is ArcadeGameViewModel viewModel)
+        if (ReferenceEquals(e.Pointer, _tracePointer) && DataContext is ArcadeGameViewModel viewModel)
         {
             _tracePointer = null;
             viewModel.EndDragSelection();

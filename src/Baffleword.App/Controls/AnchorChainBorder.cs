@@ -81,6 +81,10 @@ public sealed class AnchorChainBorder : Control
 
         public bool Equals(ICustomDrawOperation? other) => false;
 
+        public override bool Equals(object? obj) => ReferenceEquals(this, obj);
+
+        public override int GetHashCode() => System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(this);
+
         public void Dispose()
         {
         }

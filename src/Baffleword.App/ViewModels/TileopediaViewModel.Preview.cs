@@ -142,7 +142,7 @@ public sealed partial class TileopediaViewModel
         string? sheet = null;
         SpriteClip clip = SpriteClip.Loop;
         string[] faces = ["C", "A", "T"];
-        string[] actions = ["On the board", "Trace a word", "The board responds"];
+        string[] actions;
         ExampleSky = null;
         if (page.Id.StartsWith("visit-", StringComparison.Ordinal) && RoamingCreature.Find(page.Id[6..]) is { } visitor)
         {

@@ -264,7 +264,7 @@ public sealed partial class App : Application
             .MinimumLevel.Debug()
             .WriteTo.Debug()
             .WriteTo.File(
-                Path.Combine(logDirectory, "baffleword-.log"),
+                Path.Join(logDirectory, "baffleword-.log"),
                 rollingInterval: RollingInterval.Day,
                 retainedFileCountLimit: 10,
                 fileSizeLimitBytes: 10 * 1024 * 1024,
