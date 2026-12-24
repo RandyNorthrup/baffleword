@@ -43,15 +43,6 @@
       "saturation": 1.0,
       "ceiling": 0.11,
       "ceilingSlope": 0.15
-    },
-    "lamplight-props": {
-      "description": "Evening lamplight for the title's sprites (props, stand-ins and creatures without a generated dark): about a third darker, warmer in the highlights. Fitted on 2026-10-21 to the four generated sprite darks of art wave UI-2 (logo, spellbook, TV, jade idol), interior pixels only and glowing pixels left out: mean error 0.058 per channel over 11,547 pixels, against 0.069 for lamplight and 0.095 for the light art unchanged; luminance -31%, as in the generated darks (-31%).",
-      "exposure": -0.9,
-      "highlightGain": [1.15, 1.08, 1.05],
-      "highlightStart": 0.325,
-      "shadowDepth": 0.225,
-      "shadowEnd": 0.4,
-      "saturation": 1.018
     }
   }
 }

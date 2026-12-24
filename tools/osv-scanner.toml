@@ -1,0 +1,5 @@
+# Known vulnerabilities that can't reach this project, each with the reason. Checked by the OpenSSF Scorecard.
+
+[[IgnoredVulns]]
+id = "GHSA-rr9w-vmjp-9cg9"
+reason = "Pillow's ImageMath can crash on a division by zero, and no fixed release exists. The scripts never use ImageMath, and they only open this repository's own pictures."

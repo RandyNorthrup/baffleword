@@ -27,6 +27,8 @@ OPENED = "Baffleword application started"
 def unpack(archive: pathlib.Path, folder: pathlib.Path) -> pathlib.Path:
     if sys.platform == "darwin":
         subprocess.run(["ditto", "-x", "-k", str(archive), str(folder)], check=True)
+        # A Mac refuses a download whose seal is broken as "damaged".
+        subprocess.run(["codesign", "--verify", "--deep", "--strict", str(folder / "Baffleword.app")], check=True)
         return folder / "Baffleword.app/Contents/MacOS/Baffleword"
     if archive.suffix == ".zip":
         with zipfile.ZipFile(archive) as pack:

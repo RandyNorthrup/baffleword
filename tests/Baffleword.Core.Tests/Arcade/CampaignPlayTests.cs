@@ -14,6 +14,10 @@ using Xunit;
 
 public sealed class CampaignPlayTests
 {
+    // How many times over a level's own time may last for a player who finds the longest word every three seconds,
+    // which no person keeps up. Past that, its tiles hand back time as fast as the clock spends it.
+    private const double LongestPlay = 12;
+
     [Theory]
     [InlineData("glacier", 5)]
     [InlineData("jungle", 4)]
@@ -79,7 +83,8 @@ public sealed class CampaignPlayTests
         {
             ArcadeSession session = run.StartLevel(ShippedWords.Dictionary, solver);
             var found = new HashSet<string>(StringComparer.Ordinal);
-            while (!session.IsOver)
+            TimeSpan limit = world.Levels[level - 1].Timer * LongestPlay;
+            while (!session.IsOver && session.Timer.Elapsed < limit)
             {
                 session.Advance(TimeSpan.FromSeconds(3));
                 if (session.IsOver)
@@ -101,6 +106,7 @@ public sealed class CampaignPlayTests
                 }
             }
 
+            session.IsOver.Should().BeTrue($"{world.Name} level {level} must run out of time however well it is played");
             ArcadeLevelResult result = run.CompleteLevel(session);
             result.Stars.Should().BeGreaterThan(0, $"{world.Name} level {level} should be winnable through its normal timer and scoring");
         }

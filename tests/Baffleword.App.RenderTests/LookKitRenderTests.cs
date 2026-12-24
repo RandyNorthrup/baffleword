@@ -413,6 +413,9 @@ public sealed class LookKitRenderTests
                     RenderHost.PumpUntil(() => scene.Diagnostics.FramesRendered > 3, "the scene's frames");
                     scene.Diagnostics.ResetFrameSamples();
                     GameFxScene.RunFor(TimeSpan.FromSeconds(1));
+
+                    // The control: the particles keep the scene ticking, however few frames a busy machine draws in a second.
+                    RenderHost.PumpUntil(() => scene.Diagnostics.RecentFrameMilliseconds().Length > 10, "the particles to keep the scene ticking");
                     double[] times = scene.Diagnostics.RecentFrameMilliseconds();
                     long[] bytes = scene.Diagnostics.RecentFrameAllocations();
                     return (times.Order().ElementAt(times.Length / 2), times.Average(), bytes.Order().ElementAt(bytes.Length / 2), times.Length, scene.Diagnostics.ParticleCount);
@@ -430,7 +433,6 @@ public sealed class LookKitRenderTests
         await File.WriteAllTextAsync(Path.Combine(RenderHost.CaptureDirectory, $"scene-frame-budget-{lookId}.txt"), report, TestContext.Current.CancellationToken);
         TestContext.Current.SendDiagnosticMessage(report);
         particles.Should().BeGreaterThan(0, "control: the look's own particles run");
-        frames.Should().BeGreaterThan(10, "control: the particles keep the scene ticking");
         FrameBudget.Check(median, Budget, "the scene takes under half of a 60 fps frame, leaving the rest to the screen");
         allocated.Should().Be(0, "a still frame with particles allocates nothing");
     }

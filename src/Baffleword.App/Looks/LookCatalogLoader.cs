@@ -6,6 +6,7 @@ namespace Baffleword.App.Looks;
 
 using System.Collections.Frozen;
 using System.IO;
+using Baffleword.App.Services;
 using Baffleword.Fx.Engine;
 
 /// <summary>
@@ -23,14 +24,12 @@ public sealed class LookCatalogLoader
     public const int SchemaVersion = 1;
 
     private readonly FrozenSet<string> _ambientPresets;
-    private readonly FrozenSet<string> _titleEffects;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="LookCatalogLoader"/> class that knows the shipped ambient presets and
-    /// title prop effects.
+    /// Initializes a new instance of the <see cref="LookCatalogLoader"/> class that knows the shipped ambient presets.
     /// </summary>
     public LookCatalogLoader()
-        : this(AmbientPresets.Ids, TitlePresets.Ids)
+        : this(AmbientPresets.Ids)
     {
     }
 
@@ -38,19 +37,16 @@ public sealed class LookCatalogLoader
     /// Initializes a new instance of the <see cref="LookCatalogLoader"/> class.
     /// </summary>
     /// <param name="ambientPresetIds">The ambient presets a look may name.</param>
-    /// <param name="titleEffectIds">The effects presets a title prop may name.</param>
-    public LookCatalogLoader(IEnumerable<string> ambientPresetIds, IEnumerable<string> titleEffectIds)
+    public LookCatalogLoader(IEnumerable<string> ambientPresetIds)
     {
         ArgumentNullException.ThrowIfNull(ambientPresetIds);
-        ArgumentNullException.ThrowIfNull(titleEffectIds);
         _ambientPresets = ambientPresetIds.ToFrozenSet(StringComparer.Ordinal);
-        _titleEffects = titleEffectIds.ToFrozenSet(StringComparer.Ordinal);
     }
 
     /// <summary>
-    /// Gets the shipped looks folder: <c>Assets/Looks</c> next to the game.
+    /// Gets the shipped looks folder, <c>Assets/Looks</c>.
     /// </summary>
-    public static string ShippedFolder => Path.Combine(AppContext.BaseDirectory, "Assets", "Looks");
+    public static string ShippedFolder => ShippedFiles.PathTo("Assets", "Looks");
 
     /// <summary>
     /// Reads and validates every look under a folder.
@@ -70,7 +66,7 @@ public sealed class LookCatalogLoader
         List<LookDefinition> looks = [];
         foreach (string folder in Directory.EnumerateDirectories(root).Order(StringComparer.Ordinal))
         {
-            LookDefinition? look = new LookReader(folder, _ambientPresets, _titleEffects, problems).Read();
+            LookDefinition? look = new LookReader(folder, _ambientPresets, problems).Read();
             if (look is not null)
             {
                 looks.Add(look);
@@ -96,7 +92,7 @@ public sealed class LookCatalogLoader
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(folder);
         List<string> problems = [];
-        LookDefinition? look = new LookReader(folder, _ambientPresets, _titleEffects, problems).Read();
+        LookDefinition? look = new LookReader(folder, _ambientPresets, problems).Read();
         return look is not null && problems.Count == 0 ? look : throw new LookCatalogException(problems);
     }
 

@@ -10,8 +10,7 @@ using Baffleword.App.Navigation;
 using Baffleword.App.Services;
 
 /// <summary>
-/// ViewModel for the main menu view (the title screen). "Play" opens the Play hub, where the player picks a setup. The
-/// title's table shows each world's easter-egg prop once the player has reached that world (<see cref="WorldProgress"/>).
+/// ViewModel for the main menu view (the title screen). "Play" opens the Play hub, where the player picks a setup.
 /// </summary>
 public sealed class MainMenuViewModel : ViewModelBase
 {
@@ -22,13 +21,11 @@ public sealed class MainMenuViewModel : ViewModelBase
     /// Initializes a new instance of the <see cref="MainMenuViewModel"/> class.
     /// </summary>
     /// <param name="navigation">The navigation service.</param>
-    /// <param name="worldProgress">The Arcade worlds the player has reached.</param>
     /// <param name="appExit">Leaves the game, for Quit.</param>
-    public MainMenuViewModel(INavigationService navigation, IWorldProgress worldProgress, IAppExit appExit)
+    public MainMenuViewModel(INavigationService navigation, IAppExit appExit)
     {
         _navigation = navigation ?? throw new ArgumentNullException(nameof(navigation));
         _appExit = appExit ?? throw new ArgumentNullException(nameof(appExit));
-        WorldProgress = worldProgress ?? throw new ArgumentNullException(nameof(worldProgress));
 
         PlayCommand = new RelayCommand(OnPlay);
         HighScoresCommand = new RelayCommand(OnHighScores);
@@ -45,11 +42,6 @@ public sealed class MainMenuViewModel : ViewModelBase
     /// Gets the application version for display (for example "v1.5.7"), without build metadata.
     /// </summary>
     public string VersionText { get; }
-
-    /// <summary>
-    /// Gets the Arcade worlds the player has reached, which decide the title's props.
-    /// </summary>
-    public IWorldProgress WorldProgress { get; }
 
     /// <summary>
     /// Gets the command to open the Play hub.

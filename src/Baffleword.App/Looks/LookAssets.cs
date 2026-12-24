@@ -207,9 +207,9 @@ public sealed class LookAssets : IDisposable
 
         // Every look provides the key, so a title screen showing a look without a title falls back to its wordmark.
         TitleArt? title = null;
-        if (Look.Title is { } definition)
+        if (Look.TitleLogo is { } logo)
         {
-            title = loader.CreateTitle(Look, definition, variant);
+            title = loader.CreateTitle(logo, variant);
             _titles.Add(title);
         }
 

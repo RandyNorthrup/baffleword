@@ -5,9 +5,8 @@
 namespace Baffleword.App.Services;
 
 /// <summary>
-/// Which Arcade worlds the player has reached. The title screen asks it which spots show their world's easter-egg prop
-/// (a reached world) and which still show their everyday stand-in, and the look service which worlds' scenes the
-/// Casual scapes offer; both follow <see cref="Changed"/>, so they grow as the player progresses. World ids use the
+/// Which Arcade worlds the player has reached. The look service asks it which worlds' scenes and board styles to offer
+/// and follows <see cref="Changed"/>, so the choice grows as the player progresses. World ids use the
 /// look-id form: <c>verdant-meadow</c>, <c>glacier-peaks</c>, <c>ember-caldera</c>, <c>storm-coast</c>,
 /// <c>shifting-sands</c>, <c>clockwork-foundry</c>, <c>arcane-library</c>, <c>starfall-void</c>, <c>neon-arcade</c> and
 /// <c>emerald-jungle</c>.

@@ -39,7 +39,7 @@ public sealed class ArcadeGameViewModelTileTests
     {
         var host = new ArcadeTestHost(ArcadeTestHost.ShortWorld("""[{ "modifier": "gem", "chance": 1, "maximum": 1 }]"""));
         using ArcadeGameViewModel game = await host.GameAsync();
-        game.Geometry = new Geometry();
+        game.Geometry = new FixedOverlayGeometry();
         ArcadeTileViewModel[] run = [ArcadeTestHost.TileAt(game, 0, 0), ArcadeTestHost.TileAt(game, 0, 1), ArcadeTestHost.TileAt(game, 0, 2)];
         host.Words.LoadWords([string.Concat(run.Select(tile => tile.Face))]);
 
@@ -102,7 +102,7 @@ public sealed class ArcadeGameViewModelTileTests
             bank: [new("torch", 1)]);
         host.EconomyStore.State = host.EconomyStore.State! with { Loadout = ["torch", null, null] };
         using ArcadeGameViewModel game = await host.GameAsync();
-        game.Geometry = new Geometry();
+        game.Geometry = new FixedOverlayGeometry();
 
         game.Slots[0].UseCommand.Execute(null);
 
@@ -215,12 +215,5 @@ public sealed class ArcadeGameViewModelTileTests
         {
             await Task.Delay(20);
         }
-    }
-
-    private sealed class Geometry : IArcadeOverlayGeometry
-    {
-        public FxPoint? CoinCounter => new FxPoint(500f, 20f);
-
-        public FxRect? TileRect(TilePosition square) => new FxRect(square.Column * 100f, square.Row * 100f, 90f, 90f);
     }
 }

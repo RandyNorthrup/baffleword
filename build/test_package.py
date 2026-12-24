@@ -65,3 +65,26 @@ def test_a_build_with_loose_sound_files_is_refused(build):
     (build / "Assets" / "theme.ogg").write_bytes(b"OggS")
     with pytest.raises(SystemExit, match=r"must not ship: theme\.ogg"):
         package.check(build, "Baffleword")
+
+
+@pytest.fixture
+def mac_app(tmp_path):
+    app = tmp_path / "Baffleword.app"
+    programs = app / "Contents/MacOS"
+    for name in ("Baffleword", "libSkiaSharp.dylib", *package.REQUIRED):
+        (programs / name).parent.mkdir(parents=True, exist_ok=True)
+        (programs / name).write_bytes(name.encode())
+    return app
+
+
+def test_a_mac_app_keeps_only_code_beside_its_program(mac_app):
+    libraries = package.move_resources(mac_app)
+    assert [path.name for path in libraries] == ["libSkiaSharp.dylib"]
+    assert sorted(path.name for path in (mac_app / "Contents/MacOS").iterdir()) == ["Baffleword", "libSkiaSharp.dylib"]
+    package.check(mac_app / "Contents/Resources", "LICENSE")
+
+
+def test_a_mac_app_with_loose_assemblies_is_refused(mac_app):
+    (mac_app / "Contents/MacOS/Avalonia.dll").write_bytes(b"MZ")
+    with pytest.raises(SystemExit, match=r"beside it: Avalonia\.dll"):
+        package.move_resources(mac_app)

@@ -10,6 +10,7 @@ using Avalonia;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
+using Baffleword.App.Services;
 using Baffleword.Fx.Scenes;
 using Microsoft.Extensions.Logging;
 using SkiaSharp;
@@ -44,12 +45,12 @@ public sealed class LookAssetLoader : ILookAssetLoader
     /// Initializes a new instance of the <see cref="LookAssetLoader"/> class.
     /// </summary>
     /// <param name="logger">The logger instance.</param>
-    /// <param name="celebrationFolder">The celebration set's folder; <c>Assets/Celebration</c> next to the game when
+    /// <param name="celebrationFolder">The celebration set's folder; the shipped <c>Assets/Celebration</c> when
     /// <see langword="null"/>.</param>
     public LookAssetLoader(ILogger<LookAssetLoader> logger, string? celebrationFolder = null)
     {
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
-        _celebrationFolder = celebrationFolder ?? Path.Combine(AppContext.BaseDirectory, "Assets", "Celebration");
+        _celebrationFolder = celebrationFolder ?? ShippedFiles.PathTo("Assets", "Celebration");
     }
 
     /// <inheritdoc/>
@@ -131,19 +132,10 @@ public sealed class LookAssetLoader : ILookAssetLoader
     }
 
     /// <inheritdoc/>
-    public TitleArt CreateTitle(LookDefinition look, LookTitleDefinition title, LookVariant variant)
+    public TitleArt CreateTitle(LookImageSet logo, LookVariant variant)
     {
-        ArgumentNullException.ThrowIfNull(look);
-        ArgumentNullException.ThrowIfNull(title);
-        return new TitleArt(title, variant, look.Scene.Layout, path =>
-        {
-            if (_logger.IsEnabled(LogLevel.Debug))
-            {
-                _logger.LogDebug("Decoding title sprite {Sprite}", Path.GetFileName(path));
-            }
-
-            return new Bitmap(path);
-        });
+        ArgumentNullException.ThrowIfNull(logo);
+        return new TitleArt(variant, () => new Bitmap(logo.For(variant)));
     }
 
     /// <inheritdoc/>

@@ -20,7 +20,6 @@ public static class LookNames
     private static readonly FrozenDictionary<string, LookKind> _kinds = Map<LookKind>(LowerCase);
     private static readonly FrozenDictionary<string, FrameFill> _fills = Map<FrameFill>(LowerCase);
     private static readonly FrozenDictionary<string, ScapeFamily> _families = Map<ScapeFamily>(name => name);
-    private static readonly FrozenDictionary<string, TitleMotion> _motions = Map<TitleMotion>(LowerCase);
     private static readonly FrozenDictionary<string, Fx.Engine.FxParticleMotion> _particleMotions = Map<Fx.Engine.FxParticleMotion>(LowerCase);
     private static readonly FrozenDictionary<string, CelebrationColourway> _colourways = Map<CelebrationColourway>(LowerCase);
     private static readonly FrozenDictionary<string, LookSeason> _seasons = Map<LookSeason>(CamelCase);
@@ -122,12 +121,6 @@ public static class LookNames
     /// <param name="family">The family.</param>
     /// <returns><see langword="true"/> when the name is a play style with a scape choice.</returns>
     public static bool TryParse(string name, out ScapeFamily family) => _families.TryGetValue(name, out family);
-
-    /// <summary>Reads a title prop motion's name.</summary>
-    /// <param name="name">The name, for example <c>sway</c>.</param>
-    /// <param name="motion">The motion.</param>
-    /// <returns><see langword="true"/> when the name is a motion.</returns>
-    public static bool TryParse(string name, out TitleMotion motion) => _motions.TryGetValue(name, out motion);
 
     /// <summary>Reads a particle motion's name.</summary>
     /// <param name="name">The name, for example <c>fall</c>.</param>

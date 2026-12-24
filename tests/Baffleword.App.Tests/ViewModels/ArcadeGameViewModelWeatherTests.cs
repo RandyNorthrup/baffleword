@@ -29,7 +29,7 @@ public sealed class ArcadeGameViewModelWeatherTests
     {
         var host = new ArcadeTestHost(ArcadeTestHost.ShortWorld("""[{ "modifier": "bomb", "chance": 1, "maximum": 1 }]"""));
         using ArcadeGameViewModel game = await host.GameAsync();
-        game.Geometry = new Geometry();
+        game.Geometry = new FixedOverlayGeometry();
 
         await host.PlayForAsync(game, TimeSpan.FromSeconds(10.5));
 
@@ -45,7 +45,7 @@ public sealed class ArcadeGameViewModelWeatherTests
         var host = new ArcadeTestHost(ArcadeTestHost.ShortWorld("""[{ "modifier": "bomb", "chance": 1, "maximum": 1 }]"""));
         host.EffectsSettings.SetupGet(settings => settings.ReducedMotion).Returns(true);
         using ArcadeGameViewModel game = await host.GameAsync();
-        game.Geometry = new Geometry();
+        game.Geometry = new FixedOverlayGeometry();
 
         await host.PlayForAsync(game, TimeSpan.FromSeconds(10.5));
 
@@ -87,7 +87,7 @@ public sealed class ArcadeGameViewModelWeatherTests
         var host = new ArcadeTestHost(ArcadeTestHost.ShortWorld("""[{ "modifier": "bomb", "chance": 1, "maximum": 2 }]"""), bank: [new("defuse", 2)]);
         host.EconomyStore.State = host.EconomyStore.State! with { Loadout = ["defuse", null, null] };
         using ArcadeGameViewModel game = await host.GameAsync();
-        game.Geometry = new Geometry();
+        game.Geometry = new FixedOverlayGeometry();
 
         game.Slots[0].UseCommand.Execute(null);
         string used = game.FeedbackText;
@@ -176,7 +176,7 @@ public sealed class ArcadeGameViewModelWeatherTests
     {
         var host = new ArcadeTestHost(ArcadeTestHost.ShortWorld("[]", weather: """[{ "event": "thunderstorm", "at": 5 }]"""));
         using ArcadeGameViewModel game = await host.GameAsync();
-        game.Geometry = new Geometry();
+        game.Geometry = new FixedOverlayGeometry();
 
         await host.PlayForAsync(game, TimeSpan.FromSeconds(3.5));
         (bool Showing, string Title, string? Icon, WeatherKind? Sky) announced =
@@ -203,7 +203,7 @@ public sealed class ArcadeGameViewModelWeatherTests
         var host = new ArcadeTestHost(ArcadeTestHost.ShortWorld("[]", weather: """[{ "event": "wind-gust", "at": 3 }]"""));
         host.EffectsSettings.SetupGet(settings => settings.ReducedMotion).Returns(reducedMotion);
         using ArcadeGameViewModel game = await host.GameAsync();
-        game.Geometry = new Geometry();
+        game.Geometry = new FixedOverlayGeometry();
 
         await host.PlayForAsync(game, TimeSpan.FromSeconds(4.5));
 
@@ -216,7 +216,7 @@ public sealed class ArcadeGameViewModelWeatherTests
         var host = new ArcadeTestHost(ArcadeTestHost.ShortWorld("""[{ "modifier": "vine", "chance": 1, "maximum": 2 }]"""), bank: [new("shears", 1)]);
         host.EconomyStore.State = host.EconomyStore.State! with { Loadout = ["shears", null, null] };
         using ArcadeGameViewModel game = await host.GameAsync();
-        game.Geometry = new Geometry();
+        game.Geometry = new FixedOverlayGeometry();
 
         game.Slots[0].UseCommand.Execute(null);
 
@@ -244,12 +244,5 @@ public sealed class ArcadeGameViewModelWeatherTests
         {
             Directory.Delete(folder, recursive: true);
         }
-    }
-
-    private sealed class Geometry : IArcadeOverlayGeometry
-    {
-        public FxPoint? CoinCounter => new FxPoint(500f, 20f);
-
-        public FxRect? TileRect(TilePosition square) => new FxRect(square.Column * 100f, square.Row * 100f, 90f, 90f);
     }
 }

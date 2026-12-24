@@ -13,6 +13,8 @@
     <ApplicationIcon>Assets\Icons\app_icon.ico</ApplicationIcon>
     <!-- The published game ships compiled ahead of time: its window opens sooner, and the first screens don't wait on the compiler. -->
     <PublishReadyToRun>true</PublishReadyToRun>
+    <!-- The code's documentation is for builders; players don't need it. -->
+    <PublishDocumentationFiles>false</PublishDocumentationFiles>
     <!-- CA1515: XAML requires public types for views and view models. -->
     <NoWarn>$(NoWarn);CA1515</NoWarn>
   </PropertyGroup>

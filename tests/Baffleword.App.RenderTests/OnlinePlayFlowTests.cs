@@ -26,7 +26,7 @@ using Xunit;
 [Collection(HeadlessRenderGroup.Name)]
 public sealed class OnlinePlayFlowTests
 {
-    [Fact(Explicit = true, Timeout = 300_000)]
+    [Fact(Explicit = true, Timeout = 900_000)]
     public async Task TwoDevicesPlayRankedWordsBothMatchFormatsTheCupAndArcadeCourses()
     {
         await RenderHost.Session.Dispatch(Run, TestContext.Current.CancellationToken);

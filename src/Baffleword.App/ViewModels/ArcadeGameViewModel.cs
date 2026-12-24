@@ -2372,7 +2372,7 @@ public sealed partial class ArcadeGameViewModel : ViewModelBase, IDisposable, IP
     }
 
     // Why a time effect already running refuses another: a freeze is on, a slow is on, or a slow waits out a freeze; or
-    // the board is anchored already, or a Lightning Rod waits for its storm.
+    // the board is anchored, a Lantern is lit or a Shield is up already, or a Lightning Rod waits for its storm.
     private string AlreadyRunningText(ConsumableKind kind)
     {
         switch (kind)
@@ -2383,6 +2383,10 @@ public sealed partial class ArcadeGameViewModel : ViewModelBase, IDisposable, IP
                 return "The board is already anchored";
             case ConsumableKind.LightningRod:
                 return "A Lightning Rod already waits for the storm";
+            case ConsumableKind.Lantern:
+                return "The Lantern is already lit";
+            case ConsumableKind.Shield:
+                return "A Shield is already up";
             default:
                 break;
         }

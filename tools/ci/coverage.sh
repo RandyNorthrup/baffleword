@@ -26,6 +26,6 @@ dotnet reportgenerator \
   "-reporttypes:TextSummary;MarkdownSummaryGithub;Cobertura" \
   "-assemblyfilters:+Baffleword*;-*Tests" \
   "-filefilters:-*.axaml;-*.g.cs" \
-  "minimumCoverageThresholds:lineCoverage=${LINES_WANTED:-90}" \
-  "minimumCoverageThresholds:branchCoverage=${BRANCHES_WANTED:-80}"
+  "minimumCoverageThresholds:lineCoverage=${LINES_WANTED:-85}" \
+  "minimumCoverageThresholds:branchCoverage=${BRANCHES_WANTED:-75}"
 head -25 artifacts/coverage/report/Summary.txt

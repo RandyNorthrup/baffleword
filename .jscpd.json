@@ -1,0 +1,24 @@
+{
+  "$schema": "https://raw.githubusercontent.com/kucherenko/jscpd/master/packages/jscpd/schema.json",
+  "format": [
+    "csharp",
+    "typescript",
+    "javascript",
+    "python",
+    "css"
+  ],
+  "minTokens": 60,
+  "minLines": 8,
+  "threshold": 0.25,
+  "reporters": [
+    "console"
+  ],
+  "ignore": [
+    "**/node_modules/**",
+    "**/bin/**",
+    "**/obj/**",
+    "**/test_*.py"
+  ],
+  "maxLines": 10000,
+  "maxSize": "1mb"
+}
