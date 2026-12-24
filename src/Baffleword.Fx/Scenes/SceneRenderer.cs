@@ -251,7 +251,7 @@ public sealed class SceneRenderer : IDisposable
         float vignette = Math.Clamp(layout.Vignette, 0f, 1f);
         if (vignette > 0f)
         {
-            float reach = MathF.Sqrt((width * width) + (height * height)) / 2f;
+            float reach = MathF.Sqrt(((float)width * width) + ((float)height * height)) / 2f;
             using SKShader gradient = SKShader.CreateRadialGradient(
                 new SKPoint(width / 2f, height / 2f),
                 reach,

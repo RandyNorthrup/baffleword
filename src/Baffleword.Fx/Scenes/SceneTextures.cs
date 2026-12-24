@@ -65,14 +65,14 @@ public sealed class SceneTextures
     public static SceneTextures Decode(byte[] scene, byte[]? depth, ParticleSheetSource? particleSheet = null)
     {
         ArgumentNullException.ThrowIfNull(scene);
-        SKImage painting = DecodeToRaster(scene) ?? throw new InvalidDataException("The scene image does not decode.");
+        SKImage painting = DecodeToRaster(SKImage.FromEncodedData(scene)) ?? throw new InvalidDataException("The scene image does not decode.");
         SKImage? depthMap = null;
         FxParticleSheet? sheet = null;
         try
         {
             if (depth is not null)
             {
-                depthMap = DecodeToRaster(depth) ?? throw new InvalidDataException("The scene's depth map does not decode.");
+                depthMap = DecodeToRaster(SKImage.FromEncodedData(depth)) ?? throw new InvalidDataException("The scene's depth map does not decode.");
             }
 
             if (particleSheet is not null)
@@ -95,15 +95,14 @@ public sealed class SceneTextures
     /// Decodes into a raster image. The encoded image is held (and freed) here: left as a temporary, the garbage
     /// collector could finalize its wrapper, and free the native image, while Skia is still decoding it.
     /// </summary>
-    /// <param name="encodedBytes">The encoded picture.</param>
+    /// <param name="encoded">The encoded picture, freed here; <see langword="null"/> when its data could not be read.</param>
     /// <returns>The raster image, or <see langword="null"/> when the bytes don't decode.</returns>
     [System.Diagnostics.CodeAnalysis.SuppressMessage(
         "Maintainability",
         "CA1508:Avoid dead conditional code",
         Justification = "SkiaSharp annotates its decoders as non-null, but they return null for data they cannot read.")]
-    internal static SKImage? DecodeToRaster(byte[] encodedBytes)
+    internal static SKImage? DecodeToRaster(SKImage? encoded)
     {
-        SKImage? encoded = SKImage.FromEncodedData(encodedBytes);
         if (encoded is null)
         {
             return null;

@@ -135,8 +135,9 @@ internal sealed class ParticleAtlas : IDisposable
         for (int frame = 0; frame < sheet.FrameCount; frame++)
         {
             SKRectI source = sheet.FrameRect(frame);
-            float x = (frame % sheet.Columns) * (sheet.FrameWidth + SheetPadding);
-            float y = top + ((frame / sheet.Columns) * (sheet.FrameHeight + SheetPadding));
+            (int row, int column) = Math.DivRem(frame, sheet.Columns);
+            float x = (float)column * (sheet.FrameWidth + SheetPadding);
+            float y = top + ((float)row * (sheet.FrameHeight + SheetPadding));
             var target = SKRect.Create(x, y, sheet.FrameWidth, sheet.FrameHeight);
             canvas.DrawImage(sheet.Image, source, target, new SKSamplingOptions(SKFilterMode.Nearest), paint);
             regions[frame] = new SpriteRegion(

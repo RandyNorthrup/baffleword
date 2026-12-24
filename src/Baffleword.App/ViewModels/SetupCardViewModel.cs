@@ -156,5 +156,5 @@ public sealed class SetupCardViewModel : ViewModelBase
     /// <param name="space">The space's width and height, in pixels.</param>
     /// <param name="cells">The cells on a side.</param>
     /// <returns>The square's width and height.</returns>
-    internal static double PreviewSizeWithin(int space, int cells) => space / cells * cells;
+    internal static double PreviewSizeWithin(int space, int cells) => space - (space % cells);
 }

@@ -37,7 +37,7 @@ public sealed partial class OnlineLobbyViewModel
             options.UnixCreateMode = UnixFileMode.UserRead | UnixFileMode.UserWrite;
         }
 
-        var temporary = new FileStream(Path.Combine(Path.GetTempPath(), Path.GetRandomFileName()), options);
+        var temporary = new FileStream(Path.Join(Path.GetTempPath(), Path.GetRandomFileName()), options);
         await using (temporary.ConfigureAwait(true))
         {
             await _service.ExportAsync(temporary).ConfigureAwait(true);

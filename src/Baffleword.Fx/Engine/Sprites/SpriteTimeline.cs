@@ -276,7 +276,8 @@ public sealed class SpriteTimeline
     public SpriteMarkers Crossed(TimeSpan? previous, TimeSpan now)
     {
         SpriteMarkers crossed = SpriteMarkers.None;
-        foreach (SpriteMarkers marker in (ReadOnlySpan<SpriteMarkers>)[SpriteMarkers.Impact, SpriteMarkers.Release])
+        ReadOnlySpan<SpriteMarkers> markers = [SpriteMarkers.Impact, SpriteMarkers.Release];
+        foreach (SpriteMarkers marker in markers)
         {
             if (MarkerTime(marker) is { } at && (previous is not { } before || Reached(before) < at.Ticks) && Reached(now) >= at.Ticks)
             {

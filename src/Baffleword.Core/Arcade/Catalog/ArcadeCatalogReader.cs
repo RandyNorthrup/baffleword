@@ -278,22 +278,22 @@ internal static partial class ArcadeCatalogReader
     {
         const string Where = "Endless";
         GameMode board = ReadBoard(entry.Board, Where, problems);
-        if (!(entry.StartSeconds > 0) || !double.IsFinite(entry.StartSeconds))
+        if (entry.StartSeconds <= 0 || !double.IsFinite(entry.StartSeconds))
         {
             problems.Add(string.Create(CultureInfo.InvariantCulture, $"{Where}: the clock must start above 0 seconds, not {entry.StartSeconds}."));
         }
 
-        if (!(entry.MaximumSeconds >= entry.StartSeconds) || !double.IsFinite(entry.MaximumSeconds))
+        if (entry.MaximumSeconds < entry.StartSeconds || !double.IsFinite(entry.MaximumSeconds))
         {
             problems.Add(string.Create(CultureInfo.InvariantCulture, $"{Where}: the clock's maximum ({entry.MaximumSeconds} s) must be at least its start ({entry.StartSeconds} s)."));
         }
 
-        if (!(entry.WaveSeconds > 0) || !double.IsFinite(entry.WaveSeconds))
+        if (entry.WaveSeconds <= 0 || !double.IsFinite(entry.WaveSeconds))
         {
             problems.Add(string.Create(CultureInfo.InvariantCulture, $"{Where}: a wave must last above 0 seconds, not {entry.WaveSeconds}."));
         }
 
-        if (!(entry.DrainPerWave >= 0) || !double.IsFinite(entry.DrainPerWave) || !(entry.MaximumDrain >= 1) || !double.IsFinite(entry.MaximumDrain))
+        if (entry.DrainPerWave < 0 || !double.IsFinite(entry.DrainPerWave) || entry.MaximumDrain < 1 || !double.IsFinite(entry.MaximumDrain))
         {
             problems.Add(string.Create(CultureInfo.InvariantCulture, $"{Where}: the drain per wave can't be negative and the fastest drain must be at least 1; they are {entry.DrainPerWave} and {entry.MaximumDrain}."));
         }
@@ -355,7 +355,7 @@ internal static partial class ArcadeCatalogReader
                 problems.Add(string.Create(CultureInfo.InvariantCulture, $"{where}: the word times' lengths must rise from {Setup.GameSetup.ShortestMinimumWordLength}; entry {i + 1} is {entry.Length}."));
             }
 
-            if (!(entry.Seconds >= 0) || !double.IsFinite(entry.Seconds))
+            if (entry.Seconds < 0 || !double.IsFinite(entry.Seconds))
             {
                 problems.Add(string.Create(CultureInfo.InvariantCulture, $"{where}: a word of {entry.Length} letters can't add {entry.Seconds} seconds."));
             }
@@ -580,7 +580,7 @@ internal static partial class ArcadeCatalogReader
             problems.Add(string.Create(CultureInfo.InvariantCulture, $"{TuningPlace}: the combo meter needs at least 1 step worth at least 1 hundredth, and a word that isn't one can't cost fewer than 0 steps; they are {entry.MaximumSteps}, {entry.StepHundredths} and {entry.InvalidWordSteps}."));
         }
 
-        if (!(entry.WindowSeconds > 0) || !double.IsFinite(entry.WindowSeconds) || !(entry.DrainSeconds > 0) || !double.IsFinite(entry.DrainSeconds))
+        if (entry.WindowSeconds <= 0 || !double.IsFinite(entry.WindowSeconds) || entry.DrainSeconds <= 0 || !double.IsFinite(entry.DrainSeconds))
         {
             problems.Add(string.Create(CultureInfo.InvariantCulture, $"{TuningPlace}: the combo window and drain interval must be above 0 seconds; they are {entry.WindowSeconds} and {entry.DrainSeconds}."));
         }
@@ -620,7 +620,7 @@ internal static partial class ArcadeCatalogReader
             problems.Add(string.Create(CultureInfo.InvariantCulture, $"{TuningPlace}: the word length that starts Fever must be at least {Setup.GameSetup.ShortestMinimumWordLength}, not {entry.WordLength}."));
         }
 
-        if (!(entry.Seconds > 0) || !double.IsFinite(entry.Seconds))
+        if (entry.Seconds <= 0 || !double.IsFinite(entry.Seconds))
         {
             problems.Add(string.Create(CultureInfo.InvariantCulture, $"{TuningPlace}: Fever must last above 0 seconds, not {entry.Seconds}."));
         }

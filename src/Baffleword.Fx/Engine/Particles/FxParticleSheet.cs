@@ -52,7 +52,7 @@ public sealed class FxParticleSheet : IDisposable
         ArgumentNullException.ThrowIfNull(encoded);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(columns);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(rows);
-        SKImage image = SceneTextures.DecodeToRaster(encoded) ?? throw new InvalidDataException("The particle sheet does not decode.");
+        SKImage image = SceneTextures.DecodeToRaster(SKImage.FromEncodedData(encoded)) ?? throw new InvalidDataException("The particle sheet does not decode.");
         if (image.Width % columns != 0 || image.Height % rows != 0)
         {
             int width = image.Width;

@@ -135,7 +135,7 @@ public sealed class LookAssets : IDisposable
         if (mastery)
         {
             string state = slot switch { LookFrameSlot.TileSelected => "selected", LookFrameSlot.TileLit => "lit", _ => "normal" };
-            string path = Path.Combine(Path.GetDirectoryName(frame.Image.For(faceVariant))!, $"mastery-{state}.png");
+            string path = Path.Join(Path.GetDirectoryName(frame.Image.For(faceVariant))!, $"mastery-{state}.png");
             var images = new LookImageSet(new Dictionary<LookVariant, string> { [faceVariant] = path });
             frame = new LookFrameDefinition(
                 slot,

@@ -682,7 +682,7 @@ public sealed partial class ArcadeSession
         int awarded = Score - scoreBefore;
         _words[^1] = _words[^1] with { Points = awarded };
         bool filled = Combo.CountValidWord();
-        foreach (ArcadeTile tile in tiles.Where(tile => tile.Has("cog")))
+        for (int cogs = tiles.Count(tile => tile.Has("cog")); cogs > 0; cogs--)
         {
             filled |= Combo.CountValidWord();
         }

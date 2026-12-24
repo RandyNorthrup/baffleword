@@ -27,7 +27,7 @@ public static class AppPaths
             return Path.GetFullPath(profile);
         }
 
-        return Path.Combine(GetRequiredLocalApplicationDataPath(), AppDirectoryName);
+        return Path.Join(GetRequiredLocalApplicationDataPath(), AppDirectoryName);
     }
 
     /// <summary>
@@ -36,7 +36,7 @@ public static class AppPaths
     /// <returns>The full path to the Baffleword SQLite database file.</returns>
     public static string GetDatabasePath()
     {
-        return Path.Combine(GetApplicationDataDirectory(), DatabaseFileName);
+        return Path.Join(GetApplicationDataDirectory(), DatabaseFileName);
     }
 
     /// <summary>
@@ -45,7 +45,7 @@ public static class AppPaths
     /// <returns>The per-user writable log directory.</returns>
     public static string GetLogDirectory()
     {
-        return Path.Combine(GetApplicationDataDirectory(), LogsDirectoryName);
+        return Path.Join(GetApplicationDataDirectory(), LogsDirectoryName);
     }
 
     private static string GetRequiredLocalApplicationDataPath()

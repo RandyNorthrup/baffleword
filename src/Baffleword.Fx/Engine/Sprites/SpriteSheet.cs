@@ -4,6 +4,7 @@
 
 namespace Baffleword.Fx.Engine;
 
+using Baffleword.Fx.Scenes;
 using SkiaSharp;
 
 /// <summary>
@@ -196,10 +197,9 @@ public sealed class SpriteSheet : IDisposable
             return SKRect.Create(entry[1], entry[2], entry[3], entry[4]);
         }
 
-        int column = frame % Manifest.Columns;
-        int row = frame / Manifest.Columns;
-        float left = column * Manifest.FrameWidth;
-        float top = row * Manifest.FrameHeight;
+        (int row, int column) = Math.DivRem(frame, Manifest.Columns);
+        float left = (float)column * Manifest.FrameWidth;
+        float top = (float)row * Manifest.FrameHeight;
         return new SKRect(left, top, left + Manifest.FrameWidth, top + Manifest.FrameHeight);
     }
 
@@ -437,7 +437,7 @@ public sealed class SpriteSheet : IDisposable
         string path;
         try
         {
-            path = Path.GetFullPath(Path.Combine(folder, file));
+            path = Path.GetFullPath(Path.Join(folder, file));
         }
         catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)
         {
@@ -451,17 +451,10 @@ public sealed class SpriteSheet : IDisposable
 
         using SKData data = SKData.Create(path)
             ?? throw new InvalidDataException($"Sprite sheet image '{path}' could not be read.");
-        SKImage encoded = SKImage.FromEncodedData(data)
-            ?? throw new InvalidDataException($"Sprite sheet image '{path}' could not be decoded.");
 
         // Decoded now, once: drawing a lazily decoded image could decode it again whenever Skia's cache lets it go.
-        SKImage? decoded = encoded.ToRasterImage(ensurePixelData: true);
-        if (!ReferenceEquals(decoded, encoded))
-        {
-            encoded.Dispose();
-        }
-
-        return decoded ?? throw new InvalidDataException($"Sprite sheet image '{path}' could not be decoded.");
+        return SceneTextures.DecodeToRaster(SKImage.FromEncodedData(data))
+            ?? throw new InvalidDataException($"Sprite sheet image '{path}' could not be decoded.");
     }
 
     private static SKRect InFrame(SKRect destination, SKRect box, SpriteSheetManifest manifest)

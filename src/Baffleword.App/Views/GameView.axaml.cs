@@ -236,7 +236,7 @@ public sealed partial class GameView : UserControl
 
     private void OnTraceCaptureLost(object? sender, PointerCaptureLostEventArgs e)
     {
-        if (e.Pointer == _tracePointer)
+        if (ReferenceEquals(e.Pointer, _tracePointer))
         {
             _tracePointer = null;
             (DataContext as GameViewModel)?.CancelTrace();
@@ -270,7 +270,7 @@ public sealed partial class GameView : UserControl
 
     private void OnBoardPointerMoved(object? sender, PointerEventArgs e)
     {
-        if (DataContext is not GameViewModel viewModel || e.Pointer != _tracePointer || !viewModel.IsDragging)
+        if (DataContext is not GameViewModel viewModel || !ReferenceEquals(e.Pointer, _tracePointer) || !viewModel.IsDragging)
         {
             return;
         }
@@ -303,7 +303,7 @@ public sealed partial class GameView : UserControl
 
     private void EndDragSelection(PointerEventArgs e)
     {
-        if (e.Pointer == _tracePointer && DataContext is GameViewModel viewModel)
+        if (ReferenceEquals(e.Pointer, _tracePointer) && DataContext is GameViewModel viewModel)
         {
             _tracePointer = null;
             viewModel.EndDragSelection();

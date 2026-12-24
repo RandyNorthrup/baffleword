@@ -410,7 +410,7 @@ public sealed class RoundResultsViewModel : ViewModelBase, IEscapeHandler
     /// <summary>
     /// Gets the lines of the Cipher round's whole key, A to Z; empty outside Cipher.
     /// </summary>
-    public IReadOnlyList<CipherKeyEntryViewModel> CipherKeyEntries => _cipherKey?.Entries ?? (IReadOnlyList<CipherKeyEntryViewModel>)[];
+    public IReadOnlyList<CipherKeyEntryViewModel> CipherKeyEntries => _cipherKey?.Entries ?? [];
 
     /// <summary>
     /// Gets a value indicating whether the player revealed every letter on the board (Codebreaker).
