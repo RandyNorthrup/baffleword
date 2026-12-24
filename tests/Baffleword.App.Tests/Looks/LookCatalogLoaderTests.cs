@@ -15,7 +15,7 @@ using Xunit;
 /// The look catalog: the shipped looks load complete, and a broken look fails with a message that names the look and
 /// the piece (a missing frame, file, variant or color, insets that do not fit or padding beyond them, an unknown ambient preset, a family
 /// without a default scape), every problem at once. The menu look is the production art,
-/// with JPEG scenes, the title and seven room scenes, and the title's additions are checked piece by piece.
+/// with JPEG scenes, the title and seven room scenes, and the title's wordmark is checked.
 /// Every Arcade world and every scape is a complete production look, and the look format's
 /// additions (the trophy stage, the particle sheet and its emitters, the thumbnail, the celebration settings, the trail
 /// colors and the seasons) are checked piece by piece. Every world and scape sets its scrim, the color
@@ -159,17 +159,10 @@ public sealed class LookCatalogLoaderTests : IDisposable
         }
 
         menu.Scene.Depth.Should().NotBeNull();
-        menu.Scene.Rooms[LookRoom.Title].Depth.Should().BeNull("the title stays still, so the props stand firmly on the table");
+        menu.Scene.Rooms[LookRoom.Title].Depth.Should().BeNull("the title scene stays still behind the menu");
         rooms.Skip(1).Select(room => menu.Scene.Rooms[room].Depth).Should().NotContainNulls("every room drifts gently by its depth map");
 
-        LookTitleDefinition title = menu.Title!;
-        title.Should().NotBeNull();
-        title.Size.Should().Be(new PixelSize(1536, 1024));
-        title.Spots.Select(spot => spot.WorldId).Should().Equal(
-            "verdant-meadow", "glacier-peaks", "ember-caldera", "storm-coast", "shifting-sands", "clockwork-foundry", "arcane-library", "starfall-void", "neon-arcade", "emerald-jungle", "undersea-atlantis", "amusement-park");
-        title.Creatures.Select(creature => creature.Name).Should().Equal("dragon", "sloth", "spider");
-        title.Creatures.Single(creature => creature.Name == "sloth").Letter!.Text.Should().Be("B");
-        title.Shadows.Keys.Should().BeEquivalentTo([LookVariant.Light, LookVariant.Dark]);
+        menu.TitleLogo!.Variants.Should().BeEquivalentTo([LookVariant.Light, LookVariant.Dark]);
     }
 
     [Fact]
@@ -215,33 +208,19 @@ public sealed class LookCatalogLoaderTests : IDisposable
     }
 
     [Fact]
-    public void TheTitlesProblems_AreNamed_PieceByPiece_AllAtOnce()
+    public void ATitleWithoutItsWordmark_IsNamed()
     {
-        _folders.Delete("tabletop", "title/storm-coast-prop-dark.png");
-        _folders.Edit("tabletop", look =>
-        {
-            JsonArray spots = look["title"]!["spots"]!.AsArray();
-            spots[1]!["prop"]!["box"] = new JsonArray(75, 627, 260, 260);
-            spots[2]!["pin"] = new JsonArray("left", "right");
-            spots[4]!["pin"] = new JsonArray("up");
-            spots[5]!["motion"] = "spin";
-            spots[6]!["effect"] = "title.fireworks";
-            spots[7]!["world"] = "Starfall Void";
-            spots[9]!["world"] = "verdant-meadow";
-            look["title"]!["creatures"]![1]!["letter"]!["text"] = "BAF";
-        });
+        _folders.Delete("tabletop", "title/logo-dark.png");
 
-        IReadOnlyList<string> problems = Problems();
+        Problems().Should().Contain("Look 'tabletop' is missing the file 'title/logo-dark.png' for its title logo.");
 
-        problems.Should().Contain("Look 'tabletop' is missing the file 'title/storm-coast-prop-dark.png' for its title spot 'storm-coast' prop.")
-            .And.Contain(p => p.StartsWith("Look 'tabletop' has title spot 'glacier-peaks' prop art of ", StringComparison.Ordinal) && p.EndsWith(", which doesn't have its 260 x 260 box's shape.", StringComparison.Ordinal))
-            .And.Contain("Look 'tabletop' pins its title spot 'ember-caldera' to two opposite edges; it can follow only one edge on each axis.")
-            .And.Contain("Look 'tabletop' pins its title spot 'shifting-sands' to 'up'; an edge is left, top, right or bottom.")
-            .And.Contain(p => p.StartsWith("Look 'tabletop' has a title spot 'clockwork-foundry' that moves by 'spin'; a motion is sway, shake", StringComparison.Ordinal))
-            .And.Contain(p => p.StartsWith("Look 'tabletop' has a title spot 'arcane-library' that plays the effect 'title.fireworks', which does not exist", StringComparison.Ordinal))
-            .And.Contain("Look 'tabletop' has a title spot for the world 'Starfall Void'; a world id is lower-case letters and digits separated by hyphens.")
-            .And.Contain("Look 'tabletop' has two title spots for the world 'verdant-meadow'.")
-            .And.Contain("Look 'tabletop' has a title creature 'sloth' letter 'BAF'; a tile shows one or two characters.");
+        _folders.Edit("tabletop", look => look["title"]!.AsObject().Remove("logo"));
+
+        Problems().Should().Contain("Look 'tabletop' has no title logo.");
+
+        _folders.Edit("tabletop", look => look["title"] = "Baffleword");
+
+        Problems().Should().Contain("Look 'tabletop' has a title that is not an object.");
     }
 
     [Fact]

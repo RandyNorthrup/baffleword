@@ -8,8 +8,8 @@
 They cover the fit maths, background detection (painted checkerboards, flat colors, near-transparent haze),
 premultiplied resampling without dark fringes, the 9-slice checks, the grades (with their ceiling and the interior
 grade), depth normalization, the upscaler's post-processing and device detection, download verification, the look
-validator (titles and the world and scape additions included), the token check, building a whole look from a
-manifest (JPEG scenes, the title's sprites, a world's trophy stage, thumbnail, particle sheet and state art fitted
+validator (the title and the world and scape additions included), the token check, building a whole look from a
+manifest (JPEG scenes, the title's logo, a world's trophy stage, thumbnail, particle sheet and state art fitted
 like its normal art included) with --check round trips, and building trimmed, paged WebP sprite sheets from a pinned
 manifest (every frame drawn back exactly, the pins, the grid, the page limit and --check). They use synthetic images and the shipped looks in the
 repository only: no downloads, no model, no GPU.
@@ -618,28 +618,14 @@ class LookValidatorTests(unittest.TestCase):
                      "'Glitter'", "'parallax' 0.5"):
             self.assertTrue(any(text in p for p in problems), text)
 
-    def test_a_broken_title_lists_every_problem_piece_by_piece(self):
+    def test_a_title_missing_a_logo_file_is_refused(self):
         with tempfile.TemporaryDirectory() as temp:
             folder = Path(temp) / "tabletop"
             shutil.copytree(TABLETOP, folder)
-            look = json.loads((folder / "look.json").read_text(encoding="utf-8"))
-            title = look["title"]
-            title["spots"][1]["world"] = title["spots"][0]["world"]
-            title["spots"][2]["pin"] = ["left", "right"]
-            title["spots"][3]["motion"] = "spin"
-            title["spots"][4]["effect"] = "title.confetti"
-            next(c for c in title["creatures"] if c["name"] == "sloth")["letter"]["text"] = "ABC"
-            title["logo"]["box"][2] *= 2
-            (folder / "title" / "dragon-dark.png").unlink()
-            (folder / "look.json").write_text(json.dumps(look), encoding="utf-8")
+            (folder / "title" / "logo-dark.png").unlink()
             problems = ac.validate_look(folder)
-        for text in ("has two title spots for the world 'verdant-meadow'",
-                     "pins its title spot 'ember-caldera' to two opposite edges",
-                     "moves by 'spin'", "plays the effect 'title.confetti', which does not exist",
-                     "letter 'ABC'; a tile shows one or two characters",
-                     "doesn't have its 1856 x 300 box's shape", "title/dragon-dark.png"):
-            self.assertTrue(any(text in p for p in problems), (text, problems))
-        self.assertTrue(all(p.startswith("Look 'tabletop' ") for p in problems))
+        self.assertEqual(len(problems), 1, problems)
+        self.assertIn("Look 'tabletop' is missing the file 'title/logo-dark.png'", problems[0])
 
     def test_a_title_on_a_scape_is_refused(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -891,11 +877,9 @@ class PaddingTests(unittest.TestCase):
 class BuildLookTests(unittest.TestCase):
     """Builds the tabletop look from raw images made out of its own frames: each frame enlarged 3x and put on a larger
     canvas, as a generator delivers them, one on a flat white background and one with a 253/255 body. Its scenes ship
-    as JPEG, and its title is laid out as the shipped one, from generated sprites: each 1.6 times its box on a
-    transparent canvas, the logo shipped at twice its box, the ember stone's dark sprite graded with its glow kept, and
-    the arcade's dark sprite painted separately (with a faint halo) and cut like its light one."""
+    as JPEG, and its logo is a painting twice the shipped size with a faint halo, graded for the dark variant."""
 
-    SPRITE_SCALE = 1.6
+    LOGO_SIZE = (600, 100)
 
     @classmethod
     def setUpClass(cls):
@@ -920,50 +904,17 @@ class BuildLookTests(unittest.TestCase):
         scene_json["rooms"] = {"statistics": {"image": {"light": {"source": "raw/statistics.png"},
                                                         "dark": {"from": "light", "grade": "lamplight"}},
                                               "depth": {"light": {"source": "raw/depth-raw.png"}, "dark": {"from": "light"}}}}
-        title = manifest["title"]
-        title["logo"]["shipScale"] = 2.0
-        for name, sprite in cls.sprites(title):
-            sprite["image"]["light"] = {"source": f"raw/title-{name}.png"}
-            sprite["bbox"] = cls.make_sprite(name, sprite["box"], glow=name == "ember-caldera-prop")
-        ember = cls.spot(title, "ember-caldera")["prop"]
-        ember["image"]["dark"] = {"from": "light", "grade": "lamplight-props", "keepGlow": True}
-        neon = cls.spot(title, "neon-arcade")["prop"]
-        cls.make_sprite("neon-arcade-prop-dark", neon["box"], halo=True)
-        neon["image"]["dark"] = {"source": "raw/title-neon-arcade-prop-dark.png", "cropLike": "light"}
+        logo = np.ones((200, 1200, 4))
+        logo[..., :3] = (0.3, 0.6, 0.25)
+        logo_canvas = on_canvas(logo, 1260, 260, 30, 30)
+        logo_canvas[12:24, 30:1230] = (0.85, 0.9, 1.0, 0.05)
+        save(logo_canvas, cls.raw / "logo.png")
+        manifest["title"]["logo"] = {"size": list(cls.LOGO_SIZE), "image": {
+            "light": {"source": "raw/logo.png"}, "dark": {"from": "light", "grade": "lamplight"}}}
         cls.manifest_path = root / "manifest.json"
         cls.manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
         cls.code, cls.output = quiet(build_look.main, [str(cls.manifest_path), "--out", str(cls.looks)])
         cls.built = cls.looks / "tabletop"
-
-    @staticmethod
-    def sprites(title: dict):
-        """Every sprite of a title manifest, with the file name the build gives it."""
-        yield "logo", title["logo"]
-        for spot in title["spots"]:
-            yield f"{spot['world']}-prop", spot["prop"]
-            yield f"{spot['world']}-standin", spot["standIn"]
-        for creature in title["creatures"]:
-            yield creature["name"], creature
-
-    @staticmethod
-    def spot(title: dict, world: str) -> dict:
-        return next(spot for spot in title["spots"] if spot["world"] == world)
-
-    @classmethod
-    def make_sprite(cls, name: str, box: list, glow: bool = False, halo: bool = False) -> list[int]:
-        """A generated sprite for a layout box: the art 1.6 times the box (a lit green block, or half glowing lava) on a
-        transparent canvas with a 30-pixel margin; with a faint halo above it when asked. Returns its visible box."""
-        w, h = round(box[2] * cls.SPRITE_SCALE), round(box[3] * cls.SPRITE_SCALE)
-        art = np.ones((h, w, 4))
-        art[..., 0], art[..., 2] = 0.3, 0.25
-        art[..., 1] = 0.5 + 0.3 * np.linspace(0, 1, w)[None, :]
-        if glow:
-            art[:, : w // 2, :3] = (1.0, 0.55, 0.08)
-        canvas = on_canvas(art, w + 60, h + 60, 30, 30)
-        if halo:
-            canvas[12:24, 30:30 + w] = (0.85, 0.9, 1.0, 0.3)
-        save(canvas, cls.raw / f"title-{name}.png")
-        return [30, 30, 30 + w, 30 + h]
 
     @classmethod
     def tearDownClass(cls):
@@ -1014,50 +965,28 @@ class BuildLookTests(unittest.TestCase):
                 self.assertEqual(image.layer[0][1:3], (1, 1), "no chroma subsampling")
                 self.assertIn(b"Baffleword art", image.info["comment"])
 
-    def test_the_title_sprites_are_cut_to_their_boxes_at_their_ship_scale(self):
+    def test_the_logo_is_cut_from_its_painting_without_the_halo_and_graded_for_the_dark_variant(self):
         look = json.loads((self.built / "look.json").read_text(encoding="utf-8"))
-        title = look["title"]
-        self.assertEqual(title["logo"]["image"]["dark"], "title/logo-dark.png")
-        self.assertEqual([spot["world"] for spot in title["spots"]], [spot["world"] for spot in
-                                                                       json.loads((TABLETOP / "look.json").read_text(
-                                                                           encoding="utf-8"))["title"]["spots"]])
-        self.assertEqual(next(c for c in title["creatures"] if c["name"] == "sloth")["letter"]["text"], "B")
-        manifest = json.loads(self.manifest_path.read_text(encoding="utf-8"))["title"]
-        for name, sprite in self.sprites(manifest):
-            scale = sprite.get("shipScale", 1.5)
-            expected = (round(sprite["box"][2] * scale), round(sprite["box"][3] * scale))
-            for variant in ("light", "dark"):
-                with Image.open(self.built / "title" / f"{name}-{variant}.png") as image:
-                    self.assertEqual((image.mode, image.size), ("RGBA", expected), f"{name} {variant}")
-        prop = self.spot(title, "glacier-peaks")["prop"]
-        self.assertAlmostEqual(prop["footprint"], prop["box"][2], delta=1, msg="a block stands on its whole width")
+        self.assertEqual(look["title"], {"logo": {"light": "title/logo-light.png", "dark": "title/logo-dark.png"}})
+        with Image.open(self.built / "title" / "logo-light.png") as light, \
+                Image.open(self.built / "title" / "logo-dark.png") as dark:
+            self.assertEqual((light.mode, light.size, dark.size), ("RGBA", self.LOGO_SIZE, self.LOGO_SIZE))
+            light, dark = np.asarray(light), np.asarray(dark)
+        self.assertEqual(light[..., 3].min(), 255, "the logo fills its box, so the halo above it was cut away")
+        np.testing.assert_array_equal(dark, fit_frame.grade_rgba8(light, "lamplight"))
 
-    def test_a_dark_sprite_graded_with_its_glow_kept_leaves_the_lava_and_darkens_the_rest(self):
-        with Image.open(self.built / "title" / "ember-caldera-prop-light.png") as light, \
-                Image.open(self.built / "title" / "ember-caldera-prop-dark.png") as dark:
-            light, dark = np.asarray(light).astype(int), np.asarray(dark).astype(int)
-        w = light.shape[1]
-        lava, stone = (slice(4, -4), slice(4, w // 2 - 4)), (slice(4, -4), slice(w // 2 + 4, -4))
-        self.assertLessEqual(np.abs(dark[lava] - light[lava]).max(), 2, "the glow is kept")
-        self.assertLess(dark[stone][..., :3].mean(), light[stone][..., :3].mean() - 10, "the rest is in lamplight")
-
-    def test_a_dark_sprite_cut_like_its_light_one_ignores_its_own_halo(self):
-        with Image.open(self.built / "title" / "neon-arcade-prop-light.png") as light, \
-                Image.open(self.built / "title" / "neon-arcade-prop-dark.png") as dark:
-            self.assertEqual(dark.size, light.size)
-            np.testing.assert_array_equal(np.asarray(dark)[..., 3], np.asarray(light)[..., 3])
-
-    def test_a_sprite_that_is_not_the_one_the_layout_measured_is_refused(self):
+    def test_a_painting_without_the_logos_shape_is_refused(self):
         manifest = json.loads(self.manifest_path.read_text(encoding="utf-8"))
         manifest["sources"] = str(self.manifest_path.parent)
-        self.spot(manifest["title"], "glacier-peaks")["prop"]["bbox"][0] += 10
+        manifest["title"]["logo"]["size"] = [600, 150]
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "manifest.json"
             path.write_text(json.dumps(manifest), encoding="utf-8")
             code, output = quiet(build_look.main, [str(path), "--out", str(Path(temp) / "Looks")])
             self.assertFalse((Path(temp) / "Looks").exists())
         self.assertEqual(code, 1)
-        self.assertIn("title.spots.glacier-peaks.prop.image.light: the art's visible box is", output)
+        self.assertIn("title.logo.image.light: the art's visible box is 1200 x 200, which doesn't have the 600 x 150 "
+                      "logo's shape", output)
 
     def test_fitting_undoes_the_generators_scale_and_margin(self):
         for slot in ac.look_format().slots:

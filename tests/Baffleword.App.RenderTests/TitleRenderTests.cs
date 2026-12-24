@@ -83,7 +83,7 @@ public sealed class TitleRenderTests
             () =>
             {
                 var navigation = new Mock<INavigationService>();
-                var view = new MainMenuView { DataContext = new MainMenuViewModel(navigation.Object, new Services.AllWorldsReached(), Screens.AppExit()) };
+                var view = new MainMenuView { DataContext = new MainMenuViewModel(navigation.Object, Screens.AppExit()) };
                 Window window = RenderHost.Show(view, ThemeVariant.Dark, 800, 600);
                 try
                 {

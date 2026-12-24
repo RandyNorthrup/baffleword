@@ -131,19 +131,10 @@ public sealed class LookAssetLoader : ILookAssetLoader
     }
 
     /// <inheritdoc/>
-    public TitleArt CreateTitle(LookDefinition look, LookTitleDefinition title, LookVariant variant)
+    public TitleArt CreateTitle(LookImageSet logo, LookVariant variant)
     {
-        ArgumentNullException.ThrowIfNull(look);
-        ArgumentNullException.ThrowIfNull(title);
-        return new TitleArt(title, variant, look.Scene.Layout, path =>
-        {
-            if (_logger.IsEnabled(LogLevel.Debug))
-            {
-                _logger.LogDebug("Decoding title sprite {Sprite}", Path.GetFileName(path));
-            }
-
-            return new Bitmap(path);
-        });
+        ArgumentNullException.ThrowIfNull(logo);
+        return new TitleArt(variant, () => new Bitmap(logo.For(variant)));
     }
 
     /// <inheritdoc/>

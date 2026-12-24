@@ -100,7 +100,7 @@ public sealed class LookServiceTests : IDisposable
 
         light[LookResourceKeys.Title].Should().BeOfType<TitleArt>().Which.Variant.Should().Be(LookVariant.Light);
         dark[LookResourceKeys.Title].Should().BeOfType<TitleArt>().Which.Variant.Should().Be(LookVariant.Dark);
-        _loader.Titles.Should().HaveCount(2).And.OnlyContain(title => title.LoadedCount == 0, "a title's pictures load only when it is shown");
+        _loader.Titles.Should().HaveCount(2).And.OnlyContain(title => !title.IsLoaded, "the wordmark loads only when the title shows");
 
         _sut.Show(LookContext.Round(PlayStyle.Casual));
 
@@ -111,23 +111,20 @@ public sealed class LookServiceTests : IDisposable
     }
 
     [Fact]
-    public async Task ATitlesPictures_LoadOnce_StayWhileARoundShows_AndAreFreedWithTheLook()
+    public async Task TheTitlesWordmark_LoadsOnce_StaysWhileARoundShows_AndIsFreedWithTheLook()
     {
         await _sut.LoadAsync();
         TitleArt art = _loader.Titles[0];
-        LookTitleItem logo = art.Definition.Logo;
 
-        IImage first = art.Image(logo);
-        IImage again = art.Image(logo);
-        art.Image(art.Definition.Spots[0].Prop);
+        IImage first = art.Wordmark;
 
-        again.Should().BeSameAs(first);
-        art.LoadedCount.Should().Be(2);
+        art.Wordmark.Should().BeSameAs(first);
         _sut.Show(LookContext.Round(PlayStyle.Tournament));
         art.IsDisposed.Should().BeFalse("the menu look stays loaded while a round shows");
         _sut.Dispose();
         art.IsDisposed.Should().BeTrue();
         ((FakeImage)first).IsDisposed.Should().BeTrue();
+        art.Invoking(freed => freed.Wordmark).Should().Throw<ObjectDisposedException>();
     }
 
     [Theory]

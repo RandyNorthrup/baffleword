@@ -60,10 +60,9 @@ internal sealed class FakeLookAssetLoader : ILookAssetLoader
         return scene;
     }
 
-    public TitleArt CreateTitle(LookDefinition look, LookTitleDefinition title, LookVariant variant)
+    public TitleArt CreateTitle(LookImageSet logo, LookVariant variant)
     {
-        ArgumentNullException.ThrowIfNull(look);
-        var art = new TitleArt(title, variant, look.Scene.Layout, _ =>
+        var art = new TitleArt(variant, () =>
         {
             var image = new FakeImage();
             Images.Add(image);

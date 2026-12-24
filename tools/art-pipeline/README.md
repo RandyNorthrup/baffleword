@@ -8,8 +8,7 @@ from are not in this repository; what they produce is.
 - Scenes are upscaled to a 3:2 master, then sized for shipping, as PNG or as
   JPEG.
 - Depth maps come from Depth Anything V2 Small.
-- The menu look's title sprites (logo, world props, stand-ins and creatures)
-  are cut from their generations to their layout boxes.
+- The menu look's logo is cut from its painting and sized for the title.
 - `build_look.py` assembles the whole folder from a manifest and can prove
   that a shipped folder is exactly what its manifest builds.
 
@@ -212,16 +211,10 @@ The build runs in seven steps. A failure lists every problem at once.
    opaque, below 16 cleared), and each cell is resampled on its own to
    `particles.cell` pixels (128 by default), so no sprite bleeds into the next
    cell; an empty cell is refused.
-4. Each title sprite is cut from its generation: alpha 240 and up is made
+4. The menu look's logo is cut from its painting: alpha 240 and up is made
    opaque and alpha below 16 cleared, the art is cropped to its alpha-16 box,
-   and it is resampled to its layout box times the ship scale (`shipScale`,
-   1.5 by default; the logo ships at 2). The cut box must match the box the
-   layout was measured on (`bbox`, within 2 px), so the wrong generation can't
-   slip in. A dark sprite is either cut from its own generation, optionally
-   with its light art's box (`cropLike`, for a dark painting whose glow
-   reaches further), or graded from the light sprite (`keepGlow` leaves lava,
-   flames and sparks as they are). The footprint each sprite stands on is
-   measured from its lowest solid rows.
+   and it is resampled to `title.logo.size`. The box must have that size's
+   shape within 3%, so the wrong painting can't slip in.
 5. `look.json` is written in format 1 with `"placeholder": false`, in the
    game's slot order, with the look's `particles` (or its `ambient` preset),
    `season`, `celebration` and thumbnail. A frame whose manifest entry has
@@ -236,7 +229,7 @@ The build runs in seven steps. A failure lists every problem at once.
    files go, and every built file is written. The validation is a Python
    port of the game's checks in `LookReader.cs`, `LookReader.Particles.cs`
    and `LookReader.Title.cs`, plus the pipeline's own: 8-bit RGBA frames,
-   sprites and particle sheets, RGB scenes, grayscale depth maps, and no
+   logos and particle sheets, RGB scenes, grayscale depth maps, and no
    empty frame corner or edge.
 7. The color tokens are measured on the built faces (`tokens.py`); a token
    below 4.5:1 on a face it is drawn on is a warning, which `--strict`
@@ -244,7 +237,7 @@ The build runs in seven steps. A failure lists every problem at once.
 
 The names it checks against (slots, rooms, states, variants, kinds, fills,
 play styles, seasons, color tokens and the trail's four, ambient presets,
-particle motions, celebration colourways, title motions and title effects)
+particle motions and celebration colourways)
 are read from the game's C# sources, so they can't drift.
 
 PNGs are written at zlib level 9 with Pillow's optimizer, which gives the same
@@ -307,8 +300,8 @@ Each variant entry is one of:
 | `{"source": …}` for a particle sheet | `sha256` |
 | `{"source": …}` for a scene | `sha256`, `grade` |
 | `{"source": …}` for a depth map | `sha256`, `blur` (8- or 16-bit grayscale PNG, near is white) |
-| `{"source": …}` for a title sprite | `sha256`, `cropLike` (another variant whose box to cut with) |
-| `{"from": "<variant>"}` | `grade` for frames, scenes and title sprites, and `keepGlow` for a title sprite. A depth map reuses the other variant's map. |
+| `{"source": …}` for the logo | `sha256` |
+| `{"from": "<variant>"}` | `grade` for frames, scenes and the logo. A depth map reuses the other variant's map. |
 
 A world or a scape replaces `look.ambient` with its own `particles`:
 `{"image": {<variant>: {"source": …}}, "columns": 4, "rows": 2, "cell": 128,
@@ -321,21 +314,15 @@ has the `trophy` room, `scene.thumbnail` and the `celebration`
 (`{"colourway": "crimson" | "gold", "glow": 0 to 1}`), which go into
 `look.json` as they are; a seasonal scape names its `look.season`
 (`carnival` or `marigoldNight`).
-The menu look's `title` holds the title scene's `size`, the `shipScale`, the
-contact `shadow` per variant, the `logo`, the `spots` and the `creatures`.
-Each spot names its `world`, the edges it is `pin`ned to, its hint's
-`motion` and `effect`, and its `prop` and `standIn`. Each sprite has its
-`image` entries, its layout `box` and the `bbox` of its generation; a sprite
-on the table also has its `base` point and its draw order `z`, a creature its
-`name`, and a creature holding a tile its live `letter`.
+The menu look's `title` holds its `logo`: the shipped `size` and an `image`
+entry per variant.
 
 `--init-from` sets these defaults:
 
 - Each frame's dark variant derives from light by `lamplight`.
 - Each scene variant has its own source, because each is painted separately.
 - The dark depth map reuses the light one, as the placeholders do.
-- Each title sprite's dark variant derives from light by `lamplight`, with
-  its source and `bbox` left for the art's layout to fill in.
+- Each logo variant has its own source.
 
 ## Grades
 
@@ -354,10 +341,6 @@ color, with alpha untouched:
 looks, the approved dark theme. Over 1,492,116 solid pixels its mean error
 is 0.021 per channel, against 0.072 for the light art unchanged. It is
 subtle by design. Dark scenes are painted separately.
-
-`lamplight-props` is the title sprites' evening light: fitted to the four
-generated sprite darks (logo, spellbook, TV, jade idol), it takes about a
-third off their luminance, as the generated darks do.
 
 `plank-even` and `felt-even` only lower the brightest pixels (a ceiling), so
 live text reads on every pixel of the tabletop plaque's plank and the
@@ -479,17 +462,14 @@ download, model or GPU. They cover:
   that are the face's, art the scene shows through, the largest padding of
   the variants, and every shipped world and scape shipping both paddings it
   measures;
-- the look validator on the shipped looks, on a broken one, on a broken title
-  (a repeated world, opposite pins, an unknown motion or effect, a bad letter,
-  art of the wrong shape, a missing sprite) and on a title in a scape;
+- the look validator on the shipped looks, on a broken one, on a missing logo
+  and on a title in a scape;
 - a whole look built from a manifest: the 16 frames as raw generations, one
   keyed from white and one with a 253 body, a room scene, JPEG scenes, and
-  the tabletop's title from generated sprites. The frames fit back to their
-  art within 0.01 mean per channel; each sprite comes out at its box times
-  its ship scale; a dark sprite graded with `keepGlow` keeps its lava, and
-  one cut `cropLike` ignores its own halo; a generation whose box doesn't
-  match the layout is refused; and `--check` round trips name a changed, a
-  missing and an extra file;
+  the tabletop's logo. The frames fit back to their art within 0.01 mean per
+  channel; the logo is cut without its halo and graded for the dark variant;
+  a painting without the logo's shape is refused; and `--check` round trips
+  name a changed, a missing and an extra file;
 - a world look built from a manifest: state art fitted with its normal art's
   box, the particle sheet rebuilt cell by cell without bleeding, the trophy
   stage and the thumbnail, a frame's padding measured from the built art or

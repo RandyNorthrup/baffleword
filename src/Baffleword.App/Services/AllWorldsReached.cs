@@ -5,7 +5,7 @@
 namespace Baffleword.App.Services;
 
 /// <summary>
-/// World progress in which every world counts as reached, so the title shows every world's easter-egg prop: for
+/// World progress in which every world counts as reached, so every world's scene and styles are on offer: for
 /// previews and tests, where the game uses <see cref="ArcadeWorldProgress"/>. It never changes.
 /// </summary>
 public sealed class AllWorldsReached : IWorldProgress

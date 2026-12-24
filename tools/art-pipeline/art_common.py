@@ -33,7 +33,6 @@ LOOKS_DIR = REPO / "src" / "Baffleword.App" / "Assets" / "Looks"
 DEFAULT_LOOK = LOOKS_DIR / "tabletop"
 APP_LOOKS_SOURCE = REPO / "src" / "Baffleword.App" / "Looks"
 AMBIENT_SOURCE = REPO / "src" / "Baffleword.Fx" / "Engine" / "Presets" / "AmbientPresets.cs"
-TITLE_EFFECTS_SOURCE = REPO / "src" / "Baffleword.Fx" / "Engine" / "Presets" / "TitlePresets.cs"
 PARTICLE_MOTION_SOURCE = REPO / "src" / "Baffleword.Fx" / "Engine" / "Particles" / "FxParticleMotion.cs"
 GRADES_FILE = HERE / "grades.json"
 
@@ -76,11 +75,6 @@ DEPTH_ASPECT_TOLERANCE = 0.02
 MAX_PARALLAX = 0.03
 MAX_SCALE = 4
 FRACTION_SLACK = 1e-6
-# The title's checks (LookReader.Title.cs): a sprite's art has its box's shape within 3%, a letter tilts at most 45
-# degrees, and a pin names these edges.
-TITLE_SHAPE_TOLERANCE = 0.03
-MAX_LETTER_ANGLE = 45.0
-TITLE_EDGES = ("left", "top", "right", "bottom")
 # The particle checks (LookReader.Particles.cs and SheetAmbient.cs): a sheet of 1 to 16 columns and rows, an emitter's
 # rate (particles a second per megapixel) above 0 and at most 40, its size a share of its region's shorter edge above 0
 # and at most 0.2, and its angle in degrees from -360 to 360.
@@ -1038,15 +1032,13 @@ def apply_grade(rgba: np.ndarray, grade: Grade) -> np.ndarray:
 
 
 # ----------------------------------------------------------------------------------------------------------------
-# Title sprites
+# Sprites
 # ----------------------------------------------------------------------------------------------------------------
 
-# A title sprite's alpha, as the art README asks: a body at 240 or more is opaque (the generator writes 252-253), below
+# A sprite's alpha, as the art README asks: a body at 240 or more is opaque (the generator writes 252-253), below
 # 16 is clear (a faint halo), and glass in between keeps its partial alpha. The art's box is its alpha-16 box.
 SPRITE_OPAQUE = 240 / 255
 SPRITE_CLEAR = 16 / 255
-# The footprint is measured on the solid pixels of the sprite's lowest 6%.
-FOOTPRINT_BAND = 0.06
 
 
 def clean_sprite_alpha(rgba: np.ndarray) -> np.ndarray:
@@ -1069,30 +1061,6 @@ def cut_sprite(rgba: np.ndarray, bbox: tuple[int, int, int, int], size: tuple[in
     """Crops a cleaned sprite to a box and resamples it to a size (premultiplied LANCZOS, so no dark fringes)."""
     x0, y0, x1, y1 = bbox
     return resize_rgba(rgba[y0:y1, x0:x1], size)
-
-
-def glow_mask(rgba: np.ndarray) -> np.ndarray:
-    """A soft mask (0 to 1) of a sprite's glowing pixels: bright, saturated red-orange to yellow, like lava, a flame or
-    sparks. A grade blended through it leaves the glow as it is and darkens the rest."""
-    rgb = rgba[..., :3]
-    high = rgb.max(axis=-1)
-    low = rgb.min(axis=-1)
-    saturation = np.where(high > 0, (high - low) / np.maximum(high, 1e-9), 0.0)
-    red, green, blue = rgb[..., 0], rgb[..., 1], rgb[..., 2]
-    warm = (red >= green) & (green >= blue)                 # hue from red (0) to yellow (60 degrees)
-    return np.where(warm, smoothstep(0.45, 0.7, saturation) * smoothstep(0.55, 0.85, high), 0.0)
-
-
-def footprint_width(rgba: np.ndarray) -> float:
-    """The width, in the sprite's pixels, of what it stands on: its solid pixels in its lowest rows."""
-    solid = rgba[..., 3] >= 0.5
-    rows = np.flatnonzero(solid.any(axis=1))
-    if rows.size == 0:
-        raise ArtError("the sprite has no solid pixels")
-    bottom = int(rows.max()) + 1
-    top = max(0, bottom - max(1, round(FOOTPRINT_BAND * rgba.shape[0])))
-    columns = np.flatnonzero(solid[top:bottom].any(axis=0))
-    return float(columns.max() - columns.min() + 1)
 
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -1146,8 +1114,6 @@ class LookFormat:
     required_tokens: tuple[str, ...]
     optional_tokens: tuple[str, ...]
     ambient: tuple[str, ...]
-    motions: tuple[str, ...] = ()
-    title_effects: tuple[str, ...] = ()
     particle_motions: tuple[str, ...] = ()
     colourways: tuple[str, ...] = ()
     seasons: tuple[str, ...] = ()
@@ -1160,9 +1126,6 @@ def look_format() -> LookFormat:
     ambient = re.findall(r'\bconst\s+string\s+\w+\s*=\s*"(ambient\.[^"]+)"', _source_text(AMBIENT_SOURCE))
     if not ambient:
         raise ArtError(f"cannot read the ambient presets from {AMBIENT_SOURCE}")
-    title_effects = re.findall(r'\bconst\s+string\s+\w+\s*=\s*"(title\.[^"]+)"', _source_text(TITLE_EFFECTS_SOURCE))
-    if not title_effects:
-        raise ArtError(f"cannot read the title effects from {TITLE_EFFECTS_SOURCE}")
     return LookFormat(
         slots=tuple(_camel(m) for m in _enum_members("LookFrameSlot.cs", "LookFrameSlot")),
         rooms=tuple(_camel(m) for m in _enum_members("LookRoom.cs", "LookRoom")),
@@ -1174,8 +1137,6 @@ def look_format() -> LookFormat:
         required_tokens=tuple(_token_list(tokens, "Required")),
         optional_tokens=tuple(_token_list(tokens, "Optional")),
         ambient=tuple(ambient),
-        motions=tuple(m.lower() for m in _enum_members("TitleMotion.cs", "TitleMotion")),
-        title_effects=tuple(title_effects),
         particle_motions=tuple(m.lower() for m in _enum_members(PARTICLE_MOTION_SOURCE, "FxParticleMotion")),
         colourways=tuple(m.lower() for m in _enum_members("CelebrationColourway.cs", "CelebrationColourway")),
         seasons=tuple(_camel(m) for m in _enum_members("LookSeason.cs", "LookSeason")),
@@ -1696,139 +1657,7 @@ class LookValidator:
         if not isinstance(title, dict):
             self.problem("has a title that is not an object.")
             return
-        size = title.get("size")
-        if not (isinstance(size, list) and len(size) == 2 and all(isinstance(v, int) and not isinstance(v, bool)
-                                                                and v > 0 for v in size)):
-            self.problem("needs the title's 'size' as two positive whole numbers: the title scene's width and height "
-                         "in pixels.")
-        logo = title.get("logo")
-        if isinstance(logo, dict):
-            self.title_item(logo, "title logo", stands_on_table=False)
-            self.title_pin(logo, "title logo")
-        else:
-            self.problem("has a title without a logo.")
-        spots = title.get("spots")
-        if not isinstance(spots, list):
-            self.problem("needs the title's 'spots' as a list of world spots.")
-            spots = []
-        worlds: set[str] = set()
-        for spot in spots:
-            if not isinstance(spot, dict):
-                self.problem("has a title spot that is not an object.")
-                continue
-            world = spot.get("world") if isinstance(spot.get("world"), str) else ""
-            what = f"title spot '{world}'"
-            if not _ID.fullmatch(world):
-                self.problem(f"has a title spot for the world '{world}'; a world id is lower-case letters and digits "
-                             "separated by hyphens.")
-                continue
-            if world in worlds:
-                self.problem(f"has two title spots for the world '{world}'.")
-                continue
-            worlds.add(world)
-            self.title_pin(spot, what)
-            if spot.get("motion") not in self.format.motions:
-                self.problem(f"has a {what} that moves by '{spot.get('motion')}'; a motion is "
-                             f"{', '.join(self.format.motions)}.")
-            if spot.get("effect") not in self.format.title_effects:
-                self.problem(f"has a {what} that plays the effect '{spot.get('effect')}', which does not exist "
-                             f"(known: {', '.join(sorted(self.format.title_effects))}).")
-            for key, name in (("prop", "prop"), ("standIn", "stand-in")):
-                if isinstance(spot.get(key), dict):
-                    self.title_item(spot[key], f"{what} {name}", stands_on_table=True)
-                else:
-                    self.problem(f"has no {what} {name}.")
-        creatures = title.get("creatures", [])
-        if not isinstance(creatures, list):
-            self.problem("has title 'creatures' that are not a list.")
-            creatures = []
-        names: set[str] = set()
-        for creature in creatures:
-            name = creature.get("name") if isinstance(creature, dict) and isinstance(creature.get("name"), str) else ""
-            what = f"title creature '{name}'"
-            if not _ID.fullmatch(name) or name in names:
-                self.problem(f"has a title creature named '{name}'; each creature has its own name of lower-case "
-                             "letters and digits separated by hyphens.")
-                continue
-            names.add(name)
-            self.title_pin(creature, what)
-            self.title_item(creature, what, stands_on_table=True)
-            if "letter" in creature:
-                self.title_letter(creature["letter"], what)
-        self.title_shadow(title.get("shadow"))
-
-    def title_item(self, item: dict, what: str, stands_on_table: bool) -> None:
-        header = self.image_set(item.get("image"), what)
-        self.pipeline_mode(header, what, 6)
-        box = self.numbers(item, "box", 4)
-        if box is not None and (box[2] <= 0 or box[3] <= 0):
-            self.problem(f"has a {what} box with no area.")
-        elif box is not None and header is not None:
-            shape = (header[0] / header[1]) / (box[2] / box[3])
-            if abs(shape - 1) > TITLE_SHAPE_TOLERANCE:
-                self.problem(f"has {what} art of {header[0]} x {header[1]}, which doesn't have its {box[2]:g} x "
-                             f"{box[3]:g} box's shape.")
-        if stands_on_table:
-            self.numbers(item, "base", 2)
-            footprint = item.get("footprint")
-            if not isinstance(footprint, (int, float)) or isinstance(footprint, bool) or footprint <= 0:
-                self.problem(f"needs the {what}'s 'footprint' (the width it stands on, in the title's pixels) as a "
-                             "positive number.")
-            z = item.get("z")
-            if not isinstance(z, int) or isinstance(z, bool):
-                self.problem(f"needs the {what}'s 'z' (its draw order) as a whole number.")
-
-    def title_pin(self, owner: dict, what: str) -> None:
-        if "pin" not in owner:
-            return
-        pin = owner["pin"]
-        if not isinstance(pin, list):
-            self.problem(f"has a {what} pin that is not a list of edges.")
-            return
-        seen: list[str] = []
-        for edge in pin:
-            if edge not in TITLE_EDGES:
-                self.problem(f"pins its {what} to '{edge}'; an edge is left, top, right or bottom.")
-            elif edge in seen:
-                self.problem(f"pins its {what} to '{edge}' twice.")
-            else:
-                seen.append(edge)
-        if {"left", "right"} <= set(seen) or {"top", "bottom"} <= set(seen):
-            self.problem(f"pins its {what} to two opposite edges; it can follow only one edge on each axis.")
-
-    def title_letter(self, letter: object, what: str) -> None:
-        if not isinstance(letter, dict):
-            self.problem(f"has a {what} letter that is not an object.")
-            return
-        text = letter.get("text") if isinstance(letter.get("text"), str) else ""
-        if not text.strip() or len(text) > 2:
-            self.problem(f"has a {what} letter '{text}'; a tile shows one or two characters.")
-        self.numbers(letter, "center", 2)
-        size = self.numbers(letter, "size", 2)
-        if size is not None and (size[0] <= 0 or size[1] <= 0):
-            self.problem(f"has a {what} letter on a tile face with no area.")
-        angle = letter.get("angle")
-        if not isinstance(angle, (int, float)) or isinstance(angle, bool):
-            self.problem(f"needs 'angle' as a number from -{MAX_LETTER_ANGLE:g} to {MAX_LETTER_ANGLE:g}.")
-        elif not -MAX_LETTER_ANGLE <= angle <= MAX_LETTER_ANGLE:
-            self.problem(f"has 'angle' {angle}; it must be from -{MAX_LETTER_ANGLE:g} to {MAX_LETTER_ANGLE:g}.")
-
-    def title_shadow(self, shadow: object) -> None:
-        if not isinstance(shadow, dict):
-            self.problem("needs the title's 'shadow' with a contact shadow for each variant.")
-            return
-        for variant in self.variants:
-            own = shadow.get(variant)
-            if not isinstance(own, dict):
-                self.problem(f"has no {variant} title shadow.")
-                continue
-            self.numbers(own, "offset", 2)
-            size = self.numbers(own, "size", 2)
-            if size is not None and (size[0] <= 0 or size[1] <= 0):
-                self.problem(f"has a {variant} title shadow with no area.")
-            opacity = own.get("opacity")
-            if not isinstance(opacity, (int, float)) or isinstance(opacity, bool) or not 0 <= opacity <= 1:
-                self.problem("needs 'opacity' as a number from 0 to 1.")
+        self.pipeline_mode(self.image_set(title.get("logo"), "title logo"), "title logo", 6)
 
     def check_colors(self, colors: object) -> None:
         if not isinstance(colors, dict):

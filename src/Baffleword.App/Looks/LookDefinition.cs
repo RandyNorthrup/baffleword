@@ -29,7 +29,7 @@ public sealed class LookDefinition
     /// <param name="frames">Every frame slot's frame.</param>
     /// <param name="colors">The color tokens of each variant.</param>
     /// <param name="folder">The look's folder.</param>
-    /// <param name="title">The title screen the look dresses (menu looks only), or <see langword="null"/>.</param>
+    /// <param name="titleLogo">The title screen's wordmark (menu looks only), or <see langword="null"/>.</param>
     /// <param name="particles">The look's own particles, or <see langword="null"/> when it names a preset.</param>
     /// <param name="celebration">How the look shows the celebration set, or <see langword="null"/> (the menu look).</param>
     /// <param name="season">The season of a seasonal scape, or <see langword="null"/> for every other look.</param>
@@ -46,7 +46,7 @@ public sealed class LookDefinition
         IReadOnlyDictionary<LookFrameSlot, LookFrameDefinition> frames,
         IReadOnlyDictionary<LookVariant, IReadOnlyDictionary<string, Color>> colors,
         string folder,
-        LookTitleDefinition? title = null,
+        LookImageSet? titleLogo = null,
         LookParticles? particles = null,
         LookCelebration? celebration = null,
         LookSeason? season = null)
@@ -77,7 +77,7 @@ public sealed class LookDefinition
         Frames = frames.ToFrozenDictionary();
         Colors = colors.ToFrozenDictionary(pair => pair.Key, pair => (IReadOnlyDictionary<string, Color>)pair.Value.ToFrozenDictionary(StringComparer.Ordinal));
         Folder = folder;
-        Title = title;
+        TitleLogo = titleLogo;
         Particles = particles;
         Celebration = celebration;
         Season = season;
@@ -128,8 +128,8 @@ public sealed class LookDefinition
     /// <summary>Gets the look's folder.</summary>
     public string Folder { get; }
 
-    /// <summary>Gets the title screen the look dresses, or <see langword="null"/> (every look but a menu look).</summary>
-    public LookTitleDefinition? Title { get; }
+    /// <summary>Gets the title screen's wordmark, or <see langword="null"/> (every look but a menu look).</summary>
+    public LookImageSet? TitleLogo { get; }
 
     /// <summary>
     /// Gets the variant the look shows in a theme: the theme's own variant when the look has it, otherwise the one it has.

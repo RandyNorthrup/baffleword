@@ -10,10 +10,9 @@ using Baffleword.Core.Arcade;
 using Microsoft.Extensions.Logging;
 
 /// <summary>
-/// The title screen's world progress, from the Arcade's saved progress: a world is reached once the stars earned in
-/// the Level Run meet its unlock. The title asks by look id (<c>verdant-meadow</c>), which the
-/// Arcade catalog gives each world (<see cref="ArcadeWorld.LookId"/>). It takes the place of an earlier stand-in,
-/// <see cref="AllWorldsReached"/>, so a new player sees the title's stand-ins until they reach each world.
+/// The worlds the player has reached, from the Arcade's saved progress: a world is reached once the stars earned in
+/// the Level Run meet its unlock. Worlds go by look id (<c>verdant-meadow</c>), which the Arcade catalog gives each
+/// world (<see cref="ArcadeWorld.LookId"/>).
 /// </summary>
 /// <remarks>
 /// Until <see cref="TryRefreshAsync"/> first reads the saved progress, only the worlds open from the start count as

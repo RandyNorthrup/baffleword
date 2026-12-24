@@ -20,7 +20,7 @@ public sealed class MainMenuViewModelTests
 
     public MainMenuViewModelTests()
     {
-        _sut = new MainMenuViewModel(_navigation.Object, new AllWorldsReached(), _appExit.Object);
+        _sut = new MainMenuViewModel(_navigation.Object, _appExit.Object);
     }
 
     [Fact]
@@ -138,25 +138,9 @@ public sealed class MainMenuViewModelTests
     [Fact]
     public void Constructor_WithNullNavigation_ThrowsArgumentNullException()
     {
-        Action act = () => new MainMenuViewModel(null!, new AllWorldsReached(), _appExit.Object);
+        Action act = () => new MainMenuViewModel(null!, _appExit.Object);
 
         act.Should().Throw<ArgumentNullException>().WithParameterName("navigation");
-    }
-
-    [Fact]
-    public void Constructor_WithNullWorldProgress_ThrowsArgumentNullException()
-    {
-        Action act = () => new MainMenuViewModel(_navigation.Object, null!, _appExit.Object);
-
-        act.Should().Throw<ArgumentNullException>().WithParameterName("worldProgress");
-    }
-
-    [Fact]
-    public void WorldProgress_IsTheOneTheTitleFollows()
-    {
-        var progress = new Mock<IWorldProgress>();
-
-        new MainMenuViewModel(_navigation.Object, progress.Object, _appExit.Object).WorldProgress.Should().BeSameAs(progress.Object);
     }
 
     [Fact]
@@ -173,7 +157,7 @@ public sealed class MainMenuViewModelTests
     [Fact]
     public void Constructor_ThrowsOnNullAppExit()
     {
-        Action act = () => new MainMenuViewModel(_navigation.Object, new AllWorldsReached(), null!);
+        Action act = () => new MainMenuViewModel(_navigation.Object, null!);
         act.Should().Throw<ArgumentNullException>().WithParameterName("appExit");
     }
 }

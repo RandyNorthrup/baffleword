@@ -56,7 +56,7 @@ public sealed class LookDirectorTests : IDisposable
     [Fact]
     public void Starting_ShowsTheLookOfTheScreenAlreadyShowing()
     {
-        _current = new MainMenuViewModel(_navigation.Object, new AllWorldsReached(), new Mock<IAppExit>().Object);
+        _current = new MainMenuViewModel(_navigation.Object, new Mock<IAppExit>().Object);
 
         _sut.Start();
 

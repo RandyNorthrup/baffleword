@@ -13,12 +13,9 @@ using Avalonia.Styling;
 using Avalonia.VisualTree;
 using AwesomeAssertions;
 using Baffleword.App.Controls;
-using Baffleword.App.Services;
 using Baffleword.App.ViewModels;
 using Baffleword.App.Views;
 using Baffleword.Core.Arcade;
-using Baffleword.Fx.Avalonia;
-using Microsoft.Extensions.Logging.Abstractions;
 using Xunit;
 
 /// <summary>
@@ -132,53 +129,6 @@ public sealed class ArcadeScreensRenderTests
                             (view.DataContext as IDisposable)?.Dispose();
                             RenderHost.Pump(1);
                         }
-                    }
-                }
-
-                return problems;
-            },
-            TestContext.Current.CancellationToken);
-
-        failures.Should().BeEmpty();
-    }
-
-    [Fact(Timeout = 120_000)]
-    public async Task ReachingAnotherWorld_KeepsTheTitleNavigationInPlace_InBothThemes()
-    {
-        List<string> failures = await RenderHost.Session.Dispatch(
-            () =>
-            {
-                List<string> problems = [];
-                foreach (ThemeVariant theme in RenderHost.Themes)
-                {
-                    var service = new ArcadeProgressService(ArcadeCatalog.Default, new StageProgressStore());
-                    using var progress = new ArcadeWorldProgress(service, NullLogger<ArcadeWorldProgress>.Instance, action => action());
-                    Window window = RenderHost.Show(new MainMenuView { DataContext = new MainMenuViewModel(Screens.Navigation(), progress, Screens.AppExit()) }, theme, 1280, 800);
-                    try
-                    {
-                        LivingScene scene = RenderHost.Find<LivingScene>(window);
-                        RenderHost.PumpUntil(() => scene.Diagnostics.HasTextures, "the title scene");
-                        RenderHost.Pump();
-                        Button play = RenderHost.Find<Button>(window, button => button.Name == "PlayButton");
-                        Rect before = play.Bounds;
-                        RenderHost.SaveCapture(window, $"arcade/{RenderHost.Name(theme)}-title-new-player.png");
-
-                        // Six three-star levels make 18 stars, which reach Glacier Peaks.
-                        for (int level = 1; level <= 6; level++)
-                        {
-                            service.RecordLevelAsync(new ArcadeLevelResult { WorldId = "meadow", Level = level, Score = 9000, Stars = 3 }).GetAwaiter().GetResult();
-                        }
-
-                        RenderHost.Pump();
-                        if (!progress.HasReached("glacier-peaks") || play.Bounds != before || !play.IsEffectivelyVisible)
-                        {
-                            problems.Add("Unlocking Glacier Peaks disturbed the title navigation.");
-                        }
-                    }
-                    finally
-                    {
-                        window.Close();
-                        RenderHost.Pump(1);
                     }
                 }
 

@@ -10,8 +10,7 @@ Usage:
 A manifest (JSON) maps every piece of a look to its source file and grade: the 16 frames and their state art, the
 scene and its depth map per variant (and any room scenes, the trophy stage among them), the scene's layout and
 thumbnail, the particle sheet and its emitters, the color tokens, the celebration settings, the look's metadata
-and, for the menu look, the title (its logo, world props, stand-ins and creatures, laid out on the title scene). The
-build:
+and, for the menu look, the title's logo. The build:
   1. checks every source (magic bytes, full decode, and its SHA-256 when the manifest pins one);
   2. fits each frame the way fit_frame.py does (background check, trim, 9-slice resampling on premultiplied alpha),
      a state's art from its normal art's box where it says "cropLike": "image", spreads the end-to-end difference of
@@ -21,9 +20,8 @@ build:
      depth map to the depth size, and the scene to its thumbnail's size;
   4. cuts the particle sheet into its grid's cells (alpha 240 and up made opaque, below 16 cleared) and rebuilds it
      with every cell at the cell size (128 px by default), each cell resampled on its own;
-  5. cuts each title sprite from its source (alpha 240 and up made opaque, below 16 cleared, cropped to its alpha-16
-     box) and resamples it to its box times the ship scale; a dark sprite is cut with its light art's box, or graded
-     from the light sprite (optionally keeping its glowing pixels);
+  5. cuts the title's logo from its source (alpha 240 and up made opaque, below 16 cleared, cropped to its alpha-16
+     box) and resamples it to its shipped size; a variant without its own painting is graded from the other;
   6. writes look.json in the game's format 1, with "placeholder": false, and with each frame's padding and narrow
      padding: given in the manifest, or measured (padding.py) from the built art and the look's text colors where it
      says "measured";
@@ -59,9 +57,9 @@ import numpy as np                                      # noqa: E402
 import PIL                                              # noqa: E402
 from PIL import Image                                   # noqa: E402
 
-from art_common import (ALPHA_FLOOR, DEPTH_ASPECT_TOLERANCE, JPEG_QUALITY, LOOKS_DIR, TITLE_EDGES,  # noqa: E402
-                        ArtError, FramePiece, apply_grade, art_comment, check_frame, clean_sprite_alpha, cut_sprite,
-                        find_grade, footprint_width, glow_mask, grade_interior, grey_array, image_header, load_image,
+from art_common import (ALPHA_FLOOR, DEPTH_ASPECT_TOLERANCE, JPEG_QUALITY, LOOKS_DIR, ArtError,  # noqa: E402
+                        FramePiece, apply_grade, art_comment, check_frame, clean_sprite_alpha, cut_sprite,
+                        find_grade, grade_interior, grey_array, image_header, load_image,
                         look_folder, look_format, outside_looks, read_look_json, resize_rgb8, resize_rgba, rgb_array,
                         rgba_array, seamless_tiles, sha256_file, sprite_bbox, to_rgba8, to_unit8, validate_look,
                         variant_paths, widescreen_title, write_jpeg, write_png)
@@ -80,12 +78,10 @@ STATE_SOURCE_KEYS = FRAME_SOURCE_KEYS | {"cropLike"}
 SCENE_SOURCE_KEYS = {"source", "sha256", "grade"}
 DEPTH_SOURCE_KEYS = {"source", "sha256", "blur"}
 PARTICLE_SOURCE_KEYS = {"source", "sha256"}
-SPRITE_SOURCE_KEYS = {"source", "sha256", "cropLike"}
-SPRITE_DERIVED_KEYS = {"from", "grade", "keepGlow"}
+LOGO_SOURCE_KEYS = {"source", "sha256"}
 SCENE_FORMATS = ("png", "jpeg")
-# A title sprite's source box may differ from the layout's measured box by this many source pixels.
-BBOX_TOLERANCE = 2
-DEFAULT_SHIP_SCALE = 1.5
+# The logo's visible box has its shipped size's shape within this share, so the wrong painting can't slip in.
+LOGO_SHAPE_TOLERANCE = 0.03
 # A particle sheet's cells are rebuilt at this size by default (pixels a side).
 DEFAULT_PARTICLE_CELL = 128
 # A state fitted like its normal art may sit on a canvas this much larger or smaller (an edit can come back a pixel
@@ -237,98 +233,12 @@ class Manifest:
             self.problem("particles.emitters", "needs a list of emitters, written into look.json as they are")
 
     def check_title(self, title: object) -> None:
-        if not isinstance(title, dict):
-            self.problem("title", "needs an object with size, shadow, logo, spots and creatures")
+        logo = title.get("logo") if isinstance(title, dict) else None
+        if not isinstance(logo, dict):
+            self.problem("title.logo", "needs an object with size and image")
             return
-        self.check_size(title.get("size"), "title.size")
-        self.check_scale(title, "title.shipScale")
-        if not isinstance(title.get("shadow"), dict):
-            self.problem("title.shadow", "needs a contact shadow per variant")
-        if isinstance(title.get("logo"), dict):
-            self.check_sprite(title["logo"], "title.logo", stands_on_table=False)
-        else:
-            self.problem("title.logo", "missing")
-        spots = title.get("spots")
-        if not isinstance(spots, list):
-            self.problem("title.spots", "needs a list of world spots")
-            spots = []
-        for index, spot in enumerate(spots):
-            where = f"title.spots[{index}]"
-            if not isinstance(spot, dict) or not isinstance(spot.get("world"), str):
-                self.problem(where, "needs an object with a world id")
-                continue
-            where = f"title.spots.{spot['world']}"
-            self.check_pin(spot.get("pin", []), f"{where}.pin")
-            if spot.get("motion") not in look_format().motions:
-                self.problem(f"{where}.motion", f"is one of {', '.join(look_format().motions)}")
-            if spot.get("effect") not in look_format().title_effects:
-                self.problem(f"{where}.effect", f"is one of {', '.join(look_format().title_effects)}")
-            for key in ("prop", "standIn"):
-                if isinstance(spot.get(key), dict):
-                    self.check_sprite(spot[key], f"{where}.{key}", stands_on_table=True)
-                else:
-                    self.problem(f"{where}.{key}", "missing")
-        creatures = title.get("creatures", [])
-        if not isinstance(creatures, list):
-            self.problem("title.creatures", "needs a list")
-            creatures = []
-        for index, creature in enumerate(creatures):
-            if not isinstance(creature, dict) or not isinstance(creature.get("name"), str):
-                self.problem(f"title.creatures[{index}]", "needs an object with a name")
-                continue
-            where = f"title.creatures.{creature['name']}"
-            self.check_pin(creature.get("pin", []), f"{where}.pin")
-            self.check_sprite(creature, where, stands_on_table=True)
-
-    def check_scale(self, owner: dict, where: str) -> None:
-        scale = owner.get(where.rsplit(".", 1)[1], DEFAULT_SHIP_SCALE)
-        if not isinstance(scale, (int, float)) or isinstance(scale, bool) or not 0.25 <= scale <= 4:
-            self.problem(where, "is the sprite's file size over its box size, from 0.25 to 4")
-
-    def check_pin(self, pin: object, where: str) -> None:
-        if not isinstance(pin, list) or not all(edge in TITLE_EDGES for edge in pin):
-            self.problem(where, f"is a list of the edges {', '.join(TITLE_EDGES)}")
-
-    def check_sprite(self, sprite: dict, where: str, stands_on_table: bool) -> None:
-        for key, count in (("box", 4), ("bbox", 4)) + ((("base", 2),) if stands_on_table else ()):
-            value = sprite.get(key)
-            if not (isinstance(value, list) and len(value) == count
-                    and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in value)):
-                self.problem(f"{where}.{key}", f"needs {count} numbers")
-        if stands_on_table and (not isinstance(sprite.get("z"), int) or isinstance(sprite.get("z"), bool)):
-            self.problem(f"{where}.z", "needs the draw order as a whole number")
-        if "shipScale" in sprite:
-            self.check_scale(sprite, f"{where}.shipScale")
-        entries = sprite.get("image")
-        if not isinstance(entries, dict):
-            self.problem(f"{where}.image", f"needs an entry per variant ({', '.join(self.variants)})")
-            return
-        for extra in set(entries) - set(self.variants):
-            self.problem(f"{where}.image.{extra}", "is not one of the look's variants")
-        for variant in self.variants:
-            entry = entries.get(variant)
-            at = f"{where}.image.{variant}"
-            if not isinstance(entry, dict):
-                self.problem(at, "missing")
-                continue
-            if "from" in entry:
-                allowed = SPRITE_DERIVED_KEYS
-                if entry["from"] == variant or entry["from"] not in self.variants \
-                        or not isinstance(entries.get(entry["from"]), dict) or "source" not in entries[entry["from"]]:
-                    self.problem(at, "'from' must name another variant that has its own source")
-                if "keepGlow" in entry and not isinstance(entry["keepGlow"], bool):
-                    self.problem(f"{at}.keepGlow", "is true or false")
-            else:
-                allowed = SPRITE_SOURCE_KEYS
-                if not isinstance(entry.get("source"), str) or not entry["source"]:
-                    self.problem(at, "has no source file yet")
-                crop_like = entry.get("cropLike")
-                if crop_like is not None and (crop_like == variant or crop_like not in self.variants
-                                              or not isinstance(entries.get(crop_like), dict)
-                                              or "source" not in entries[crop_like]):
-                    self.problem(f"{at}.cropLike", "names another variant that has its own source")
-            for key in set(entry) - allowed:
-                self.problem(f"{at}.{key}", f"is not a setting here (use {', '.join(sorted(allowed))})")
+        self.check_size(logo.get("size"), "title.logo.size")
+        self.check_variants(logo.get("image"), "title.logo.image", LOGO_SOURCE_KEYS, grades=True)
 
     def check_size(self, value: object, where: str) -> None:
         if not (isinstance(value, list) and len(value) == 2 and all(isinstance(v, int) and v > 0 for v in value)):
@@ -712,104 +622,45 @@ class Builder:
     # -- the title ----------------------------------------------------------------------------------------------------
 
     def build_title(self) -> None:
-        """Cuts every title sprite (logo, props, stand-ins, creatures) and records each one's footprint."""
         title = self.m.data.get("title")
         if not title:
             return
-        self.footprints: dict[str, float] = {}
-        scale = float(title.get("shipScale", DEFAULT_SHIP_SCALE))
-        self.attempt("title.logo", lambda: self.build_sprite(title["logo"], "logo", "title.logo", scale, False))
-        for spot in title["spots"]:
-            world = spot["world"]
-            for key, name in (("prop", f"{world}-prop"), ("standIn", f"{world}-standin")):
-                where = f"title.spots.{world}.{key}"
-                self.attempt(where, lambda s=spot[key], n=name, w=where: self.build_sprite(s, n, w, scale, True))
-        for creature in title.get("creatures", []):
-            where = f"title.creatures.{creature['name']}"
-            self.attempt(where, lambda c=creature, w=where: self.build_sprite(c, c["name"], w, scale, True))
+        logo = title["logo"]
+        for variant in self.ordered(logo["image"], self.m.variants):
+            self.attempt(f"title.logo.image.{variant}", lambda v=variant: self.build_logo(logo, v))
 
     @staticmethod
-    def sprite_file(name: str, variant: str) -> str:
-        return f"title/{name}-{variant}.png"
+    def logo_file(variant: str) -> str:
+        return f"title/logo-{variant}.png"
 
-    def build_sprite(self, sprite: dict, name: str, where: str, default_scale: float, stands_on_table: bool) -> None:
-        box = sprite["box"]
-        scale = float(sprite.get("shipScale", default_scale))
-        size = (max(1, round(box[2] * scale)), max(1, round(box[3] * scale)))
-        entries = sprite["image"]
-        cleaned: dict[str, np.ndarray] = {}
-        boxes: dict[str, tuple[int, int, int, int]] = {}
-        for variant in self.ordered(entries, self.m.variants):
-            entry = entries[variant]
-            at = f"{where}.image.{variant}"
-            if "from" in entry:
-                base = self.files.get(self.sprite_file(name, entry["from"]))
-                if base is None:
-                    raise ArtError(f"{at}: the {entry['from']} sprite it derives from was not built")
-                pixels, operation = base.pixels, f"Copied from the {entry['from']} sprite"
-                if entry.get("grade"):
-                    light = base.pixels.astype(np.float64) / 255.0
-                    graded = apply_grade(light, self.grade(entry["grade"]))
-                    if entry.get("keepGlow"):
-                        mask = glow_mask(light)[..., None]
-                        graded[..., :3] = graded[..., :3] * (1 - mask) + light[..., :3] * mask
-                    pixels = to_rgba8(graded)
-                    operation = f"Graded '{entry['grade']}' from the {entry['from']} sprite" + \
-                        (", its glow kept" if entry.get("keepGlow") else "")
-                self.files[self.sprite_file(name, variant)] = Built(
-                    pixels, base.source_sha256, operation,
-                    {"from": entry["from"], "grade": entry.get("grade"), "keepGlow": bool(entry.get("keepGlow"))})
-                continue
-            source = self.open_source(entry, at, formats=("PNG",))
-            rgba = clean_sprite_alpha(rgba_array(source.image))
-            cleaned[variant] = rgba
-            own = sprite_bbox(rgba)
-            boxes[variant] = own
-            crop = boxes[entry["cropLike"]] if entry.get("cropLike") else own
-            if not entry.get("cropLike"):
-                expected = tuple(sprite["bbox"])
-                if max(abs(a - b) for a, b in zip(own, expected)) > BBOX_TOLERANCE:
-                    raise ArtError(f"{at}: the art's visible box is {list(own)}, but the layout measured "
-                                   f"{list(expected)}; is this the sprite the layout was made for?")
-            pixels = to_rgba8(cut_sprite(rgba, crop, size))
-            operation = f"Sprite {size[0]}x{size[1]} from its visible box {list(crop)}"
-            self.files[self.sprite_file(name, variant)] = Built(pixels, source.sha256, operation, {
-                "source": str(source.path), "source sha256": source.sha256, "box": list(crop), "size": list(size),
-                "cropLike": entry.get("cropLike")})
-        if stands_on_table:
-            first = self.ordered(entries, self.m.variants)[0]
-            built = self.files[self.sprite_file(name, first)].pixels.astype(np.float64) / 255.0
-            self.footprints[name] = round(footprint_width(built) / scale, 1)
+    def build_logo(self, logo: dict, variant: str) -> None:
+        """Cuts the logo out of its painting and resamples it to its shipped size, or takes it from the other variant's
+        logo, graded where the manifest says so."""
+        entry = logo["image"][variant]
+        if "from" in entry:
+            base = self.files.get(self.logo_file(entry["from"]))
+            if base is None:
+                raise ArtError(f"the {entry['from']} logo it derives from was not built")
+            pixels, operation = base.pixels, f"Copied from the {entry['from']} logo"
+            if entry.get("grade"):
+                pixels = grade_rgba8(base.pixels, entry["grade"], self.m.grades)
+                operation = f"Graded '{entry['grade']}' from the {entry['from']} logo"
+            self.files[self.logo_file(variant)] = Built(
+                pixels, base.source_sha256, operation, {"from": entry["from"], "grade": entry.get("grade")})
+            return
+        source = self.open_source(entry, f"title.logo.image.{variant}", formats=("PNG",))
+        rgba = clean_sprite_alpha(rgba_array(source.image))
+        box, size = sprite_bbox(rgba), tuple(logo["size"])
+        shape = ((box[2] - box[0]) / (box[3] - box[1])) / (size[0] / size[1])
+        if abs(shape - 1) > LOGO_SHAPE_TOLERANCE:
+            raise ArtError(f"the art's visible box is {box[2] - box[0]} x {box[3] - box[1]}, which doesn't have the "
+                           f"{size[0]} x {size[1]} logo's shape")
+        self.files[self.logo_file(variant)] = Built(
+            to_rgba8(cut_sprite(rgba, box, size)), source.sha256,
+            f"Logo {size[0]}x{size[1]} from its visible box {list(box)}",
+            {"source": str(source.path), "source sha256": source.sha256, "box": list(box), "size": list(size)})
 
     # -- look.json --------------------------------------------------------------------------------------------------
-
-    def title_json(self) -> dict:
-        title = self.m.data["title"]
-        variants = self.m.variants
-
-        def sprite(entry: dict, name: str, stands_on_table: bool) -> dict:
-            out: dict[str, object] = {"image": {v: self.sprite_file(name, v) for v in variants}, "box": entry["box"]}
-            if stands_on_table:
-                out.update({"base": entry["base"], "footprint": self.footprints[name], "z": entry["z"]})
-            return out
-
-        logo = sprite(title["logo"], "logo", False)
-        if title["logo"].get("pin"):
-            logo["pin"] = title["logo"]["pin"]
-        spots = []
-        for spot in title["spots"]:
-            world = spot["world"]
-            spots.append({"world": world, "pin": spot.get("pin", []), "motion": spot["motion"], "effect": spot["effect"],
-                          "prop": sprite(spot["prop"], f"{world}-prop", True),
-                          "standIn": sprite(spot["standIn"], f"{world}-standin", True)})
-        creatures = []
-        for creature in title.get("creatures", []):
-            entry = {"name": creature["name"], "pin": creature.get("pin", []),
-                     **sprite(creature, creature["name"], True)}
-            if "letter" in creature:
-                entry["letter"] = creature["letter"]
-            creatures.append(entry)
-        return {"size": title["size"], "shadow": title["shadow"], "logo": logo, "spots": spots, "creatures": creatures}
 
     def padding(self, slot: str, frame: dict) -> tuple[list[int], list[int] | None]:
         """A frame's padding and narrow padding as the manifest gives them, or both measured on its built normal art
@@ -882,7 +733,7 @@ class Builder:
         if "celebration" in m.data:
             result["celebration"] = m.data["celebration"]
         if m.data.get("title"):
-            result["title"] = self.title_json()
+            result["title"] = {"logo": per_variant(self.logo_file)}
         return result
 
     # -- the whole look ---------------------------------------------------------------------------------------------
@@ -1024,33 +875,10 @@ def init_manifest(look: Path) -> dict:
     if "celebration" in data:
         manifest["celebration"] = data["celebration"]
     if "title" in data:
-        manifest["title"] = init_title(data["title"], variants)
+        logo = data["title"]["logo"]
+        manifest["title"] = {"logo": {"size": size_of(logo), "image": {v: {"source": None} for v in variants}}}
     return manifest
 
-
-def init_title(title: dict, variants: list[str]) -> dict:
-    """A title manifest from a look's title: the layout as it ships, every source left empty. The source boxes and the
-    ship scale are not in look.json, so they are left for the art's layout to fill in."""
-    first = variants[0]
-
-    def sprite(entry: dict) -> dict:
-        out = {"image": {v: {"source": None} if v == first else {"from": first, "grade": DEFAULT_GRADE} for v in variants},
-               "box": entry["box"], "bbox": None}
-        for key in ("base", "z", "pin", "letter"):
-            if key in entry:
-                out[key] = entry[key]
-        return out
-
-    spots = [{"world": spot["world"], "pin": spot.get("pin", []), "motion": spot["motion"], "effect": spot["effect"],
-              "prop": sprite(spot["prop"]), "standIn": sprite(spot["standIn"])} for spot in title["spots"]]
-    creatures = [{"name": creature["name"], **sprite(creature)} for creature in title.get("creatures", [])]
-    return {"size": title["size"], "shipScale": DEFAULT_SHIP_SCALE, "shadow": title["shadow"],
-            "logo": sprite(title["logo"]), "spots": spots, "creatures": creatures}
-
-
-# ----------------------------------------------------------------------------------------------------------------
-# Command line
-# ----------------------------------------------------------------------------------------------------------------
 
 def run_build(args: argparse.Namespace) -> int:
     manifest = Manifest(Path(args.manifest))

@@ -436,7 +436,7 @@ public sealed class MusicDirectorTests : IDisposable
         credits.Setup(c => c.GetFiles()).Returns([]);
         return name switch
         {
-            "main menu" => new MainMenuViewModel(_navigation.Object, new AllWorldsReached(), new Mock<IAppExit>().Object),
+            "main menu" => new MainMenuViewModel(_navigation.Object, new Mock<IAppExit>().Object),
             "play hub" => new PlayViewModel(_navigation.Object, new FakeGameSession(), StubDaily.Create(), new FakeClipboard(), Baffleword.App.Tests.Looks.NoLooks.Service(), NullLogger<PlayViewModel>.Instance),
             "custom setup" => new CustomSetupViewModel(_navigation.Object, new FakeGameSession(), NullLogger<CustomSetupViewModel>.Instance),
             "high scores" => new HighScoresViewModel(highScores.Object, StubDaily.Create(), _navigation.Object, NullLogger<HighScoresViewModel>.Instance),

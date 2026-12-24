@@ -5,7 +5,6 @@
 namespace Baffleword.App.Tests.Services;
 
 using AwesomeAssertions;
-using Baffleword.App.Looks;
 using Baffleword.App.Services;
 using Baffleword.App.Tests.ViewModels;
 using Baffleword.Core.Arcade;
@@ -14,10 +13,9 @@ using Moq;
 using Xunit;
 
 /// <summary>
-/// The title screen's world progress is the Arcade's. A new player has reached only Verdant Meadow, so the
-/// title shows the other worlds' stand-ins; a saved level that reaches a world raises <c>Changed</c> once, on the UI
-/// thread, and the title then sees the world reached; a failed read leaves the worlds reached so far; and the title's
-/// ten worlds are the Arcade catalog's, by look id, in order.
+/// The worlds the player has reached are the Arcade's. A new player has reached only Verdant Meadow; a saved level that
+/// reaches a world raises <c>Changed</c> once, on the UI thread; a failed read leaves the worlds reached so far; and the
+/// worlds are the Arcade catalog's, by look id, in order.
 /// </summary>
 public sealed class ArcadeWorldProgressTests
 {
@@ -39,7 +37,7 @@ public sealed class ArcadeWorldProgressTests
     }
 
     [Fact]
-    public async Task ASaveThatReachesAWorld_RaisesChangedOnceOnTheUiThread_AndTheTitleSeesIt()
+    public async Task ASaveThatReachesAWorld_RaisesChangedOnceOnTheUiThread_AndCountsAsReached()
     {
         using ArcadeWorldProgress sut = Create(out ArcadeProgressService progress);
         int changed = 0;
@@ -82,11 +80,11 @@ public sealed class ArcadeWorldProgressTests
     }
 
     [Fact]
-    public void TheTitlesWorlds_AreTheArcadeCatalogsWorlds_ByLookId_InOrder()
+    public void ItsWorlds_AreTheArcadeCatalogsWorlds_ByLookId_InOrder()
     {
-        LookTitleDefinition title = new LookCatalogLoader().Load(LookCatalogLoader.ShippedFolder).MenuLook.Title!;
+        using ArcadeWorldProgress sut = Create(out _);
 
-        title.Spots.Select(spot => spot.WorldId).Should().Equal(ArcadeCatalog.Default.Worlds.Select(world => world.LookId));
+        sut.Worlds.Should().Equal(ArcadeCatalog.Default.Worlds.Select(world => world.LookId));
     }
 
     private static ArcadeLevelResult ThreeStars(int level) => new() { WorldId = "meadow", Level = level, Score = 9000, Stars = 3 };

@@ -32,13 +32,12 @@ public interface ILookAssetLoader
     SceneAsset CreateScene(LookDefinition look, LookImageSet image, LookImageSet? depth, LookVariant variant, string name);
 
     /// <summary>
-    /// Prepares a look's title in one theme variant; each sprite is decoded the first time the title draws it.
+    /// Prepares a look's title in one theme variant; the wordmark is decoded the first time the title draws it.
     /// </summary>
-    /// <param name="look">The look.</param>
-    /// <param name="title">The look's title.</param>
+    /// <param name="logo">The look's wordmark.</param>
     /// <param name="variant">The variant.</param>
     /// <returns>The title art; the caller owns it.</returns>
-    TitleArt CreateTitle(LookDefinition look, LookTitleDefinition title, LookVariant variant);
+    TitleArt CreateTitle(LookImageSet logo, LookVariant variant);
 
     /// <summary>
     /// Decodes a look's thumbnail for the scape picker, in the variant the look shows in the light theme (each world

@@ -287,11 +287,10 @@ internal static class Screens
     }
 
     /// <summary>
-    /// Creates the main menu view model, with every world reached unless a progress is given.
+    /// Creates the main menu view model.
     /// </summary>
-    /// <param name="progress">The worlds the player has reached; every world by default, as in the game until M6.</param>
     /// <returns>The view model.</returns>
-    public static MainMenuViewModel MainMenu(IWorldProgress? progress = null) => new(Navigation(), progress ?? new AllWorldsReached(), AppExit());
+    public static MainMenuViewModel MainMenu() => new(Navigation(), AppExit());
 
     /// <summary>
     /// Creates a Quit that does nothing, for the title's screens.

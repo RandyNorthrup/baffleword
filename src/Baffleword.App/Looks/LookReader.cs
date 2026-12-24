@@ -34,7 +34,6 @@ internal sealed partial class LookReader
 
     private readonly string _folder;
     private readonly IReadOnlySet<string> _ambientPresets;
-    private readonly IReadOnlySet<string> _titleEffects;
     private readonly List<string> _problems;
     private readonly string _label;
     private List<LookVariant> _variants = [];
@@ -44,13 +43,11 @@ internal sealed partial class LookReader
     /// </summary>
     /// <param name="folder">The look's folder.</param>
     /// <param name="ambientPresets">The ambient presets a look may name.</param>
-    /// <param name="titleEffects">The effects presets a title prop may name.</param>
     /// <param name="problems">Receives every problem found.</param>
-    public LookReader(string folder, IReadOnlySet<string> ambientPresets, IReadOnlySet<string> titleEffects, List<string> problems)
+    public LookReader(string folder, IReadOnlySet<string> ambientPresets, List<string> problems)
     {
         _folder = Path.GetFullPath(folder);
         _ambientPresets = ambientPresets;
-        _titleEffects = titleEffects;
         _problems = problems;
         _label = $"Look '{Path.GetFileName(_folder.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar))}'";
     }
@@ -151,7 +148,7 @@ internal sealed partial class LookReader
         LookSceneDefinition? scene = Scene(root, kind);
         Dictionary<LookFrameSlot, LookFrameDefinition> frames = Frames(root);
         Dictionary<LookVariant, IReadOnlyDictionary<string, Color>> colors = Colors(root);
-        LookTitleDefinition? title = Title(root, kind);
+        LookImageSet? titleLogo = TitleLogo(root, kind);
         LookCelebration? celebration = Celebration(root, kind);
         LookSeason? season = Season(root, kind, defaults);
         bool placeholder = root.TryGetProperty("placeholder", out JsonElement flag) && flag.ValueKind == JsonValueKind.True;
@@ -160,7 +157,7 @@ internal sealed partial class LookReader
             return null;
         }
 
-        return new LookDefinition(id, name, kind, placeholder, styles, defaults, _variants, ambient, scene, frames, colors, _folder, title, particles, celebration, season);
+        return new LookDefinition(id, name, kind, placeholder, styles, defaults, _variants, ambient, scene, frames, colors, _folder, titleLogo, particles, celebration, season);
     }
 
     private LookKind Kind(JsonElement root)
@@ -449,6 +446,12 @@ internal sealed partial class LookReader
                 continue;
             }
 
+            if (entry.Value.ValueKind != JsonValueKind.Object)
+            {
+                Problem($"has a {entry.Name} scene that is not an object.");
+                continue;
+            }
+
             LookImageSet? image = Images(entry.Value, "image", $"{entry.Name} scene", out PixelSize size, allowJpeg: true);
             bool widescreenTitle = room == LookRoom.Title && size.Height > 0 && Math.Abs((size.Width / (double)size.Height) - (16d / 9)) < 0.02;
             if (image is not null && !IsMasterShape(size) && !widescreenTitle)
@@ -649,7 +652,7 @@ internal sealed partial class LookReader
 
     private FrameFill Fill(JsonElement frame, string property, string what)
     {
-        string? text = frame.TryGetProperty(property, out JsonElement value) ? value.GetString() : null;
+        string? text = frame.TryGetProperty(property, out JsonElement value) ? value.ToString() : null;
         if (text is null)
         {
             return FrameFill.Stretch;
@@ -877,14 +880,14 @@ internal sealed partial class LookReader
     {
         if (!owner.TryGetProperty(property, out JsonElement value) || value.ValueKind != JsonValueKind.Number)
         {
-            Problem(string.Create(CultureInfo.InvariantCulture, $"needs '{property}' as a number from {minimum} to {maximum}."));
+            Problem(string.Create(CultureInfo.InvariantCulture, $"needs '{property}' as a number from {minimum:G4} to {maximum:G4}."));
             return minimum;
         }
 
         double number = value.GetDouble();
         if (number < minimum || number > maximum)
         {
-            Problem(string.Create(CultureInfo.InvariantCulture, $"has '{property}' {number}; it must be from {minimum} to {maximum}."));
+            Problem(string.Create(CultureInfo.InvariantCulture, $"has '{property}' {number}; it must be from {minimum:G4} to {maximum:G4}."));
             return Math.Clamp(number, minimum, maximum);
         }
 
