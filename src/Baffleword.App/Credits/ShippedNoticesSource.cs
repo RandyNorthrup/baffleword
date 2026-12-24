@@ -5,6 +5,7 @@
 namespace Baffleword.App.Credits;
 
 using System.IO;
+using Baffleword.App.Services;
 using Microsoft.Extensions.Logging;
 
 /// <summary>
@@ -19,11 +20,11 @@ public sealed class ShippedNoticesSource : INoticesSource
     private readonly ILogger<ShippedNoticesSource> _logger;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="ShippedNoticesSource"/> class that reads the file next to the game.
+    /// Initializes a new instance of the <see cref="ShippedNoticesSource"/> class that reads the file shipped with the game.
     /// </summary>
     /// <param name="logger">The logger instance.</param>
     public ShippedNoticesSource(ILogger<ShippedNoticesSource> logger)
-        : this(Path.Combine(AppContext.BaseDirectory, FileName), logger)
+        : this(ShippedFiles.PathTo(FileName), logger)
     {
     }
 

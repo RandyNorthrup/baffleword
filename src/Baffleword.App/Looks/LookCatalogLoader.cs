@@ -6,6 +6,7 @@ namespace Baffleword.App.Looks;
 
 using System.Collections.Frozen;
 using System.IO;
+using Baffleword.App.Services;
 using Baffleword.Fx.Engine;
 
 /// <summary>
@@ -43,9 +44,9 @@ public sealed class LookCatalogLoader
     }
 
     /// <summary>
-    /// Gets the shipped looks folder: <c>Assets/Looks</c> next to the game.
+    /// Gets the shipped looks folder, <c>Assets/Looks</c>.
     /// </summary>
-    public static string ShippedFolder => Path.Combine(AppContext.BaseDirectory, "Assets", "Looks");
+    public static string ShippedFolder => ShippedFiles.PathTo("Assets", "Looks");
 
     /// <summary>
     /// Reads and validates every look under a folder.

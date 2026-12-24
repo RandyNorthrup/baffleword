@@ -11,6 +11,7 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Controls.Primitives;
 using Avalonia.Markup.Xaml;
 using Avalonia.Media;
+using Baffleword.App.Services;
 using Baffleword.Audio;
 using Baffleword.Core.Achievements;
 using Baffleword.Core.Dictionary;
@@ -310,8 +311,7 @@ public sealed partial class App : Application
     // shows, so its first frame has it. It is decoration, so a missing or unreadable picture leaves the plain gradient.
     private static async Task PrepareSplashAsync(MainWindow window, bool dark)
     {
-        string path = Path.Combine(
-            AppContext.BaseDirectory, "Assets", "Looks", Looks.LookCatalog.MenuLookId, "title", dark ? "logo-dark.png" : "logo-light.png");
+        string path = ShippedFiles.PathTo("Assets", "Looks", Looks.LookCatalog.MenuLookId, "title", dark ? "logo-dark.png" : "logo-light.png");
         try
         {
             Avalonia.Media.Imaging.Bitmap logo = await Task.Run(() =>

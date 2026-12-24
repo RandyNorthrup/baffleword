@@ -4,6 +4,7 @@
 
 namespace Baffleword.App.Effects;
 
+using Baffleword.App.Services;
 using Baffleword.Fx.Engine;
 using Microsoft.Extensions.Logging;
 
@@ -21,7 +22,7 @@ public static class ArcadeSprites
     /// Gets the folder the shipped sheets are read from.
     /// </summary>
     /// <returns>The full path.</returns>
-    public static string ShippedFolder() => Path.Combine(AppContext.BaseDirectory, "Assets", FolderName);
+    public static string ShippedFolder() => ShippedFiles.PathTo("Assets", FolderName);
 
     /// <summary>
     /// Loads the shipped sheets.
