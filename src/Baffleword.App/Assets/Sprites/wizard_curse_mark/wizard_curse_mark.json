@@ -1,0 +1,351 @@
+{
+  "name": "wizard_curse_mark",
+  "frame_width": 352,
+  "frame_height": 288,
+  "frame_count": 30,
+  "columns": 6,
+  "rows": 5,
+  "order": "row-major",
+  "fps": 12,
+  "loop": true,
+  "anchor": {
+    "x": 176.0,
+    "y": 162.7,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Wizard curse mark: a seamless loop of purple magic smoke wreathing a cursed letter tile (30 frames at 12 fps, 2.5 s; no skulls, no runes): curls of smoke rise from the tile's border and swirl over its top corners while violet sparkles twinkle, and the middle of the tile stays clear so the letter reads. Loop it for as long as the tile is cursed, drawn in front of the tile. The pivot is the tile's centre (tile_rect is the tile); scale by on-screen tile / tile_size_px. The smoke spills a little over the neighbouring tiles' borders, not their letters.",
+  "tile_rect": [
+    80,
+    67,
+    192,
+    192
+  ],
+  "footprint": {
+    "tiles": [
+      1,
+      1
+    ],
+    "rect": [
+      80,
+      67,
+      192,
+      192
+    ],
+    "grid_gap_px": 12
+  },
+  "pivot": {
+    "x": 176.0,
+    "y": 162.7,
+    "kind": "tile_center"
+  },
+  "suggested_duration_ms": 2500,
+  "source": "anim/raw/wizard-curse_mark-v1.png",
+  "scale_from_source": 0.98,
+  "key_frames_used": [
+    2,
+    4,
+    6,
+    9,
+    13
+  ],
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "five AI ring frames, each registered on its clear window, cross-faded in a cycle with a procedural periodic flow and twinkling sparkles",
+    "ai_originals": [
+      {
+        "file": "raw/wizard-curse_mark-v1.png",
+        "sha256": "a4d923dea316a00a0c0385ed97178752e10f68ffb7e2b50fc80bcd64f7009272",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "atlas": {
+    "pages": [
+      {
+        "file": "wizard_curse_mark_p0.webp",
+        "width": 1556,
+        "height": 1496
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        1266,
+        293,
+        225,
+        27,
+        19
+      ],
+      [
+        0,
+        933,
+        1029,
+        301,
+        231,
+        25,
+        17
+      ],
+      [
+        0,
+        617,
+        789,
+        302,
+        233,
+        25,
+        15
+      ],
+      [
+        0,
+        311,
+        789,
+        302,
+        235,
+        25,
+        14
+      ],
+      [
+        0,
+        309,
+        532,
+        303,
+        236,
+        25,
+        13
+      ],
+      [
+        0,
+        616,
+        532,
+        302,
+        236,
+        26,
+        13
+      ],
+      [
+        0,
+        922,
+        532,
+        303,
+        236,
+        26,
+        13
+      ],
+      [
+        0,
+        1229,
+        532,
+        302,
+        236,
+        27,
+        13
+      ],
+      [
+        0,
+        4,
+        789,
+        303,
+        236,
+        27,
+        14
+      ],
+      [
+        0,
+        301,
+        1266,
+        303,
+        224,
+        27,
+        26
+      ],
+      [
+        0,
+        904,
+        1266,
+        304,
+        223,
+        27,
+        27
+      ],
+      [
+        0,
+        1212,
+        1266,
+        303,
+        223,
+        28,
+        27
+      ],
+      [
+        0,
+        608,
+        1266,
+        292,
+        224,
+        32,
+        26
+      ],
+      [
+        0,
+        1231,
+        269,
+        299,
+        253,
+        30,
+        21
+      ],
+      [
+        0,
+        4,
+        532,
+        301,
+        253,
+        29,
+        21
+      ],
+      [
+        0,
+        926,
+        269,
+        301,
+        255,
+        29,
+        19
+      ],
+      [
+        0,
+        621,
+        269,
+        301,
+        257,
+        29,
+        17
+      ],
+      [
+        0,
+        4,
+        269,
+        302,
+        259,
+        28,
+        15
+      ],
+      [
+        0,
+        1250,
+        4,
+        301,
+        260,
+        28,
+        14
+      ],
+      [
+        0,
+        4,
+        4,
+        307,
+        261,
+        28,
+        13
+      ],
+      [
+        0,
+        315,
+        4,
+        308,
+        261,
+        27,
+        13
+      ],
+      [
+        0,
+        627,
+        4,
+        308,
+        261,
+        27,
+        13
+      ],
+      [
+        0,
+        939,
+        4,
+        307,
+        261,
+        27,
+        13
+      ],
+      [
+        0,
+        310,
+        269,
+        307,
+        259,
+        27,
+        14
+      ],
+      [
+        0,
+        1238,
+        1029,
+        301,
+        227,
+        33,
+        29
+      ],
+      [
+        0,
+        313,
+        1029,
+        306,
+        232,
+        27,
+        24
+      ],
+      [
+        0,
+        623,
+        1029,
+        306,
+        232,
+        27,
+        23
+      ],
+      [
+        0,
+        923,
+        789,
+        306,
+        233,
+        27,
+        22
+      ],
+      [
+        0,
+        1233,
+        789,
+        305,
+        233,
+        27,
+        22
+      ],
+      [
+        0,
+        4,
+        1029,
+        305,
+        233,
+        27,
+        21
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "742890bfc12063c5c5e186f139411b4c89e3e3d998f1b3421dec3a9371d7732a",
+    "json": "bf0a28ced5312afc355410fc87bff626668f6906d2a88aca59fe905e90c26110"
+  },
+  "pack": "boss-wizard"
+}

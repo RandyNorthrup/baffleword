@@ -1,0 +1,267 @@
+{
+  "name": "storm_cloud_loop",
+  "frame_width": 912,
+  "frame_height": 404,
+  "frame_count": 24,
+  "columns": 4,
+  "rows": 6,
+  "order": "row-major",
+  "fps": 12,
+  "loop": true,
+  "anchor": {
+    "x": 456.0,
+    "y": 202.0,
+    "kind": "band_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Lightning Storm sky overlay: a wide band of dark storm clouds that drifts above the board, with inner lightning flickers (a double flicker on the left, a big flash with visible branches on the right, a faint one in the middle; 2 s loop). HORIZONTALLY TILEABLE: the period is tile_width_px (= frame width); draw it repeated side by side and scroll the x offset in code (suggested_drift_px_s, wrap modulo tile_width_px). Every frame tiles seamlessly (the flicker light wraps around the period). Place the band at the top of the board, partly off-screen if wanted; the bolt (sky_bolt) can start inside it. Pair the big flash (frame 16) with a full-screen flash in code if the event is striking. Built from one AI band made tileable by a jittered cross-fade of its ends; flickers are procedural light inside the cloud + AI bolt branches.",
+  "suggested_duration_ms": 2000,
+  "source": "raw/storm_band_v1.png + raw/sky_bolt_v1.png (branches)",
+  "tile_width_px": 912,
+  "tileable": "horizontal",
+  "suggested_drift_px_s": 14,
+  "scale_from_source": 0.75,
+  "crossfade_px_source": 320,
+  "flicker_frames": [
+    4,
+    5,
+    7,
+    15,
+    16,
+    17,
+    22
+  ],
+  "tile_rect": null,
+  "atlas": {
+    "pages": [
+      {
+        "file": "storm_cloud_loop_p0.webp",
+        "width": 2752,
+        "height": 3228
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        4,
+        912,
+        399,
+        0,
+        3
+      ],
+      [
+        0,
+        920,
+        4,
+        912,
+        399,
+        0,
+        3
+      ],
+      [
+        0,
+        1836,
+        4,
+        912,
+        399,
+        0,
+        3
+      ],
+      [
+        0,
+        4,
+        407,
+        912,
+        399,
+        0,
+        3
+      ],
+      [
+        0,
+        920,
+        407,
+        912,
+        399,
+        0,
+        3
+      ],
+      [
+        0,
+        1836,
+        407,
+        912,
+        399,
+        0,
+        3
+      ],
+      [
+        0,
+        4,
+        810,
+        912,
+        399,
+        0,
+        3
+      ],
+      [
+        0,
+        920,
+        810,
+        912,
+        399,
+        0,
+        3
+      ],
+      [
+        0,
+        1836,
+        810,
+        912,
+        399,
+        0,
+        3
+      ],
+      [
+        0,
+        4,
+        1213,
+        912,
+        399,
+        0,
+        3
+      ],
+      [
+        0,
+        920,
+        1213,
+        912,
+        399,
+        0,
+        3
+      ],
+      [
+        0,
+        1836,
+        1213,
+        912,
+        399,
+        0,
+        3
+      ],
+      [
+        0,
+        4,
+        1616,
+        912,
+        399,
+        0,
+        3
+      ],
+      [
+        0,
+        920,
+        1616,
+        912,
+        399,
+        0,
+        3
+      ],
+      [
+        0,
+        1836,
+        1616,
+        912,
+        399,
+        0,
+        3
+      ],
+      [
+        0,
+        4,
+        2019,
+        912,
+        399,
+        0,
+        3
+      ],
+      [
+        0,
+        920,
+        2019,
+        912,
+        399,
+        0,
+        3
+      ],
+      [
+        0,
+        1836,
+        2019,
+        912,
+        399,
+        0,
+        3
+      ],
+      [
+        0,
+        4,
+        2422,
+        912,
+        399,
+        0,
+        3
+      ],
+      [
+        0,
+        920,
+        2422,
+        912,
+        399,
+        0,
+        3
+      ],
+      [
+        0,
+        1836,
+        2422,
+        912,
+        399,
+        0,
+        3
+      ],
+      [
+        0,
+        4,
+        2825,
+        912,
+        399,
+        0,
+        3
+      ],
+      [
+        0,
+        920,
+        2825,
+        912,
+        399,
+        0,
+        3
+      ],
+      [
+        0,
+        1836,
+        2825,
+        912,
+        399,
+        0,
+        3
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "2881eb38967ba5d5ee1b8b471e01331e801e1a6cf7a2be7ead7e7b4e159e57b8",
+    "json": "b2d3d093753a752186703d33db7af8696a38dc5b40cf28046c37cc16b317c274"
+  },
+  "pack": "storm"
+}

@@ -1,0 +1,542 @@
+{
+  "name": "glitch_virus_defeat",
+  "frame_width": 656,
+  "frame_height": 832,
+  "frame_count": 21,
+  "columns": 5,
+  "rows": 5,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 346.0,
+    "y": 238.0,
+    "kind": "body_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Glitch Virus defeat: the exit (about 2 s). The final word glitches it apart (frame 2: white hit flash; add a hit-stop, a camera shake and a crackle of static): it flickers dizzily with swirl eyes, starts breaking apart, then disintegrates into falling pixel blocks from the bottom up, each block dropping and fading, until nothing is left. The last frame is empty. Frame 1 is the idle pose (pixel-identical, pivot-aligned, to glitch_virus_idle_loop frame 1). Use frame_durations_ms.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 346.0,
+    "y": 238.0,
+    "kind": "body_center"
+  },
+  "suggested_duration_ms": 1890,
+  "frame_durations_ms": [
+    90,
+    60,
+    80,
+    120,
+    120,
+    120,
+    120,
+    140,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    200
+  ],
+  "source": "anim/raw/glitch-virus-defeat-v1.png + picked model sheet",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI key poses registered on its round body; procedural hit flash, glitch flickers, a dizzy wobble and the disintegration (the AI's breaking-apart pose dissolved block by block into falling pixels, bottom up)",
+    "ai_originals": [
+      {
+        "file": "raw/glitch-virus-defeat-v1.png",
+        "sha256": "3c436d6a6cb22cca28531b49751b01185b0b0da2b1daebcc543812081870eb93",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/glitch-virus-model.png",
+        "sha256": "62b557eb2e8a24531444c9d437303169507fc54d644e2c9f5af9d7cd344638b3",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.3,
+  "joins": "every Glitch Virus sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "glitch_virus_idle_loop",
+    "glitch_virus_telegraph",
+    "glitch_virus_attack",
+    "glitch_virus_hurt",
+    "glitch_virus_enraged",
+    "glitch_virus_defeat"
+  ],
+  "placement": "the boss floats in the scene above the board, facing left; put the pivot (body_center: the centre of its dark core, the same point in every floating frame) where it should float, and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 499,
+  "boss_width_px": 576,
+  "enraged_aura": {
+    "color": "#FF2E9A",
+    "rgb": [
+      255,
+      46,
+      154
+    ],
+    "strength": 0.48,
+    "strength_min": 0.3,
+    "strength_max": 0.66,
+    "pulse_period_ms": 260,
+    "spread_px": 10,
+    "blur_px": 14,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "glitch_virus_enraged frames 6-end"
+    ],
+    "why": "hot magenta, as the coordinator suggested and as its enraged pose glows, with a fast, flickery pulse that suits a glitch; it reads on the dark neon arcade and on both themes"
+  },
+  "segments": {
+    "knockout": [
+      1,
+      3
+    ],
+    "dizzy": [
+      4,
+      7
+    ],
+    "breaking": [
+      8,
+      8
+    ],
+    "disintegrate": [
+      9,
+      20
+    ],
+    "empty": [
+      21,
+      21
+    ]
+  },
+  "exit": "the last frame is empty: the boss has left the scene",
+  "atlas": {
+    "pages": [
+      {
+        "file": "glitch_virus_defeat_p0.webp",
+        "width": 2364,
+        "height": 3092
+      }
+    ],
+    "frames": [
+      [
+        0,
+        1662,
+        2049,
+        587,
+        508,
+        42,
+        34
+      ],
+      [
+        0,
+        550,
+        1491,
+        634,
+        542,
+        10,
+        14
+      ],
+      [
+        0,
+        1188,
+        1491,
+        622,
+        542,
+        24,
+        10
+      ],
+      [
+        0,
+        1814,
+        1491,
+        546,
+        526,
+        58,
+        31
+      ],
+      [
+        0,
+        4,
+        2049,
+        550,
+        526,
+        60,
+        33
+      ],
+      [
+        0,
+        558,
+        2049,
+        546,
+        526,
+        58,
+        28
+      ],
+      [
+        0,
+        1108,
+        2049,
+        550,
+        526,
+        52,
+        33
+      ],
+      [
+        0,
+        4,
+        1491,
+        542,
+        554,
+        58,
+        35
+      ],
+      [
+        0,
+        1654,
+        794,
+        542,
+        573,
+        58,
+        36
+      ],
+      [
+        0,
+        1108,
+        794,
+        542,
+        622,
+        58,
+        36
+      ],
+      [
+        0,
+        4,
+        794,
+        546,
+        693,
+        56,
+        36
+      ],
+      [
+        0,
+        4,
+        4,
+        543,
+        786,
+        57,
+        36
+      ],
+      [
+        0,
+        551,
+        4,
+        545,
+        774,
+        55,
+        36
+      ],
+      [
+        0,
+        1100,
+        4,
+        547,
+        767,
+        52,
+        36
+      ],
+      [
+        0,
+        1651,
+        4,
+        554,
+        711,
+        48,
+        38
+      ],
+      [
+        0,
+        554,
+        794,
+        550,
+        630,
+        48,
+        46
+      ],
+      [
+        0,
+        4,
+        2579,
+        486,
+        506,
+        73,
+        76
+      ],
+      [
+        0,
+        494,
+        2579,
+        412,
+        373,
+        125,
+        129
+      ],
+      [
+        0,
+        910,
+        2579,
+        366,
+        216,
+        149,
+        205
+      ],
+      [
+        0,
+        1280,
+        2579,
+        90,
+        41,
+        350,
+        305
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "cf3cd73677dbc2468c9c3c9b2aefc82158594b137ec4cb21697f6328eb6e06af",
+    "json": "630a29277859614ee71663dd441d38af309eeac1e281db5c58adf7ffb8981197"
+  },
+  "pack": "boss-glitch-virus",
+  "aura": {
+    "color": "#FF2E9A",
+    "strength_min": 0.3,
+    "strength_max": 0.66,
+    "pulse_period_ms": 260,
+    "spread_px": 10,
+    "blur_px": 14,
+    "pad_px": 52,
+    "scale": 2,
+    "frame_width": 380,
+    "frame_height": 468,
+    "atlas": {
+      "pages": [
+        {
+          "file": "glitch_virus_defeat_aura_p0.webp",
+          "width": 1356,
+          "height": 1748
+        }
+      ],
+      "frames": [
+        [
+          0,
+          963,
+          1149,
+          336,
+          296,
+          26,
+          22
+        ],
+        [
+          0,
+          320,
+          827,
+          354,
+          312,
+          12,
+          13
+        ],
+        [
+          0,
+          678,
+          827,
+          352,
+          312,
+          17,
+          11
+        ],
+        [
+          0,
+          4,
+          1149,
+          315,
+          304,
+          34,
+          21
+        ],
+        [
+          0,
+          323,
+          1149,
+          316,
+          304,
+          35,
+          22
+        ],
+        [
+          0,
+          1034,
+          827,
+          315,
+          305,
+          34,
+          19
+        ],
+        [
+          0,
+          643,
+          1149,
+          316,
+          304,
+          31,
+          22
+        ],
+        [
+          0,
+          4,
+          827,
+          312,
+          318,
+          34,
+          23
+        ],
+        [
+          0,
+          948,
+          437,
+          312,
+          329,
+          34,
+          23
+        ],
+        [
+          0,
+          319,
+          437,
+          312,
+          352,
+          34,
+          23
+        ],
+        [
+          0,
+          951,
+          4,
+          313,
+          387,
+          33,
+          23
+        ],
+        [
+          0,
+          4,
+          4,
+          311,
+          429,
+          34,
+          23
+        ],
+        [
+          0,
+          319,
+          4,
+          311,
+          422,
+          34,
+          23
+        ],
+        [
+          0,
+          634,
+          4,
+          313,
+          420,
+          33,
+          23
+        ],
+        [
+          0,
+          4,
+          437,
+          311,
+          386,
+          33,
+          25
+        ],
+        [
+          0,
+          635,
+          437,
+          309,
+          341,
+          34,
+          30
+        ],
+        [
+          0,
+          4,
+          1457,
+          271,
+          285,
+          46,
+          45
+        ],
+        [
+          0,
+          279,
+          1457,
+          240,
+          218,
+          73,
+          72
+        ],
+        [
+          0,
+          523,
+          1457,
+          213,
+          140,
+          84,
+          111
+        ],
+        [
+          0,
+          740,
+          1457,
+          69,
+          42,
+          188,
+          166
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  }
+}

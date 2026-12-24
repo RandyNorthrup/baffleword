@@ -1,0 +1,656 @@
+{
+  "name": "sphinx_defeat",
+  "frame_width": 992,
+  "frame_height": 704,
+  "frame_count": 27,
+  "columns": 6,
+  "rows": 5,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 646.0,
+    "y": 576.0,
+    "kind": "ground_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Sphinx defeat: the exit (about 2.6 s). The final word staggers it (frame 2: white hit flash; add a hit-stop, a camera shake and the KO sound); it lies down in the classic resting pose with its eyes closed and a serene smile, a pit of golden quicksand opens and swirls beneath it, and it sinks smoothly and serenely out of sight (its pose moved down and clipped at the sand surface), gold sparkles rising; then the pit swirls closed. The last frame is empty. Frame 1 is the idle pose (pixel-identical, pivot-aligned, to sphinx_idle_loop frame 1). Use frame_durations_ms.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 646.0,
+    "y": 576.0,
+    "kind": "ground_center"
+  },
+  "suggested_duration_ms": 2470,
+  "frame_durations_ms": [
+    90,
+    60,
+    80,
+    70,
+    160,
+    160,
+    80,
+    80,
+    80,
+    80,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    70,
+    70,
+    70,
+    80,
+    80,
+    80,
+    80,
+    80,
+    200
+  ],
+  "source": "anim/raw/sphinx-defeat-v1.png + picked model sheet",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI key poses registered on the planted hind paw / the ground under its haunch; procedural hit flash, lie-down squash, the swirling quicksand pit (AI pose 6, rotated about its ellipse), the smooth sink (the lying pose translated down and clipped at the sand surface), rising sparkles and the pit closing",
+    "ai_originals": [
+      {
+        "file": "raw/sphinx-defeat-v1.png",
+        "sha256": "30f215e2ac019217a0d526e7448d2fda9ed2e46c19d4b3ddb221a5797262815b",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/sphinx-model.png",
+        "sha256": "ec83adc1c463886751eda52781983a07c492197219d9cc0ee6378b38a0e3bb58",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.4,
+  "joins": "every Sphinx sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "sphinx_idle_loop",
+    "sphinx_telegraph",
+    "sphinx_attack",
+    "sphinx_hurt",
+    "sphinx_enraged",
+    "sphinx_defeat"
+  ],
+  "placement": "the boss sits or stands in the scene above the board, facing left; put the pivot (ground_center: the ground line under its idle pose's centre) on the boss's ground line and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 523,
+  "boss_width_px": 504,
+  "enraged_aura": {
+    "color": "#33E0CC",
+    "rgb": [
+      51,
+      224,
+      204
+    ],
+    "strength": 0.46,
+    "strength_min": 0.32,
+    "strength_max": 0.6,
+    "pulse_period_ms": 1100,
+    "spread_px": 10,
+    "blur_px": 15,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "sphinx_enraged frames 6-end"
+    ],
+    "why": "turquoise, the colour of its glowing eyes and lapis stripes when enraged, with a slow, regal pulse; it stands out against the golden desert, where a red-orange would blend into the sand"
+  },
+  "segments": {
+    "knockout": [
+      1,
+      4
+    ],
+    "resting": [
+      5,
+      6
+    ],
+    "sink": [
+      7,
+      21
+    ],
+    "pit_closes": [
+      22,
+      26
+    ],
+    "empty": [
+      27,
+      27
+    ]
+  },
+  "exit": "the last frame is empty: the boss has left the scene",
+  "atlas": {
+    "pages": [
+      {
+        "file": "sphinx_defeat_p0.webp",
+        "width": 2692,
+        "height": 3196
+      }
+    ],
+    "frames": [
+      [
+        0,
+        1330,
+        4,
+        511,
+        531,
+        391,
+        79
+      ],
+      [
+        0,
+        4,
+        4,
+        659,
+        576,
+        242,
+        16
+      ],
+      [
+        0,
+        667,
+        4,
+        659,
+        576,
+        248,
+        13
+      ],
+      [
+        0,
+        1338,
+        1515,
+        689,
+        373,
+        136,
+        217
+      ],
+      [
+        0,
+        4,
+        1515,
+        663,
+        401,
+        154,
+        190
+      ],
+      [
+        0,
+        671,
+        1515,
+        663,
+        401,
+        154,
+        190
+      ],
+      [
+        0,
+        889,
+        1059,
+        663,
+        437,
+        154,
+        190
+      ],
+      [
+        0,
+        1653,
+        584,
+        667,
+        453,
+        154,
+        192
+      ],
+      [
+        0,
+        894,
+        584,
+        755,
+        466,
+        154,
+        194
+      ],
+      [
+        0,
+        4,
+        584,
+        886,
+        471,
+        96,
+        198
+      ],
+      [
+        0,
+        4,
+        1059,
+        881,
+        452,
+        101,
+        211
+      ],
+      [
+        0,
+        1556,
+        1059,
+        885,
+        413,
+        97,
+        245
+      ],
+      [
+        0,
+        4,
+        1920,
+        907,
+        369,
+        75,
+        292
+      ],
+      [
+        0,
+        915,
+        1920,
+        918,
+        331,
+        64,
+        347
+      ],
+      [
+        0,
+        4,
+        2293,
+        923,
+        289,
+        59,
+        402
+      ],
+      [
+        0,
+        931,
+        2293,
+        902,
+        241,
+        80,
+        450
+      ],
+      [
+        0,
+        4,
+        2825,
+        839,
+        227,
+        105,
+        464
+      ],
+      [
+        0,
+        847,
+        2825,
+        760,
+        226,
+        132,
+        465
+      ],
+      [
+        0,
+        1650,
+        2586,
+        717,
+        230,
+        131,
+        461
+      ],
+      [
+        0,
+        4,
+        2586,
+        761,
+        235,
+        88,
+        456
+      ],
+      [
+        0,
+        1837,
+        2293,
+        850,
+        237,
+        21,
+        454
+      ],
+      [
+        0,
+        769,
+        2586,
+        877,
+        235,
+        9,
+        456
+      ],
+      [
+        0,
+        1611,
+        2825,
+        753,
+        191,
+        82,
+        479
+      ],
+      [
+        0,
+        4,
+        3056,
+        574,
+        134,
+        179,
+        503
+      ],
+      [
+        0,
+        582,
+        3056,
+        400,
+        85,
+        276,
+        523
+      ],
+      [
+        0,
+        986,
+        3056,
+        255,
+        56,
+        358,
+        537
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "dc68f73745644dc091876a6d8d4c0d105e5681f44c327eede74709f48b8c63f5",
+    "json": "391c095c09e2fed15cfc8f3ca9ba806eccb18268ff7790dab0ffe8b53e9a6e63"
+  },
+  "pack": "boss-sphinx",
+  "aura": {
+    "color": "#33E0CC",
+    "strength_min": 0.32,
+    "strength_max": 0.6,
+    "pulse_period_ms": 1100,
+    "spread_px": 10,
+    "blur_px": 15,
+    "pad_px": 55,
+    "scale": 2,
+    "frame_width": 551,
+    "frame_height": 407,
+    "atlas": {
+      "pages": [
+        {
+          "file": "sphinx_defeat_aura_p0.webp",
+          "width": 1552,
+          "height": 1828
+        }
+      ],
+      "frames": [
+        [
+          0,
+          755,
+          4,
+          303,
+          312,
+          199,
+          44
+        ],
+        [
+          0,
+          4,
+          4,
+          372,
+          335,
+          129,
+          12
+        ],
+        [
+          0,
+          380,
+          4,
+          371,
+          334,
+          133,
+          11
+        ],
+        [
+          0,
+          386,
+          890,
+          391,
+          235,
+          72,
+          112
+        ],
+        [
+          0,
+          874,
+          624,
+          378,
+          248,
+          81,
+          99
+        ],
+        [
+          0,
+          4,
+          890,
+          378,
+          248,
+          81,
+          99
+        ],
+        [
+          0,
+          4,
+          624,
+          378,
+          262,
+          81,
+          99
+        ],
+        [
+          0,
+          432,
+          343,
+          378,
+          270,
+          81,
+          100
+        ],
+        [
+          0,
+          4,
+          343,
+          424,
+          277,
+          81,
+          101
+        ],
+        [
+          0,
+          1062,
+          4,
+          484,
+          280,
+          59,
+          103
+        ],
+        [
+          0,
+          814,
+          343,
+          482,
+          270,
+          61,
+          110
+        ],
+        [
+          0,
+          386,
+          624,
+          484,
+          253,
+          59,
+          127
+        ],
+        [
+          0,
+          781,
+          890,
+          491,
+          231,
+          51,
+          150
+        ],
+        [
+          0,
+          4,
+          1142,
+          497,
+          211,
+          44,
+          178
+        ],
+        [
+          0,
+          505,
+          1142,
+          500,
+          191,
+          41,
+          205
+        ],
+        [
+          0,
+          1009,
+          1142,
+          490,
+          169,
+          50,
+          229
+        ],
+        [
+          0,
+          4,
+          1523,
+          454,
+          159,
+          63,
+          239
+        ],
+        [
+          0,
+          462,
+          1523,
+          417,
+          159,
+          75,
+          239
+        ],
+        [
+          0,
+          883,
+          1523,
+          397,
+          159,
+          74,
+          238
+        ],
+        [
+          0,
+          469,
+          1357,
+          416,
+          160,
+          54,
+          236
+        ],
+        [
+          0,
+          4,
+          1357,
+          461,
+          162,
+          20,
+          234
+        ],
+        [
+          0,
+          889,
+          1357,
+          479,
+          160,
+          8,
+          236
+        ],
+        [
+          0,
+          4,
+          1686,
+          418,
+          138,
+          44,
+          246
+        ],
+        [
+          0,
+          426,
+          1686,
+          327,
+          112,
+          94,
+          257
+        ],
+        [
+          0,
+          757,
+          1686,
+          240,
+          88,
+          143,
+          266
+        ],
+        [
+          0,
+          1001,
+          1686,
+          163,
+          70,
+          187,
+          275
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  }
+}

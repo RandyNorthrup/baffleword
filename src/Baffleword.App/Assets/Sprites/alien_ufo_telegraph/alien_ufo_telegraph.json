@@ -1,0 +1,386 @@
+{
+  "name": "alien_ufo_telegraph",
+  "frame_width": 624,
+  "frame_height": 592,
+  "frame_count": 13,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 322.0,
+    "y": 342.0,
+    "kind": "body_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Alien UFO attack telegraph: the wind-up before it beams a tile up off the board, built so players read it at a glance. Frame 1 is the idle pose (pixel-identical, pivot-aligned, to alien_ufo_idle_loop frame 1). Frames 1-6 wind up (AI key poses: the pilot sits up and grabs the controls with a determined grin, the saucer tilts forward toward the lower left and the beam emitter underneath charges with a bright swirling magenta-violet glow). Frames 7-12 are a loopable hold: the peak pose trembles, the swirl pulses and sparks swirl under the saucer; loop them until the attack countdown ends. Frame 13 is the clean peak pose and is pixel-identical to alien_ufo_attack frame 1. Use frame_durations_ms. tell_point_px is the emitter's swirl.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 322.0,
+    "y": 342.0,
+    "kind": "body_center"
+  },
+  "suggested_duration_ms": 1270,
+  "frame_durations_ms": [
+    120,
+    120,
+    110,
+    110,
+    110,
+    120,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    100
+  ],
+  "source": "anim/raw/alien-ufo-telegraph-v1.png + picked model sheet",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI key poses registered on the saucer's band and normalised to the model sheet's scale; procedural tremble, a pulsing glow on the emitter's swirl and swirling sparks",
+    "ai_originals": [
+      {
+        "file": "raw/alien-ufo-telegraph-v1.png",
+        "sha256": "05c8e249ab8bb4f129d594ac2749f4ac63d34540acd11683664750ac2c45a86e",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/alien-ufo-model.png",
+        "sha256": "91c1aff7c846b3ccd91a8884b417a6132b6ffae326fa24e1e8a86c27668e115d",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.3,
+  "joins": "every Alien UFO sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "alien_ufo_idle_loop",
+    "alien_ufo_telegraph",
+    "alien_ufo_attack",
+    "alien_ufo_hurt",
+    "alien_ufo_enraged",
+    "alien_ufo_defeat"
+  ],
+  "placement": "the boss hovers in the scene above the board, facing left; put the pivot (body_center: the middle of its saucer's violet band, the same point in every hovering frame) where the boss should hover, and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 435,
+  "boss_width_px": 561,
+  "enraged_aura": {
+    "color": "#FF4FD8",
+    "rgb": [
+      255,
+      79,
+      216
+    ],
+    "strength": 0.47,
+    "strength_min": 0.32,
+    "strength_max": 0.62,
+    "pulse_period_ms": 450,
+    "spread_px": 11,
+    "blur_px": 16,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "alien_ufo_enraged frames 6-end"
+    ],
+    "why": "hot magenta-pink, the colour its saucer glows when enraged in the model sheet, with a quick pulse; it pops against the deep violet void"
+  },
+  "segments": {
+    "windup": [
+      1,
+      6
+    ],
+    "hold_loop": [
+      7,
+      12
+    ],
+    "release": [
+      13,
+      13
+    ]
+  },
+  "tell_point_px": [
+    325.1,
+    475.0
+  ],
+  "tell_point_note": "the beam emitter's charging swirl under the saucer (frames 3-13): anchor an extra warning glow or a charge-up hum here",
+  "atlas": {
+    "pages": [
+      {
+        "file": "alien_ufo_telegraph_p0.webp",
+        "width": 1776,
+        "height": 2588
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        2139,
+        569,
+        442,
+        7,
+        12
+      ],
+      [
+        0,
+        1158,
+        1624,
+        588,
+        461,
+        28,
+        14
+      ],
+      [
+        0,
+        587,
+        1624,
+        567,
+        499,
+        16,
+        38
+      ],
+      [
+        0,
+        4,
+        1624,
+        579,
+        511,
+        13,
+        34
+      ],
+      [
+        0,
+        4,
+        1090,
+        585,
+        530,
+        15,
+        32
+      ],
+      [
+        0,
+        593,
+        1090,
+        585,
+        530,
+        16,
+        39
+      ],
+      [
+        0,
+        594,
+        548,
+        586,
+        537,
+        15,
+        39
+      ],
+      [
+        0,
+        4,
+        4,
+        586,
+        540,
+        16,
+        38
+      ],
+      [
+        0,
+        594,
+        4,
+        586,
+        540,
+        15,
+        39
+      ],
+      [
+        0,
+        1184,
+        4,
+        586,
+        540,
+        15,
+        38
+      ],
+      [
+        0,
+        4,
+        548,
+        586,
+        538,
+        16,
+        39
+      ],
+      [
+        0,
+        1184,
+        548,
+        586,
+        537,
+        15,
+        39
+      ],
+      [
+        0,
+        1182,
+        1090,
+        585,
+        530,
+        16,
+        39
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "8fd2b4bf71c2f86f481d77528572139fd337cfbd76140733b2f01789a46194e3",
+    "json": "b23b464e3b0ad76c56abd386b83fdcd6b24e5b77441d57f9551ff607afca3c9c"
+  },
+  "pack": "boss-alien-ufo",
+  "aura": {
+    "color": "#FF4FD8",
+    "strength_min": 0.32,
+    "strength_max": 0.62,
+    "pulse_period_ms": 450,
+    "spread_px": 11,
+    "blur_px": 16,
+    "pad_px": 59,
+    "scale": 2,
+    "frame_width": 371,
+    "frame_height": 355,
+    "atlas": {
+      "pages": [
+        {
+          "file": "alien_ufo_telegraph_aura_p0.webp",
+          "width": 1052,
+          "height": 1552
+        }
+      ],
+      "frames": [
+        [
+          0,
+          4,
+          1272,
+          336,
+          274,
+          8,
+          9
+        ],
+        [
+          0,
+          690,
+          962,
+          346,
+          281,
+          17,
+          10
+        ],
+        [
+          0,
+          350,
+          962,
+          336,
+          299,
+          11,
+          22
+        ],
+        [
+          0,
+          4,
+          962,
+          342,
+          306,
+          10,
+          20
+        ],
+        [
+          0,
+          702,
+          4,
+          344,
+          315,
+          11,
+          19
+        ],
+        [
+          0,
+          4,
+          324,
+          345,
+          315,
+          11,
+          23
+        ],
+        [
+          0,
+          353,
+          324,
+          345,
+          315,
+          11,
+          23
+        ],
+        [
+          0,
+          4,
+          4,
+          345,
+          316,
+          11,
+          22
+        ],
+        [
+          0,
+          702,
+          324,
+          345,
+          315,
+          11,
+          23
+        ],
+        [
+          0,
+          353,
+          4,
+          345,
+          316,
+          11,
+          22
+        ],
+        [
+          0,
+          4,
+          643,
+          346,
+          315,
+          11,
+          23
+        ],
+        [
+          0,
+          354,
+          643,
+          345,
+          315,
+          11,
+          23
+        ],
+        [
+          0,
+          703,
+          643,
+          345,
+          315,
+          11,
+          23
+        ]
+      ]
+    }
+  }
+}

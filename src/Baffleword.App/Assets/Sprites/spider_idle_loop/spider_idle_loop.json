@@ -1,0 +1,207 @@
+{
+  "name": "spider_idle_loop",
+  "frame_width": 336,
+  "frame_height": 320,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 10,
+  "loop": true,
+  "anchor": {
+    "x": 167.0,
+    "y": 134.0,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Giant Spider idle (1.6 s loop at 10 fps): procedural animation of the standing pose (the abdomen swells and relaxes, the body bobs gently, the rune glow pulses). No redrawn frames, so nothing boils. Frame 1 = spider_descend last frame = spider_retreat frame 1 (pixel-identical once aligned on the pivot; this sheet is trimmed to its content, the descend/retreat frames are taller).",
+  "tile_rect": [
+    71,
+    38,
+    192,
+    192
+  ],
+  "footprint": {
+    "tiles": [
+      1,
+      1
+    ],
+    "rect": [
+      71,
+      38,
+      192,
+      192
+    ],
+    "grid_gap_px": 12,
+    "note": "rect = the covered tile block in frame px for a board pitch of tile_size_px + grid_gap_px; place the pivot on the centre of the covered block"
+  },
+  "pivot": {
+    "x": 167.0,
+    "y": 134.0,
+    "kind": "tile_center"
+  },
+  "suggested_duration_ms": 1600,
+  "source": "raw/spider_descend_v1.png frame 16 + procedural",
+  "scale_from_source": 1.0345,
+  "leg_span_px": 300.0,
+  "atlas": {
+    "pages": [
+      {
+        "file": "spider_idle_loop_p0.webp",
+        "width": 1260,
+        "height": 1252
+      }
+    ],
+    "frames": [
+      [
+        0,
+        317,
+        628,
+        309,
+        306,
+        14,
+        8
+      ],
+      [
+        0,
+        630,
+        628,
+        309,
+        306,
+        14,
+        8
+      ],
+      [
+        0,
+        317,
+        939,
+        309,
+        305,
+        14,
+        9
+      ],
+      [
+        0,
+        630,
+        939,
+        309,
+        305,
+        14,
+        9
+      ],
+      [
+        0,
+        943,
+        939,
+        309,
+        305,
+        14,
+        9
+      ],
+      [
+        0,
+        943,
+        628,
+        309,
+        306,
+        14,
+        8
+      ],
+      [
+        0,
+        4,
+        939,
+        309,
+        306,
+        14,
+        8
+      ],
+      [
+        0,
+        630,
+        316,
+        310,
+        307,
+        13,
+        7
+      ],
+      [
+        0,
+        944,
+        316,
+        310,
+        307,
+        13,
+        7
+      ],
+      [
+        0,
+        4,
+        4,
+        310,
+        308,
+        13,
+        6
+      ],
+      [
+        0,
+        318,
+        4,
+        309,
+        308,
+        14,
+        6
+      ],
+      [
+        0,
+        631,
+        4,
+        309,
+        308,
+        14,
+        6
+      ],
+      [
+        0,
+        944,
+        4,
+        309,
+        308,
+        14,
+        6
+      ],
+      [
+        0,
+        4,
+        316,
+        309,
+        308,
+        14,
+        6
+      ],
+      [
+        0,
+        317,
+        316,
+        309,
+        308,
+        14,
+        6
+      ],
+      [
+        0,
+        4,
+        628,
+        309,
+        307,
+        14,
+        7
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "88060dee86ca334c74fe989e80e315932375549277065464e5360e211305eabe",
+    "json": "6f000793b1e9426ee2cb419dc60a1c7bbeacd5946a943af7e91e2006b8a2be0c"
+  },
+  "pack": "visitor-spider"
+}

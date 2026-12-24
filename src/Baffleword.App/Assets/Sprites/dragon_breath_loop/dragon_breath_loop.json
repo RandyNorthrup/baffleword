@@ -1,0 +1,245 @@
+{
+  "name": "dragon_breath_loop",
+  "frame_width": 672,
+  "frame_height": 432,
+  "frame_count": 8,
+  "columns": 3,
+  "rows": 3,
+  "order": "row-major",
+  "fps": 12,
+  "loop": true,
+  "anchor": {
+    "x": 303.0,
+    "y": 232.0,
+    "kind": "footprint_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Fire Dragon fire-breathing stance, 8-frame loop at 12 fps (design 5b step 4). Frame 1 is pixel-identical (pivot-aligned) to dragon_inhale's last frame. Procedural: the head shudders back from the jet's force and the mouth glow flickers (frames 2-8). The flame itself is the separate dragon_flame_jet overlay: attach its pivot at mouth_px (frame px of this sheet) and aim it; the previews show it at the natural aim. Loop for the breath duration, then play dragon_idle_loop (cut) or dragon_hurt if interrupted.",
+  "tile_rect": [
+    207,
+    136,
+    192,
+    192
+  ],
+  "footprint": {
+    "tiles": [
+      2,
+      2
+    ],
+    "rect": [
+      105,
+      34,
+      396,
+      396
+    ],
+    "grid_gap_px": 12,
+    "note": "rect = the covered tile block in frame px for a board pitch of tile_size_px + grid_gap_px; place the pivot on the centre of the covered block"
+  },
+  "pivot": {
+    "x": 303.0,
+    "y": 232.0,
+    "kind": "footprint_center"
+  },
+  "suggested_duration_ms": 667,
+  "tile_rect_note": "tile_rect = one tile centred on the pivot (for tools that expect a single tile)",
+  "source": "raw/dragon_inhale_v2.png frame 6 + procedural; jet raw/dragon_flame_jet_v1.png",
+  "aim_deg": 17,
+  "facing": "left",
+  "scale_from_source": 1.25,
+  "joins": "all grounded dragon sheets are built on one shared canvas and then trimmed; align them on the pivot (footprint centre) and shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "dragon_landing",
+    "dragon_idle_loop",
+    "dragon_inhale",
+    "dragon_breath_loop",
+    "dragon_hurt",
+    "dragon_flee"
+  ],
+  "mouth_px": [
+    69.5,
+    280.8
+  ],
+  "atlas": {
+    "pages": [
+      {
+        "file": "dragon_breath_loop_p0.webp",
+        "width": 1324,
+        "height": 1696
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        427,
+        626,
+        418,
+        37,
+        7
+      ],
+      [
+        0,
+        634,
+        427,
+        656,
+        418,
+        7,
+        7
+      ],
+      [
+        0,
+        4,
+        4,
+        656,
+        419,
+        8,
+        6
+      ],
+      [
+        0,
+        4,
+        849,
+        656,
+        418,
+        7,
+        7
+      ],
+      [
+        0,
+        664,
+        849,
+        656,
+        418,
+        7,
+        7
+      ],
+      [
+        0,
+        4,
+        1271,
+        656,
+        418,
+        8,
+        7
+      ],
+      [
+        0,
+        664,
+        4,
+        656,
+        419,
+        7,
+        6
+      ],
+      [
+        0,
+        664,
+        1271,
+        656,
+        418,
+        7,
+        7
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "584f9ae1140e9662b477c054f536536c49dffe475acb2a67ed4f961d7d359236",
+    "json": "0fb01b0390480f1aa99fd2f4efc4c1aaad0fc6a4ab2c81d099fe0ad746efd906"
+  },
+  "pack": "boss-fire-dragon",
+  "aura": {
+    "color": "#FFC23D",
+    "strength_min": 0.34,
+    "strength_max": 0.6,
+    "pulse_period_ms": 900,
+    "spread_px": 10,
+    "blur_px": 15,
+    "pad_px": 55,
+    "scale": 2,
+    "frame_width": 391,
+    "frame_height": 271,
+    "atlas": {
+      "pages": [
+        {
+          "file": "dragon_breath_loop_aura_p0.webp",
+          "width": 752,
+          "height": 1044
+        }
+      ],
+      "frames": [
+        [
+          0,
+          4,
+          4,
+          360,
+          256,
+          23,
+          7
+        ],
+        [
+          0,
+          368,
+          4,
+          370,
+          256,
+          13,
+          7
+        ],
+        [
+          0,
+          4,
+          264,
+          370,
+          256,
+          13,
+          7
+        ],
+        [
+          0,
+          378,
+          264,
+          370,
+          256,
+          13,
+          7
+        ],
+        [
+          0,
+          4,
+          524,
+          370,
+          256,
+          13,
+          7
+        ],
+        [
+          0,
+          378,
+          524,
+          370,
+          256,
+          13,
+          7
+        ],
+        [
+          0,
+          4,
+          784,
+          370,
+          256,
+          13,
+          7
+        ],
+        [
+          0,
+          378,
+          784,
+          370,
+          256,
+          13,
+          7
+        ]
+      ]
+    }
+  }
+}

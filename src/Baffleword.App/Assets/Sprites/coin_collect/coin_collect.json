@@ -1,0 +1,47 @@
+{
+  "name": "coin_collect",
+  "image": "coin_collect_sheet.png",
+  "frame_width": 256,
+  "frame_height": 256,
+  "frame_count": 18,
+  "columns": 4,
+  "rows": 5,
+  "order": "row-major",
+  "fps": 20,
+  "loop": false,
+  "anchor": {
+    "x": 128.0,
+    "y": 140.0,
+    "kind": "coin_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Coin tile collected: the coin squashes, pops up off the tile with a growing spin and a golden sparkle burst, and is RELEASED to the engine on frame 7 (release_frame): from frame 8 on the sheet shows only the sparkle dissipating at the coin's rest spot while the engine flies the coin to the HUD counter (arc done in code). At release, draw the flying coin with coin_spin_loop frames (start at release_spin_frame, keep spinning) at release_scale, starting at release_offset_px from the anchor with release_velocity_px_s. Frame 1 is pixel-identical to coin_spin_loop frame 1 (same anchor = coin centre). The coin is the procedural spin coin (coin3.py); the sparkle is an AI 4x4 burst registered on its flash/ring frames.",
+  "tile_rect": [
+    -37,
+    113,
+    192,
+    192
+  ],
+  "suggested_duration_ms": 900,
+  "source": "raw/coin_pop_v1.png (sparkle) + raw/coin_layers_v1.png (coin, procedural)",
+  "release_frame": 7,
+  "release_offset_px": [
+    0,
+    -50
+  ],
+  "release_scale": 1.25,
+  "release_spin_deg": 145,
+  "release_spin_frame": 14,
+  "release_velocity_px_s": [
+    0,
+    -160
+  ],
+  "coin_diameter_px": 96,
+  "first_frame_equals": "coin_spin_loop frame 1",
+  "suggested_placement": {
+    "coin_center_from_tile_center_tiles": [
+      0.36,
+      -0.36
+    ]
+  }
+}

@@ -1,0 +1,108 @@
+/* SPDX-FileCopyrightText: 2025-2026 Randy Northrup
+   SPDX-License-Identifier: MIT */
+/* baffleword.com: the game's lodge at night. Dark walnut, lantern light and parchment pages. */
+
+@font-face { font-family: "Lilita One"; src: url("../fonts/LilitaOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("../fonts/Nunito-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("../fonts/Nunito-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  color-scheme: dark;
+  --night: #140d08;
+  --walnut: #26180e;
+  --cream: #f8ecd2;
+  --cream-soft: #d9c6a3;
+  --gold: #ffc52e;
+  --gold-deep: #c67c0c;
+  --brass: #b8893a;
+  --parchment: #fbf1dc;
+  --ink: #2b1d12;
+  --ink-soft: #5b4634;
+  --felt: #1f5a3f;
+  --display: "Lilita One", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --body: "Nunito", system-ui, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font: 500 18px/1.6 var(--body);
+  color: var(--cream);
+  background: var(--night);
+  min-height: 100vh;
+}
+
+img { max-width: 100%; height: auto; }
+
+a { color: var(--gold); text-underline-offset: 3px; }
+
+:is(a, button, summary, ul, input):focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+
+h1, h2 { font-family: var(--display); font-weight: 400; line-height: 1.12; text-wrap: balance; }
+
+.skip { position: absolute; left: -999px; top: 8px; background: var(--parchment); color: var(--ink); padding: 8px 14px; border-radius: 8px; }
+.skip:focus { left: 12px; z-index: 10; }
+
+.wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
+
+.site-header { padding: 18px 0; }
+.site-header .wrap, .site-footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; }
+.brand { font: 400 26px/1 var(--display); text-decoration: none; color: var(--gold); }
+.nav, .site-footer nav { display: flex; gap: 8px 22px; flex-wrap: wrap; }
+.nav a, .site-footer a { color: var(--cream); font-weight: 700; text-decoration: none; padding: 4px 0; }
+.nav a:hover, .site-footer a:hover, .nav a[aria-current="page"], .site-footer a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--gold); }
+
+.site-footer { padding: 30px 0 44px; color: var(--cream-soft); font-size: 16px; }
+.site-footer .wrap { border-top: 1px solid rgb(184 137 58 / 0.45); padding-top: 22px; }
+
+/* Pages of text: a sheet of parchment on the table */
+
+.panel { background: var(--parchment); color: var(--ink); border: 3px solid var(--brass); border-radius: 18px; box-shadow: 0 18px 50px rgb(0 0 0 / 0.5); }
+.prose { max-width: 860px; margin: 12px auto 56px; padding: 32px clamp(20px, 5vw, 52px) 40px; }
+.prose a { color: var(--felt); font-weight: 700; }
+.prose h1 { font-size: clamp(34px, 5vw, 48px); margin: 0 0 8px; }
+.prose h2 { font-size: 26px; margin: 34px 0 10px; }
+.prose .updated { color: var(--ink-soft); margin-top: 0; }
+.prose li { margin-bottom: 6px; }
+.prose code { font-size: 16px; background: rgb(74 46 18 / 0.1); padding: 1px 6px; border-radius: 6px; overflow-wrap: anywhere; }
+.prose :is(a, button, summary, input):focus-visible { outline-color: var(--felt); }
+
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 8px 20px; margin: 0; }
+.facts dt { font-weight: 700; }
+.facts dd { margin: 0; }
+
+.prose table { width: 100%; border-collapse: collapse; margin-block: 1rem; font-variant-numeric: tabular-nums; }
+.prose th, .prose td { padding: .55rem .65rem; text-align: start; border-bottom: 1px solid rgb(74 46 18 / 0.3); overflow-wrap: anywhere; }
+.prose th { white-space: nowrap; }
+
+.score-links { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 1rem; }
+.score-links a { padding: .3rem .7rem; border: 1px solid var(--brass); border-radius: .5rem; text-decoration: none; }
+.score-links a:hover { text-decoration: underline; }
+.score-links [aria-current="page"] { background: var(--felt); color: #fff9e5; }
+
+.prose form { display: grid; gap: .65rem; margin: 1rem 0; max-width: 36rem; }
+.prose input, .prose button { font: inherit; padding: .6rem .8rem; border: 1px solid currentColor; border-radius: .5rem; }
+.prose input { background: #fffaf0; color: var(--ink); max-width: 100%; }
+.prose button { background: var(--felt); color: #fff9e5; font-weight: 700; cursor: pointer; }
+.prose #erase button { background: #812f28; }
+.prose [hidden] { display: none; }
+.account-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; padding: 0; list-style: none; }
+.shots img { display: block; border-radius: 10px; }
+
+@media (max-width: 560px) {
+  .facts { grid-template-columns: 1fr; gap: 2px; }
+  .facts dd { margin-bottom: 12px; }
+  .score-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .score-links[aria-label="Board width"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .score-links a { display: grid; place-items: center; min-height: 44px; text-align: center; }
+  .prose th, .prose td { padding: .5rem .3rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

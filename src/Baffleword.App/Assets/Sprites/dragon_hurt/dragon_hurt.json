@@ -1,0 +1,313 @@
+{
+  "name": "dragon_hurt",
+  "frame_width": 704,
+  "frame_height": 608,
+  "frame_count": 12,
+  "columns": 4,
+  "rows": 3,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 306.0,
+    "y": 383.0,
+    "kind": "footprint_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Fire Dragon hurt / stagger: plays on a big hit and when a 7+ letter word interrupts the inhale (Dragon's Bane). Frame 2 carries a white hit flash (add a 60 ms hit-stop and a camera shake there); the knock-back offsets are procedural. Frames 1 and 12 are the idle pose, pixel-identical to dragon_idle_loop frame 1, so it can return straight to the idle loop (or chain into dragon_flee).",
+  "tile_rect": [
+    210,
+    287,
+    192,
+    192
+  ],
+  "footprint": {
+    "tiles": [
+      2,
+      2
+    ],
+    "rect": [
+      108,
+      185,
+      396,
+      396
+    ],
+    "grid_gap_px": 12,
+    "note": "rect = the covered tile block in frame px for a board pitch of tile_size_px + grid_gap_px; place the pivot on the centre of the covered block"
+  },
+  "pivot": {
+    "x": 306.0,
+    "y": 383.0,
+    "kind": "footprint_center"
+  },
+  "suggested_duration_ms": 1000,
+  "tile_rect_note": "tile_rect = one tile centred on the pivot (for tools that expect a single tile)",
+  "source": "raw/dragon_hurt_v1.png + raw/dragon_model_v1.png pose 1",
+  "impact_frame": 2,
+  "facing": "left",
+  "scale_from_source": 1.25,
+  "joins": "all grounded dragon sheets are built on one shared canvas and then trimmed; align them on the pivot (footprint centre) and shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "dragon_landing",
+    "dragon_idle_loop",
+    "dragon_inhale",
+    "dragon_breath_loop",
+    "dragon_hurt",
+    "dragon_flee"
+  ],
+  "atlas": {
+    "pages": [
+      {
+        "file": "dragon_hurt_p0.webp",
+        "width": 1908,
+        "height": 2164
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        1148,
+        631,
+        518,
+        61,
+        59
+      ],
+      [
+        0,
+        1182,
+        4,
+        569,
+        554,
+        78,
+        23
+      ],
+      [
+        0,
+        4,
+        590,
+        569,
+        554,
+        86,
+        19
+      ],
+      [
+        0,
+        4,
+        4,
+        585,
+        582,
+        101,
+        11
+      ],
+      [
+        0,
+        593,
+        4,
+        585,
+        582,
+        93,
+        15
+      ],
+      [
+        0,
+        577,
+        590,
+        598,
+        521,
+        85,
+        55
+      ],
+      [
+        0,
+        1179,
+        590,
+        598,
+        521,
+        71,
+        55
+      ],
+      [
+        0,
+        636,
+        1670,
+        630,
+        449,
+        12,
+        127
+      ],
+      [
+        0,
+        1270,
+        1670,
+        630,
+        449,
+        18,
+        127
+      ],
+      [
+        0,
+        1274,
+        1148,
+        628,
+        488,
+        36,
+        88
+      ],
+      [
+        0,
+        4,
+        1670,
+        628,
+        488,
+        36,
+        88
+      ],
+      [
+        0,
+        639,
+        1148,
+        631,
+        518,
+        61,
+        59
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "9337ff6e833ea4d993af6ffb2e051db8e5d2d225efea9412ecb545e99dea292b",
+    "json": "f51a7eaa2c541b617583e9541cd5456be296cbf0f82b52b9969a4ff83f334678"
+  },
+  "pack": "boss-fire-dragon",
+  "aura": {
+    "color": "#FFC23D",
+    "strength_min": 0.34,
+    "strength_max": 0.6,
+    "pulse_period_ms": 900,
+    "spread_px": 10,
+    "blur_px": 15,
+    "pad_px": 55,
+    "scale": 2,
+    "frame_width": 407,
+    "frame_height": 359,
+    "atlas": {
+      "pages": [
+        {
+          "file": "dragon_hurt_aura_p0.webp",
+          "width": 1100,
+          "height": 1276
+        }
+      ],
+      "frames": [
+        [
+          0,
+          4,
+          673,
+          362,
+          303,
+          37,
+          35
+        ],
+        [
+          0,
+          692,
+          4,
+          333,
+          324,
+          42,
+          15
+        ],
+        [
+          0,
+          4,
+          345,
+          333,
+          324,
+          46,
+          13
+        ],
+        [
+          0,
+          4,
+          4,
+          340,
+          337,
+          54,
+          9
+        ],
+        [
+          0,
+          348,
+          4,
+          340,
+          337,
+          50,
+          11
+        ],
+        [
+          0,
+          341,
+          345,
+          347,
+          307,
+          47,
+          31
+        ],
+        [
+          0,
+          692,
+          345,
+          347,
+          307,
+          40,
+          31
+        ],
+        [
+          0,
+          368,
+          980,
+          362,
+          270,
+          10,
+          68
+        ],
+        [
+          0,
+          734,
+          980,
+          362,
+          270,
+          13,
+          68
+        ],
+        [
+          0,
+          736,
+          673,
+          360,
+          289,
+          23,
+          49
+        ],
+        [
+          0,
+          4,
+          980,
+          360,
+          289,
+          23,
+          49
+        ],
+        [
+          0,
+          370,
+          673,
+          362,
+          303,
+          37,
+          35
+        ]
+      ]
+    }
+  }
+}

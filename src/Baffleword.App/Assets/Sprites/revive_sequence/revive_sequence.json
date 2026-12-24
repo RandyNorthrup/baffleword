@@ -1,0 +1,453 @@
+{
+  "name": "revive_sequence",
+  "frame_width": 512,
+  "frame_height": 512,
+  "frame_count": 24,
+  "columns": 6,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 16,
+  "loop": false,
+  "anchor": {
+    "x": 256.0,
+    "y": 486,
+    "kind": "watch_bottom_center"
+  },
+  "tile_size_px": null,
+  "notes": "Continue / Extra Life revive (gap G-5), 24 frames at 16 fps (1.5 s): the empty golden stopwatch glows, flames leap from it, a phoenix rises out of the fire while a golden wedge refills the dial clockwise (frames 7-14), the phoenix spreads its wings in triumph, bursts into a flash of golden light and feathers (16-17) that drift down round the full, shining watch (18-24). `anchor` is the watch's bottom centre: place it on (or over) the HUD clock, or centre the effect on the board; the engine adds 30 s with its own clock refill. Three AI sheets of 8 frames, registered on the watch (bottom edge and centre); the joins between parts are at frames 8/9 and 16/17.",
+  "tile_rect": null,
+  "suggested_duration_ms": 1500,
+  "source": "raw/revive_a-v1.png; raw/revive_b-v1.png; raw/revive_c-v3.png (three AI 4x2 sheets, watch-registered)",
+  "provenance": {
+    "generator": "OpenAI image generation via the Codex CLI",
+    "derived": true,
+    "originals": "raw/ (byte-identical to the Codex originals, C2PA caBX intact)"
+  },
+  "registration": [
+    {
+      "frame": 1,
+      "source": "raw/revive_a-v1.png",
+      "cell": 1,
+      "watch_width_px": 188.5,
+      "size_fix": 0.936,
+      "edge_faded": false
+    },
+    {
+      "frame": 2,
+      "source": "raw/revive_a-v1.png",
+      "cell": 2,
+      "watch_width_px": 192.0,
+      "size_fix": 0.936,
+      "edge_faded": false
+    },
+    {
+      "frame": 3,
+      "source": "raw/revive_a-v1.png",
+      "cell": 3,
+      "watch_width_px": 192.0,
+      "size_fix": 0.936,
+      "edge_faded": false
+    },
+    {
+      "frame": 4,
+      "source": "raw/revive_a-v1.png",
+      "cell": 4,
+      "watch_width_px": 192.0,
+      "size_fix": 0.936,
+      "edge_faded": false
+    },
+    {
+      "frame": 5,
+      "source": "raw/revive_a-v1.png",
+      "cell": 5,
+      "watch_width_px": 192.0,
+      "size_fix": 0.936,
+      "edge_faded": false
+    },
+    {
+      "frame": 6,
+      "source": "raw/revive_a-v1.png",
+      "cell": 6,
+      "watch_width_px": 192.0,
+      "size_fix": 0.936,
+      "edge_faded": false
+    },
+    {
+      "frame": 7,
+      "source": "raw/revive_a-v1.png",
+      "cell": 7,
+      "watch_width_px": 191.0,
+      "size_fix": 0.936,
+      "edge_faded": false
+    },
+    {
+      "frame": 8,
+      "source": "raw/revive_a-v1.png",
+      "cell": 8,
+      "watch_width_px": 191.0,
+      "size_fix": 0.936,
+      "edge_faded": false
+    },
+    {
+      "frame": 9,
+      "source": "raw/revive_b-v1.png",
+      "cell": 1,
+      "watch_width_px": 177.0,
+      "size_fix": 1.016,
+      "edge_faded": false
+    },
+    {
+      "frame": 10,
+      "source": "raw/revive_b-v1.png",
+      "cell": 2,
+      "watch_width_px": 177.0,
+      "size_fix": 1.016,
+      "edge_faded": false
+    },
+    {
+      "frame": 11,
+      "source": "raw/revive_b-v1.png",
+      "cell": 3,
+      "watch_width_px": 177.0,
+      "size_fix": 1.016,
+      "edge_faded": false
+    },
+    {
+      "frame": 12,
+      "source": "raw/revive_b-v1.png",
+      "cell": 4,
+      "watch_width_px": 177.0,
+      "size_fix": 1.016,
+      "edge_faded": true
+    },
+    {
+      "frame": 13,
+      "source": "raw/revive_b-v1.png",
+      "cell": 5,
+      "watch_width_px": 208.0,
+      "size_fix": 1.016,
+      "edge_faded": false
+    },
+    {
+      "frame": 14,
+      "source": "raw/revive_b-v1.png",
+      "cell": 6,
+      "watch_width_px": 177.0,
+      "size_fix": 1.016,
+      "edge_faded": false
+    },
+    {
+      "frame": 15,
+      "source": "raw/revive_b-v1.png",
+      "cell": 7,
+      "watch_width_px": 177.0,
+      "size_fix": 1.016,
+      "edge_faded": false
+    },
+    {
+      "frame": 16,
+      "source": "raw/revive_b-v1.png",
+      "cell": 8,
+      "watch_width_px": 176.5,
+      "size_fix": 1.016,
+      "edge_faded": false
+    },
+    {
+      "frame": 17,
+      "source": "raw/revive_c-v3.png",
+      "cell": 1,
+      "watch_width_px": 179.0,
+      "size_fix": 1.003,
+      "edge_faded": false
+    },
+    {
+      "frame": 18,
+      "source": "raw/revive_c-v3.png",
+      "cell": 2,
+      "watch_width_px": 178.5,
+      "size_fix": 1.003,
+      "edge_faded": false
+    },
+    {
+      "frame": 19,
+      "source": "raw/revive_c-v3.png",
+      "cell": 3,
+      "watch_width_px": 180.0,
+      "size_fix": 1.003,
+      "edge_faded": false
+    },
+    {
+      "frame": 20,
+      "source": "raw/revive_c-v3.png",
+      "cell": 4,
+      "watch_width_px": 182.0,
+      "size_fix": 1.003,
+      "edge_faded": false
+    },
+    {
+      "frame": 21,
+      "source": "raw/revive_c-v3.png",
+      "cell": 5,
+      "watch_width_px": 181.0,
+      "size_fix": 1.003,
+      "edge_faded": false
+    },
+    {
+      "frame": 22,
+      "source": "raw/revive_c-v3.png",
+      "cell": 6,
+      "watch_width_px": 179.5,
+      "size_fix": 1.003,
+      "edge_faded": false
+    },
+    {
+      "frame": 23,
+      "source": "raw/revive_c-v3.png",
+      "cell": 7,
+      "watch_width_px": 179.0,
+      "size_fix": 1.003,
+      "edge_faded": false
+    },
+    {
+      "frame": 24,
+      "source": "raw/revive_c-v3.png",
+      "cell": 8,
+      "watch_width_px": 179.0,
+      "size_fix": 1.003,
+      "edge_faded": false
+    }
+  ],
+  "watch_width_px": 179.8,
+  "atlas": {
+    "pages": [
+      {
+        "file": "revive_sequence_p0.webp",
+        "width": 1752,
+        "height": 2060
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        1810,
+        191,
+        243,
+        160,
+        247
+      ],
+      [
+        0,
+        253,
+        1419,
+        246,
+        339,
+        133,
+        171
+      ],
+      [
+        0,
+        4,
+        1419,
+        245,
+        387,
+        133,
+        123
+      ],
+      [
+        0,
+        1187,
+        510,
+        250,
+        445,
+        129,
+        66
+      ],
+      [
+        0,
+        1441,
+        510,
+        244,
+        441,
+        135,
+        66
+      ],
+      [
+        0,
+        632,
+        510,
+        243,
+        454,
+        134,
+        52
+      ],
+      [
+        0,
+        353,
+        510,
+        275,
+        458,
+        112,
+        49
+      ],
+      [
+        0,
+        634,
+        4,
+        328,
+        477,
+        89,
+        30
+      ],
+      [
+        0,
+        331,
+        978,
+        299,
+        427,
+        108,
+        64
+      ],
+      [
+        0,
+        4,
+        978,
+        323,
+        437,
+        95,
+        54
+      ],
+      [
+        0,
+        879,
+        510,
+        304,
+        449,
+        104,
+        42
+      ],
+      [
+        0,
+        332,
+        4,
+        298,
+        491,
+        105,
+        0
+      ],
+      [
+        0,
+        4,
+        4,
+        324,
+        502,
+        96,
+        10
+      ],
+      [
+        0,
+        4,
+        510,
+        345,
+        464,
+        86,
+        27
+      ],
+      [
+        0,
+        1328,
+        4,
+        349,
+        469,
+        80,
+        22
+      ],
+      [
+        0,
+        966,
+        4,
+        358,
+        475,
+        72,
+        16
+      ],
+      [
+        0,
+        945,
+        978,
+        276,
+        411,
+        113,
+        84
+      ],
+      [
+        0,
+        634,
+        978,
+        307,
+        424,
+        102,
+        72
+      ],
+      [
+        0,
+        1225,
+        978,
+        301,
+        389,
+        106,
+        107
+      ],
+      [
+        0,
+        503,
+        1419,
+        295,
+        328,
+        107,
+        167
+      ],
+      [
+        0,
+        802,
+        1419,
+        268,
+        321,
+        129,
+        177
+      ],
+      [
+        0,
+        1074,
+        1419,
+        233,
+        304,
+        140,
+        193
+      ],
+      [
+        0,
+        1311,
+        1419,
+        231,
+        274,
+        142,
+        223
+      ],
+      [
+        0,
+        1546,
+        1419,
+        199,
+        256,
+        160,
+        234
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "f8e281af8c1f03688091d9090728851734035dc2cb1be2e25a1812b9f6a096d5",
+    "json": "52f15729af9f1a9bec37cc18fa047f4c2074ebc4d943735043989446d7ac27dd"
+  },
+  "pack": "revive"
+}

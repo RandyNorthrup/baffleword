@@ -1,0 +1,100 @@
+<!-- SPDX-FileCopyrightText: 2025-2026 Randy Northrup -->
+<!-- SPDX-License-Identifier: MIT -->
+<UserControl x:Class="Baffleword.App.Views.StartupErrorView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Baffleword.App.ViewModels"
+             xmlns:controls="using:Baffleword.App.Controls"
+             xmlns:fxa="using:Baffleword.Fx.Avalonia"
+             x:DataType="vm:StartupErrorViewModel">
+  <UserControl.Styles>
+    <Style Selector="TextBlock.error-title">
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="Border.data-safety">
+      <Setter Property="BorderBrush" Value="{DynamicResource SuccessBrush}" />
+      <Setter Property="BorderThickness" Value="3,0,0,0" />
+      <Setter Property="Padding" Value="12,4" />
+    </Style>
+    <Style Selector="Border.data-safety TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
+    </Style>
+  </UserControl.Styles>
+
+  <!-- Shown when start-up fails, possibly before any look has loaded: without one, the frames draw their plain
+       parchment and the window keeps its walnut background. -->
+  <Grid>
+    <fxa:LivingScene x:Name="Scene" Scene="{DynamicResource Look.Scene}" />
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+      <controls:NineSliceFrame Classes="card"
+                               MaxWidth="620"
+                               Margin="32"
+                               Padding="28"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center">
+        <StackPanel Spacing="12">
+          <Grid ColumnDefinitions="Auto,*">
+            <Viewbox Grid.Column="0"
+                     Width="36"
+                     Height="36"
+                     Margin="0,0,14,0"
+                     VerticalAlignment="Center">
+              <Canvas Width="48" Height="48">
+                <Path Fill="{DynamicResource ErrorBrush}" Data="M24,4 L46,42 L2,42 Z" />
+                <Path Fill="{DynamicResource SurfaceBrush}" Data="M22,17 L26,17 L26,30 L22,30 Z M22,33 L26,33 L26,37 L22,37 Z" />
+              </Canvas>
+            </Viewbox>
+            <TextBlock Grid.Column="1"
+                       Text="{Binding Title}"
+                       Classes="h2 error-title"
+                       VerticalAlignment="Center" />
+          </Grid>
+
+          <TextBlock Text="{Binding Explanation}"
+                     Classes="body"
+                     TextWrapping="Wrap" />
+
+          <Border Classes="data-safety">
+            <TextBlock Text="{Binding DataSafety}"
+                       Classes="body"
+                       TextWrapping="Wrap" />
+          </Border>
+
+          <TextBlock Text="{Binding NextStep}"
+                     Classes="body"
+                     TextWrapping="Wrap" />
+
+          <StackPanel Spacing="2">
+            <TextBlock Text="Log Files" Classes="caption" />
+            <TextBlock Text="{Binding LogDirectory}"
+                       Classes="body"
+                       TextWrapping="Wrap" />
+          </StackPanel>
+
+          <TextBlock Text="{Binding StatusText}"
+                     Classes="caption"
+                     IsVisible="{Binding StatusText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+
+          <StackPanel Orientation="Horizontal"
+                      HorizontalAlignment="Right"
+                      Spacing="8"
+                      Margin="0,8,0,0">
+            <Button Content="Get Help"
+                    Command="{Binding GetHelpCommand}"
+                    ToolTip.Tip="baffleword.com/support"
+                    Classes="secondary" />
+            <Button Content="Open Log Folder"
+                    Command="{Binding OpenLogFolderCommand}"
+                    Classes="secondary" />
+            <Button Content="Copy Details"
+                    Command="{Binding CopyDetailsCommand}"
+                    Classes="secondary" />
+            <Button Content="Quit"
+                    Command="{Binding QuitCommand}"
+                    Classes="danger" />
+          </StackPanel>
+        </StackPanel>
+      </controls:NineSliceFrame>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

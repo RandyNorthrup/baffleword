@@ -1,0 +1,51 @@
+{
+  "name": "mole_trail_decal",
+  "frame_width": 224,
+  "frame_height": 80,
+  "frame_count": 1,
+  "columns": 1,
+  "rows": 1,
+  "order": "row-major",
+  "fps": 1,
+  "loop": false,
+  "anchor": {
+    "x": 112.0,
+    "y": 40.0,
+    "kind": "strip_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Tunnel trail decal (static): stamp it along the mole's path, rotated to the path direction, under the tiles' letters (or on the board gaps). Its ends fade; for long paths repeat the middle half (x from 25 % to 75 % of the width) as a 3-slice.",
+  "source": "raw/mole_layers_v1.png cell 4",
+  "tile_rect": null,
+  "footprint": null,
+  "three_slice_x": [
+    56,
+    168
+  ],
+  "suggested_duration_ms": 0,
+  "atlas": {
+    "pages": [
+      {
+        "file": "mole_trail_decal_p0.webp",
+        "width": 232,
+        "height": 72
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        4,
+        224,
+        63,
+        0,
+        6
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "425fe251f60b9b452f4925730789640e9b7ee58991ad280036fc08adc78ad72d",
+    "json": "d6ac4ab6a9a9a1846d0187eaaea6c3313ed71cbe1e2ba51678ccb65de0ce8fe4"
+  },
+  "pack": "visitor-mole"
+}

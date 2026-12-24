@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2025-2026 Randy Northrup
+# SPDX-License-Identifier: MIT
+blank_issues_enabled: true
+contact_links:
+  - name: Help
+    url: https://baffleword.com/support/
+    about: Answers to common questions, such as where your saved game is.
+  - name: Report a security problem
+    url: https://github.com/RandyNorthrup/baffleword/security/advisories/new
+    about: Report vulnerabilities privately, not in a public issue.

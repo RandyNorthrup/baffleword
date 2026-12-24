@@ -1,0 +1,284 @@
+{
+  "name": "thunderbird_attack",
+  "frame_width": 752,
+  "frame_height": 608,
+  "frame_count": 8,
+  "columns": 3,
+  "rows": 3,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 338.0,
+    "y": 352.0,
+    "kind": "body_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Thunderbird attack: from the wind-up it beats its wings down hard and swoops toward the lower left, calling the storm onto the board. Frame 1 is pixel-identical to thunderbird_telegraph frame 13 (play it straight after the telegraph's hold). Frame 3 is the strike (impact_frame): start the phase's board effect there (the lightning strike: wave 2 lightning_strike with wave 3 sky_bolt on the struck tiles; the gust: thunderbird_wing_gust; the flood: wave 3 rain_splash and water_ripple with the water shader), with a camera shake and a thunderclap. It brakes, rises and settles back to the hover; the last frame is pixel-identical to thunderbird_idle_loop frame 1. Use frame_durations_ms. The preview shows a lightning strike on a tile.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 338.0,
+    "y": 352.0,
+    "kind": "body_center"
+  },
+  "suggested_duration_ms": 790,
+  "frame_durations_ms": [
+    70,
+    80,
+    90,
+    90,
+    110,
+    110,
+    110,
+    130
+  ],
+  "source": "anim/raw/thunderbird-attack-v1.png, anim/raw/thunderbird-telegraph-v2.png, anim/raw/thunderbird-idle-v2.png + picked model sheet",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI key poses registered on its white bib, normalised to the model sheet's scale; frame 1 is the telegraph's release frame",
+    "ai_originals": [
+      {
+        "file": "raw/thunderbird-attack-v1.png",
+        "sha256": "07098f12c03080eeaa688c5a2661f873a439a53760103d7ed5f470e8f8757667",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "raw/thunderbird-telegraph-v2.png",
+        "sha256": "dfb8437f5d32da56cde6ff0ff75a8a364da92cd1532075bbf7d62dafa55588bb",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "raw/thunderbird-idle-v2.png",
+        "sha256": "936bff67776c72f32c9630802ab325375898a3b3c55ba6d050ab013bd05c41b2",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/thunderbird-model.png",
+        "sha256": "062ac726121bb339f496bd7fdfec8c5b6489c9cb8918b0977a68dc290e8f585a",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.5,
+  "joins": "every Thunderbird sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "thunderbird_idle_loop",
+    "thunderbird_telegraph",
+    "thunderbird_attack",
+    "thunderbird_hurt",
+    "thunderbird_enraged",
+    "thunderbird_defeat"
+  ],
+  "placement": "the boss hovers in the scene above the board, facing left; put the pivot (body_center: the bottom of its white bib, the same point in every hovering frame) where the boss should hover, and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 551,
+  "boss_width_px": 612,
+  "enraged_aura": {
+    "color": "#59D8FF",
+    "rgb": [
+      89,
+      216,
+      255
+    ],
+    "strength": 0.48,
+    "strength_min": 0.3,
+    "strength_max": 0.66,
+    "pulse_period_ms": 320,
+    "spread_px": 12,
+    "blur_px": 16,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "thunderbird_enraged frames 6-end"
+    ],
+    "why": "electric cyan, the colour of its lightning, with a fast flicker (320 ms) like crackling electricity, unlike the Ice Dragon's slow icy pulse; it reads strongly against the dark Storm Coast"
+  },
+  "impact_frame": 3,
+  "effect": "the board effect of the phase: wave 2 lightning_strike + wave 3 sky_bolt, thunderbird_wing_gust or the flood",
+  "atlas": {
+    "pages": [
+      {
+        "file": "thunderbird_attack_p0.webp",
+        "width": 1420,
+        "height": 2100
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        4,
+        606,
+        574,
+        84,
+        6
+      ],
+      [
+        0,
+        4,
+        1134,
+        648,
+        481,
+        50,
+        77
+      ],
+      [
+        0,
+        656,
+        1134,
+        670,
+        476,
+        15,
+        79
+      ],
+      [
+        0,
+        4,
+        1619,
+        670,
+        476,
+        11,
+        83
+      ],
+      [
+        0,
+        678,
+        1619,
+        736,
+        406,
+        8,
+        196
+      ],
+      [
+        0,
+        627,
+        582,
+        638,
+        499,
+        41,
+        77
+      ],
+      [
+        0,
+        4,
+        582,
+        619,
+        548,
+        102,
+        29
+      ],
+      [
+        0,
+        614,
+        4,
+        620,
+        560,
+        85,
+        20
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "2e0555d3635afd077a4e408cd0b4f6fb1bc52db5f7ca7c483f59703ad6803f8b",
+    "json": "d9768b6ccad7e6db3168ac4d9240857bba11836a21ac19d8d3aa911c92667fd5"
+  },
+  "pack": "boss-thunderbird",
+  "aura": {
+    "color": "#59D8FF",
+    "strength_min": 0.3,
+    "strength_max": 0.66,
+    "pulse_period_ms": 320,
+    "spread_px": 12,
+    "blur_px": 16,
+    "pad_px": 60,
+    "scale": 2,
+    "frame_width": 436,
+    "frame_height": 364,
+    "atlas": {
+      "pages": [
+        {
+          "file": "thunderbird_attack_aura_p0.webp",
+          "width": 816,
+          "height": 1256
+        }
+      ],
+      "frames": [
+        [
+          0,
+          4,
+          4,
+          352,
+          337,
+          47,
+          9
+        ],
+        [
+          0,
+          4,
+          673,
+          375,
+          290,
+          29,
+          44
+        ],
+        [
+          0,
+          383,
+          673,
+          385,
+          285,
+          12,
+          45
+        ],
+        [
+          0,
+          4,
+          967,
+          385,
+          285,
+          10,
+          47
+        ],
+        [
+          0,
+          393,
+          967,
+          418,
+          254,
+          9,
+          103
+        ],
+        [
+          0,
+          368,
+          345,
+          369,
+          299,
+          26,
+          44
+        ],
+        [
+          0,
+          4,
+          345,
+          360,
+          324,
+          56,
+          20
+        ],
+        [
+          0,
+          360,
+          4,
+          362,
+          329,
+          47,
+          16
+        ]
+      ]
+    }
+  }
+}

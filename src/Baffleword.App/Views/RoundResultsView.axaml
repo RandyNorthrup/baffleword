@@ -1,0 +1,571 @@
+<!-- SPDX-FileCopyrightText: 2025-2026 Randy Northrup -->
+<!-- SPDX-License-Identifier: MIT -->
+<UserControl x:Class="Baffleword.App.Views.RoundResultsView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:b="using:Baffleword.App.Behaviors"
+             xmlns:vm="using:Baffleword.App.ViewModels"
+             xmlns:models="using:Baffleword.Core.Models"
+             xmlns:controls="using:Baffleword.App.Controls"
+             xmlns:conv="using:Baffleword.App.Converters"
+             xmlns:fxa="using:Baffleword.Fx.Avalonia"
+             xmlns:views="using:Baffleword.App.Views"
+             x:DataType="vm:RoundResultsViewModel">
+  <UserControl.Styles>
+    <Style Selector="Border.high-score-banner">
+      <Setter Property="Background" Value="{DynamicResource GoldBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource PrimaryShadeBrush}" />
+      <Setter Property="BorderThickness" Value="2" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Padding" Value="18,9" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.high-score-banner TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource OnGoldBrush}" />
+    </Style>
+    <Style Selector="TextBlock.rules-text">
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="ProgressBar.completion">
+      <Setter Property="Height" Value="10" />
+      <Setter Property="MinHeight" Value="10" />
+      <Setter Property="CornerRadius" Value="5" />
+      <Setter Property="Minimum" Value="0" />
+      <Setter Property="Maximum" Value="1" />
+      <Setter Property="Background" Value="{DynamicResource SurfaceMutedBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
+    </Style>
+    <!-- The unranked note sits in the look's card frame. -->
+    <Style Selector="controls|NineSliceFrame.unranked-note">
+      <Setter Property="Padding" Value="24,20" />
+    </Style>
+    <Style Selector="controls|NineSliceFrame.unranked-note TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource TextBodyBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="TextAlignment" Value="Center" />
+    </Style>
+    <Style Selector="controls|NineSliceFrame.rules-card">
+      <Setter Property="Padding" Value="24,20" />
+    </Style>
+    <!-- The missed-words expander in the look's kit: its header is the look's panel frame with a brass chevron,
+         which turns when the list opens; the content area is transparent, so the missed-words card brings its own
+         frame. -->
+    <Style Selector="Expander.missed-words">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="Padding" Value="0,8,0,0" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <StackPanel>
+            <ToggleButton Name="ExpanderHeader"
+                          Classes="missed-header"
+                          Content="{TemplateBinding Header}"
+                          IsChecked="{TemplateBinding IsExpanded, Mode=TwoWay}"
+                          HorizontalAlignment="Stretch" />
+            <ContentPresenter Name="PART_ContentPresenter"
+                              IsVisible="{TemplateBinding IsExpanded}"
+                              Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              Padding="{TemplateBinding Padding}"
+                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" />
+          </StackPanel>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="ToggleButton.missed-header">
+      <Setter Property="Template">
+        <ControlTemplate>
+          <controls:NineSliceFrame Name="HeaderFrame" Classes="panel" Padding="18,10">
+            <Grid ColumnDefinitions="*,Auto">
+              <ContentPresenter Name="PART_ContentPresenter"
+                                Content="{TemplateBinding Content}"
+                                VerticalAlignment="Center"
+                                FontSize="{StaticResource ControlTextSize}"
+                                FontWeight="Bold"
+                                Foreground="{DynamicResource OnPanelBrush}" />
+              <Path Grid.Column="1"
+                    Name="Chevron"
+                    Data="M1,1 L8,8 L15,1"
+                    Width="16"
+                    Height="10"
+                    Stretch="None"
+                    Stroke="{DynamicResource GoldBrush}"
+                    StrokeThickness="3"
+                    StrokeLineCap="Round"
+                    StrokeJoin="Round"
+                    VerticalAlignment="Center"
+                    RenderTransformOrigin="50%,50%"
+                    Margin="12,0,0,0" />
+            </Grid>
+          </controls:NineSliceFrame>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="ToggleButton.missed-header:checked /template/ Path#Chevron">
+      <Setter Property="RenderTransform" Value="rotate(180deg)" />
+    </Style>
+
+    <!-- A completed Daily: the streak pops in (unless reduced motion is on: the root is "still" then). -->
+    <Style Selector="Border.streak-chip">
+      <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource GoldBrush}" />
+      <Setter Property="BorderThickness" Value="2" />
+      <Setter Property="CornerRadius" Value="18" />
+      <Setter Property="Padding" Value="16,7" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="RenderTransformOrigin" Value="50%,50%" />
+    </Style>
+    <Style Selector="Grid.results-root:not(.still) Border.streak-chip[IsVisible=True]">
+      <Style.Animations>
+        <Animation Duration="0:0:0.5" Easing="BackEaseOut" FillMode="Forward">
+          <KeyFrame Cue="0%">
+            <Setter Property="ScaleTransform.ScaleX" Value="0.4" />
+            <Setter Property="ScaleTransform.ScaleY" Value="0.4" />
+          </KeyFrame>
+          <KeyFrame Cue="100%">
+            <Setter Property="ScaleTransform.ScaleX" Value="1" />
+            <Setter Property="ScaleTransform.ScaleY" Value="1" />
+          </KeyFrame>
+        </Animation>
+      </Style.Animations>
+    </Style>
+    <Style Selector="Path.flame">
+      <Setter Property="Fill" Value="{DynamicResource GoldTextBrush}" />
+      <Setter Property="Width" Value="16" />
+      <Setter Property="Height" Value="20" />
+      <Setter Property="Stretch" Value="Uniform" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="TextBlock.streak-text">
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <!-- What a copy did takes the place of the card's small line, so the card neither grows nor keeps an empty line. -->
+    <Style Selector="TextBlock.copy-status">
+      <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
+    </Style>
+    <Style Selector="TextBlock.replaced">
+      <Setter Property="Opacity" Value="0" />
+    </Style>
+
+    <!-- A Cipher round's whole key: the letters the player revealed are highlighted, the rest stayed hidden until now. -->
+    <Style Selector="Border.key-entry">
+      <Setter Property="Background" Value="{DynamicResource SurfaceMutedBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource GoldTextBrush}" />
+      <Setter Property="BorderThickness" Value="1.5" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="Padding" Value="8,3" />
+      <Setter Property="Margin" Value="3" />
+    </Style>
+    <Style Selector="Border.key-entry.missed">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="Border.key-entry TextBlock">
+      <Setter Property="FontSize" Value="{StaticResource ControlTextSize}" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="Foreground" Value="{DynamicResource TextStrongBrush}" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.key-entry TextBlock.key-equals">
+      <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+    </Style>
+    <Style Selector="Border.key-entry.missed TextBlock.key-letter">
+      <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+    </Style>
+
+    <!-- The award card: one card for the score, the stats, the best word and the found words, with the rosette on its
+         corner. Its words run in two columns from a 1280 px window, in one below. -->
+    <Style Selector="controls|NineSliceFrame.award-card">
+      <Setter Property="Padding" Value="26,20,26,24" />
+    </Style>
+    <Style Selector="Border.rosette-label">
+      <Setter Property="Background" Value="{DynamicResource GoldBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource PrimaryShadeBrush}" />
+      <Setter Property="BorderThickness" Value="2" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Padding" Value="12,4" />
+    </Style>
+    <Style Selector="Border.rosette-label TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource OnGoldBrush}" />
+    </Style>
+    <Style Selector="Border.award-rule">
+      <Setter Property="Height" Value="2" />
+      <Setter Property="Background" Value="{DynamicResource OutlineBrush}" />
+      <Setter Property="Opacity" Value="0.35" />
+    </Style>
+    <Style Selector="ItemsControl#FoundWordsList UniformGrid">
+      <Setter Property="Columns" Value="1" />
+    </Style>
+    <Style Selector="Grid.results-root.wide ItemsControl#FoundWordsList UniformGrid">
+      <Setter Property="Columns" Value="2" />
+    </Style>
+    <Style Selector="StackPanel#ResultsColumn">
+      <Setter Property="Width" Value="600" />
+    </Style>
+    <Style Selector="Grid.results-root.wide StackPanel#ResultsColumn">
+      <Setter Property="Width" Value="860" />
+    </Style>
+  </UserControl.Styles>
+
+  <Grid x:Name="Root" Classes="results-root">
+    <!-- Results stay in the round's scape (or world): the award card over its scene, or for a big moment the trophy
+         stage over the look's trophy scene. -->
+    <fxa:LivingScene x:Name="Scene" Scene="{DynamicResource Look.Scene.Results}" IsVisible="{Binding !IsTrophyStage}" />
+    <fxa:LivingScene x:Name="TrophyScene" Scene="{DynamicResource Look.Scene.Trophy}" IsVisible="{Binding IsTrophyStage}" />
+    <!-- A big moment's confetti falls over the trophy scene, behind the stage and the cards, so a piece never hides a
+         word: fewer at Low, none under reduced motion. -->
+    <controls:ConfettiFall x:Name="Confetti"
+                           IsVisible="{Binding IsTrophyStage}"
+                           Frames="{DynamicResource Look.Celebration.Confetti}" />
+    <!-- The heading and the buttons stay on screen, outside the scroller, as every other screen's do: only the
+         trophy stage, the cards and the words scroll. -->
+    <Grid x:Name="ResultsLayout" RowDefinitions="Auto,*,Auto" Margin="24,16">
+      <controls:NineSliceFrame Grid.Row="0" Classes="plaque" x:Name="HeadingPlaque" HorizontalAlignment="Center" Width="600" Margin="0,0,0,10">
+        <StackPanel>
+          <controls:HeadingText Text="{Binding TitleText}"
+                                x:Name="TitleLine"
+                                Classes="h1"
+                                HorizontalAlignment="Center" />
+          <TextBlock Text="{Binding SubtitleText}"
+                     x:Name="SubtitleLine"
+                     HorizontalAlignment="Center" />
+          <TextBlock Text="{Binding OnlineResult}" IsVisible="{Binding OnlineResult, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                     HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" AutomationProperties.LiveSetting="Polite" />
+        </StackPanel>
+      </controls:NineSliceFrame>
+
+      <ScrollViewer Grid.Row="1" x:Name="ResultsScroller" HorizontalAlignment="Center" VerticalScrollBarVisibility="Auto">
+        <!-- A fixed column width: sized to its content, the column would widen when the missed-words list expands. The
+             window's 800 px minimum width always leaves room for 600 px. -->
+        <StackPanel x:Name="ResultsColumn" HorizontalAlignment="Center" Margin="18,0">
+          <!-- A big moment: the trophy stage leads, with the award card's stats, words and buttons below it. -->
+          <views:TrophyStageView x:Name="TrophyStage"
+                                 IsVisible="{Binding IsTrophyStage}"
+                                 Heading="{Binding TrophyHeading}"
+                                 ScoreText="{Binding Score, StringFormat='{}{0:N0}'}"
+                                 Margin="0,8,0,18" />
+
+          <Border Classes="high-score-banner"
+                  x:Name="FullSweepBanner"
+                  IsVisible="{Binding IsFullSweep}"
+                  Margin="0,0,0,14">
+            <TextBlock Text="Full Sweep! Every word found" Classes="title" />
+          </Border>
+
+          <Border Classes="high-score-banner"
+                  x:Name="CipherSolvedBanner"
+                  IsVisible="{Binding IsCipherSolved}"
+                  Margin="0,0,0,14">
+            <TextBlock Text="Cipher solved! Every letter revealed" Classes="title" />
+          </Border>
+
+          <!-- A Daily: the streak, and Share (a spoiler-free summary: no words, no board). -->
+          <StackPanel x:Name="DailyPanel" IsVisible="{Binding IsDaily}" Margin="0,0,0,14">
+            <Border Classes="streak-chip" x:Name="StreakChip" IsVisible="{Binding HasShareText}" Margin="0,0,0,12">
+              <Border.RenderTransform>
+                <TransformGroup>
+                  <ScaleTransform />
+                  <TranslateTransform />
+                </TransformGroup>
+              </Border.RenderTransform>
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Path Classes="flame"
+                      Data="M7,0 C7.6,3.4 12,5.8 12,10.6 C12,14.2 9.8,16 7,16 C4.2,16 2,14.2 2,11 C2,8.6 3.4,7.2 4.4,6 C4.6,7.8 5.4,8.8 6.4,9 C5.8,6.4 6.6,2.6 7,0 Z" />
+                <TextBlock Text="{Binding StreakText}" Classes="title streak-text" IsVisible="{Binding ShowsStreakText}" x:Name="StreakText" />
+                <TextBlock Text="·" Classes="caption" VerticalAlignment="Center" IsVisible="{Binding ShowsStreakText}" />
+                <TextBlock Text="{Binding BestStreakText}" Classes="caption" VerticalAlignment="Center" />
+              </StackPanel>
+            </Border>
+            <controls:NineSliceFrame Classes="card rules-card" x:Name="SharePanel" IsVisible="{Binding HasShareText}">
+              <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,12,0">
+                  <TextBlock Text="Share Your Daily" Classes="title rules-text" />
+                  <Panel>
+                    <TextBlock Text="Copies your score, word count and streak, with no words or letters to spoil it."
+                               Classes="caption"
+                               Classes.replaced="{Binding ShareStatusText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                               TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding ShareStatusText}" Classes="copy-status" TextWrapping="Wrap" />
+                  </Panel>
+                </StackPanel>
+                <Button Grid.Column="1"
+                        x:Name="ShareButton"
+                        Content="Share"
+                        Command="{Binding ShareCommand}"
+                        Classes="primary"
+                        Padding="22,9"
+                        VerticalAlignment="Center" />
+              </Grid>
+            </controls:NineSliceFrame>
+          </StackPanel>
+
+          <!-- Custom rounds show the rules they were played with, and can go straight back to change them. -->
+          <controls:NineSliceFrame Classes="card rules-card"
+                                   x:Name="RulesPanel"
+                                   IsVisible="{Binding IsCustom}"
+                                   Margin="0,0,0,14">
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                <TextBlock Text="Custom Rules" Classes="caption" />
+                <TextBlock Text="{Binding RulesText}" Classes="reading rules-text" />
+              </StackPanel>
+              <Button Grid.Column="1"
+                      Content="Edit Rules"
+                      Command="{Binding EditRulesCommand}"
+                      Classes="secondary"
+                      Padding="18,9"
+                      VerticalAlignment="Center" />
+            </Grid>
+          </controls:NineSliceFrame>
+
+          <controls:NineSliceFrame Classes="card unranked-note"
+                                   x:Name="UnrankedNotePanel"
+                                   IsVisible="{Binding !IsRanked}"
+                                   Margin="0,0,0,14">
+            <TextBlock Text="{Binding UnrankedNote}" />
+          </controls:NineSliceFrame>
+
+          <!-- The award card: the score and stats (a Casual round leads with how much of the board it found), the best
+               word and the found words, with the rosette on its corner, labeled "New High Score!" for a score that
+               entered its top 50. -->
+          <controls:NineSliceFrame Classes="card award-card" x:Name="AwardCard" Margin="0,18,0,14">
+            <StackPanel>
+              <!-- The plaque above already names the board. -->
+              <StackPanel x:Name="Rosette"
+                          Orientation="Horizontal"
+                          Spacing="8"
+                          HorizontalAlignment="Right"
+                          IsVisible="{Binding !IsTrophyStage}"
+                          Margin="0,-34,-8,6">
+                <Border Classes="rosette-label" VerticalAlignment="Center" Margin="0,26,0,0">
+                  <TextBlock x:Name="RosetteLabelText" Text="{Binding RosetteLabel}" Classes="title" />
+                </Border>
+                <Image x:Name="RosetteImage" Source="{DynamicResource Look.Celebration.Rosette}" Width="62" Height="88" Stretch="Uniform" />
+              </StackPanel>
+              <StackPanel x:Name="CompletionHero" IsVisible="{Binding IsCasual}">
+                <TextBlock Text="Board Found" Classes="caption" HorizontalAlignment="Center" />
+                <TextBlock Text="{Binding CompletionPercentage, StringFormat='{}{0:F1}%'}"
+                           Classes="figure"
+                           HorizontalAlignment="Center" />
+                <ProgressBar Classes="completion"
+                             Value="{Binding CompletionFraction}"
+                             Margin="24,6,24,8" />
+                <TextBlock Text="{Binding FoundOfTotalText}" Classes="body" HorizontalAlignment="Center" />
+                <Grid ColumnDefinitions="*,*,*" Margin="0,14,0,0">
+                  <StackPanel Grid.Column="0" HorizontalAlignment="Center">
+                    <TextBlock Text="Hints" Classes="caption" HorizontalAlignment="Center" />
+                    <TextBlock Text="{Binding HintsUsedText}" Classes="score" HorizontalAlignment="Center" />
+                  </StackPanel>
+                  <StackPanel Grid.Column="1" HorizontalAlignment="Center">
+                    <TextBlock Text="Score" Classes="caption" HorizontalAlignment="Center" />
+                    <TextBlock Text="{Binding Score}" Classes="score" HorizontalAlignment="Center" />
+                  </StackPanel>
+                  <StackPanel Grid.Column="2" HorizontalAlignment="Center">
+                    <TextBlock Text="Longest Word" Classes="caption" HorizontalAlignment="Center" />
+                    <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Center">
+                      <TextBlock Text="{Binding LongestWord}" Classes="score" />
+                    </Viewbox>
+                  </StackPanel>
+                </Grid>
+              </StackPanel>
+              <Grid x:Name="ScoreStats" IsVisible="{Binding IsScoreFirst}">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Column="0" Grid.Row="0" HorizontalAlignment="Center" Margin="0,0,0,14">
+                  <TextBlock Text="Score" Classes="caption" HorizontalAlignment="Center" />
+                  <TextBlock Text="{Binding Score}" Classes="figure" HorizontalAlignment="Center" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Grid.Row="0" HorizontalAlignment="Center" Margin="0,0,0,14">
+                  <TextBlock Text="Words Found" Classes="caption" HorizontalAlignment="Center" />
+                  <TextBlock Text="{Binding WordsFound}" Classes="figure" HorizontalAlignment="Center" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="0" Grid.Row="1" HorizontalAlignment="Center">
+                  <TextBlock Text="Completion" Classes="caption" HorizontalAlignment="Center" />
+                  <TextBlock Text="{Binding CompletionPercentage, StringFormat='{}{0:F1}%'}"
+                             Classes="score"
+                             HorizontalAlignment="Center" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Grid.Row="1" HorizontalAlignment="Center">
+                  <TextBlock Text="Longest Word" Classes="caption" HorizontalAlignment="Center" />
+                  <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Center">
+                    <TextBlock Text="{Binding LongestWord}" Classes="score" />
+                  </Viewbox>
+                </StackPanel>
+
+                <StackPanel Grid.Column="0"
+                            Grid.ColumnSpan="2"
+                            Grid.Row="2"
+                            HorizontalAlignment="Center"
+                            IsVisible="{Binding ShowsHints}"
+                            Margin="0,14,0,0">
+                  <TextBlock Text="Hints" Classes="caption" HorizontalAlignment="Center" />
+                  <TextBlock Text="{Binding HintsUsedText}" Classes="score" HorizontalAlignment="Center" />
+                </StackPanel>
+              </Grid>
+              <Border Classes="award-rule" Margin="0,14,0,10" />
+              <TextBlock Text="Your Words" Classes="h2" Margin="0,0,0,6" />
+              <!-- A wide gutter between the columns, so a word's points never read as the next column's. -->
+              <ItemsControl x:Name="FoundWordsList" ItemsSource="{Binding FoundWords}" Margin="-20,0">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <UniformGrid />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="models:WordResult">
+                    <Grid Margin="20,2">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                      </Grid.ColumnDefinitions>
+                      <TextBlock Grid.Column="0" Text="{Binding Word}" Classes="body" />
+                      <!-- A Numbers round spells each word in numbers too. -->
+                      <TextBlock Grid.Column="1"
+                                 Text="{Binding Word, Converter={x:Static conv:NumbersSpellingConverter.Instance}}"
+                                 IsVisible="{Binding $parent[ItemsControl].DataContext.IsNumbers}"
+                                 Classes="caption word-numbers"
+                                 VerticalAlignment="Center"
+                                 Margin="8,0,16,0" />
+                      <TextBlock Grid.Column="2"
+                                 Text="{Binding Points, StringFormat='+{0}'}"
+                                 Classes="body points" />
+                    </Grid>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </controls:NineSliceFrame>
+
+          <!-- A Cipher round: how many of the board's letters the player revealed, and the whole key, revealed now. -->
+          <controls:NineSliceFrame Classes="card"
+                                   x:Name="CipherResultsPanel"
+                                   IsVisible="{Binding IsCipher}"
+                                   Margin="0,0,0,14">
+            <StackPanel>
+              <TextBlock Text="Cipher Key" Classes="h2" Margin="0,0,0,4" />
+              <TextBlock x:Name="CipherSummaryLine" Text="{Binding CipherSummaryText}" Classes="body" />
+              <TextBlock Text="Outlined letters are the ones you revealed; the rest stayed hidden until now."
+                         Classes="caption"
+                         TextWrapping="Wrap"
+                         Margin="0,2,0,8" />
+              <ItemsControl x:Name="CipherResultsKey" ItemsSource="{Binding CipherKeyEntries}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <WrapPanel />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:CipherKeyEntryViewModel">
+                    <Border Classes="key-entry"
+                            Classes.missed="{Binding WasMissed}"
+                            AutomationProperties.Name="{Binding AutomationName}">
+                      <StackPanel Orientation="Horizontal" Spacing="4">
+                        <TextBlock Text="{Binding LetterText}" Classes="key-letter" />
+                        <TextBlock Text="=" Classes="key-equals" />
+                        <controls:CipherGlyph Classes="key-symbol"
+                                              Symbol="{Binding Symbol}"
+                                              Size="18"
+                                              VerticalAlignment="Center" />
+                      </StackPanel>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </controls:NineSliceFrame>
+
+          <!-- Every board can be shared: its code replays this exact board. -->
+          <controls:NineSliceFrame Classes="card rules-card"
+                                   x:Name="BoardCodePanel"
+                                   IsVisible="{Binding HasBoardCode}"
+                                   Margin="0,0,0,14">
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                <Panel>
+                  <TextBlock Text="Board Code"
+                             Classes="caption"
+                             Classes.replaced="{Binding CopyStatusText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                  <TextBlock Text="{Binding CopyStatusText}" Classes="copy-status" />
+                </Panel>
+                <TextBlock x:Name="BoardCodeText" Text="{Binding BoardCodeText}" Classes="code" />
+              </StackPanel>
+              <Button Grid.Column="1"
+                      x:Name="CopyCodeButton"
+                      Content="Copy"
+                      Command="{Binding CopyBoardCodeCommand}"
+                      Classes="secondary"
+                      Padding="22,9"
+                      VerticalAlignment="Center" />
+            </Grid>
+          </controls:NineSliceFrame>
+
+          <Expander Header="{Binding MissedWordsHeader}"
+                    Classes="missed-words"
+                    Margin="0,0,0,14">
+            <controls:NineSliceFrame Classes="card">
+              <ItemsControl ItemsSource="{Binding MissedWords}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <WrapPanel />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Border Classes="word-chip">
+                      <TextBlock Text="{Binding}" Classes="caption" />
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </controls:NineSliceFrame>
+          </Expander>
+        </StackPanel>
+      </ScrollViewer>
+
+      <WrapPanel Grid.Row="2"
+                 x:Name="ResultsActions"
+                 Orientation="Horizontal"
+                 HorizontalAlignment="Center"
+                 Margin="0,10,0,0">
+        <!-- A Daily has one attempt: no New Round, but its board can be practised unranked. -->
+        <Button x:Name="NewRoundButton"
+                Content="{Binding NewRoundText}"
+                Command="{Binding NewRoundCommand}"
+                IsVisible="{Binding !IsDaily}"
+                Classes="primary"
+                b:InitialFocus.IsPrimary="True"
+                Margin="6,0,6,8" />
+        <Button x:Name="PracticeButton"
+                Content="Practice This Board"
+                Command="{Binding PracticeCommand}"
+                IsVisible="{Binding IsDaily}"
+                Classes="primary"
+                b:InitialFocus.IsPrimary="True"
+                Margin="6,0,6,8" />
+        <Button x:Name="PlayHubButton"
+                Content="Back to Play"
+                Command="{Binding PlayHubCommand}"
+                IsVisible="{Binding IsDaily}"
+                Classes="secondary"
+                Margin="6,0,6,8" />
+        <Button Content="Main Menu"
+                Command="{Binding MainMenuCommand}"
+                Classes="secondary"
+                Margin="6,0,6,8" />
+      </WrapPanel>
+    </Grid>
+  </Grid>
+</UserControl>

@@ -1,0 +1,66 @@
+{
+  "name": "anchor_chain_hold_loop",
+  "frame_width": 672,
+  "frame_height": 672,
+  "frame_count": 1,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 8,
+  "loop": true,
+  "anchor": {
+    "x": 336.0,
+    "y": 294.8796812749004,
+    "kind": "board_center"
+  },
+  "tile_size_px": null,
+  "notes": "Anchor holding (gap G-3): the chain border at rest; a glint runs clockwise round the chain (frames 1-12) and the anchor twinkles (13-15). Frame 16 equals frame 1's rest state, so it loops; frame 1 is pixel-identical to anchor_chain_drop's last frame.",
+  "tile_rect": null,
+  "inner_rect": [
+    161,
+    116,
+    351,
+    342
+  ],
+  "outer_rect": [
+    101,
+    60,
+    470,
+    537
+  ],
+  "provenance": {
+    "generator": "OpenAI image generation via the Codex CLI",
+    "derived": true,
+    "originals": "raw/ (byte-identical to the Codex originals, C2PA caBX intact)"
+  },
+  "suggested_duration_ms": 2000,
+  "source": "raw/anchor_border-v2.png + procedural glint",
+  "atlas": {
+    "pages": [
+      {
+        "file": "anchor_chain_hold_loop_p0.webp",
+        "width": 492,
+        "height": 560
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        4,
+        481,
+        549,
+        96,
+        54
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "13c335753497309ed157ae5b74c970dfd87c6b35485cf1236818d64564a7196f",
+    "json": "b9634adfe907c9275bd164f9b27d2fcf9d231433330b049253e47ee5d62e0feb"
+  },
+  "pack": "anchor",
+  "frames_from_source": [
+    1
+  ]
+}

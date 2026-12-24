@@ -1,0 +1,132 @@
+{
+  "name": "ice_dragon_frost_breath",
+  "frame_width": 864,
+  "frame_height": 368,
+  "frame_count": 8,
+  "columns": 3,
+  "rows": 3,
+  "order": "row-major",
+  "fps": 16,
+  "loop": true,
+  "anchor": {
+    "x": 852.0,
+    "y": 184.0,
+    "kind": "jet_origin"
+  },
+  "tile_size_px": 192,
+  "notes": "Ice Dragon frost breath jet overlay, 8-frame loop at 16 fps: a billowing jet of icy mist, ice crystals and snowflakes. It points LEFT from its origin (the pivot, at the right end). Attach the pivot to ice_dragon_attack's mouth_px from its impact_frame (3), rotate it about the pivot to aim down the targeted column (natural aim: aim_deg below horizontal-left), scale it along its length to reach the last tile, and loop it with the attack's breath loop (frames 4-11). Draw it in front of the dragon. The tiles it hits freeze with wave 1's frost_bloom (its last frame is the frozen slab that ice_crack_1-3, ice_melt and ice_shatter continue from), so no new frozen-tile sheet is needed. The previews show the jet along a row of tiles.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 852.0,
+    "y": 184.0,
+    "kind": "jet_origin"
+  },
+  "suggested_duration_ms": 500,
+  "source": "anim/raw/ice-dragon-frost_breath-v3.png",
+  "scale_from_source": 1.15,
+  "direction": "left",
+  "length_px": 852,
+  "aim_deg": 35,
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI 2 x 4 jet sheet, split by components, mirrored to point left and registered on its narrow origin",
+    "ai_originals": [
+      {
+        "file": "raw/ice-dragon-frost_breath-v3.png",
+        "sha256": "66b90cc6eeaeac09a7a9576b59f76e6da5c7aeae4ceab8299ce4ea272de62fbf",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "atlas": {
+    "pages": [
+      {
+        "file": "ice_dragon_frost_breath_p0.webp",
+        "width": 804,
+        "height": 2056
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        4,
+        788,
+        260,
+        69,
+        49
+      ],
+      [
+        0,
+        4,
+        268,
+        789,
+        259,
+        69,
+        48
+      ],
+      [
+        0,
+        4,
+        531,
+        789,
+        257,
+        69,
+        50
+      ],
+      [
+        0,
+        4,
+        1806,
+        782,
+        243,
+        77,
+        59
+      ],
+      [
+        0,
+        4,
+        792,
+        792,
+        256,
+        67,
+        47
+      ],
+      [
+        0,
+        4,
+        1052,
+        790,
+        250,
+        69,
+        53
+      ],
+      [
+        0,
+        4,
+        1558,
+        785,
+        244,
+        74,
+        52
+      ],
+      [
+        0,
+        4,
+        1306,
+        793,
+        248,
+        66,
+        47
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "769109fefa7de3076dd55b2f28d729a7ba097f59e4c12a3f1d17d8aefd5335c2",
+    "json": "f9ba7af2461ebf72d450138386e418969d44b94572cfaf1fc4f90933716f7f6b"
+  },
+  "pack": "boss-ice-dragon"
+}

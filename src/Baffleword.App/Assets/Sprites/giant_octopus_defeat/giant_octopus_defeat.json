@@ -1,0 +1,551 @@
+{
+  "name": "giant_octopus_defeat",
+  "frame_width": 1312,
+  "frame_height": 912,
+  "frame_count": 21,
+  "columns": 5,
+  "rows": 5,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 699.0,
+    "y": 436.0,
+    "kind": "body_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Giant Octopus defeat: the exit (about 1.8 s). The final word deflates it (frame 2: white hit flash; add a hit-stop, a camera shake and the KO sound): it slumps in a soft heap with its tentacles in a comical knot and a dizzy swirl eye, bubbles rising, untangles itself in a hurry, squirts a big puff of ink and jets away to the upper left, shrinking into the distance (a smooth eased path) while the ink cloud it left behind billows and fades. The last frame is empty. Frame 1 is the idle pose (pixel-identical, pivot-aligned, to giant_octopus_idle_loop frame 1). Use frame_durations_ms.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 699.0,
+    "y": 436.0,
+    "kind": "body_center"
+  },
+  "suggested_duration_ms": 1870,
+  "frame_durations_ms": [
+    90,
+    60,
+    80,
+    70,
+    150,
+    150,
+    150,
+    150,
+    110,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    200
+  ],
+  "source": "anim/raw/giant-octopus-defeat-v1.png, anim/raw/giant-octopus-ink_splat-v1.png + picked model sheet",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI key poses registered on the pearl of its diadem; procedural hit flash, squash, rising bubbles, a smooth jet away (AI pose 5 moved along an eased path to the upper left, shrinking and fading) and the ink cloud left behind (frames 5-15 of the AI ink splat, placed over pose 4's cloud)",
+    "ai_originals": [
+      {
+        "file": "raw/giant-octopus-defeat-v1.png",
+        "sha256": "931f893108589deadfa1e3b32711dd8877937cd1b14812493e80b1ce1f76f92b",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "raw/giant-octopus-ink_splat-v1.png",
+        "sha256": "b66cae8b40dd8aab733876d2c3636360e7f0d7b7a2508809fadf224ef727641a",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/giant-octopus-model.png",
+        "sha256": "798b5d5ed195eb185ef043b88962c9a121eac58ce3feb4024ec3f9b525c2f5b2",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.3,
+  "joins": "every Giant Octopus sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "giant_octopus_idle_loop",
+    "giant_octopus_telegraph",
+    "giant_octopus_attack",
+    "giant_octopus_hurt",
+    "giant_octopus_enraged",
+    "giant_octopus_defeat"
+  ],
+  "placement": "the boss floats in the scene above the board, facing left; put the pivot (body_center: the bottom of the pearl in its diadem, the same point in every floating frame) where it should float, and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 557,
+  "boss_width_px": 548,
+  "enraged_aura": {
+    "color": "#FF4A3D",
+    "rgb": [
+      255,
+      74,
+      61
+    ],
+    "strength": 0.46,
+    "strength_min": 0.32,
+    "strength_max": 0.6,
+    "pulse_period_ms": 800,
+    "spread_px": 11,
+    "blur_px": 16,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "giant_octopus_enraged frames 6-end"
+    ],
+    "why": "deep red-coral, the flush of its enraged skin, with a slow underwater pulse; it reads strongly against the blue water of Atlantis"
+  },
+  "segments": {
+    "knockout": [
+      1,
+      4
+    ],
+    "dizzy": [
+      5,
+      7
+    ],
+    "untangle": [
+      8,
+      8
+    ],
+    "ink": [
+      9,
+      9
+    ],
+    "jet_away": [
+      10,
+      20
+    ],
+    "empty": [
+      21,
+      21
+    ]
+  },
+  "exit": "the last frame is empty: the boss has left the scene",
+  "atlas": {
+    "pages": [
+      {
+        "file": "giant_octopus_defeat_p0.webp",
+        "width": 2616,
+        "height": 3632
+      }
+    ],
+    "frames": [
+      [
+        0,
+        2050,
+        1407,
+        555,
+        565,
+        468,
+        338
+      ],
+      [
+        0,
+        4,
+        2563,
+        641,
+        553,
+        335,
+        281
+      ],
+      [
+        0,
+        649,
+        2563,
+        641,
+        553,
+        341,
+        277
+      ],
+      [
+        0,
+        586,
+        3120,
+        590,
+        490,
+        437,
+        256
+      ],
+      [
+        0,
+        1294,
+        2563,
+        563,
+        546,
+        448,
+        225
+      ],
+      [
+        0,
+        4,
+        1995,
+        563,
+        564,
+        448,
+        207
+      ],
+      [
+        0,
+        4,
+        1407,
+        563,
+        584,
+        448,
+        187
+      ],
+      [
+        0,
+        4,
+        3120,
+        578,
+        506,
+        505,
+        254
+      ],
+      [
+        0,
+        1861,
+        2563,
+        652,
+        531,
+        586,
+        370
+      ],
+      [
+        0,
+        1250,
+        1995,
+        652,
+        555,
+        654,
+        337
+      ],
+      [
+        0,
+        1906,
+        1995,
+        661,
+        554,
+        636,
+        332
+      ],
+      [
+        0,
+        571,
+        1995,
+        675,
+        563,
+        605,
+        319
+      ],
+      [
+        0,
+        1346,
+        1407,
+        700,
+        570,
+        560,
+        298
+      ],
+      [
+        0,
+        571,
+        1407,
+        771,
+        584,
+        502,
+        269
+      ],
+      [
+        0,
+        1807,
+        756,
+        805,
+        595,
+        430,
+        233
+      ],
+      [
+        0,
+        940,
+        756,
+        863,
+        617,
+        344,
+        189
+      ],
+      [
+        0,
+        4,
+        756,
+        932,
+        647,
+        244,
+        137
+      ],
+      [
+        0,
+        1184,
+        4,
+        1083,
+        685,
+        132,
+        77
+      ],
+      [
+        0,
+        4,
+        4,
+        1176,
+        748,
+        6,
+        9
+      ],
+      [
+        0,
+        1180,
+        3120,
+        121,
+        103,
+        1017,
+        641
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "b784557fbe816d121099d0a97b5991c7aa764a7a86c5c36e34aca9d15a9f07cd",
+    "json": "44fb307e77c80dda3aad22030c03167b6570b1f0843edca852fd197f4a14b8a2"
+  },
+  "pack": "boss-giant-octopus",
+  "aura": {
+    "color": "#FF4A3D",
+    "strength_min": 0.32,
+    "strength_max": 0.6,
+    "pulse_period_ms": 800,
+    "spread_px": 11,
+    "blur_px": 16,
+    "pad_px": 59,
+    "scale": 2,
+    "frame_width": 715,
+    "frame_height": 515,
+    "atlas": {
+      "pages": [
+        {
+          "file": "giant_octopus_defeat_aura_p0.webp",
+          "width": 1524,
+          "height": 2128
+        }
+      ],
+      "frames": [
+        [
+          0,
+          782,
+          805,
+          330,
+          335,
+          237,
+          172
+        ],
+        [
+          0,
+          1114,
+          1151,
+          373,
+          327,
+          171,
+          145
+        ],
+        [
+          0,
+          4,
+          1486,
+          373,
+          327,
+          174,
+          143
+        ],
+        [
+          0,
+          349,
+          1817,
+          347,
+          295,
+          222,
+          132
+        ],
+        [
+          0,
+          765,
+          1486,
+          333,
+          322,
+          228,
+          118
+        ],
+        [
+          0,
+          4,
+          1151,
+          333,
+          331,
+          228,
+          109
+        ],
+        [
+          0,
+          445,
+          805,
+          333,
+          341,
+          228,
+          99
+        ],
+        [
+          0,
+          4,
+          1817,
+          341,
+          306,
+          257,
+          130
+        ],
+        [
+          0,
+          1102,
+          1486,
+          378,
+          316,
+          296,
+          189
+        ],
+        [
+          0,
+          733,
+          1151,
+          377,
+          329,
+          331,
+          172
+        ],
+        [
+          0,
+          381,
+          1486,
+          380,
+          327,
+          322,
+          169
+        ],
+        [
+          0,
+          341,
+          1151,
+          388,
+          330,
+          306,
+          163
+        ],
+        [
+          0,
+          1116,
+          805,
+          401,
+          334,
+          283,
+          152
+        ],
+        [
+          0,
+          4,
+          805,
+          437,
+          342,
+          254,
+          138
+        ],
+        [
+          0,
+          1006,
+          429,
+          454,
+          344,
+          218,
+          120
+        ],
+        [
+          0,
+          521,
+          429,
+          481,
+          358,
+          175,
+          97
+        ],
+        [
+          0,
+          4,
+          429,
+          513,
+          372,
+          125,
+          72
+        ],
+        [
+          0,
+          645,
+          4,
+          592,
+          393,
+          70,
+          42
+        ],
+        [
+          0,
+          4,
+          4,
+          637,
+          421,
+          8,
+          10
+        ],
+        [
+          0,
+          700,
+          1817,
+          104,
+          95,
+          515,
+          327
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  }
+}

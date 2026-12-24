@@ -1,0 +1,303 @@
+{
+  "name": "fire_dragon_enraged",
+  "frame_width": 816,
+  "frame_height": 704,
+  "frame_count": 21,
+  "columns": 5,
+  "rows": 5,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 413,
+    "y": 457,
+    "kind": "footprint_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Fire Dragon enraged (gap G-7; phase 2, below half health), one sheet in two segments like the other nine bosses: play the transition (frames 1-9) once with frame_durations_ms, then loop frames 10-21 as its idle for the rest of the fight. Transition: a jolt of fury (blazing eyes, smoke), a crouch as its belly and spikes start to glow, a rearing roar with a molten-gold power-up flash, then it lands in the enraged stance (wings spread, belly, throat and spikes glowing molten gold). Loop: the AI enraged stance animated procedurally (zero boiling): heavy breathing anchored at the feet, a 1.5 px tremble, the pulsing molten-gold aura and rising embers. Frame 1 is the wave-2 idle pose (dragon_idle_loop frame 1, pixel-identical); the sheet shares its pivot (footprint centre) and scale (x1.25 from the model sheet), so it aligns with every grounded dragon sheet.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 413,
+    "y": 457,
+    "kind": "footprint_center"
+  },
+  "frame_durations_ms": [
+    100,
+    70,
+    110,
+    90,
+    70,
+    90,
+    90,
+    100,
+    110,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80
+  ],
+  "suggested_duration_ms": 830,
+  "segments": {
+    "transition": [
+      1,
+      9
+    ],
+    "loop": [
+      10,
+      21
+    ]
+  },
+  "loop_segment": [
+    10,
+    21
+  ],
+  "source": "raw/fire-dragon-enraged-v1.png (AI key poses, 3x2) + wave2/dragon_idle_loop frame 1 + procedural",
+  "provenance": {
+    "kind": "derived",
+    "generator": "OpenAI image generation via the Codex CLI",
+    "originals": "raw/ (byte-identical to the Codex originals, C2PA caBX intact) and the wave-2 model sheet"
+  },
+  "facing": "left",
+  "scale_from_source": 1.25,
+  "scale_from_ai_sheet": 1.6198,
+  "pivot_aligned_with": [
+    "dragon_landing",
+    "dragon_idle_loop",
+    "dragon_inhale",
+    "dragon_breath_loop",
+    "dragon_hurt",
+    "dragon_flee"
+  ],
+  "joins": "frame 1 vs dragon_idle_loop frame 1 on the shared pivot: max diff 0",
+  "enraged_aura": {
+    "color": "#FFC23D",
+    "rgb": [
+      255,
+      194,
+      61
+    ],
+    "strength": 0.47,
+    "strength_min": 0.34,
+    "strength_max": 0.6,
+    "pulse_period_ms": 900,
+    "spread_px": 10,
+    "blur_px": 15,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px, tint it with color at strength (pulse between strength_min and strength_max over pulse_period_ms); this sheet has it baked into frames 4-21, so skip the engine glow while it plays",
+    "why": "molten gold, the colour of its own enraged glow: brighter and yellower than Ember Caldera's orange lava and red rock, so the rage tell still reads on its scene"
+  },
+  "rage_tell": "the AI's molten-gold belly, throat and spike glow and white-gold eyes, the pulsing gold aura and rising embers",
+  "atlas": {
+    "pages": [
+      {
+        "file": "fire_dragon_enraged_p0.webp",
+        "width": 3068,
+        "height": 3484
+      }
+    ],
+    "frames": [
+      [
+        0,
+        2092,
+        2438,
+        631,
+        518,
+        168,
+        133
+      ],
+      [
+        0,
+        4,
+        2438,
+        652,
+        538,
+        87,
+        112
+      ],
+      [
+        0,
+        660,
+        2438,
+        652,
+        538,
+        91,
+        112
+      ],
+      [
+        0,
+        4,
+        2980,
+        713,
+        500,
+        46,
+        185
+      ],
+      [
+        0,
+        734,
+        4,
+        723,
+        686,
+        80,
+        3
+      ],
+      [
+        0,
+        4,
+        4,
+        726,
+        690,
+        79,
+        1
+      ],
+      [
+        0,
+        769,
+        1295,
+        766,
+        572,
+        9,
+        118
+      ],
+      [
+        0,
+        1316,
+        2438,
+        772,
+        537,
+        3,
+        145
+      ],
+      [
+        0,
+        2296,
+        1872,
+        759,
+        551,
+        10,
+        137
+      ],
+      [
+        0,
+        1528,
+        698,
+        756,
+        585,
+        10,
+        102
+      ],
+      [
+        0,
+        1461,
+        4,
+        756,
+        609,
+        13,
+        78
+      ],
+      [
+        0,
+        766,
+        698,
+        758,
+        591,
+        9,
+        98
+      ],
+      [
+        0,
+        1539,
+        1295,
+        758,
+        568,
+        12,
+        122
+      ],
+      [
+        0,
+        1531,
+        1872,
+        761,
+        560,
+        7,
+        132
+      ],
+      [
+        0,
+        4,
+        1872,
+        761,
+        562,
+        10,
+        131
+      ],
+      [
+        0,
+        2301,
+        1295,
+        761,
+        563,
+        7,
+        130
+      ],
+      [
+        0,
+        4,
+        1295,
+        761,
+        573,
+        10,
+        120
+      ],
+      [
+        0,
+        2221,
+        4,
+        761,
+        596,
+        7,
+        96
+      ],
+      [
+        0,
+        4,
+        698,
+        758,
+        593,
+        12,
+        97
+      ],
+      [
+        0,
+        769,
+        1872,
+        758,
+        561,
+        9,
+        128
+      ],
+      [
+        0,
+        2288,
+        698,
+        756,
+        582,
+        13,
+        105
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "92c64ba8b6789615c67445846d4896e9ade14165644fdd7d4062b09d93a69e1a",
+    "json": "07c956999ee5a5ce6a961ba348042ce4ad4e68444a229a6d94074d61917ec04a"
+  },
+  "pack": "boss-fire-dragon"
+}

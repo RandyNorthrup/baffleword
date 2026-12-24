@@ -1,0 +1,152 @@
+{
+  "name": "shears_snip",
+  "frame_width": 320,
+  "frame_height": 224,
+  "frame_count": 12,
+  "columns": 4,
+  "rows": 3,
+  "order": "row-major",
+  "fps": 15,
+  "loop": false,
+  "anchor": {
+    "x": 160.0,
+    "y": 114.0,
+    "kind": "cell_center_pivot"
+  },
+  "tile_size_px": 192,
+  "notes": "Shears used (gap G-6): garden shears that the game slides across the board (about 0.8 s, left to right), snipping open and shut twice; play vine_cut_retract on each vine as they pass it. Frames 1-12 of the AI sheet: open, closing, SNAP (5, with a glint and leaf bits), reopening, closing again. `anchor` is the AI cell centre, where the prompt put the pivot screw; grid-registered (two automatic pivot trackers were less reliable than the AI's own placement), so the pivot wobbles by up to about 5 px between frames, which the sweep's motion hides.",
+  "tile_rect": null,
+  "suggested_duration_ms": 800,
+  "source": "raw/shears_snip-v1.png (frames 1-12 of one AI 4x4 sheet, grid-registered)",
+  "provenance": {
+    "generator": "OpenAI image generation via the Codex CLI",
+    "derived": true,
+    "originals": "raw/ (byte-identical to the Codex originals, C2PA caBX intact)"
+  },
+  "travel": "left_to_right",
+  "tile_size_notes": "Nominal scale: drawn for a 192 px board tile (the AI cell was about 1.6 tiles).",
+  "atlas": {
+    "pages": [
+      {
+        "file": "shears_snip_p0.webp",
+        "width": 560,
+        "height": 1048
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        4,
+        253,
+        213,
+        34,
+        6
+      ],
+      [
+        0,
+        264,
+        221,
+        255,
+        193,
+        32,
+        20
+      ],
+      [
+        0,
+        263,
+        609,
+        252,
+        159,
+        31,
+        44
+      ],
+      [
+        0,
+        4,
+        917,
+        249,
+        127,
+        30,
+        70
+      ],
+      [
+        0,
+        4,
+        780,
+        265,
+        133,
+        32,
+        58
+      ],
+      [
+        0,
+        273,
+        780,
+        280,
+        131,
+        31,
+        60
+      ],
+      [
+        0,
+        257,
+        917,
+        247,
+        125,
+        31,
+        69
+      ],
+      [
+        0,
+        4,
+        609,
+        255,
+        167,
+        30,
+        34
+      ],
+      [
+        0,
+        4,
+        420,
+        255,
+        185,
+        32,
+        23
+      ],
+      [
+        0,
+        261,
+        4,
+        255,
+        211,
+        32,
+        4
+      ],
+      [
+        0,
+        4,
+        221,
+        256,
+        195,
+        32,
+        15
+      ],
+      [
+        0,
+        263,
+        420,
+        257,
+        170,
+        31,
+        35
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "90df9101520d620ec1fd10dc795d07266bef66f64339612b27a405b918cfd681",
+    "json": "f7e266793aa76c89bd2be518b5c62a8a2e61eabf6f45e1fd88aaddf48d894c0d"
+  },
+  "pack": "shears"
+}

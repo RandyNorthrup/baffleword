@@ -1,0 +1,132 @@
+{
+  "name": "sphinx_sand_blast",
+  "frame_width": 864,
+  "frame_height": 368,
+  "frame_count": 8,
+  "columns": 3,
+  "rows": 3,
+  "order": "row-major",
+  "fps": 16,
+  "loop": true,
+  "anchor": {
+    "x": 852.0,
+    "y": 184.0,
+    "kind": "jet_origin"
+  },
+  "tile_size_px": 192,
+  "notes": "Sphinx sand blast jet overlay, 8-frame loop at 16 fps: a turbulent blast of glinting golden sand and dust. It points LEFT from its origin (the pivot, at the right end). Attach the pivot to sphinx_attack's paw_px from its impact_frame (3), rotate it about the pivot to aim along the targeted row (natural aim: aim_deg below horizontal-left), scale it along its length to reach the row's end, and loop it for the blast's duration, drawn in front of the sphinx; the tiles it hits get sphinx_sand_burial. The previews show the jet along a row of tiles.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 852.0,
+    "y": 184.0,
+    "kind": "jet_origin"
+  },
+  "suggested_duration_ms": 500,
+  "source": "anim/raw/sphinx-sand_blast-v2.png",
+  "scale_from_source": 1.15,
+  "direction": "left",
+  "length_px": 852,
+  "aim_deg": 12,
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI 2 x 4 jet sheet, split by components, mirrored to point left and registered on its narrow origin",
+    "ai_originals": [
+      {
+        "file": "raw/sphinx-sand_blast-v2.png",
+        "sha256": "26aa16adbc0a821917bcb4405a8ff22f576a28757f74bad04d224f064e82ac8e",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "atlas": {
+    "pages": [
+      {
+        "file": "sphinx_sand_blast_p0.webp",
+        "width": 804,
+        "height": 2012
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        1774,
+        791,
+        234,
+        69,
+        65
+      ],
+      [
+        0,
+        4,
+        1529,
+        791,
+        241,
+        69,
+        66
+      ],
+      [
+        0,
+        4,
+        523,
+        791,
+        250,
+        70,
+        56
+      ],
+      [
+        0,
+        4,
+        4,
+        784,
+        256,
+        77,
+        54
+      ],
+      [
+        0,
+        4,
+        264,
+        794,
+        255,
+        66,
+        52
+      ],
+      [
+        0,
+        4,
+        1029,
+        791,
+        247,
+        70,
+        61
+      ],
+      [
+        0,
+        4,
+        777,
+        791,
+        248,
+        69,
+        55
+      ],
+      [
+        0,
+        4,
+        1280,
+        785,
+        245,
+        76,
+        61
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "d03fd9cc5b55a00b0955267346e0b3b99f6c51874bc7890b9eb9bfe1482c91d7",
+    "json": "f96936b3c51505880113c65775bd418606c9edf715e7c0f98cb16b465d4f8f9f"
+  },
+  "pack": "boss-sphinx"
+}

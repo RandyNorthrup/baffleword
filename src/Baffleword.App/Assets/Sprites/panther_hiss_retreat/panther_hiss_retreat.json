@@ -1,0 +1,207 @@
+{
+  "name": "panther_hiss_retreat",
+  "frame_width": 336,
+  "frame_height": 352,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 168.0,
+    "y": 209.5,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Panther spotted (a word through its tile): it is revealed crouched, hisses with ears flat, backs away into the shadow, its body fades to the glowing eyes, the eyes blink and vanish. Frame 1 = panther_eyes_loop frame 1 (pixel-identical, same frame geometry as the pounce). AI 4x4 from the uploaded model sheet, registered on the AI's fixed tile position, same scale as the pounce.",
+  "tile_rect": [
+    72,
+    114,
+    192,
+    192
+  ],
+  "footprint": {
+    "tiles": [
+      1,
+      1
+    ],
+    "rect": [
+      72,
+      114,
+      192,
+      192
+    ],
+    "grid_gap_px": 12,
+    "note": "rect = the covered tile block in frame px for a board pitch of tile_size_px + grid_gap_px; place the pivot on the centre of the covered block"
+  },
+  "pivot": {
+    "x": 168.0,
+    "y": 209.5,
+    "kind": "tile_center"
+  },
+  "suggested_duration_ms": 1333,
+  "source": "raw/panther_hiss_v1.png",
+  "scale_from_source": 1.0593,
+  "atlas": {
+    "pages": [
+      {
+        "file": "panther_hiss_retreat_p0.webp",
+        "width": 1064,
+        "height": 1248
+      }
+    ],
+    "frames": [
+      [
+        0,
+        284,
+        1106,
+        245,
+        126,
+        39,
+        125
+      ],
+      [
+        0,
+        4,
+        634,
+        330,
+        282,
+        0,
+        44
+      ],
+      [
+        0,
+        4,
+        4,
+        291,
+        331,
+        16,
+        13
+      ],
+      [
+        0,
+        631,
+        339,
+        324,
+        285,
+        12,
+        50
+      ],
+      [
+        0,
+        299,
+        4,
+        329,
+        328,
+        6,
+        2
+      ],
+      [
+        0,
+        632,
+        4,
+        325,
+        307,
+        11,
+        16
+      ],
+      [
+        0,
+        655,
+        634,
+        318,
+        271,
+        9,
+        51
+      ],
+      [
+        0,
+        4,
+        339,
+        318,
+        291,
+        6,
+        44
+      ],
+      [
+        0,
+        338,
+        634,
+        313,
+        275,
+        20,
+        32
+      ],
+      [
+        0,
+        326,
+        339,
+        301,
+        286,
+        21,
+        24
+      ],
+      [
+        0,
+        521,
+        920,
+        299,
+        162,
+        20,
+        84
+      ],
+      [
+        0,
+        4,
+        1106,
+        276,
+        136,
+        35,
+        100
+      ],
+      [
+        0,
+        255,
+        920,
+        262,
+        179,
+        50,
+        67
+      ],
+      [
+        0,
+        4,
+        920,
+        247,
+        182,
+        50,
+        60
+      ],
+      [
+        0,
+        824,
+        920,
+        235,
+        158,
+        66,
+        57
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "dc066abeb25be3048efb1d1e04d7c91efe59d8da02eae297295623d2c2793f93",
+    "json": "b87ec9972382551f342774df457a7d2b6ce59ad2180c375b1ceadbd0a4707fc1"
+  },
+  "pack": "boss-black-panther",
+  "segments": {}
+}

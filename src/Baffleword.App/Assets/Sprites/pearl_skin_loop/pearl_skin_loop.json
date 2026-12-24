@@ -1,0 +1,194 @@
+{
+  "name": "pearl_skin_loop",
+  "frame_width": 240,
+  "frame_height": 240,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 12,
+  "loop": true,
+  "anchor": {
+    "x": 120.0,
+    "y": 120.0,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Pearl tile skin idle loop (gap G-1): a calm mother-of-pearl tile in a thin silver bezel, a small half-open clam with a pearl at the bottom centre, the letter area clear. Frames 1-10: an iridescent sheen (pink, lilac, aqua) sweeps the nacre top-left to bottom-right; frames 11-15: the pearl twinkles; 16: calm. Opaque face: draw it UNDER the letter (dark ink, e.g. #24304A, reads on both themes). Static base = one AI tile, so nothing boils; for a calmer board play once and hold frame 16 for ~1.5 s (idle_hold_ms). Frame 1 is the static skin; pearl_use frame 1 is pixel-identical to it (at that sheet's frame size).",
+  "tile_rect": [
+    24,
+    24,
+    192,
+    192
+  ],
+  "suggested_duration_ms": 1333,
+  "source": "raw/pearl_skin-v1.png (one AI tile) + procedural sheen and twinkle",
+  "layer": "under_letter",
+  "letter_ink": "#24304A",
+  "idle_hold_ms": 1500,
+  "provenance": {
+    "generator": "OpenAI image generation via the Codex CLI",
+    "derived": true,
+    "originals": "raw/ (byte-identical to the Codex originals, C2PA caBX intact)"
+  },
+  "atlas": {
+    "pages": [
+      {
+        "file": "pearl_skin_loop_p0.webp",
+        "width": 824,
+        "height": 828
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        4,
+        201,
+        202,
+        20,
+        19
+      ],
+      [
+        0,
+        209,
+        4,
+        201,
+        202,
+        20,
+        19
+      ],
+      [
+        0,
+        414,
+        4,
+        201,
+        202,
+        20,
+        19
+      ],
+      [
+        0,
+        619,
+        4,
+        201,
+        202,
+        20,
+        19
+      ],
+      [
+        0,
+        4,
+        210,
+        201,
+        202,
+        20,
+        19
+      ],
+      [
+        0,
+        209,
+        210,
+        201,
+        202,
+        20,
+        19
+      ],
+      [
+        0,
+        414,
+        210,
+        201,
+        202,
+        20,
+        19
+      ],
+      [
+        0,
+        619,
+        210,
+        201,
+        202,
+        20,
+        19
+      ],
+      [
+        0,
+        4,
+        416,
+        201,
+        202,
+        20,
+        19
+      ],
+      [
+        0,
+        209,
+        416,
+        201,
+        202,
+        20,
+        19
+      ],
+      [
+        0,
+        414,
+        416,
+        201,
+        202,
+        20,
+        19
+      ],
+      [
+        0,
+        619,
+        416,
+        201,
+        202,
+        20,
+        19
+      ],
+      [
+        0,
+        4,
+        622,
+        201,
+        202,
+        20,
+        19
+      ],
+      [
+        0,
+        209,
+        622,
+        201,
+        202,
+        20,
+        19
+      ],
+      [
+        0,
+        414,
+        622,
+        201,
+        202,
+        20,
+        19
+      ],
+      [
+        0,
+        619,
+        622,
+        201,
+        202,
+        20,
+        19
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "f6ddafdb9f5f43438436197652534c1a26d46cf24c6242d1587ee6829374b4dd",
+    "json": "e4db754a3df6089971bfc081f2439803019759260ed90972ea99fd18e72940ad"
+  },
+  "pack": null
+}

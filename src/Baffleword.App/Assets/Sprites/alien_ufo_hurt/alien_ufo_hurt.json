@@ -1,0 +1,331 @@
+{
+  "name": "alien_ufo_hurt",
+  "frame_width": 624,
+  "frame_height": 512,
+  "frame_count": 11,
+  "columns": 4,
+  "rows": 3,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 325.0,
+    "y": 370.0,
+    "kind": "body_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Alien UFO hurt: the short wobble when the player's word lands (about 0.9 s). Frame 2 is the hit (impact_frame): a white flash on a squashed, struck pose; add a 40-60 ms hit-stop, a small camera shake and the damage number there. The saucer tilts sharply back with sparks and a puff of smoke, the pilot's eyes squeezed shut, wobbles the other way and back, steadies and hovers level again with the pilot glaring, arms crossed (AI key poses with a procedural knock-back). Frames 1 and 11 are the idle pose (pixel-identical, pivot-aligned, to alien_ufo_idle_loop frame 1). If words land faster than it plays, restart it from frame 2. Use frame_durations_ms.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 325.0,
+    "y": 370.0,
+    "kind": "body_center"
+  },
+  "suggested_duration_ms": 920,
+  "frame_durations_ms": [
+    80,
+    60,
+    70,
+    80,
+    80,
+    80,
+    80,
+    100,
+    100,
+    90,
+    100
+  ],
+  "source": "anim/raw/alien-ufo-hurt-v1.png + picked model sheet",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI key poses registered on the saucer's band; procedural hit flash, squash and knock-back",
+    "ai_originals": [
+      {
+        "file": "raw/alien-ufo-hurt-v1.png",
+        "sha256": "6e36e150cbbc2afd24d862a89afa1e612fa1b845cff71979939a3209cc393836",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/alien-ufo-model.png",
+        "sha256": "91c1aff7c846b3ccd91a8884b417a6132b6ffae326fa24e1e8a86c27668e115d",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.3,
+  "joins": "every Alien UFO sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "alien_ufo_idle_loop",
+    "alien_ufo_telegraph",
+    "alien_ufo_attack",
+    "alien_ufo_hurt",
+    "alien_ufo_enraged",
+    "alien_ufo_defeat"
+  ],
+  "placement": "the boss hovers in the scene above the board, facing left; put the pivot (body_center: the middle of its saucer's violet band, the same point in every hovering frame) where the boss should hover, and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 435,
+  "boss_width_px": 561,
+  "enraged_aura": {
+    "color": "#FF4FD8",
+    "rgb": [
+      255,
+      79,
+      216
+    ],
+    "strength": 0.47,
+    "strength_min": 0.32,
+    "strength_max": 0.62,
+    "pulse_period_ms": 450,
+    "spread_px": 11,
+    "blur_px": 16,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "alien_ufo_enraged frames 6-end"
+    ],
+    "why": "hot magenta-pink, the colour its saucer glows when enraged in the model sheet, with a quick pulse; it pops against the deep violet void"
+  },
+  "impact_frame": 2,
+  "restart_frame": 2,
+  "atlas": {
+    "pages": [
+      {
+        "file": "alien_ufo_hurt_p0.webp",
+        "width": 1724,
+        "height": 1808
+      }
+    ],
+    "frames": [
+      [
+        0,
+        575,
+        486,
+        569,
+        442,
+        10,
+        40
+      ],
+      [
+        0,
+        522,
+        4,
+        535,
+        455,
+        51,
+        33
+      ],
+      [
+        0,
+        4,
+        4,
+        514,
+        478,
+        68,
+        12
+      ],
+      [
+        0,
+        4,
+        1380,
+        554,
+        421,
+        52,
+        73
+      ],
+      [
+        0,
+        562,
+        1380,
+        554,
+        421,
+        48,
+        76
+      ],
+      [
+        0,
+        4,
+        938,
+        557,
+        438,
+        56,
+        42
+      ],
+      [
+        0,
+        565,
+        938,
+        557,
+        438,
+        52,
+        42
+      ],
+      [
+        0,
+        1126,
+        938,
+        566,
+        437,
+        48,
+        63
+      ],
+      [
+        0,
+        1061,
+        4,
+        567,
+        448,
+        21,
+        37
+      ],
+      [
+        0,
+        4,
+        486,
+        567,
+        448,
+        21,
+        35
+      ],
+      [
+        0,
+        1148,
+        486,
+        569,
+        442,
+        10,
+        40
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "192a5b25f9182333142c17c93fbbe1b51f3f8e9fe71acf1a28a3e098fef70dea",
+    "json": "13c19f22ce9c79ad9aa8ace8bb801e63c024e47801e82dabad11b77988d7fb17"
+  },
+  "pack": "boss-alien-ufo",
+  "aura": {
+    "color": "#FF4FD8",
+    "strength_min": 0.32,
+    "strength_max": 0.62,
+    "pulse_period_ms": 450,
+    "spread_px": 11,
+    "blur_px": 16,
+    "pad_px": 59,
+    "scale": 2,
+    "frame_width": 371,
+    "frame_height": 315,
+    "atlas": {
+      "pages": [
+        {
+          "file": "alien_ufo_hurt_aura_p0.webp",
+          "width": 1024,
+          "height": 1124
+        }
+      ],
+      "frames": [
+        [
+          0,
+          344,
+          298,
+          336,
+          274,
+          9,
+          23
+        ],
+        [
+          0,
+          315,
+          4,
+          317,
+          279,
+          31,
+          21
+        ],
+        [
+          0,
+          4,
+          4,
+          307,
+          290,
+          39,
+          11
+        ],
+        [
+          0,
+          337,
+          853,
+          329,
+          263,
+          30,
+          40
+        ],
+        [
+          0,
+          4,
+          853,
+          329,
+          264,
+          28,
+          41
+        ],
+        [
+          0,
+          344,
+          578,
+          331,
+          270,
+          31,
+          26
+        ],
+        [
+          0,
+          679,
+          578,
+          331,
+          270,
+          29,
+          26
+        ],
+        [
+          0,
+          4,
+          578,
+          336,
+          271,
+          27,
+          35
+        ],
+        [
+          0,
+          636,
+          4,
+          336,
+          276,
+          14,
+          22
+        ],
+        [
+          0,
+          4,
+          298,
+          336,
+          276,
+          14,
+          21
+        ],
+        [
+          0,
+          684,
+          298,
+          336,
+          274,
+          9,
+          23
+        ]
+      ]
+    }
+  }
+}

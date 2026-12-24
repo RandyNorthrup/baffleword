@@ -1,0 +1,384 @@
+{
+  "name": "dragon_idle_loop",
+  "frame_width": 672,
+  "frame_height": 544,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 8,
+  "loop": true,
+  "anchor": {
+    "x": 264.0,
+    "y": 340.0,
+    "kind": "footprint_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Fire Dragon idle loop (2 s at 8 fps) while it sits on its 2x2 block. Procedural animation of the model-sheet idle pose: breathing (vertical stretch anchored at the feet), a tail sway and a nostril smoke puff once per cycle. No redrawn frames, so nothing boils. Frame 1 is the exact pose and is pixel-identical (pivot-aligned) to the last frame of dragon_landing and the first frames of dragon_inhale and dragon_hurt, so any of them can cut in on frame 1.",
+  "tile_rect": [
+    168,
+    244,
+    192,
+    192
+  ],
+  "footprint": {
+    "tiles": [
+      2,
+      2
+    ],
+    "rect": [
+      66,
+      142,
+      396,
+      396
+    ],
+    "grid_gap_px": 12,
+    "note": "rect = the covered tile block in frame px for a board pitch of tile_size_px + grid_gap_px; place the pivot on the centre of the covered block"
+  },
+  "pivot": {
+    "x": 264.0,
+    "y": 340.0,
+    "kind": "footprint_center"
+  },
+  "suggested_duration_ms": 2000,
+  "tile_rect_note": "tile_rect = one tile centred on the pivot (for tools that expect a single tile)",
+  "source": "raw/dragon_model_v1.png pose 1 + procedural",
+  "facing": "left",
+  "scale_from_source": 1.25,
+  "joins": "all grounded dragon sheets are built on one shared canvas and then trimmed; align them on the pivot (footprint centre) and shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "dragon_landing",
+    "dragon_idle_loop",
+    "dragon_inhale",
+    "dragon_breath_loop",
+    "dragon_hurt",
+    "dragon_flee"
+  ],
+  "atlas": {
+    "pages": [
+      {
+        "file": "dragon_idle_loop_p0.webp",
+        "width": 1920,
+        "height": 3156
+      }
+    ],
+    "frames": [
+      [
+        0,
+        633,
+        2109,
+        631,
+        518,
+        19,
+        16
+      ],
+      [
+        0,
+        1268,
+        2109,
+        635,
+        518,
+        19,
+        16
+      ],
+      [
+        0,
+        1275,
+        1585,
+        638,
+        519,
+        19,
+        15
+      ],
+      [
+        0,
+        4,
+        1585,
+        640,
+        520,
+        19,
+        14
+      ],
+      [
+        0,
+        631,
+        1059,
+        640,
+        521,
+        19,
+        13
+      ],
+      [
+        0,
+        1275,
+        532,
+        640,
+        522,
+        19,
+        12
+      ],
+      [
+        0,
+        4,
+        532,
+        638,
+        523,
+        19,
+        11
+      ],
+      [
+        0,
+        4,
+        4,
+        635,
+        524,
+        19,
+        10
+      ],
+      [
+        0,
+        643,
+        4,
+        631,
+        524,
+        19,
+        10
+      ],
+      [
+        0,
+        1278,
+        4,
+        628,
+        524,
+        19,
+        10
+      ],
+      [
+        0,
+        646,
+        532,
+        625,
+        523,
+        19,
+        11
+      ],
+      [
+        0,
+        4,
+        1059,
+        623,
+        522,
+        19,
+        12
+      ],
+      [
+        0,
+        1275,
+        1059,
+        622,
+        521,
+        19,
+        13
+      ],
+      [
+        0,
+        648,
+        1585,
+        623,
+        520,
+        19,
+        14
+      ],
+      [
+        0,
+        4,
+        2109,
+        625,
+        519,
+        19,
+        15
+      ],
+      [
+        0,
+        4,
+        2632,
+        634,
+        518,
+        13,
+        16
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "845dcd3ab1510282943e2eab5119798a7c92025e218ff7721c5bd244dfcbbc28",
+    "json": "dd5bd0d1a882909d435ece044908686bba9d2f61d13885ac063e45f82d5a4fc8"
+  },
+  "pack": "boss-fire-dragon",
+  "aura": {
+    "color": "#FFC23D",
+    "strength_min": 0.34,
+    "strength_max": 0.6,
+    "pulse_period_ms": 900,
+    "spread_px": 10,
+    "blur_px": 15,
+    "pad_px": 55,
+    "scale": 2,
+    "frame_width": 391,
+    "frame_height": 327,
+    "atlas": {
+      "pages": [
+        {
+          "file": "dragon_idle_loop_aura_p0.webp",
+          "width": 1108,
+          "height": 1856
+        }
+      ],
+      "frames": [
+        [
+          0,
+          366,
+          1241,
+          362,
+          303,
+          16,
+          14
+        ],
+        [
+          0,
+          732,
+          1241,
+          363,
+          303,
+          16,
+          14
+        ],
+        [
+          0,
+          4,
+          933,
+          365,
+          304,
+          16,
+          13
+        ],
+        [
+          0,
+          373,
+          933,
+          366,
+          304,
+          16,
+          13
+        ],
+        [
+          0,
+          730,
+          314,
+          366,
+          305,
+          16,
+          12
+        ],
+        [
+          0,
+          4,
+          624,
+          366,
+          305,
+          16,
+          12
+        ],
+        [
+          0,
+          4,
+          4,
+          365,
+          306,
+          16,
+          11
+        ],
+        [
+          0,
+          373,
+          4,
+          363,
+          306,
+          16,
+          11
+        ],
+        [
+          0,
+          740,
+          4,
+          362,
+          306,
+          16,
+          11
+        ],
+        [
+          0,
+          4,
+          314,
+          360,
+          306,
+          16,
+          11
+        ],
+        [
+          0,
+          368,
+          314,
+          358,
+          306,
+          16,
+          11
+        ],
+        [
+          0,
+          374,
+          624,
+          357,
+          305,
+          16,
+          12
+        ],
+        [
+          0,
+          735,
+          624,
+          357,
+          305,
+          16,
+          12
+        ],
+        [
+          0,
+          743,
+          933,
+          357,
+          304,
+          16,
+          13
+        ],
+        [
+          0,
+          4,
+          1241,
+          358,
+          304,
+          16,
+          13
+        ],
+        [
+          0,
+          4,
+          1549,
+          361,
+          303,
+          15,
+          14
+        ]
+      ]
+    }
+  }
+}

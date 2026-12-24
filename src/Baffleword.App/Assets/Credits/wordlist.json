@@ -1,0 +1,13 @@
+[
+  {
+    "category": "Data",
+    "title": "NASPA Word List, 2023 edition (NWL2023)",
+    "author": "NASPA Dictionary Committee",
+    "source": "https://github.com/scrabblewords/scrabblewords",
+    "license": "Word validity reference",
+    "licenseUrl": "https://www.scrabbleplayers.org/w/NWL",
+    "attribution": "The game accepts the words that North American tournament play accepts, as listed in the NASPA Word List, 2023 edition. Baffleword is not affiliated with or endorsed by NASPA.",
+    "aiGenerated": false,
+    "notes": "Only the words are used; no definitions ship."
+  }
+]

@@ -1,0 +1,336 @@
+{
+  "name": "thunderbird_hurt",
+  "frame_width": 720,
+  "frame_height": 672,
+  "frame_count": 11,
+  "columns": 4,
+  "rows": 3,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 291.0,
+    "y": 397.0,
+    "kind": "body_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Thunderbird hurt: the short recoil in the air when the player's word lands (about 0.9 s). Frame 2 is the hit (impact_frame): a white flash on a squashed, struck pose; add a 40-60 ms hit-stop, a small camera shake and the damage number there. It is knocked back and up, tumbles, brakes with its wings spread, beats back into place and glares (AI key poses with a procedural knock-back). Frames 1 and 11 are the idle pose (pixel-identical, pivot-aligned, to thunderbird_idle_loop frame 1). If words land faster than it plays, restart it from frame 2. Use frame_durations_ms.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 291.0,
+    "y": 397.0,
+    "kind": "body_center"
+  },
+  "suggested_duration_ms": 910,
+  "frame_durations_ms": [
+    80,
+    60,
+    70,
+    80,
+    80,
+    80,
+    80,
+    90,
+    100,
+    90,
+    100
+  ],
+  "source": "anim/raw/thunderbird-hurt-v1.png, anim/raw/thunderbird-idle-v2.png + picked model sheet",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI key poses registered on its white bib; procedural hit flash, squash and knock-back",
+    "ai_originals": [
+      {
+        "file": "raw/thunderbird-hurt-v1.png",
+        "sha256": "25f49737f3fdb3074b29650e6fff900a1b4f6f9f1c1a82fd28064a15c12b69c1",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "raw/thunderbird-idle-v2.png",
+        "sha256": "936bff67776c72f32c9630802ab325375898a3b3c55ba6d050ab013bd05c41b2",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/thunderbird-model.png",
+        "sha256": "062ac726121bb339f496bd7fdfec8c5b6489c9cb8918b0977a68dc290e8f585a",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.5,
+  "joins": "every Thunderbird sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "thunderbird_idle_loop",
+    "thunderbird_telegraph",
+    "thunderbird_attack",
+    "thunderbird_hurt",
+    "thunderbird_enraged",
+    "thunderbird_defeat"
+  ],
+  "placement": "the boss hovers in the scene above the board, facing left; put the pivot (body_center: the bottom of its white bib, the same point in every hovering frame) where the boss should hover, and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 551,
+  "boss_width_px": 612,
+  "enraged_aura": {
+    "color": "#59D8FF",
+    "rgb": [
+      89,
+      216,
+      255
+    ],
+    "strength": 0.48,
+    "strength_min": 0.3,
+    "strength_max": 0.66,
+    "pulse_period_ms": 320,
+    "spread_px": 12,
+    "blur_px": 16,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "thunderbird_enraged frames 6-end"
+    ],
+    "why": "electric cyan, the colour of its lightning, with a fast flicker (320 ms) like crackling electricity, unlike the Ice Dragon's slow icy pulse; it reads strongly against the dark Storm Coast"
+  },
+  "impact_frame": 2,
+  "restart_frame": 2,
+  "atlas": {
+    "pages": [
+      {
+        "file": "thunderbird_hurt_p0.webp",
+        "width": 2032,
+        "height": 2300
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        634,
+        620,
+        560,
+        38,
+        65
+      ],
+      [
+        0,
+        1252,
+        634,
+        627,
+        552,
+        24,
+        100
+      ],
+      [
+        0,
+        1220,
+        4,
+        603,
+        581,
+        43,
+        78
+      ],
+      [
+        0,
+        4,
+        4,
+        604,
+        626,
+        106,
+        13
+      ],
+      [
+        0,
+        612,
+        4,
+        604,
+        626,
+        98,
+        19
+      ],
+      [
+        0,
+        4,
+        1198,
+        676,
+        547,
+        15,
+        84
+      ],
+      [
+        0,
+        684,
+        1198,
+        676,
+        547,
+        9,
+        84
+      ],
+      [
+        0,
+        672,
+        1749,
+        650,
+        474,
+        20,
+        182
+      ],
+      [
+        0,
+        1364,
+        1198,
+        664,
+        545,
+        25,
+        76
+      ],
+      [
+        0,
+        4,
+        1749,
+        664,
+        545,
+        25,
+        74
+      ],
+      [
+        0,
+        628,
+        634,
+        620,
+        560,
+        38,
+        65
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "db9b369ef6a9d0a091a7c269518e9d28f84ecd56864e6696d65f6b8cb25228f1",
+    "json": "13df49ddc62abf048455b742dafc3ffb98e960e117f8d901bbe333f5a9096a2c"
+  },
+  "pack": "boss-thunderbird",
+  "aura": {
+    "color": "#59D8FF",
+    "strength_min": 0.3,
+    "strength_max": 0.66,
+    "pulse_period_ms": 320,
+    "spread_px": 12,
+    "blur_px": 16,
+    "pad_px": 60,
+    "scale": 2,
+    "frame_width": 420,
+    "frame_height": 396,
+    "atlas": {
+      "pages": [
+        {
+          "file": "thunderbird_hurt_aura_p0.webp",
+          "width": 1176,
+          "height": 1356
+        }
+      ],
+      "frames": [
+        [
+          0,
+          4,
+          370,
+          361,
+          329,
+          24,
+          39
+        ],
+        [
+          0,
+          734,
+          370,
+          363,
+          325,
+          18,
+          56
+        ],
+        [
+          0,
+          718,
+          4,
+          352,
+          339,
+          27,
+          45
+        ],
+        [
+          0,
+          4,
+          4,
+          353,
+          362,
+          57,
+          13
+        ],
+        [
+          0,
+          361,
+          4,
+          353,
+          362,
+          53,
+          16
+        ],
+        [
+          0,
+          4,
+          703,
+          389,
+          323,
+          12,
+          48
+        ],
+        [
+          0,
+          397,
+          703,
+          389,
+          323,
+          9,
+          48
+        ],
+        [
+          0,
+          390,
+          1030,
+          373,
+          287,
+          16,
+          96
+        ],
+        [
+          0,
+          790,
+          703,
+          382,
+          322,
+          18,
+          44
+        ],
+        [
+          0,
+          4,
+          1030,
+          382,
+          322,
+          18,
+          43
+        ],
+        [
+          0,
+          369,
+          370,
+          361,
+          329,
+          24,
+          39
+        ]
+      ]
+    }
+  }
+}

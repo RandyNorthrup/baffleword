@@ -1,0 +1,834 @@
+<!-- SPDX-FileCopyrightText: 2025-2026 Randy Northrup -->
+<!-- SPDX-License-Identifier: MIT -->
+<UserControl x:Class="Baffleword.App.Views.GameView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Baffleword.App.ViewModels"
+             xmlns:models="using:Baffleword.Core.Models"
+             xmlns:b="using:Baffleword.App.Behaviors"
+             xmlns:controls="using:Baffleword.App.Controls"
+             xmlns:conv="using:Baffleword.App.Converters"
+             xmlns:fx="using:Baffleword.Fx.Avalonia"
+             x:DataType="vm:GameViewModel"
+             PointerReleased="OnPointerReleased">
+  <UserControl.Styles>
+
+    <!-- The tool rail beside the board: rotate (every style), hint (Casual and Custom with hints), finish (untimed). -->
+    <Style Selector="Button.tool">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Left" />
+      <Setter Property="Padding" Value="12,8" />
+      <Setter Property="Margin" Value="0,0,0,8" />
+    </Style>
+    <Style Selector="Button.tool TextBlock.tool-label">
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.tool-icon">
+      <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+      <Setter Property="CornerRadius" Value="11" />
+      <Setter Property="Width" Value="22" />
+      <Setter Property="Height" Value="22" />
+      <Setter Property="Margin" Value="0,0,8,0" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.hint-count">
+      <Setter Property="Background" Value="#503917" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="MinWidth" Value="22" />
+      <Setter Property="Height" Value="22" />
+      <Setter Property="Padding" Value="5,0" />
+      <Setter Property="Margin" Value="6,0,0,0" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.hint-count TextBlock">
+      <Setter Property="Foreground" Value="#FFF5D7" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="controls|NineSliceFrame.hint-note">
+      <Setter Property="Padding" Value="16,11" />
+      <Setter Property="Margin" Value="0,4,0,0" />
+      <Setter Property="VerticalAlignment" Value="Top" />
+    </Style>
+    <Style Selector="controls|NineSliceFrame.hint-note TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource TextStrongBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="TextAlignment" Value="Center" />
+    </Style>
+
+    <!-- The Casual words-left panel. A length turns green with a tick when its last word is found; the tick pops in
+         unless reduced motion is on (the view root is "still" then). -->
+    <Style Selector="ProgressBar.group-progress">
+      <Setter Property="Height" Value="6" />
+      <Setter Property="MinHeight" Value="6" />
+      <Setter Property="MinWidth" Value="24" />
+      <Setter Property="CornerRadius" Value="3" />
+      <Setter Property="Minimum" Value="0" />
+      <Setter Property="Maximum" Value="1" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Background" Value="{DynamicResource SurfaceMutedBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}" />
+    </Style>
+    <Style Selector="Border.words-left-row">
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="Padding" Value="6,2" />
+      <Setter Property="Margin" Value="0,1" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="Transitions">
+        <Transitions>
+          <BrushTransition Property="BorderBrush" Duration="0:0:0.25" />
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="Border.words-left-row TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource TextBodyBrush}" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.words-left-row TextBlock.count">
+      <Setter Property="Foreground" Value="{DynamicResource TextStrongBrush}" />
+    </Style>
+    <Style Selector="Border.words-left-row.complete">
+      <Setter Property="BorderBrush" Value="{DynamicResource SuccessBrush}" />
+    </Style>
+    <Style Selector="Border.words-left-row.complete TextBlock.count">
+      <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
+    </Style>
+    <Style Selector="Border.words-left-row.complete ProgressBar.group-progress">
+      <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
+    </Style>
+    <Style Selector="Grid.game-root:not(.still) Border.words-left-row.complete Viewbox.tick">
+      <Style.Animations>
+        <Animation Duration="0:0:0.42" Easing="BackEaseOut" FillMode="Forward">
+          <KeyFrame Cue="0%">
+            <Setter Property="ScaleTransform.ScaleX" Value="0.2" />
+            <Setter Property="ScaleTransform.ScaleY" Value="0.2" />
+          </KeyFrame>
+          <KeyFrame Cue="100%">
+            <Setter Property="ScaleTransform.ScaleX" Value="1" />
+            <Setter Property="ScaleTransform.ScaleY" Value="1" />
+          </KeyFrame>
+        </Animation>
+      </Style.Animations>
+    </Style>
+
+    <!-- The Cipher key beside the board: revealed letters ("A = symbol") first, then the symbols still hidden ("? =
+         symbol"). The letters the last word revealed keep a gold rim until another word reveals letters. The lines
+         are kept short enough that a board with all 26 letters lists its whole key without scrolling. -->
+    <Style Selector="Border.key-entry">
+      <Setter Property="Background" Value="{DynamicResource SurfaceMutedBrush}" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="Padding" Value="4,1" />
+      <Setter Property="Margin" Value="2" />
+    </Style>
+    <Style Selector="Border.key-entry.revealed">
+      <Setter Property="Background" Value="{DynamicResource AccentFaintBrush}" />
+    </Style>
+    <Style Selector="Border.key-entry.new">
+      <Setter Property="BorderBrush" Value="{DynamicResource GoldTextBrush}" />
+    </Style>
+    <Style Selector="Border.key-entry TextBlock">
+      <Setter Property="FontSize" Value="{StaticResource BodyTextSize}" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="Foreground" Value="{DynamicResource TextStrongBrush}" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.key-entry TextBlock.key-equals">
+      <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+    </Style>
+    <Style Selector="Border.key-entry:not(.revealed) TextBlock.key-letter">
+      <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+    </Style>
+
+    <!-- The pause and finish dialogs scale in from 94% as they appear, unless reduced motion is on. -->
+    <Style Selector="Grid.game-root:not(.still) Grid.overlay[IsVisible=True] controls|NineSliceFrame.dialog">
+      <Style.Animations>
+        <Animation Duration="0:0:0.22" Easing="CubicEaseOut" FillMode="Forward">
+          <KeyFrame Cue="0%">
+            <Setter Property="Opacity" Value="0" />
+            <Setter Property="ScaleTransform.ScaleX" Value="0.94" />
+            <Setter Property="ScaleTransform.ScaleY" Value="0.94" />
+          </KeyFrame>
+          <KeyFrame Cue="100%">
+            <Setter Property="Opacity" Value="1" />
+            <Setter Property="ScaleTransform.ScaleX" Value="1" />
+            <Setter Property="ScaleTransform.ScaleY" Value="1" />
+          </KeyFrame>
+        </Animation>
+      </Style.Animations>
+    </Style>
+  </UserControl.Styles>
+
+  <Grid x:Name="Root" Classes="game-root">
+    <!-- The round plays inside the scape (or world) scene, softened behind the board. -->
+    <fx:LivingScene x:Name="Scene" Scene="{DynamicResource Look.Scene.Game}" />
+
+    <Grid x:Name="GameContent"
+          Classes="game-content"
+          Classes.paused="{Binding IsOverlayOpen}">
+      <!-- The board and its side rails. The code-behind fits the board to it (BoardSizing): the tool rail,
+           the board column (the board, the trace and feedback line, and the hint row while hints are on) and the side
+           column sit centered, the board taking what the columns leave. On a landscape layout the found words fill the
+           side column under Casual's Words-left card or the Cipher key; on a portrait one they move to the row under
+           the board. -->
+      <Grid x:Name="PlayArea" Margin="16,12">
+        <Grid x:Name="RoundGroup"
+              ColumnDefinitions="Auto,Auto,Auto"
+              RowDefinitions="Auto,Auto"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Center">
+          <!-- Tools beside the board. Rotating turns how the board is shown, never which letters touch. -->
+          <StackPanel Grid.Column="0"
+                      x:Name="ToolRail"
+                      Width="148"
+                      VerticalAlignment="Top"
+                      Margin="0,0,10,0">
+              <controls:NineSliceFrame x:Name="Hud" Classes="card" IsNarrow="True" Padding="16,14" Margin="0,0,0,10">
+                <StackPanel Spacing="7">
+                  <StackPanel Spacing="2">
+                    <TextBlock Text="{Binding StyleName}" Classes="title" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding ModeName}" Classes="caption" TextWrapping="Wrap" />
+                  </StackPanel>
+                  <StackPanel IsVisible="{Binding IsTimed}" Spacing="3">
+                    <TextBlock x:Name="TimerText" Text="{Binding TimeRemainingText}" Classes="figure" Classes.warning="{Binding IsTimerWarning}"
+                               HorizontalAlignment="Left" />
+                    <ProgressBar x:Name="TimeProgressBar" MinWidth="0" HorizontalAlignment="Stretch" Classes="timer" Classes.warning="{Binding IsTimerWarning}" IsVisible="{Binding IsTimed}" Value="{Binding TimeProgress}" />
+                  </StackPanel>
+                  <StackPanel x:Name="FoundCounter" IsVisible="{Binding IsUntimed}">
+                    <TextBlock Text="Words Found" Classes="caption" />
+                    <TextBlock Text="{Binding FoundCountText}" Classes="figure" HorizontalAlignment="Left" />
+                  </StackPanel>
+                  <Grid ColumnDefinitions="Auto,7,*">
+                    <TextBlock Text="Score" Classes="caption" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="2" Text="{Binding Score}" Classes="score" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Score}" />
+                  </Grid>
+                  <Button x:Name="PauseButton" Content="Pause" Classes="secondary" HorizontalAlignment="Stretch" MinHeight="36" Padding="8,5"
+                          Command="{Binding PauseCommand}" b:ButtonSoundBehavior.EnableSounds="False" AutomationProperties.Name="Pause the round" ToolTip.Tip="Pause (Esc)" />
+                </StackPanel>
+              </controls:NineSliceFrame>
+              <Button x:Name="RotateButton"
+                      Classes="secondary tool"
+                      Command="{Binding RotateCommand}"
+                      b:ButtonSoundBehavior.EnableSounds="False"
+                      AutomationProperties.Name="Rotate the board a quarter turn clockwise"
+                      ToolTip.Tip="Turn the board a quarter turn clockwise. Letters keep their neighbors.">
+                <StackPanel Orientation="Horizontal">
+                  <Border Classes="tool-icon">
+                    <Viewbox Width="16" Height="16">
+                      <Canvas Width="24" Height="24">
+                        <Path Stroke="{DynamicResource PrimaryBrush}"
+                              StrokeThickness="2.6"
+                              StrokeLineCap="Round"
+                              Data="M19.5,12 A7.5,7.5 0 1 1 15.6,5.4" />
+                        <Path Fill="{DynamicResource PrimaryBrush}" Data="M13.2,2.2 L20.2,4.6 L15.4,9.9 Z" />
+                      </Canvas>
+                    </Viewbox>
+                  </Border>
+                  <TextBlock Text="Rotate" Classes="item tool-label" />
+                </StackPanel>
+              </Button>
+
+              <Button x:Name="HintButton"
+                      Classes="secondary tool"
+                      Command="{Binding HintCommand}"
+                      IsVisible="{Binding HintsEnabled}"
+                      b:ButtonSoundBehavior.EnableSounds="False"
+                      AutomationProperties.Name="Hint: point at a word you have not found"
+                      ToolTip.Tip="Ask again to reveal more of the same word.">
+                <StackPanel Orientation="Horizontal">
+                  <Border Classes="tool-icon">
+                    <Viewbox Width="16" Height="16">
+                      <Canvas Width="24" Height="24">
+                        <Path Fill="{DynamicResource GoldTextBrush}"
+                              Data="M12,2 C8.1,2 5,5.1 5,9 C5,11.4 6.2,13.5 8,14.7 L8,17 C8,17.6 8.4,18 9,18 L15,18 C15.6,18 16,17.6 16,17 L16,14.7 C17.8,13.5 19,11.4 19,9 C19,5.1 15.9,2 12,2 Z" />
+                        <Path Fill="{DynamicResource PrimaryShadeBrush}" Data="M9,19.5 L15,19.5 L15,20.5 C15,21.3 14.3,22 13.5,22 L10.5,22 C9.7,22 9,21.3 9,20.5 Z" />
+                      </Canvas>
+                    </Viewbox>
+                  </Border>
+                  <TextBlock Text="Hint" Classes="item tool-label" />
+                  <Border Classes="hint-count" IsVisible="{Binding HasUsedHints}">
+                    <TextBlock Text="{Binding HintsUsed}" />
+                  </Border>
+                </StackPanel>
+              </Button>
+
+              <Button x:Name="FinishButton"
+                      Classes="secondary tool"
+                      Command="{Binding FinishCommand}"
+                      IsVisible="{Binding IsUntimed}"
+                      b:ButtonSoundBehavior.EnableSounds="False"
+                      AutomationProperties.Name="Finish the round"
+                      ToolTip.Tip="End this untimed round and see your results.">
+                <StackPanel Orientation="Horizontal">
+                  <Border Classes="tool-icon">
+                    <Viewbox Width="16" Height="16">
+                      <Canvas Width="24" Height="24">
+                        <Path Fill="{DynamicResource SuccessBrush}" Data="M5,2 L7,2 L7,22 L5,22 Z" />
+                        <Path Fill="{DynamicResource SuccessBrush}" Data="M7,3 L19,3 L16,7.5 L19,12 L7,12 Z" />
+                      </Canvas>
+                    </Viewbox>
+                  </Border>
+                  <TextBlock Text="Finish" Classes="item tool-label" />
+                </StackPanel>
+              </Button>
+          </StackPanel>
+
+          <Grid Grid.Column="1" x:Name="BoardColumn" RowDefinitions="Auto,Auto,Auto" VerticalAlignment="Top">
+            <!-- The board sits in the look's tray: the frame, the felt inside it, then four layers that share one cell
+                 (and one coordinate space):
+                 1. BoardGrid: the tile faces (the look's tile skin), which also take the pointer input;
+                 2. UnderlayFx: the path trail, select pops and hints, drawn over the faces;
+                 3. LetterGrid: the letters, drawn over the trail so it never hides them;
+                 4. OverlayFx: word bursts, invalid shakes and score pops, over everything.
+                 Both effect layers reach past the board so bursts are not clipped at its edge. Both tile grids are
+                 BoardPanels turned by QuarterTurns, so a rotation moves the faces, the letters and the effect targets
+                 together while the letters stay upright. The stage is laid out at its designed size and drawn at the
+                 board scale (BoardScaler); the tray's frames stay at their own size around it. -->
+            <controls:NineSliceFrame Grid.Row="0"
+                                     Classes="tray"
+                                     x:Name="BoardTray"
+                                     HorizontalAlignment="Center"
+                                     Padding="11">
+              <controls:NineSliceFrame Classes="tray-inner" x:Name="BoardInnerTray" Padding="8">
+                <controls:BoardScaler x:Name="BoardScaler">
+                  <Grid x:Name="BoardStage" Width="{Binding BoardStageSize}" Height="{Binding BoardStageSize}">
+                    <ItemsControl x:Name="BoardGrid" KeyDown="OnTraceKey" LostFocus="OnTraceFocusLost" PointerCaptureLost="OnTraceCaptureLost" KeyboardNavigation.TabNavigation="Once"
+                                  AutomationProperties.HelpText="Use arrow keys to move, Space to select, Enter to submit and Backspace to clear."
+                                  ItemsSource="{Binding Tiles}"
+                                  ClipToBounds="False"
+                                  Background="Transparent"
+                                  PointerPressed="OnBoardPointerPressed"
+                                  PointerMoved="OnBoardPointerMoved"
+                                  PointerReleased="OnBoardPointerReleased">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                          <controls:BoardPanel Rows="{Binding BoardRows}"
+                                               Columns="{Binding BoardColumns}"
+                                               QuarterTurns="{Binding QuarterTurns}" />
+                        </ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:TileViewModel">
+                          <controls:NineSliceFrame Classes="tile"
+                                                   Classes.selected="{Binding IsSelected}"
+                                                   Classes.blocked="{Binding IsBlocked}"
+                                                   Classes.lit="{Binding IsLit}"
+                                                   Classes.hint-start="{Binding IsHintStart}"
+                                                   Classes.hint-next="{Binding IsHintNext}"
+                                                   Focusable="True" FocusAdorner="{x:Null}" Tag="{Binding}"
+                                                   AutomationProperties.Name="{Binding SpokenName}"
+                                                   Width="{Binding $parent[ItemsControl].DataContext.TileSize}"
+                                                   Height="{Binding $parent[ItemsControl].DataContext.TileSize}"
+                                                   Margin="{Binding $parent[ItemsControl].DataContext.TileMarginThickness}">
+                            <controls:NineSliceFrame.RenderTransform>
+                              <TransformGroup>
+                                <ScaleTransform />
+                                <TranslateTransform />
+                              </TransformGroup>
+                            </controls:NineSliceFrame.RenderTransform>
+                            <Viewbox HorizontalAlignment="Center"
+                                     VerticalAlignment="Center"
+                                     Width="{Binding $parent[ItemsControl].DataContext.TileFontSize}"
+                                     Height="{Binding $parent[ItemsControl].DataContext.TileFontSize}"
+                                     IsVisible="{Binding IsBlocked}">
+                              <Canvas Width="48" Height="48">
+                                <Path Fill="{DynamicResource ErrorBrush}" Data="M24,4C12.955,4,4,12.955,4,24s8.955,20,20,20s20-8.955,20-20C44,12.955,35.045,4,24,4z M24,38c-7.732,0-14-6.268-14-14s6.268-14,14-14s14,6.268,14,14S31.732,38,24,38z" />
+                                <Polygon Fill="{DynamicResource ErrorBrush}" Points="13.371,38.871 9.129,34.629 34.629,9.129 38.871,13.371" />
+                              </Canvas>
+                            </Viewbox>
+                          </controls:NineSliceFrame>
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <fx:FxLayer x:Name="UnderlayFx" Margin="-96" />
+
+                    <ItemsControl x:Name="LetterGrid"
+                                  ItemsSource="{Binding Tiles}"
+                                  ClipToBounds="False"
+                                  IsHitTestVisible="False"
+                                  Focusable="False">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                          <controls:BoardPanel Rows="{Binding BoardRows}"
+                                               Columns="{Binding BoardColumns}"
+                                               QuarterTurns="{Binding QuarterTurns}" />
+                        </ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:TileViewModel">
+                          <Panel Classes="tile-slot"
+                                 Width="{Binding $parent[ItemsControl].DataContext.TileSize}"
+                                 Height="{Binding $parent[ItemsControl].DataContext.TileSize}"
+                                 Margin="{Binding $parent[ItemsControl].DataContext.TileMarginThickness}">
+                            <Panel.RenderTransform>
+                              <TransformGroup>
+                                <ScaleTransform />
+                                <TranslateTransform />
+                              </TransformGroup>
+                            </Panel.RenderTransform>
+                            <!-- Letters, or a Numbers round's numbers (a two-letter tile's "20·8" shrinks to fit). -->
+                            <controls:TileGlyph Classes="tile-letter"
+                                                Classes.selected="{Binding IsSelected}"
+                                                Classes.numbers="{Binding IsNumbers}"
+                                                Text="{Binding DisplayText}"
+                                                IsVisible="{Binding ShowsText}"
+                                                FontSize="{Binding $parent[ItemsControl].DataContext.TileFontSize}"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center" />
+
+                            <!-- A Cipher round: one cell per letter, its symbol until a found word reveals the letter. -->
+                            <ItemsControl ItemsSource="{Binding CipherCells}"
+                                          IsVisible="{Binding IsCipher}"
+                                          Focusable="False"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center">
+                              <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                  <StackPanel Orientation="Horizontal" Spacing="1" />
+                                </ItemsPanelTemplate>
+                              </ItemsControl.ItemsPanel>
+                              <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:CipherCellViewModel">
+                                  <Panel>
+                                    <controls:TileGlyph Classes="tile-letter"
+                                                        Classes.selected="{Binding IsTileSelected}"
+                                                        Text="{Binding LetterText}"
+                                                        FontSize="{Binding FontSize}"
+                                                        IsVisible="{Binding IsRevealed}"
+                                                        HorizontalAlignment="Center"
+                                                        VerticalAlignment="Center" />
+                                    <controls:CipherGlyph Classes="tile-symbol"
+                                                          Classes.selected="{Binding IsTileSelected}"
+                                                          Symbol="{Binding Symbol}"
+                                                          Size="{Binding SymbolSize}"
+                                                          IsVisible="{Binding IsHidden}"
+                                                          HorizontalAlignment="Center"
+                                                          VerticalAlignment="Center" />
+                                  </Panel>
+                                </DataTemplate>
+                              </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <!-- A revealed letter keeps its symbol as a small mark in the tile's corner. -->
+                            <ItemsControl ItemsSource="{Binding CipherCells}"
+                                          IsVisible="{Binding IsCipher}"
+                                          Focusable="False"
+                                          HorizontalAlignment="Right"
+                                          VerticalAlignment="Top"
+                                          Margin="0,3,4,0">
+                              <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                  <StackPanel Orientation="Horizontal" Spacing="1" />
+                                </ItemsPanelTemplate>
+                              </ItemsControl.ItemsPanel>
+                              <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:CipherCellViewModel">
+                                  <controls:CipherGlyph Classes="tile-mark"
+                                                        Classes.selected="{Binding IsTileSelected}"
+                                                        Symbol="{Binding Symbol}"
+                                                        Size="{Binding MarkSize}"
+                                                        IsVisible="{Binding IsRevealed}" />
+                                </DataTemplate>
+                              </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                          </Panel>
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <fx:FxLayer x:Name="OverlayFx" Margin="-96" />
+                  </Grid>
+                </controls:BoardScaler>
+              </controls:NineSliceFrame>
+            </controls:NineSliceFrame>
+
+            <!-- The word being traced and the last word's feedback, under the board on a card of their own, so they
+                 read on any scene, in a row of fixed height so the board never moves as they change. -->
+            <controls:NineSliceFrame Grid.Row="1" x:Name="TraceArea" Classes="card" Height="84" Margin="0,6,0,0" Padding="14,4">
+              <StackPanel VerticalAlignment="Center" ClipToBounds="True">
+                <!-- The word being traced, as the tiles show it: letters, numbers, or in a Cipher round the revealed
+                     letters and the hidden letters' symbols, so tracing never gives a letter away. -->
+                <Panel IsVisible="{Binding CurrentWord, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                  <TextBlock x:Name="CurrentWordLine"
+                             Text="{Binding CurrentWordText}"
+                             IsVisible="{Binding ShowsWordText}"
+                             Classes="h2 accent"
+                             TextWrapping="Wrap"
+                             TextAlignment="Center"
+                             HorizontalAlignment="Center"
+                             MinHeight="27" />
+                  <ItemsControl x:Name="CipherWordLine"
+                                ItemsSource="{Binding CurrentWordTokens}"
+                                IsVisible="{Binding IsCipher}"
+                                Focusable="False"
+                                HorizontalAlignment="Center"
+                                MinHeight="27">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal" />
+                      </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="vm:WordTokenViewModel">
+                        <Panel VerticalAlignment="Center" Margin="1,0">
+                          <TextBlock Text="{Binding Text}" Classes="h2 accent" IsVisible="{Binding IsText}" />
+                          <controls:CipherGlyph Classes="word-symbol"
+                                                Symbol="{Binding Symbol}"
+                                                Size="22"
+                                                IsVisible="{Binding IsSymbol}"
+                                                Margin="1,0" />
+                        </Panel>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </Panel>
+
+                <!-- The last word's feedback steps aside while the next word is traced, so it is never read as that word's. -->
+                <TextBlock x:Name="FeedbackLine"
+                           Text="{Binding LastSubmissionFeedback}"
+                           IsVisible="{Binding CurrentWord, Converter={x:Static StringConverters.IsNullOrEmpty}}"
+                           Classes="reading"
+                           TextWrapping="Wrap"
+                           MaxLines="2"
+                           TextTrimming="CharacterEllipsis"
+                           TextAlignment="Center"
+                           Margin="0,2,0,0"
+                           HorizontalAlignment="Center" />
+              </StackPanel>
+            </controls:NineSliceFrame>
+
+            <!-- Casual's hint, under the board at its width, in a row kept while hints are on, so the board
+                 doesn't move when a hint shows. -->
+            <Panel Grid.Row="2" x:Name="HintRow" Height="62" IsVisible="{Binding HintsEnabled}">
+              <controls:NineSliceFrame Classes="card hint-note"
+                                       x:Name="HintNote"
+                                       IsVisible="{Binding IsHintShowing}">
+                <TextBlock Text="{Binding HintText}" />
+              </controls:NineSliceFrame>
+            </Panel>
+          </Grid>
+
+          <!-- Beside the board: Casual's Words-left card or the Cipher key, then (landscape) the found words. -->
+          <Grid Grid.Column="2" x:Name="SideColumn" RowDefinitions="Auto,*" Margin="10,0,0,0" VerticalAlignment="Top">
+            <!-- Casual only: the words still to find on the board, by length. -->
+            <controls:NineSliceFrame Grid.Row="0"
+                                     x:Name="WordsLeftPanel"
+                                     Classes="card"
+                                     IsNarrow="True"
+                                     IsVisible="{Binding ShowsWordsLeft}"
+                                     VerticalAlignment="Top"
+                                     Margin="0,0,0,10"
+                                     Padding="13,11">
+              <Grid RowDefinitions="Auto,Auto,Auto,*"
+                    DataContext="{Binding WordsLeft}"
+                    x:DataType="vm:WordsLeftViewModel">
+                <TextBlock Grid.Row="0" Text="Words Left" Classes="title" />
+                <TextBlock Grid.Row="1"
+                           Text="{Binding SummaryText}"
+                           Classes="caption"
+                           TextWrapping="Wrap"
+                           Margin="0,1,0,5" />
+                <ProgressBar Grid.Row="2"
+                             Classes="group-progress"
+                             Value="{Binding Completion}"
+                             Margin="0,0,0,6" />
+                <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto">
+                  <ItemsControl ItemsSource="{Binding Groups}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="vm:RemainingWordsGroupViewModel">
+                        <Border Classes="words-left-row"
+                                Classes.complete="{Binding IsComplete}"
+                                AutomationProperties.Name="{Binding AutomationName}"
+                                ToolTip.Tip="{Binding Text}">
+                          <Grid ColumnDefinitions="64,*,Auto">
+                            <TextBlock Grid.Column="0" Text="{Binding LengthText}" />
+                            <ProgressBar Grid.Column="1"
+                                         Classes="group-progress"
+                                         Value="{Binding Progress}"
+                                         Margin="4,0,8,0" />
+                            <StackPanel Grid.Column="2" Orientation="Horizontal">
+                              <TextBlock Text="{Binding CountText}" Classes="count" />
+                              <Viewbox Classes="tick"
+                                       Width="13"
+                                       Height="13"
+                                       Margin="4,0,0,0"
+                                       VerticalAlignment="Center"
+                                       IsVisible="{Binding IsComplete}">
+                                <Path Data="M2,7 L6,11 L14,2"
+                                      Stroke="{DynamicResource SuccessBrush}"
+                                      StrokeThickness="2.6"
+                                      StrokeLineCap="Round"
+                                      StrokeJoin="Round" />
+                              </Viewbox>
+                            </StackPanel>
+                          </Grid>
+                        </Border>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </ScrollViewer>
+              </Grid>
+            </controls:NineSliceFrame>
+
+            <!-- Cipher only: the key so far, and how much of the board's letters it covers. -->
+            <controls:NineSliceFrame Grid.Row="0"
+                                     x:Name="CipherKeyPanel"
+                                     Classes="card"
+                                     IsNarrow="True"
+                                     IsVisible="{Binding ShowsCipherKey}"
+                                     VerticalAlignment="Top"
+                                     Margin="0,0,0,10"
+                                     Padding="10,10">
+              <Grid RowDefinitions="Auto,Auto,Auto,*"
+                    DataContext="{Binding CipherKey}"
+                    x:DataType="vm:CipherKeyViewModel">
+                <TextBlock Grid.Row="0" Text="Cipher Key" Classes="title" Margin="2,0" />
+                <TextBlock Grid.Row="1"
+                           x:Name="CipherKeySummary"
+                           Text="{Binding SummaryText}"
+                           Classes="caption"
+                           TextWrapping="Wrap"
+                           Margin="2,1,2,4" />
+                <ProgressBar Grid.Row="2"
+                             Classes="group-progress"
+                             Value="{Binding Progress}"
+                             Margin="2,0,2,4" />
+                <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto">
+                  <ItemsControl ItemsSource="{Binding Entries}" x:Name="CipherKeyEntries">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate>
+                        <UniformGrid Columns="3" />
+                      </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="vm:CipherKeyEntryViewModel">
+                        <Border Classes="key-entry"
+                                Classes.revealed="{Binding IsRevealed}"
+                                Classes.new="{Binding IsNew}"
+                                AutomationProperties.Name="{Binding AutomationName}">
+                          <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="3">
+                            <TextBlock Text="{Binding LetterText}" Classes="key-letter" />
+                            <TextBlock Text="=" Classes="key-equals" />
+                            <controls:CipherGlyph Classes="key-symbol"
+                                                  Symbol="{Binding Symbol}"
+                                                  Size="16"
+                                                  VerticalAlignment="Center" />
+                          </StackPanel>
+                        </Border>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </ScrollViewer>
+              </Grid>
+            </controls:NineSliceFrame>
+
+            <!-- The look's ledger: the words found so far, by length. -->
+            <controls:NineSliceFrame Grid.Row="1"
+                                     Classes="list-panel"
+                                     x:Name="WordsPanel"
+                                     MinHeight="120"
+                                     Padding="16,12,16,12">
+              <ScrollViewer x:Name="FoundWordsScroller" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                  <TextBlock IsVisible="{Binding IsLiveMatch}" Text="Opponent" Classes="caption strong" />
+                  <TextBlock IsVisible="{Binding IsLiveMatch}" Text="{Binding MatchLine}" Classes="body strong" Margin="0,0,0,8" TextWrapping="Wrap" />
+                  <TextBlock IsVisible="{Binding MatchMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Text="{Binding MatchMessage}"
+                             Classes="caption" Margin="0,0,0,6" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+                  <TextBlock Text="Your Words" Classes="title" Margin="0,0,0,4" />
+              <ItemsControl ItemsSource="{Binding GroupedFoundWords}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:FoundWordGroup">
+                    <StackPanel>
+
+                      <Border Classes="group-header">
+                        <TextBlock Text="{Binding HeaderText}" />
+                      </Border>
+                      <ItemsControl ItemsSource="{Binding Words}">
+                        <ItemsControl.ItemTemplate>
+                          <DataTemplate x:DataType="models:WordResult">
+                            <Grid Margin="4,1">
+                              <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                              </Grid.ColumnDefinitions>
+                              <TextBlock Grid.Column="0"
+                                         Text="{Binding Word}"
+                                         Classes="body" />
+                              <!-- A Numbers round lists the word in letters, with its numbers beside it. -->
+                              <TextBlock Grid.Column="1"
+                                         Text="{Binding Word, Converter={x:Static conv:NumbersSpellingConverter.Instance}}"
+                                         IsVisible="{Binding $parent[ItemsControl].DataContext.ShowsNumbers}"
+                                         Classes="caption word-numbers"
+                                         VerticalAlignment="Center"
+                                         Margin="8,0,12,0" />
+                              <TextBlock Grid.Column="2"
+                                         Text="{Binding Points, StringFormat='+{0}'}"
+                                         Classes="body points" />
+                            </Grid>
+                          </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                      </ItemsControl>
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+                </StackPanel>
+              </ScrollViewer>
+            </controls:NineSliceFrame>
+          </Grid>
+        </Grid>
+      </Grid>
+    </Grid>
+
+    <!-- A Daily's Ready?: its board hidden and its one try unspent until Start, which starts the clock. -->
+    <Grid Classes="overlay"
+          x:Name="ReadyOverlay"
+          IsVisible="{Binding IsAwaitingReady}"
+          Background="{DynamicResource ScrimBrush}">
+      <controls:NineSliceFrame Classes="card dialog"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               Width="380"
+                               Padding="30,22,30,28">
+        <StackPanel HorizontalAlignment="Stretch">
+          <controls:HeadingText Text="Ready?"
+                                Classes="h1"
+                                HorizontalAlignment="Center"
+                                Margin="0,0,0,14" />
+          <TextBlock x:Name="ReadyText"
+                     Text="{Binding ReadyText}"
+                     Classes="body"
+                     TextWrapping="Wrap"
+                     TextAlignment="Center"
+                     Margin="0,0,0,18" />
+          <Button x:Name="ReadyButton"
+                  Content="Start"
+                  MinHeight="54"
+                  Command="{Binding ReadyCommand}"
+                  Classes="primary"
+                  b:InitialFocus.IsPrimary="True"
+                  IsDefault="{Binding IsAwaitingReady}"
+                  Margin="0,0,0,12"
+                  HorizontalAlignment="Stretch" />
+          <Button Content="Back"
+                  MinHeight="54"
+                  Command="{Binding LeaveReadyCommand}"
+                  Classes="secondary"
+                  IsCancel="{Binding IsAwaitingReady}"
+                  HorizontalAlignment="Stretch" />
+        </StackPanel>
+      </controls:NineSliceFrame>
+    </Grid>
+
+    <Grid Classes="overlay"
+          x:Name="PauseOverlay"
+          IsVisible="{Binding IsPaused}"
+          Background="{DynamicResource ScrimBrush}">
+      <controls:NineSliceFrame Classes="card dialog"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               Width="340"
+                               Padding="30,22,30,28">
+        <StackPanel HorizontalAlignment="Stretch">
+          <controls:HeadingText Text="Paused"
+                                Classes="h1"
+                                HorizontalAlignment="Center"
+                                Margin="0,0,0,18" />
+          <!-- A Daily has one attempt: quitting uses it up, keeping the score so far. -->
+          <TextBlock x:Name="DailyQuitNote"
+                     Text="This is today's only try at this Daily. Quitting keeps your score so far, but you can't play it again today."
+                     IsVisible="{Binding IsDaily}"
+                     Classes="body"
+                     TextWrapping="Wrap"
+                     TextAlignment="Center"
+                     Margin="0,-6,0,16" />
+          <TextBlock Text="The online clock keeps running while the board is paused." IsVisible="{Binding IsOnlineRound}"
+                     Classes="body" TextWrapping="Wrap" TextAlignment="Center" Margin="0,0,0,14" />
+          <!-- Resume takes the focus as the pause opens, and answers Escape while it shows. -->
+          <Button x:Name="ResumeButton"
+                  Content="Resume"
+                  Command="{Binding ResumeCommand}"
+                  Classes="primary"
+                  b:ButtonSoundBehavior.EnableSounds="False"
+                  b:InitialFocus.IsPrimary="True"
+                  IsCancel="{Binding IsPaused}"
+                  Margin="0,0,0,12"
+                  HorizontalAlignment="Stretch" />
+          <Button Content="Submit Online Score" Command="{Binding SubmitOnlineCommand}" IsVisible="{Binding CanSubmitOnline}" Classes="secondary"
+                  HorizontalAlignment="Stretch" Margin="0,0,0,12" />
+          <StackPanel IsVisible="{Binding IsLiveMatch}" Spacing="6" Margin="0,0,0,12">
+            <TextBlock Text="{Binding MatchLine}" Classes="body strong" TextAlignment="Center" TextWrapping="Wrap" />
+            <Grid ColumnDefinitions="*,8,*" RowDefinitions="Auto,8,Auto">
+              <Button Content="Nice word!" Command="{Binding QuickChatCommand}" CommandParameter="Nice word!" Classes="secondary" HorizontalAlignment="Stretch" />
+              <Button Grid.Column="2" Content="Good luck!" Command="{Binding QuickChatCommand}" CommandParameter="Good luck!" Classes="secondary" HorizontalAlignment="Stretch" />
+              <Button Grid.Row="2" Content="Block" AutomationProperties.Name="Block opponent" Command="{Binding OpponentActionCommand}" CommandParameter="block" Classes="secondary" HorizontalAlignment="Stretch" />
+              <Button Grid.Row="2" Grid.Column="2" Content="Report" AutomationProperties.Name="Report opponent" Command="{Binding OpponentActionCommand}" CommandParameter="report" Classes="secondary" HorizontalAlignment="Stretch" />
+            </Grid>
+            <TextBlock Text="{Binding MatchMessage}" IsVisible="{Binding MatchMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                       Classes="caption" TextWrapping="Wrap" TextAlignment="Center" AutomationProperties.LiveSetting="Polite" />
+          </StackPanel>
+          <Button Content="Settings"
+                  Command="{Binding SettingsCommand}"
+                  Classes="secondary"
+                  Margin="0,0,0,12"
+                  HorizontalAlignment="Stretch" />
+          <Button Content="Quit to Menu"
+                  Command="{Binding QuitCommand}"
+                  Classes="danger"
+                  HorizontalAlignment="Stretch" />
+        </StackPanel>
+      </controls:NineSliceFrame>
+    </Grid>
+
+    <!-- Finishing an untimed round asks first: the round is held while the dialog is open. -->
+    <Grid Classes="overlay"
+          x:Name="FinishOverlay"
+          IsVisible="{Binding IsConfirmingFinish}"
+          Background="{DynamicResource ScrimBrush}">
+      <controls:NineSliceFrame Classes="card dialog"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               Width="400"
+                               Padding="28">
+        <StackPanel HorizontalAlignment="Stretch">
+          <!-- Every dialog's title is the h1 heading. -->
+          <controls:HeadingText Text="Finish This Board?"
+                                x:Name="FinishTitle"
+                                Classes="h1"
+                                HorizontalAlignment="Center"
+                                Margin="0,0,0,12" />
+          <TextBlock Text="{Binding FinishPromptText}"
+                     Classes="body"
+                     TextWrapping="Wrap"
+                     TextAlignment="Center"
+                     Margin="0,0,0,24" />
+          <Grid ColumnDefinitions="*,12,*">
+            <!-- Keep Playing takes the focus and answers Escape; Finish answers Enter when no button has the focus.
+                 Both only while the prompt shows. -->
+            <Button Grid.Column="0"
+                    x:Name="KeepPlayingButton"
+                    Content="Keep Playing"
+                    Command="{Binding CancelFinishCommand}"
+                    Classes="secondary"
+                    b:ButtonSoundBehavior.EnableSounds="False"
+                    b:InitialFocus.IsPrimary="True"
+                    IsCancel="{Binding IsConfirmingFinish}"
+                    HorizontalAlignment="Stretch" />
+            <Button Grid.Column="2"
+                    x:Name="ConfirmFinishButton"
+                    Content="Finish"
+                    Command="{Binding ConfirmFinishCommand}"
+                    Classes="primary"
+                    b:ButtonSoundBehavior.EnableSounds="False"
+                    IsDefault="{Binding IsConfirmingFinish}"
+                    HorizontalAlignment="Stretch" />
+          </Grid>
+        </StackPanel>
+      </controls:NineSliceFrame>
+    </Grid>
+  </Grid>
+</UserControl>

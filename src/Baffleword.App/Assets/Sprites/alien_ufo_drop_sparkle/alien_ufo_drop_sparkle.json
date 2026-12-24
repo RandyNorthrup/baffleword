@@ -1,0 +1,201 @@
+{
+  "name": "alien_ufo_drop_sparkle",
+  "frame_width": 288,
+  "frame_height": 192,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 16,
+  "loop": false,
+  "anchor": {
+    "x": 144.0,
+    "y": 117.1,
+    "kind": "impact_point"
+  },
+  "tile_size_px": 192,
+  "notes": "Alien UFO drop sparkle: a one-shot burst of violet and cyan star sparkles (16 frames at 16 fps, 1 s) where the UFO drops a beamed tile back onto the board: a bright flash, a ring of sparkles bursting out and twinkling away; the last frame is one last faint twinkle, so remove the overlay after it. The pivot is the burst's centre: put it on the tile's centre; scale by on-screen tile / tile_size_px. The previews show it on a tile.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 144.0,
+    "y": 117.1,
+    "kind": "impact_point"
+  },
+  "suggested_duration_ms": 1000,
+  "source": "anim/raw/alien-ufo-drop_sparkle-v2.png",
+  "scale_from_source": 0.62,
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI 4 x 4 effect sheet, split by components and registered on its impact point",
+    "ai_originals": [
+      {
+        "file": "raw/alien-ufo-drop_sparkle-v2.png",
+        "sha256": "933bf2e4c1bbbd43dbe9c08cb4f31ac29a8bdb850d4e254435334707ef0664b7",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "atlas": {
+    "pages": [
+      {
+        "file": "alien_ufo_drop_sparkle_p0.webp",
+        "width": 476,
+        "height": 568
+      }
+    ],
+    "frames": [
+      [
+        0,
+        199,
+        249,
+        100,
+        92,
+        95,
+        70
+      ],
+      [
+        0,
+        220,
+        354,
+        125,
+        88,
+        80,
+        74
+      ],
+      [
+        0,
+        4,
+        249,
+        191,
+        101,
+        44,
+        66
+      ],
+      [
+        0,
+        234,
+        4,
+        217,
+        115,
+        28,
+        56
+      ],
+      [
+        0,
+        4,
+        4,
+        226,
+        123,
+        32,
+        48
+      ],
+      [
+        0,
+        4,
+        131,
+        227,
+        114,
+        26,
+        55
+      ],
+      [
+        0,
+        235,
+        131,
+        221,
+        105,
+        28,
+        61
+      ],
+      [
+        0,
+        4,
+        354,
+        212,
+        90,
+        29,
+        76
+      ],
+      [
+        0,
+        349,
+        354,
+        121,
+        79,
+        83,
+        71
+      ],
+      [
+        0,
+        4,
+        448,
+        117,
+        66,
+        89,
+        78
+      ],
+      [
+        0,
+        125,
+        448,
+        103,
+        51,
+        89,
+        79
+      ],
+      [
+        0,
+        232,
+        448,
+        98,
+        45,
+        87,
+        82
+      ],
+      [
+        0,
+        4,
+        518,
+        95,
+        43,
+        99,
+        74
+      ],
+      [
+        0,
+        334,
+        448,
+        61,
+        44,
+        101,
+        71
+      ],
+      [
+        0,
+        103,
+        518,
+        22,
+        19,
+        128,
+        82
+      ],
+      [
+        0,
+        129,
+        518,
+        19,
+        19,
+        127,
+        84
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "abc92f9f73e87a5ee43f7091b5b61588908d874d9803be9f34fecdbce16712b9",
+    "json": "4fd5671503d99454829f6399b1bbf2cb14c99ed256ac629a8e01cfa68caef7c1"
+  },
+  "pack": "boss-alien-ufo"
+}

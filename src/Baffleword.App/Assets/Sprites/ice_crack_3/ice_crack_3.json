@@ -1,0 +1,52 @@
+{
+  "name": "ice_crack_3",
+  "frame_width": 288,
+  "frame_height": 288,
+  "frame_count": 1,
+  "columns": 4,
+  "rows": 1,
+  "order": "row-major",
+  "fps": 1,
+  "loop": false,
+  "anchor": {
+    "x": 144.0,
+    "y": 144.0,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Optional extra stage for 3-layer ice (dense glowing web, several chips).",
+  "tile_rect": [
+    48,
+    48,
+    192,
+    192
+  ],
+  "suggested_duration_ms": 0,
+  "source": "raw/ice_cracks_v1.png (cell 4) grafted onto ice_shatter frame 1",
+  "static": true,
+  "atlas": {
+    "pages": [
+      {
+        "file": "ice_crack_3_p0.webp",
+        "width": 212,
+        "height": 212
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        4,
+        204,
+        204,
+        42,
+        43
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "302dbd8c12de014e6b01085d911f221bb939a9cfced9f7bf1abc6c6ee9eefb19",
+    "json": "26c3c3936bbb1fd1c4c4bac320c3bc58c23303ce0a7bdf9b678784768d258b75"
+  },
+  "pack": null
+}

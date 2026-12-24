@@ -1,0 +1,357 @@
+{
+  "name": "antenna_wiggle_loop",
+  "frame_width": 128,
+  "frame_height": 72,
+  "frame_count": 24,
+  "columns": 6,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 24,
+  "loop": true,
+  "anchor": {
+    "x": 64,
+    "y": 57,
+    "kind": "antenna_mount"
+  },
+  "tile_size_px": 192,
+  "notes": "Retro TV rabbit-ear antennas ONLY, wiggling while the TV is tuned (10 s). Overlay: draw the casing's frame 2 (body without rods), then this sheet with its anchor on the casing's antenna_mount. Frame 1 is the rest pose, so body + frame 1 == casing frame 1 pixel for pixel; when tuning ends, finish the current loop or cut on frame 1 / 13 (both near rest). Each rod rotates rigidly about its base on the dome (integer-frequency sines: seamless loop; max about 9 deg), with a ball-tip glint on frames 7-9 and 19-21.",
+  "suggested_duration_ms": 1000,
+  "source": "raw/tv_casings_v1.png (wood TV rods; procedural rotation, tv3.py)",
+  "rod_angles_deg": [
+    [
+      0.0,
+      -0.0
+    ],
+    [
+      4.91,
+      -5.41
+    ],
+    [
+      8.06,
+      -6.45
+    ],
+    [
+      8.41,
+      -4.23
+    ],
+    [
+      6.06,
+      -3.03
+    ],
+    [
+      2.09,
+      -3.65
+    ],
+    [
+      -2.0,
+      -2.5
+    ],
+    [
+      -4.91,
+      2.35
+    ],
+    [
+      -6.06,
+      7.36
+    ],
+    [
+      -5.59,
+      7.77
+    ],
+    [
+      -4.06,
+      3.95
+    ],
+    [
+      -2.09,
+      0.59
+    ],
+    [
+      -0.0,
+      -0.0
+    ],
+    [
+      2.09,
+      -0.59
+    ],
+    [
+      4.06,
+      -3.95
+    ],
+    [
+      5.59,
+      -7.77
+    ],
+    [
+      6.06,
+      -7.36
+    ],
+    [
+      4.91,
+      -2.35
+    ],
+    [
+      2.0,
+      2.5
+    ],
+    [
+      -2.09,
+      3.65
+    ],
+    [
+      -6.06,
+      3.03
+    ],
+    [
+      -8.41,
+      4.23
+    ],
+    [
+      -8.06,
+      6.45
+    ],
+    [
+      -4.91,
+      5.41
+    ]
+  ],
+  "fits": [
+    "tv_casing_wood",
+    "tv_casing_plastic"
+  ],
+  "tile_rect": null,
+  "pivots_note": "rods pivot where they enter the dome (the rod bases)",
+  "atlas": {
+    "pages": [
+      {
+        "file": "antenna_wiggle_loop_p0.webp",
+        "width": 372,
+        "height": 476
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        251,
+        110,
+        53,
+        9,
+        8
+      ],
+      [
+        0,
+        122,
+        364,
+        116,
+        50,
+        6,
+        11
+      ],
+      [
+        0,
+        248,
+        419,
+        119,
+        49,
+        4,
+        12
+      ],
+      [
+        0,
+        242,
+        364,
+        117,
+        50,
+        4,
+        11
+      ],
+      [
+        0,
+        119,
+        308,
+        116,
+        51,
+        5,
+        10
+      ],
+      [
+        0,
+        232,
+        251,
+        113,
+        52,
+        8,
+        9
+      ],
+      [
+        0,
+        4,
+        68,
+        113,
+        58,
+        7,
+        3
+      ],
+      [
+        0,
+        4,
+        4,
+        108,
+        60,
+        9,
+        1
+      ],
+      [
+        0,
+        116,
+        4,
+        103,
+        60,
+        10,
+        1
+      ],
+      [
+        0,
+        4,
+        130,
+        100,
+        57,
+        13,
+        4
+      ],
+      [
+        0,
+        110,
+        191,
+        104,
+        55,
+        12,
+        6
+      ],
+      [
+        0,
+        218,
+        191,
+        107,
+        54,
+        11,
+        7
+      ],
+      [
+        0,
+        118,
+        251,
+        110,
+        53,
+        9,
+        8
+      ],
+      [
+        0,
+        4,
+        308,
+        111,
+        52,
+        8,
+        9
+      ],
+      [
+        0,
+        239,
+        308,
+        114,
+        51,
+        7,
+        10
+      ],
+      [
+        0,
+        4,
+        419,
+        118,
+        50,
+        6,
+        11
+      ],
+      [
+        0,
+        126,
+        419,
+        118,
+        50,
+        5,
+        11
+      ],
+      [
+        0,
+        4,
+        364,
+        114,
+        51,
+        6,
+        10
+      ],
+      [
+        0,
+        121,
+        68,
+        112,
+        58,
+        8,
+        3
+      ],
+      [
+        0,
+        223,
+        4,
+        108,
+        59,
+        11,
+        2
+      ],
+      [
+        0,
+        237,
+        68,
+        105,
+        58,
+        14,
+        3
+      ],
+      [
+        0,
+        108,
+        130,
+        101,
+        57,
+        15,
+        4
+      ],
+      [
+        0,
+        213,
+        130,
+        99,
+        57,
+        15,
+        4
+      ],
+      [
+        0,
+        4,
+        191,
+        102,
+        56,
+        13,
+        5
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "cc5cfe91a8b281d5d5628d7023a4f5278b1dc5ace5303a97eb7bb0ebcca89a4a",
+    "json": "9d9217ab66f113572c1f9740a16d2dfc34417af2f7d1ac2b69dbb6bd8096ca6c"
+  },
+  "pack": "retro-tv",
+  "layer": "under_letter"
+}

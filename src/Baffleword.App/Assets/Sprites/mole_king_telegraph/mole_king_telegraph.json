@@ -1,0 +1,385 @@
+{
+  "name": "mole_king_telegraph",
+  "frame_width": 656,
+  "frame_height": 592,
+  "frame_count": 13,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 309.0,
+    "y": 567.0,
+    "kind": "ground_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Mole King attack telegraph: the wind-up before his sceptre slam, built so players read it at a glance. Frame 1 is the idle pose (pixel-identical, pivot-aligned, to mole_king_idle_loop frame 1). Frames 1-6 wind up (AI key poses: a dip with a squash, the swing up, the full wind-up, the peak, with the daisy starting to glow). Frames 7-12 are a loopable hold: the peak pose trembles, the daisy's golden glow pulses, sparkles twinkle around it and soil crumbs hop at his feet; loop them until the attack countdown ends. Frame 13 is the clean peak pose and is pixel-identical to mole_king_attack frame 1: play the attack from there. Use frame_durations_ms (fps is a fallback). Suggested audio: a rising rumble from frame 4.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 309.0,
+    "y": 567.0,
+    "kind": "ground_center"
+  },
+  "suggested_duration_ms": 1230,
+  "frame_durations_ms": [
+    120,
+    110,
+    90,
+    100,
+    110,
+    120,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    100
+  ],
+  "source": "anim/raw/mole-king-telegraph-v2.png + picked/mole-king-model.png pose 1 + procedural",
+  "segments": {
+    "windup": [
+      1,
+      6
+    ],
+    "hold_loop": [
+      7,
+      12
+    ],
+    "release": [
+      13,
+      13
+    ]
+  },
+  "tell_point_px": [
+    521.0,
+    122.0
+  ],
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI key poses registered on the planted back foot and normalised to the model sheet's scale; procedural squash, tremble, glow pulse, sparkles and soil crumbs (crumb sprites cut from the AI dirt burst)",
+    "ai_originals": [
+      {
+        "file": "raw/mole-king-telegraph-v2.png",
+        "sha256": "893d37136e5c5039c1d2424dba379ca8557b34c9836aded348cf61ef9e9df4fc",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/mole-king-model.png",
+        "sha256": "9ab6b13ccd4f97d715a379c5a6ddab74ea56703e9d2765cccab021057eaecafb",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.25,
+  "joins": "every Mole King sheet is built on one shared canvas and then trimmed; align them on the pivot (ground_center: the point on the ground line between his feet in the idle pose) and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "mole_king_idle_loop",
+    "mole_king_telegraph",
+    "mole_king_attack",
+    "mole_king_hurt",
+    "mole_king_enraged",
+    "mole_king_defeat"
+  ],
+  "placement": "the boss stands in the scene above the board; put the pivot on the boss's ground line. Scale by (on-screen tile / tile_size_px) to keep the Fire Dragon's size relation, or by your boss area's height / boss_height_px",
+  "boss_height_px": 522,
+  "enraged_aura": {
+    "color": "#FF4824",
+    "rgb": [
+      255,
+      72,
+      36
+    ],
+    "strength": 0.43,
+    "strength_min": 0.32,
+    "strength_max": 0.54,
+    "pulse_period_ms": 510,
+    "spread_px": 10,
+    "blur_px": 14,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "mole_king_enraged frames 6-21"
+    ],
+    "why": "red-orange: the default rage colour, and it reads against the green meadow and on both themes"
+  },
+  "tell_point_note": "the glowing daisy at the peak (frames 6-13): anchor an extra warning glow or sound here",
+  "atlas": {
+    "pages": [
+      {
+        "file": "mole_king_telegraph_p0.webp",
+        "width": 1752,
+        "height": 2688
+      }
+    ],
+    "frames": [
+      [
+        0,
+        590,
+        1703,
+        540,
+        531,
+        50,
+        41
+      ],
+      [
+        0,
+        1134,
+        1703,
+        529,
+        450,
+        20,
+        122
+      ],
+      [
+        0,
+        4,
+        2248,
+        543,
+        435,
+        9,
+        137
+      ],
+      [
+        0,
+        1160,
+        1141,
+        509,
+        552,
+        71,
+        30
+      ],
+      [
+        0,
+        4,
+        1703,
+        582,
+        541,
+        50,
+        31
+      ],
+      [
+        0,
+        4,
+        1141,
+        571,
+        558,
+        61,
+        13
+      ],
+      [
+        0,
+        1168,
+        4,
+        577,
+        563,
+        66,
+        13
+      ],
+      [
+        0,
+        4,
+        574,
+        578,
+        563,
+        67,
+        10
+      ],
+      [
+        0,
+        586,
+        574,
+        577,
+        563,
+        66,
+        10
+      ],
+      [
+        0,
+        4,
+        4,
+        577,
+        566,
+        66,
+        10
+      ],
+      [
+        0,
+        585,
+        4,
+        579,
+        564,
+        67,
+        12
+      ],
+      [
+        0,
+        1167,
+        574,
+        577,
+        563,
+        67,
+        13
+      ],
+      [
+        0,
+        579,
+        1141,
+        577,
+        557,
+        67,
+        15
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "34111c35cb93708f0da2379e928f564c8f6c41d6f9f561cc7e19f209e294f1ed",
+    "json": "500cf575056b13adb4556c0e1c28510f287972251f95a10cd3e967cd6e0fa26b"
+  },
+  "pack": "boss-mole-king",
+  "aura": {
+    "color": "#FF4824",
+    "strength_min": 0.32,
+    "strength_max": 0.54,
+    "pulse_period_ms": 510,
+    "spread_px": 10,
+    "blur_px": 14,
+    "pad_px": 52,
+    "scale": 2,
+    "frame_width": 380,
+    "frame_height": 348,
+    "atlas": {
+      "pages": [
+        {
+          "file": "mole_king_telegraph_aura_p0.webp",
+          "width": 1004,
+          "height": 1560
+        }
+      ],
+      "frames": [
+        [
+          0,
+          341,
+          980,
+          315,
+          309,
+          28,
+          25
+        ],
+        [
+          0,
+          660,
+          980,
+          310,
+          268,
+          13,
+          66
+        ],
+        [
+          0,
+          4,
+          1295,
+          317,
+          261,
+          8,
+          73
+        ],
+        [
+          0,
+          337,
+          330,
+          299,
+          320,
+          39,
+          19
+        ],
+        [
+          0,
+          4,
+          980,
+          333,
+          311,
+          28,
+          23
+        ],
+        [
+          0,
+          640,
+          330,
+          327,
+          320,
+          34,
+          14
+        ],
+        [
+          0,
+          4,
+          4,
+          329,
+          322,
+          37,
+          14
+        ],
+        [
+          0,
+          4,
+          656,
+          330,
+          320,
+          37,
+          14
+        ],
+        [
+          0,
+          338,
+          656,
+          329,
+          319,
+          37,
+          15
+        ],
+        [
+          0,
+          337,
+          4,
+          329,
+          322,
+          37,
+          14
+        ],
+        [
+          0,
+          670,
+          4,
+          330,
+          322,
+          37,
+          14
+        ],
+        [
+          0,
+          4,
+          330,
+          329,
+          322,
+          37,
+          14
+        ],
+        [
+          0,
+          671,
+          656,
+          329,
+          319,
+          37,
+          15
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "name": "panther_shredded_tile",
+  "frame_width": 304,
+  "frame_height": 304,
+  "frame_count": 1,
+  "columns": 4,
+  "rows": 1,
+  "order": "row-major",
+  "fps": 1,
+  "loop": false,
+  "anchor": {
+    "x": 152.0,
+    "y": 152.0,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Shredded tile (static): the tile is unusable for 5 s (design 5b). Draw over the tile; fade it out over ~300 ms when the tile heals. Pixel-identical to the end of panther_claw_slash.",
+  "tile_rect": [
+    56,
+    56,
+    192,
+    192
+  ],
+  "suggested_duration_ms": 1000,
+  "source": "raw/panther_claw_v2.png frames 9-16 (median)",
+  "atlas": {
+    "pages": [
+      {
+        "file": "panther_shredded_tile_p0.webp",
+        "width": 228,
+        "height": 224
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        4,
+        219,
+        215,
+        41,
+        38
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "1861f72901af55d5997b64c44e02992ab5231412659af796dfbd3d72c384c141",
+    "json": "84684d48c025e8a2865aa1eb7c1fa61f4b4ea2e74e28a217efd7485d758176c7"
+  },
+  "pack": "boss-black-panther",
+  "segments": {}
+}

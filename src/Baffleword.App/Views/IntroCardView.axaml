@@ -1,0 +1,61 @@
+<!-- SPDX-FileCopyrightText: 2025-2026 Randy Northrup -->
+<!-- SPDX-License-Identifier: MIT -->
+<UserControl x:Class="Baffleword.App.Views.IntroCardView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="using:Baffleword.App.Converters"
+             xmlns:vm="using:Baffleword.App.ViewModels"
+             xmlns:controls="using:Baffleword.App.Controls"
+             xmlns:views="using:Baffleword.App.Views"
+             x:DataType="vm:IntroCardViewModel">
+  <UserControl.Resources><conv:ArcadeIconConverter x:Key="CardIcon" /></UserControl.Resources>
+  <!-- An intro card over the board: a tile the player hasn't met, with its animated preview, what it does and how to
+       beat it. It closes with its button, Enter or Escape (the game screen's Escape goes to the card first). -->
+  <Grid Classes="overlay" Background="{DynamicResource ScrimBrush}">
+    <controls:NineSliceFrame Classes="card dialog"
+                             x:Name="Card"
+                             HorizontalAlignment="Center"
+                             VerticalAlignment="Center"
+                             Width="460"
+                             Padding="28,22,28,26">
+      <StackPanel HorizontalAlignment="Stretch" Spacing="10">
+        <TextBlock Text="{Binding Eyebrow}" Classes="caption" HorizontalAlignment="Center" x:Name="EyebrowText" />
+        <controls:HeadingText Text="{Binding Name}" Classes="h1" HorizontalAlignment="Center" x:Name="NameText" />
+        <Image Source="{Binding PreviewIcon, Converter={StaticResource CardIcon}}" Width="112" Height="112"
+               IsVisible="{Binding PreviewIcon, Converter={x:Static ObjectConverters.IsNotNull}}" HorizontalAlignment="Center" />
+        <UniformGrid x:Name="DemoBoard" Rows="2" Columns="2" Width="132" Height="132" Margin="0,4,0,8" HorizontalAlignment="Center" IsVisible="False" />
+        <!-- A tile: its face and letter where they show on the board, and its art over them. A Spinner and a Fading tile
+             have no art of their own; the code-behind steps their letter, still under reduced motion. Art reaches past its
+             tile (a chain's lock, a bolt), so the tile keeps clear of the name and the text. -->
+        <Panel x:Name="PreviewTile" Width="116" Height="116" Margin="0,12,0,16" HorizontalAlignment="Center"
+               IsVisible="{Binding IsTile}">
+          <controls:NineSliceFrame Classes="tile" IsVisible="{Binding ShowsFace}" />
+          <Ellipse x:Name="DemoRing" Margin="9" Stroke="#8C6239" StrokeThickness="3" StrokeDashArray="2.5,2" IsVisible="False" />
+          <controls:TileGlyph x:Name="TileLetter" Classes="tile-letter" Text="A" FontSize="62" IsVisible="{Binding ShowsFace}"
+                              HorizontalAlignment="Center" VerticalAlignment="Center" />
+          <controls:ArcadeSheetView x:Name="Preview"
+                                    SheetName="{Binding PreviewSheet}"
+                                    Playback="{Binding PreviewClip}"
+                                    Box="{Binding PreviewBox}"
+                                    IsReducedMotion="{Binding $parent[views:IntroCardView].IsReducedMotion}" />
+        </Panel>
+        <!-- A boss, whole: on the board it is many tiles wide. -->
+        <controls:BossSprite x:Name="Portrait"
+                             IsPortrait="True"
+                             Act="{Binding Portrait}"
+                             IsVisible="{Binding Portrait, Converter={x:Static ObjectConverters.IsNotNull}}"
+                             Height="190"
+                             Margin="0,2,0,6"
+                             IsReducedMotion="{Binding $parent[views:IntroCardView].IsReducedMotion}" />
+        <TextBlock Text="{Binding Does}" Classes="reading" TextWrapping="Wrap" TextAlignment="Center" x:Name="DoesText" />
+        <TextBlock Text="{Binding Tip}" Classes="reading" TextWrapping="Wrap" TextAlignment="Center" Margin="0,0,0,8" x:Name="TipText" />
+        <Button Content="{Binding CloseText}"
+                Command="{Binding CloseCommand}"
+                Classes="primary"
+                IsDefault="True"
+                HorizontalAlignment="Stretch"
+                x:Name="CloseButton" />
+      </StackPanel>
+    </controls:NineSliceFrame>
+  </Grid>
+</UserControl>

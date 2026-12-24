@@ -1,0 +1,28 @@
+{
+  "name": "vine_overgrow",
+  "image": "vine_overgrow_sheet.png",
+  "frame_width": 256,
+  "frame_height": 256,
+  "frame_count": 12,
+  "columns": 4,
+  "rows": 3,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 128.0,
+    "y": 128.0,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Procedural growth (geodesic reveal along the vines) from ONE generated fully-overgrown frame, so every frame is pixel-consistent. Play reversed for 'cut'. Last frame = static overgrown state.",
+  "source": "raw/vine_overgrow_v1.png (cell r3c3)",
+  "tile_rect": [
+    32,
+    32,
+    192,
+    192
+  ],
+  "suggested_duration_ms": 1000,
+  "reversible": true
+}

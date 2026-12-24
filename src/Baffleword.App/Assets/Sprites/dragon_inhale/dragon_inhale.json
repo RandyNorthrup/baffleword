@@ -1,0 +1,302 @@
+{
+  "name": "dragon_inhale",
+  "frame_width": 672,
+  "frame_height": 560,
+  "frame_count": 10,
+  "columns": 4,
+  "rows": 3,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 276.0,
+    "y": 358.0,
+    "kind": "footprint_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Fire Dragon inhale (design 5b step 3): frame 1 is the idle pose (= dragon_idle_loop frame 1); the dragon rears back and its chest and throat light up (AI poses with an added procedural bloom); frames 6-9 are a loopable glow pulse at the peak, so loop them for the rest of the 3 s inhale while the targeting overlay pulses; frame 10 snaps into the fire-breathing stance and is pixel-identical to dragon_breath_loop frame 1. A 7+ letter word during the inhale plays dragon_hurt instead. Use frame_durations_ms (the fps value is only a fallback).",
+  "tile_rect": [
+    180,
+    262,
+    192,
+    192
+  ],
+  "footprint": {
+    "tiles": [
+      2,
+      2
+    ],
+    "rect": [
+      78,
+      160,
+      396,
+      396
+    ],
+    "grid_gap_px": 12,
+    "note": "rect = the covered tile block in frame px for a board pitch of tile_size_px + grid_gap_px; place the pivot on the centre of the covered block"
+  },
+  "pivot": {
+    "x": 276.0,
+    "y": 358.0,
+    "kind": "footprint_center"
+  },
+  "suggested_duration_ms": 833,
+  "tile_rect_note": "tile_rect = one tile centred on the pivot (for tools that expect a single tile)",
+  "source": "raw/dragon_inhale_v2.png + raw/dragon_model_v1.png pose 1",
+  "frame_durations_ms": [
+    250,
+    160,
+    160,
+    160,
+    120,
+    110,
+    110,
+    110,
+    110,
+    120
+  ],
+  "segments": {
+    "windup": [
+      1,
+      5
+    ],
+    "hold_loop": [
+      6,
+      9
+    ],
+    "release": [
+      10,
+      10
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.25,
+  "joins": "all grounded dragon sheets are built on one shared canvas and then trimmed; align them on the pivot (footprint centre) and shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "dragon_landing",
+    "dragon_idle_loop",
+    "dragon_inhale",
+    "dragon_breath_loop",
+    "dragon_hurt",
+    "dragon_flee"
+  ],
+  "atlas": {
+    "pages": [
+      {
+        "file": "dragon_inhale_p0.webp",
+        "width": 1876,
+        "height": 2124
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        1600,
+        631,
+        518,
+        31,
+        34
+      ],
+      [
+        0,
+        639,
+        1600,
+        582,
+        496,
+        37,
+        56
+      ],
+      [
+        0,
+        643,
+        4,
+        621,
+        534,
+        10,
+        18
+      ],
+      [
+        0,
+        4,
+        4,
+        635,
+        544,
+        20,
+        7
+      ],
+      [
+        0,
+        4,
+        552,
+        619,
+        520,
+        13,
+        31
+      ],
+      [
+        0,
+        627,
+        552,
+        619,
+        520,
+        13,
+        31
+      ],
+      [
+        0,
+        1250,
+        552,
+        619,
+        520,
+        13,
+        31
+      ],
+      [
+        0,
+        4,
+        1076,
+        619,
+        520,
+        13,
+        31
+      ],
+      [
+        0,
+        627,
+        1076,
+        619,
+        520,
+        13,
+        31
+      ],
+      [
+        0,
+        1225,
+        1600,
+        626,
+        418,
+        10,
+        133
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "5b3da275faf1213c0c4723c5ff2a4d92aff97e355e37aa36c82ca538f1183d2f",
+    "json": "770904f1f04f8f64e201a523ff32107094b9ee81297290cc99be953cf0e95ee0"
+  },
+  "pack": "boss-fire-dragon",
+  "aura": {
+    "color": "#FFC23D",
+    "strength_min": 0.34,
+    "strength_max": 0.6,
+    "pulse_period_ms": 900,
+    "spread_px": 10,
+    "blur_px": 15,
+    "pad_px": 55,
+    "scale": 2,
+    "frame_width": 391,
+    "frame_height": 335,
+    "atlas": {
+      "pages": [
+        {
+          "file": "dragon_inhale_aura_p0.webp",
+          "width": 1096,
+          "height": 1204
+        }
+      ],
+      "frames": [
+        [
+          0,
+          364,
+          634,
+          362,
+          303,
+          22,
+          23
+        ],
+        [
+          0,
+          730,
+          634,
+          339,
+          292,
+          22,
+          34
+        ],
+        [
+          0,
+          372,
+          4,
+          358,
+          311,
+          9,
+          15
+        ],
+        [
+          0,
+          4,
+          4,
+          364,
+          317,
+          14,
+          9
+        ],
+        [
+          0,
+          734,
+          4,
+          356,
+          305,
+          10,
+          21
+        ],
+        [
+          0,
+          4,
+          325,
+          356,
+          305,
+          10,
+          21
+        ],
+        [
+          0,
+          364,
+          325,
+          356,
+          305,
+          10,
+          21
+        ],
+        [
+          0,
+          724,
+          325,
+          356,
+          305,
+          10,
+          21
+        ],
+        [
+          0,
+          4,
+          634,
+          356,
+          305,
+          10,
+          21
+        ],
+        [
+          0,
+          4,
+          943,
+          359,
+          256,
+          10,
+          70
+        ]
+      ]
+    }
+  }
+}

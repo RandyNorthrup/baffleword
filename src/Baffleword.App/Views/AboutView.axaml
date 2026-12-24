@@ -1,0 +1,262 @@
+<!-- SPDX-FileCopyrightText: 2025-2026 Randy Northrup -->
+<!-- SPDX-License-Identifier: MIT -->
+<UserControl x:Class="Baffleword.App.Views.AboutView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:b="using:Baffleword.App.Behaviors"
+             xmlns:vm="using:Baffleword.App.ViewModels"
+             xmlns:views="using:Baffleword.App.Views"
+             xmlns:controls="using:Baffleword.App.Controls"
+             xmlns:fxa="using:Baffleword.Fx.Avalonia"
+             x:DataType="vm:AboutViewModel">
+  <UserControl.Styles>
+    <Style Selector="TextBlock.credit-title">
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="TextBlock.credit-line">
+      <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="Margin" Value="0,2,0,0" />
+    </Style>
+    <Style Selector="TextBlock.credit-attribution">
+      <Setter Property="Foreground" Value="{DynamicResource TextBodyBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="Margin" Value="0,6,0,2" />
+    </Style>
+    <!-- A credit's license and source: named links, the address behind them (the attribution already spells it out). -->
+    <Style Selector="Button.credit-link">
+      <Setter Property="Padding" Value="0,3" />
+      <Setter Property="Margin" Value="0,2,20,0" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <ContentPresenter Name="PART_ContentPresenter"
+                            Background="Transparent"
+                            Padding="{TemplateBinding Padding}"
+                            Content="{TemplateBinding Content}" />
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="TextBlock.credit-link">
+      <Setter Property="Foreground" Value="{DynamicResource TextBodyBrush}" />
+      <Setter Property="TextDecorations" Value="Underline" />
+    </Style>
+    <Style Selector="Button.credit-link:pointerover TextBlock.credit-link">
+      <Setter Property="Foreground" Value="{DynamicResource TextStrongBrush}" />
+    </Style>
+    <Style Selector="controls|NineSliceFrame.credit-group">
+      <Setter Property="Padding" Value="14,12,14,14" />
+      <Setter Property="Margin" Value="0,12,0,0" />
+    </Style>
+
+    <!-- The third-party license notices, read from the shipped file. -->
+    <Style Selector="TextBlock.notice-title">
+      <Setter Property="FontFamily" Value="{StaticResource DisplayFontFamily}" />
+      <Setter Property="FontWeight" Value="Normal" />
+      <Setter Property="FontSize" Value="{StaticResource SectionTextSize}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextStrongBrush}" />
+      <Setter Property="Margin" Value="0,0,0,8" />
+    </Style>
+    <Style Selector="TextBlock.notice-section">
+      <Setter Property="FontFamily" Value="{StaticResource DisplayFontFamily}" />
+      <Setter Property="FontWeight" Value="Normal" />
+      <Setter Property="FontSize" Value="{StaticResource TitleTextSize}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextStrongBrush}" />
+      <Setter Property="Margin" Value="0,18,0,6" />
+    </Style>
+    <Style Selector="TextBlock.notice-subsection">
+      <Setter Property="FontSize" Value="{StaticResource ControlTextSize}" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="Foreground" Value="{DynamicResource TextStrongBrush}" />
+      <Setter Property="Margin" Value="0,14,0,4" />
+    </Style>
+    <Style Selector="TextBlock.notice-text">
+      <Setter Property="Foreground" Value="{DynamicResource TextBodyBrush}" />
+      <Setter Property="Margin" Value="0,0,0,6" />
+    </Style>
+    <Style Selector="TextBlock.notice-code">
+      <Setter Property="FontFamily" Value="{StaticResource MonoFontFamily}" />
+      <Setter Property="FontSize" Value="{StaticResource BodyTextSize}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextBodyBrush}" />
+    </Style>
+    <Style Selector="Border.notice-quote">
+      <Setter Property="BorderBrush" Value="{DynamicResource TextMutedBrush}" />
+      <Setter Property="BorderThickness" Value="3,0,0,0" />
+      <Setter Property="Padding" Value="10,0,0,0" />
+      <Setter Property="Margin" Value="0,0,0,6" />
+    </Style>
+    <Style Selector="Grid.notice-table-header, Grid.notice-table-row">
+      <Setter Property="Margin" Value="0,0,0,4" />
+    </Style>
+    <Style Selector="TextBlock.notice-cell-header">
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="Foreground" Value="{DynamicResource TextStrongBrush}" />
+    </Style>
+    <Style Selector="TextBlock.notice-cell">
+      <Setter Property="Foreground" Value="{DynamicResource TextBodyBrush}" />
+    </Style>
+  </UserControl.Styles>
+
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <fxa:LivingScene Grid.RowSpan="3" x:Name="Scene" Scene="{DynamicResource Look.Scene.About}" />
+
+    <controls:NineSliceFrame Grid.Row="0" Classes="plaque room-title">
+      <controls:HeadingText Text="{Binding HeadingText}" Classes="h1" HorizontalAlignment="Center" />
+    </controls:NineSliceFrame>
+
+    <ScrollViewer Grid.Row="1"
+                  x:Name="AboutScroller"
+                  Classes="room-content"
+                  IsVisible="{Binding IsShowingCredits}"
+                  HorizontalScrollBarVisibility="Disabled"
+                  VerticalScrollBarVisibility="Auto">
+      <StackPanel Margin="0,0,0,8">
+        <controls:NineSliceFrame Classes="card" Margin="0,0,0,4">
+          <StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <TextBlock Text="BAFFLEWORD"
+                         Classes="h2 accent"
+                         VerticalAlignment="Center" />
+              <TextBlock Text="{Binding VersionText}"
+                         Classes="body"
+                         VerticalAlignment="Center" />
+            </StackPanel>
+            <TextBlock Text="{Binding LegalText}"
+                       Classes="body"
+                       TextWrapping="Wrap"
+                       Margin="0,8,0,0" />
+            <TextBlock IsVisible="{Binding HasAiGeneratedCredits}"
+                       Classes="caption"
+                       TextWrapping="Wrap"
+                       Margin="0,8,0,0"
+                       Text="Assets marked &quot;AI-generated, disclosed&quot; were created with generative AI tools." />
+          </StackPanel>
+        </controls:NineSliceFrame>
+
+        <controls:NineSliceFrame Classes="card"
+                                 Margin="0,8,0,0"
+                                 IsVisible="{Binding ShowCreditsUnavailable}">
+          <TextBlock Text="Credits could not be loaded."
+                     Classes="body"
+                     HorizontalAlignment="Center" />
+        </controls:NineSliceFrame>
+
+        <ItemsControl ItemsSource="{Binding CreditGroups}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:CreditGroupViewModel">
+              <controls:NineSliceFrame Classes="panel credit-group">
+                <StackPanel>
+                  <controls:HeadingText Text="{Binding Title}"
+                                        Classes="h2"
+                                        Margin="4,0,0,2" />
+                  <ItemsControl ItemsSource="{Binding Entries}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="vm:CreditEntryViewModel">
+                        <controls:NineSliceFrame Classes="card credit-card"
+                                                 Padding="16,12"
+                                                 Margin="0,6,0,0">
+                          <StackPanel>
+                            <Grid ColumnDefinitions="*,Auto">
+                              <TextBlock Grid.Column="0"
+                                         Text="{Binding Title}"
+                                         Classes="title credit-title"
+                                         VerticalAlignment="Center" />
+                              <Border Grid.Column="1"
+                                      Classes="ai-disclosure"
+                                      Margin="12,0,0,0"
+                                      VerticalAlignment="Center"
+                                      IsVisible="{Binding IsAiGenerated}">
+                                <TextBlock Text="{Binding AiDisclosureText}" />
+                              </Border>
+                            </Grid>
+                            <TextBlock Text="{Binding AuthorText}"
+                                       Classes="credit-line"
+                                       IsVisible="{Binding HasAuthor}" />
+                            <TextBlock Text="{Binding Attribution}"
+                                       Classes="credit-attribution"
+                                       IsVisible="{Binding HasAttribution}" />
+                            <WrapPanel Orientation="Horizontal">
+                              <Button Classes="credit-link"
+                                      Command="{Binding OpenLicenseCommand}"
+                                      IsVisible="{Binding HasLicenseLink}"
+                                      ToolTip.Tip="{Binding LicenseUri}">
+                                <TextBlock Classes="credit-link" Text="{Binding LicenseLinkText}" />
+                              </Button>
+                              <TextBlock Text="{Binding LicenseLinkText}"
+                                         Classes="credit-line"
+                                         Margin="0,5,20,0"
+                                         IsVisible="{Binding HasLicenseText}" />
+                              <Button Classes="credit-link"
+                                      Command="{Binding OpenSourceCommand}"
+                                      IsVisible="{Binding HasSourceLink}"
+                                      ToolTip.Tip="{Binding SourceUri}">
+                                <TextBlock Classes="credit-link" Text="{Binding SourceLinkText}" />
+                              </Button>
+                              <TextBlock Text="{Binding SourceLinkText}"
+                                         Classes="credit-line"
+                                         Margin="0,5,20,0"
+                                         IsVisible="{Binding HasSourceText}" />
+                            </WrapPanel>
+                          </StackPanel>
+                        </controls:NineSliceFrame>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+              </controls:NineSliceFrame>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </ScrollViewer>
+
+    <!-- The full license notices of everything that ships with the game, read from the shipped file. They scroll inside
+         their card, as the guide does: the card is drawn at the screen's height, never stretched to the text's. -->
+    <controls:NineSliceFrame Grid.Row="1"
+                             Classes="card room-content room-card"
+                             VerticalAlignment="Top"
+                             IsVisible="{Binding ShowNoticesUnavailable}">
+      <TextBlock Text="The license notices file (THIRD-PARTY-NOTICES.md) is missing from the game's folder. Reinstalling the game restores it."
+                 Classes="body"
+                 TextWrapping="Wrap" />
+    </controls:NineSliceFrame>
+    <controls:NineSliceFrame Grid.Row="1"
+                             x:Name="Notices"
+                             Classes="card room-content room-card"
+                             IsVisible="{Binding ShowNotices}">
+      <ScrollViewer x:Name="NoticesScroller"
+                    HorizontalScrollBarVisibility="Disabled"
+                    VerticalScrollBarVisibility="Auto">
+        <!-- Right margin keeps the text clear of the scroll bar. -->
+        <ItemsControl ItemsSource="{Binding NoticeBlocks}" Margin="0,0,16,0">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <VirtualizingStackPanel />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <views:NoticeBlockTemplate />
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+    </controls:NineSliceFrame>
+
+    <Grid Grid.Row="2" Classes="room-footer" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+      <Button Content="Back to Menu"
+              Command="{Binding BackCommand}"
+              b:InitialFocus.IsPrimary="True"
+              Classes="secondary" />
+      <Button Grid.Column="1"
+              x:Name="LicensesButton"
+              Content="{Binding LicensesButtonText}"
+              Command="{Binding ToggleLicensesCommand}"
+              Classes="secondary" />
+    </Grid>
+  </Grid>
+</UserControl>

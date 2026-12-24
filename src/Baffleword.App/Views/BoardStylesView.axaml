@@ -1,0 +1,65 @@
+<!-- SPDX-FileCopyrightText: 2025-2026 Randy Northrup -->
+<!-- SPDX-License-Identifier: MIT -->
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Baffleword.App.ViewModels" xmlns:c="using:Baffleword.App.Controls"
+             xmlns:b="using:Baffleword.App.Behaviors" xmlns:fx="using:Baffleword.Fx.Avalonia"
+             x:Class="Baffleword.App.Views.BoardStylesView" x:DataType="vm:BoardStylesViewModel">
+  <Grid RowDefinitions="Auto,Auto,*,Auto">
+    <fx:LivingScene Grid.RowSpan="4" Scene="{DynamicResource Look.Scene.Settings}" />
+    <c:NineSliceFrame Classes="plaque room-title">
+      <c:HeadingText Text="Board Styles" Classes="h1" HorizontalAlignment="Center" />
+    </c:NineSliceFrame>
+    <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center" Margin="20,0,20,12">
+      <Button Content="Tile Skins" Classes="secondary" Classes.mode-selected="{Binding !Trails}" Command="{Binding TilesCommand}" />
+      <Button Content="Word Trails" Classes="secondary" Classes.mode-selected="{Binding Trails}" Command="{Binding TrailsCommand}" />
+    </StackPanel>
+    <Grid Grid.Row="2" MaxWidth="1030" Margin="24,0" ColumnDefinitions="1*,16,1.22*">
+      <c:NineSliceFrame Classes="card" Padding="18,16">
+        <Grid RowDefinitions="Auto,*" RowSpacing="10">
+          <TextBlock Text="{Binding Collection}" Classes="title" />
+          <ListBox Classes="game-list" ItemsSource="{Binding Choices}" SelectedItem="{Binding Selected, Mode=TwoWay}"
+                   Grid.Row="1" AutomationProperties.Name="Board style collection">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="vm:BoardStyleChoice">
+                <Grid ColumnDefinitions="56,10,*" Margin="2,4">
+                  <Border CornerRadius="5" ClipToBounds="True" Height="41">
+                    <Image Source="{Binding Thumbnail}" Stretch="UniformToFill" />
+                  </Border>
+                  <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Style.Name}" Classes="item" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding Status}" Classes="detail" TextWrapping="Wrap" />
+                  </StackPanel>
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </Grid>
+      </c:NineSliceFrame>
+      <c:NineSliceFrame Grid.Column="2" Classes="card" Padding="24,20" VerticalAlignment="Top" MaxHeight="560">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Spacing="14">
+            <c:HeadingText Text="{Binding Selected?.Style?.Name}" Classes="h2" HorizontalAlignment="Center" />
+            <c:NineSliceFrame Classes="tray" Padding="9">
+              <Grid Height="170" ClipToBounds="True">
+                <Image Source="{Binding Selected?.Thumbnail}" Stretch="UniformToFill" />
+                <Border Background="#95111E1B" />
+                <StackPanel Orientation="Horizontal" Spacing="7" VerticalAlignment="Center" HorizontalAlignment="Center" IsVisible="{Binding !Trails}">
+                  <c:NineSliceFrame Skin="{Binding TileSample}" Width="68" Height="68"><c:TileGlyph Classes="tile-letter" Text="G" FontSize="30" Foreground="{Binding Ink}" /></c:NineSliceFrame>
+                  <c:NineSliceFrame Skin="{Binding TileSample}" Width="68" Height="68"><c:TileGlyph Classes="tile-letter" Text="E" FontSize="30" Foreground="{Binding Ink}" /></c:NineSliceFrame>
+                  <c:NineSliceFrame Skin="{Binding TileSample}" Width="68" Height="68"><c:TileGlyph Classes="tile-letter" Text="M" FontSize="30" Foreground="{Binding Ink}" /></c:NineSliceFrame>
+                </StackPanel>
+                <Image IsVisible="{Binding Trails}" Source="{Binding TrailImage}" Stretch="Uniform" Margin="8" AutomationProperties.Name="Word trail preview" />
+              </Grid>
+            </c:NineSliceFrame>
+            <TextBlock Text="{Binding Requirement}" Classes="body" TextAlignment="Center" TextWrapping="Wrap" />
+            <Button Content="{Binding EquipLabel}" Classes="primary" Command="{Binding EquipCommand}" HorizontalAlignment="Stretch" />
+            <TextBlock Text="{Binding Feedback}" Classes="caption" AutomationProperties.LiveSetting="Polite" TextAlignment="Center" TextWrapping="Wrap" />
+          </StackPanel>
+        </ScrollViewer>
+      </c:NineSliceFrame>
+    </Grid>
+    <Grid Grid.Row="3" Classes="room-footer" MaxWidth="1030">
+      <Button Classes="secondary" Command="{Binding BackCommand}" Content="Back" b:InitialFocus.IsPrimary="True" />
+    </Grid>
+  </Grid>
+</UserControl>

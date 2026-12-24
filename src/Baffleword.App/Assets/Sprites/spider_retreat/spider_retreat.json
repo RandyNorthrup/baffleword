@@ -1,0 +1,208 @@
+{
+  "name": "spider_retreat",
+  "frame_width": 400,
+  "frame_height": 796,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 200.0,
+    "y": 560.0,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Giant Spider retreat: it flinches, then climbs back up its silk thread and curls up as it leaves (the descent poses in reverse with an accelerating procedural climb and the procedural thread). Frame 1 = spider_idle_loop frame 1. The AI climbing frames of raw/spider_retreat_v1.png switched to a side view, so only its flinch pose is used (see README). After the last frame keep moving the sprite (and its thread) up at exit_speed_px_s until it is off-screen.",
+  "tile_rect": [
+    104,
+    464,
+    192,
+    192
+  ],
+  "footprint": {
+    "tiles": [
+      1,
+      1
+    ],
+    "rect": [
+      104,
+      464,
+      192,
+      192
+    ],
+    "grid_gap_px": 12,
+    "note": "rect = the covered tile block in frame px for a board pitch of tile_size_px + grid_gap_px; place the pivot on the centre of the covered block"
+  },
+  "pivot": {
+    "x": 200.0,
+    "y": 560.0,
+    "kind": "tile_center"
+  },
+  "suggested_duration_ms": 1333,
+  "source": "raw/spider_retreat_v1.png frame 2 + raw/spider_descend_v1.png reversed",
+  "exit_speed_px_s": 1400,
+  "scale_from_source": 1.0345,
+  "leg_span_px": 300.0,
+  "atlas": {
+    "pages": [
+      {
+        "file": "spider_retreat_p0.webp",
+        "width": 1616,
+        "height": 1848
+      }
+    ],
+    "frames": [
+      [
+        0,
+        687,
+        1403,
+        309,
+        306,
+        47,
+        434
+      ],
+      [
+        0,
+        1000,
+        1403,
+        303,
+        245,
+        34,
+        447
+      ],
+      [
+        0,
+        1307,
+        1403,
+        303,
+        235,
+        34,
+        450
+      ],
+      [
+        0,
+        4,
+        4,
+        310,
+        737,
+        44,
+        0
+      ],
+      [
+        0,
+        318,
+        4,
+        304,
+        725,
+        41,
+        0
+      ],
+      [
+        0,
+        4,
+        745,
+        307,
+        654,
+        43,
+        0
+      ],
+      [
+        0,
+        626,
+        4,
+        300,
+        698,
+        46,
+        0
+      ],
+      [
+        0,
+        1222,
+        4,
+        304,
+        664,
+        37,
+        0
+      ],
+      [
+        0,
+        930,
+        4,
+        288,
+        694,
+        42,
+        0
+      ],
+      [
+        0,
+        315,
+        745,
+        270,
+        653,
+        55,
+        0
+      ],
+      [
+        0,
+        589,
+        745,
+        307,
+        642,
+        44,
+        0
+      ],
+      [
+        0,
+        900,
+        745,
+        300,
+        561,
+        38,
+        0
+      ],
+      [
+        0,
+        1204,
+        745,
+        272,
+        496,
+        42,
+        0
+      ],
+      [
+        0,
+        4,
+        1403,
+        228,
+        440,
+        90,
+        0
+      ],
+      [
+        0,
+        236,
+        1403,
+        218,
+        379,
+        89,
+        0
+      ],
+      [
+        0,
+        458,
+        1403,
+        225,
+        326,
+        88,
+        0
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "0226485e0726cae101d8321dd698083fdaaf86990c23b2b99e8c08de7ee6b5c6",
+    "json": "7c246e2f675f6c368fefa2c25afab7ec5c9c520532c6a99efa30934593f22d8c"
+  },
+  "pack": "visitor-spider"
+}

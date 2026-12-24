@@ -1,0 +1,92 @@
+{
+  "name": "spider_web_bridge",
+  "frame_width": 736,
+  "frame_height": 96,
+  "frame_count": 4,
+  "columns": 2,
+  "rows": 2,
+  "order": "row-major",
+  "fps": 8,
+  "loop": true,
+  "anchor": {
+    "x": 368.0,
+    "y": 48.0,
+    "kind": "strand_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Giant Spider web bridge (design 5b): a braided silk strand glued between two tiles that are not neighbours, creating a new word path. 4-frame shimmer loop (a glint runs along it). Drawn at a canonical anchor-to-anchor length of 3 board pitches (anchor_left_px / anchor_right_px). Place anchor_left on the first tile centre, rotate to the second tile and scale along the length (or 3-slice: keep the end caps and stretch the middle span between three_slice_x).",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 368.0,
+    "y": 48.0,
+    "kind": "strand_center"
+  },
+  "suggested_duration_ms": 500,
+  "tile_rect_note": "tile_rect = one tile centred on the pivot (for tools that expect a single tile)",
+  "source": "raw/spider_bridge_v1.png",
+  "anchor_left_px": [
+    62.0,
+    48.0
+  ],
+  "anchor_right_px": [
+    674.0,
+    48.0
+  ],
+  "three_slice_x": [
+    112,
+    624
+  ],
+  "atlas": {
+    "pages": [
+      {
+        "file": "spider_web_bridge_p0.webp",
+        "width": 680,
+        "height": 344
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        260,
+        668,
+        77,
+        34,
+        13
+      ],
+      [
+        0,
+        4,
+        4,
+        670,
+        83,
+        33,
+        13
+      ],
+      [
+        0,
+        4,
+        91,
+        670,
+        83,
+        33,
+        13
+      ],
+      [
+        0,
+        4,
+        178,
+        671,
+        78,
+        33,
+        13
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "579582a699b79dd9f88241098270520f45dd6a1f5f929926d8cb501b13513879",
+    "json": "f26c8b108c56552c13c1fe813b56f712f5fac399c06bdcb56397e76aa57652dc"
+  },
+  "pack": "visitor-spider"
+}

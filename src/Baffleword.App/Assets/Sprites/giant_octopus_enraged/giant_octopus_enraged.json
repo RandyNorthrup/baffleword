@@ -1,0 +1,322 @@
+{
+  "name": "giant_octopus_enraged",
+  "frame_width": 768,
+  "frame_height": 720,
+  "frame_count": 21,
+  "columns": 5,
+  "rows": 5,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 348.0,
+    "y": 246.0,
+    "kind": "body_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Giant Octopus enraged (phase 2, below half health), one sheet in two segments: play the transition (frames 1-9) once, then loop frames 10-21 as its idle for the rest of the fight. Transition: a jolt of anger with its eyes snapping wide, it draws its tentacles in as its teal spots start to glow, then spreads all eight tentacles wide and raised with a roar (frame 6: add a camera shake and a deep rumble) into its enraged pose. Loop: the AI enraged pose animated procedurally with no redrawn frames: heavy breathing, a tremble, bubbles rising and the pulsing red-coral aura. Frame 1 is the idle pose (pixel-identical, pivot-aligned, to giant_octopus_idle_loop frame 1). From the loop, telegraph, hurt, attack and defeat cut in on their frame 2 (a pose change); draw the enraged_aura glow from the JSON over them while they play in phase 2. Use frame_durations_ms.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 348.0,
+    "y": 246.0,
+    "kind": "body_center"
+  },
+  "suggested_duration_ms": 1830,
+  "frame_durations_ms": [
+    100,
+    70,
+    110,
+    90,
+    70,
+    70,
+    90,
+    100,
+    110,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85
+  ],
+  "source": "anim/raw/giant-octopus-enraged-v1.png + picked model sheet",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI key poses registered on the pearl of its diadem; procedural jolt, shake, power-up flash, red-coral aura, breathing, tremble and rising bubbles",
+    "ai_originals": [
+      {
+        "file": "raw/giant-octopus-enraged-v1.png",
+        "sha256": "038d9023fa42fb4a59b3a9386b915995851b38e77c68d28eb744c0136ef9829b",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/giant-octopus-model.png",
+        "sha256": "798b5d5ed195eb185ef043b88962c9a121eac58ce3feb4024ec3f9b525c2f5b2",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.3,
+  "joins": "every Giant Octopus sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "giant_octopus_idle_loop",
+    "giant_octopus_telegraph",
+    "giant_octopus_attack",
+    "giant_octopus_hurt",
+    "giant_octopus_enraged",
+    "giant_octopus_defeat"
+  ],
+  "placement": "the boss floats in the scene above the board, facing left; put the pivot (body_center: the bottom of the pearl in its diadem, the same point in every floating frame) where it should float, and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 557,
+  "boss_width_px": 548,
+  "enraged_aura": {
+    "color": "#FF4A3D",
+    "rgb": [
+      255,
+      74,
+      61
+    ],
+    "strength": 0.46,
+    "strength_min": 0.32,
+    "strength_max": 0.6,
+    "pulse_period_ms": 800,
+    "spread_px": 11,
+    "blur_px": 16,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "giant_octopus_enraged frames 6-end"
+    ],
+    "why": "deep red-coral, the flush of its enraged skin, with a slow underwater pulse; it reads strongly against the blue water of Atlantis"
+  },
+  "segments": {
+    "transition": [
+      1,
+      9
+    ],
+    "loop": [
+      10,
+      21
+    ]
+  },
+  "loop_segment": [
+    10,
+    21
+  ],
+  "rage_tell": "the AI's fierce glowing yellow eyes and roaring grin, the glowing teal spots, all eight tentacles spread wide and raised, the pulsing red-coral aura and rising bubbles",
+  "atlas": {
+    "pages": [
+      {
+        "file": "giant_octopus_enraged_p0.webp",
+        "width": 2864,
+        "height": 3144
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        2575,
+        555,
+        565,
+        117,
+        148
+      ],
+      [
+        0,
+        563,
+        2575,
+        554,
+        548,
+        134,
+        125
+      ],
+      [
+        0,
+        1121,
+        2575,
+        566,
+        532,
+        129,
+        134
+      ],
+      [
+        0,
+        1691,
+        2575,
+        510,
+        500,
+        161,
+        104
+      ],
+      [
+        0,
+        2205,
+        2575,
+        510,
+        500,
+        164,
+        104
+      ],
+      [
+        0,
+        2116,
+        1936,
+        742,
+        631,
+        13,
+        16
+      ],
+      [
+        0,
+        4,
+        4,
+        716,
+        645,
+        22,
+        12
+      ],
+      [
+        0,
+        4,
+        1296,
+        685,
+        636,
+        64,
+        13
+      ],
+      [
+        0,
+        2105,
+        1296,
+        684,
+        635,
+        64,
+        10
+      ],
+      [
+        0,
+        1420,
+        653,
+        703,
+        638,
+        37,
+        11
+      ],
+      [
+        0,
+        4,
+        653,
+        704,
+        639,
+        36,
+        8
+      ],
+      [
+        0,
+        724,
+        4,
+        705,
+        640,
+        37,
+        6
+      ],
+      [
+        0,
+        1433,
+        4,
+        706,
+        640,
+        35,
+        8
+      ],
+      [
+        0,
+        2143,
+        4,
+        705,
+        640,
+        36,
+        10
+      ],
+      [
+        0,
+        712,
+        653,
+        704,
+        639,
+        37,
+        8
+      ],
+      [
+        0,
+        2127,
+        653,
+        703,
+        638,
+        37,
+        7
+      ],
+      [
+        0,
+        693,
+        1296,
+        702,
+        636,
+        38,
+        10
+      ],
+      [
+        0,
+        4,
+        1936,
+        700,
+        635,
+        39,
+        13
+      ],
+      [
+        0,
+        1412,
+        1936,
+        700,
+        634,
+        38,
+        11
+      ],
+      [
+        0,
+        708,
+        1936,
+        700,
+        635,
+        39,
+        8
+      ],
+      [
+        0,
+        1399,
+        1296,
+        702,
+        636,
+        37,
+        10
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "0aa1ac636f0ded7ec0ec6bfd3d2517848a4f248b33458f643cd6943cf65646ed",
+    "json": "952e20faca15de752bf387ab5c7a09fb4d6e79a73657d4efb927df37a0f4bbbc"
+  },
+  "pack": "boss-giant-octopus"
+}

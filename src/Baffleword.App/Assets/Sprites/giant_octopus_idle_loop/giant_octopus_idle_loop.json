@@ -1,0 +1,571 @@
+{
+  "name": "giant_octopus_idle_loop",
+  "frame_width": 576,
+  "frame_height": 608,
+  "frame_count": 24,
+  "columns": 5,
+  "rows": 5,
+  "order": "row-major",
+  "fps": 8,
+  "loop": true,
+  "anchor": {
+    "x": 242.0,
+    "y": 119.0,
+    "kind": "body_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Giant Octopus idle loop (3 s at 8 fps) while it floats in the scene above the board. Procedural animation of the model sheet's idle pose (pose 1), with no redrawn frame: a gentle float bob, two calm breaths of its mantle, the tips of its tentacles curling in a slow wave around its body, one blink (frames 17-18), bubbles rising beside it and glints on the diadem's pearl and the gems of its gold bands. Frame 1 is the exact model pose and is pixel-identical (pivot-aligned) to frame 1 of giant_octopus_telegraph, giant_octopus_hurt, giant_octopus_enraged and giant_octopus_defeat and to the last frame of giant_octopus_attack.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 242.0,
+    "y": 119.0,
+    "kind": "body_center"
+  },
+  "suggested_duration_ms": 3000,
+  "frame_durations_ms": [
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125
+  ],
+  "source": "picked model sheet pose 1 + procedural",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "the model sheet's idle pose (pose 1), animated procedurally (a float bob, breathing, the tentacle tips curling in a wave, a painted blink, rising bubbles and glints)",
+    "ai_originals": [
+      {
+        "file": "../picked/giant-octopus-model.png",
+        "sha256": "798b5d5ed195eb185ef043b88962c9a121eac58ce3feb4024ec3f9b525c2f5b2",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.3,
+  "joins": "every Giant Octopus sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "giant_octopus_idle_loop",
+    "giant_octopus_telegraph",
+    "giant_octopus_attack",
+    "giant_octopus_hurt",
+    "giant_octopus_enraged",
+    "giant_octopus_defeat"
+  ],
+  "placement": "the boss floats in the scene above the board, facing left; put the pivot (body_center: the bottom of the pearl in its diadem, the same point in every floating frame) where it should float, and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 557,
+  "boss_width_px": 548,
+  "enraged_aura": {
+    "color": "#FF4A3D",
+    "rgb": [
+      255,
+      74,
+      61
+    ],
+    "strength": 0.46,
+    "strength_min": 0.32,
+    "strength_max": 0.6,
+    "pulse_period_ms": 800,
+    "spread_px": 11,
+    "blur_px": 16,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "giant_octopus_enraged frames 6-end"
+    ],
+    "why": "deep red-coral, the flush of its enraged skin, with a slow underwater pulse; it reads strongly against the blue water of Atlantis"
+  },
+  "atlas": {
+    "pages": [
+      {
+        "file": "giant_octopus_idle_loop_p0.webp",
+        "width": 2804,
+        "height": 2876
+      }
+    ],
+    "frames": [
+      [
+        0,
+        1124,
+        2304,
+        555,
+        565,
+        11,
+        21
+      ],
+      [
+        0,
+        1683,
+        1732,
+        555,
+        567,
+        11,
+        22
+      ],
+      [
+        0,
+        2242,
+        1158,
+        555,
+        568,
+        11,
+        23
+      ],
+      [
+        0,
+        4,
+        1158,
+        555,
+        570,
+        11,
+        23
+      ],
+      [
+        0,
+        564,
+        581,
+        555,
+        572,
+        11,
+        24
+      ],
+      [
+        0,
+        4,
+        4,
+        555,
+        573,
+        11,
+        24
+      ],
+      [
+        0,
+        563,
+        4,
+        555,
+        573,
+        11,
+        24
+      ],
+      [
+        0,
+        1122,
+        4,
+        555,
+        573,
+        11,
+        24
+      ],
+      [
+        0,
+        1123,
+        581,
+        555,
+        572,
+        11,
+        24
+      ],
+      [
+        0,
+        563,
+        1158,
+        555,
+        570,
+        11,
+        23
+      ],
+      [
+        0,
+        4,
+        1732,
+        555,
+        568,
+        11,
+        23
+      ],
+      [
+        0,
+        2242,
+        1732,
+        555,
+        567,
+        11,
+        22
+      ],
+      [
+        0,
+        1683,
+        2304,
+        555,
+        565,
+        11,
+        21
+      ],
+      [
+        0,
+        4,
+        2304,
+        556,
+        567,
+        10,
+        18
+      ],
+      [
+        0,
+        563,
+        1732,
+        556,
+        568,
+        10,
+        16
+      ],
+      [
+        0,
+        1122,
+        1158,
+        556,
+        570,
+        10,
+        14
+      ],
+      [
+        0,
+        1682,
+        581,
+        556,
+        572,
+        10,
+        11
+      ],
+      [
+        0,
+        1681,
+        4,
+        556,
+        573,
+        10,
+        10
+      ],
+      [
+        0,
+        2241,
+        4,
+        556,
+        573,
+        10,
+        10
+      ],
+      [
+        0,
+        4,
+        581,
+        556,
+        573,
+        10,
+        10
+      ],
+      [
+        0,
+        2242,
+        581,
+        556,
+        572,
+        10,
+        11
+      ],
+      [
+        0,
+        1682,
+        1158,
+        556,
+        569,
+        10,
+        14
+      ],
+      [
+        0,
+        1123,
+        1732,
+        556,
+        568,
+        10,
+        16
+      ],
+      [
+        0,
+        564,
+        2304,
+        556,
+        567,
+        10,
+        18
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "bfedae87b26d6d3c294e864af0cbf43c4f46042375cdd8c5e6a776b51a4ad88b",
+    "json": "dda0790c9df14114e746bd71d856af0bc193a5953cf2f009e505612c7fa4bb50"
+  },
+  "pack": "boss-giant-octopus",
+  "aura": {
+    "color": "#FF4A3D",
+    "strength_min": 0.32,
+    "strength_max": 0.6,
+    "pulse_period_ms": 800,
+    "spread_px": 11,
+    "blur_px": 16,
+    "pad_px": 59,
+    "scale": 2,
+    "frame_width": 347,
+    "frame_height": 363,
+    "atlas": {
+      "pages": [
+        {
+          "file": "giant_octopus_idle_loop_aura_p0.webp",
+          "width": 1680,
+          "height": 1708
+        }
+      ],
+      "frames": [
+        [
+          0,
+          1009,
+          1030,
+          331,
+          334,
+          8,
+          14
+        ],
+        [
+          0,
+          1344,
+          1030,
+          331,
+          334,
+          8,
+          15
+        ],
+        [
+          0,
+          1344,
+          689,
+          331,
+          335,
+          8,
+          15
+        ],
+        [
+          0,
+          4,
+          689,
+          331,
+          337,
+          8,
+          15
+        ],
+        [
+          0,
+          674,
+          4,
+          331,
+          338,
+          8,
+          15
+        ],
+        [
+          0,
+          1009,
+          4,
+          331,
+          338,
+          8,
+          15
+        ],
+        [
+          0,
+          4,
+          4,
+          331,
+          339,
+          8,
+          15
+        ],
+        [
+          0,
+          1344,
+          4,
+          331,
+          338,
+          8,
+          15
+        ],
+        [
+          0,
+          4,
+          347,
+          331,
+          338,
+          8,
+          15
+        ],
+        [
+          0,
+          339,
+          689,
+          331,
+          337,
+          8,
+          15
+        ],
+        [
+          0,
+          4,
+          1030,
+          331,
+          335,
+          8,
+          15
+        ],
+        [
+          0,
+          4,
+          1369,
+          331,
+          334,
+          8,
+          15
+        ],
+        [
+          0,
+          339,
+          1369,
+          331,
+          334,
+          8,
+          14
+        ],
+        [
+          0,
+          674,
+          1369,
+          331,
+          334,
+          8,
+          13
+        ],
+        [
+          0,
+          339,
+          1030,
+          331,
+          335,
+          8,
+          12
+        ],
+        [
+          0,
+          674,
+          689,
+          331,
+          337,
+          8,
+          10
+        ],
+        [
+          0,
+          339,
+          347,
+          331,
+          338,
+          8,
+          9
+        ],
+        [
+          0,
+          674,
+          347,
+          331,
+          338,
+          8,
+          9
+        ],
+        [
+          0,
+          339,
+          4,
+          331,
+          339,
+          8,
+          8
+        ],
+        [
+          0,
+          1009,
+          347,
+          331,
+          338,
+          8,
+          9
+        ],
+        [
+          0,
+          1344,
+          347,
+          331,
+          338,
+          8,
+          9
+        ],
+        [
+          0,
+          1009,
+          689,
+          331,
+          337,
+          8,
+          10
+        ],
+        [
+          0,
+          674,
+          1030,
+          331,
+          335,
+          8,
+          12
+        ],
+        [
+          0,
+          1009,
+          1369,
+          331,
+          334,
+          8,
+          13
+        ]
+      ]
+    }
+  }
+}

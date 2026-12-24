@@ -1,0 +1,27 @@
+{
+  "name": "coin_sparkle",
+  "image": "coin_sparkle_sheet.png",
+  "frame_width": 128,
+  "frame_height": 128,
+  "frame_count": 8,
+  "columns": 4,
+  "rows": 2,
+  "order": "row-major",
+  "fps": 12,
+  "loop": true,
+  "anchor": {
+    "x": 64.0,
+    "y": 64.0,
+    "kind": "coin_center"
+  },
+  "tile_size_px": 192,
+  "notes": "8-frame loop = generated frames 1-8 (0 to 157.5 degrees in 22.5-degree steps); the coin's two faces are identical so frame 8 flows into frame 1 (180 = 0 degrees). Frame widths were re-paced to an even cosine profile. Coin height is 50% of tile_size_px; the preview pins it to the tile's top-right corner as a bonus badge, but it can be centered anywhere.",
+  "source": "raw/coin_sparkle_v1.png",
+  "tile_rect": [
+    -32,
+    -32,
+    192,
+    192
+  ],
+  "suggested_duration_ms": 667
+}

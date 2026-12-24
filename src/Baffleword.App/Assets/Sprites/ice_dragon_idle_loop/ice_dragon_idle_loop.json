@@ -1,0 +1,571 @@
+{
+  "name": "ice_dragon_idle_loop",
+  "frame_width": 576,
+  "frame_height": 544,
+  "frame_count": 24,
+  "columns": 5,
+  "rows": 5,
+  "order": "row-major",
+  "fps": 8,
+  "loop": true,
+  "anchor": {
+    "x": 292.0,
+    "y": 506.0,
+    "kind": "ground_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Ice Dragon idle loop (3 s at 8 fps) while it stands in the scene above the board. Procedural animation of the model sheet's idle pose (pose 1), with no redrawn frame, so nothing boils: two breaths (a vertical stretch anchored at the feet and a slight widening of the chest), a slow weight shift, the folded ice-blade wing lifting and settling, the tail's crystal tip swaying, a slight head turn, one blink (frames 17-18), a frosty breath from its nostrils (frames 14-23) and twinkles on the crest and a wing blade. Frame 1 is the exact model pose and is pixel-identical (pivot-aligned) to frame 1 of ice_dragon_telegraph, ice_dragon_hurt, ice_dragon_enraged and ice_dragon_defeat and to the last frame of ice_dragon_attack.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 292.0,
+    "y": 506.0,
+    "kind": "ground_center"
+  },
+  "suggested_duration_ms": 3000,
+  "frame_durations_ms": [
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125
+  ],
+  "source": "picked model sheet pose 1 + procedural",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "the model sheet's idle pose (pose 1), animated procedurally (displacement warps, painted eyelids, twinkles and puffs)",
+    "ai_originals": [
+      {
+        "file": "../picked/ice-dragon-model.png",
+        "sha256": "387a951d0383f51cffcb810b70b74ef9b2309623de991489ca5b5b5ef0fba6a4",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.5,
+  "joins": "every Ice Dragon sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "ice_dragon_idle_loop",
+    "ice_dragon_telegraph",
+    "ice_dragon_attack",
+    "ice_dragon_hurt",
+    "ice_dragon_enraged",
+    "ice_dragon_defeat"
+  ],
+  "placement": "the boss stands in the scene above the board, facing left; put the pivot (ground_center: the ground line under its idle pose's centre) on the boss's ground line and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 499,
+  "boss_width_px": 528,
+  "enraged_aura": {
+    "color": "#7FDBFF",
+    "rgb": [
+      127,
+      219,
+      255
+    ],
+    "strength": 0.47,
+    "strength_min": 0.34,
+    "strength_max": 0.6,
+    "pulse_period_ms": 900,
+    "spread_px": 10,
+    "blur_px": 15,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "ice_dragon_enraged frames 6-end"
+    ],
+    "why": "icy blue-white, as the coordinator suggested: a cold, slow pulse that matches its glowing crystal spikes; a little more saturated than white so it still reads on the snowy Glacier Peaks scene"
+  },
+  "atlas": {
+    "pages": [
+      {
+        "file": "ice_dragon_idle_loop_p0.webp",
+        "width": 2724,
+        "height": 3108
+      }
+    ],
+    "frames": [
+      [
+        0,
+        1649,
+        2079,
+        539,
+        509,
+        20,
+        22
+      ],
+      [
+        0,
+        561,
+        2079,
+        545,
+        510,
+        20,
+        21
+      ],
+      [
+        0,
+        557,
+        1563,
+        543,
+        511,
+        21,
+        20
+      ],
+      [
+        0,
+        1092,
+        1046,
+        543,
+        512,
+        21,
+        19
+      ],
+      [
+        0,
+        1095,
+        527,
+        541,
+        514,
+        22,
+        17
+      ],
+      [
+        0,
+        543,
+        4,
+        540,
+        515,
+        22,
+        16
+      ],
+      [
+        0,
+        1087,
+        4,
+        539,
+        515,
+        22,
+        16
+      ],
+      [
+        0,
+        1630,
+        4,
+        538,
+        515,
+        22,
+        16
+      ],
+      [
+        0,
+        2183,
+        527,
+        537,
+        513,
+        21,
+        18
+      ],
+      [
+        0,
+        1639,
+        1046,
+        536,
+        512,
+        21,
+        19
+      ],
+      [
+        0,
+        1104,
+        1563,
+        535,
+        511,
+        21,
+        20
+      ],
+      [
+        0,
+        4,
+        4,
+        535,
+        519,
+        20,
+        12
+      ],
+      [
+        0,
+        4,
+        1046,
+        535,
+        513,
+        20,
+        18
+      ],
+      [
+        0,
+        1110,
+        2079,
+        535,
+        510,
+        19,
+        21
+      ],
+      [
+        0,
+        1643,
+        1563,
+        537,
+        511,
+        18,
+        20
+      ],
+      [
+        0,
+        2179,
+        1046,
+        537,
+        512,
+        18,
+        19
+      ],
+      [
+        0,
+        1640,
+        527,
+        539,
+        514,
+        17,
+        17
+      ],
+      [
+        0,
+        2172,
+        4,
+        540,
+        515,
+        17,
+        16
+      ],
+      [
+        0,
+        4,
+        527,
+        541,
+        515,
+        17,
+        16
+      ],
+      [
+        0,
+        549,
+        527,
+        542,
+        515,
+        17,
+        16
+      ],
+      [
+        0,
+        543,
+        1046,
+        545,
+        513,
+        16,
+        18
+      ],
+      [
+        0,
+        4,
+        1563,
+        549,
+        512,
+        13,
+        19
+      ],
+      [
+        0,
+        4,
+        2079,
+        553,
+        511,
+        10,
+        20
+      ],
+      [
+        0,
+        4,
+        2594,
+        545,
+        509,
+        19,
+        22
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "6aae93be3c9f857419ebf734d99cb562968391ecd83de70380900ceff8352848",
+    "json": "e89b8592e8facb7d52e2bc441b395635bde2d9fe8af4e23272d4f1f69834f38a"
+  },
+  "pack": "boss-ice-dragon",
+  "aura": {
+    "color": "#7FDBFF",
+    "strength_min": 0.34,
+    "strength_max": 0.6,
+    "pulse_period_ms": 900,
+    "spread_px": 10,
+    "blur_px": 15,
+    "pad_px": 55,
+    "scale": 2,
+    "frame_width": 343,
+    "frame_height": 327,
+    "atlas": {
+      "pages": [
+        {
+          "file": "ice_dragon_idle_loop_aura_p0.webp",
+          "width": 1604,
+          "height": 1524
+        }
+      ],
+      "frames": [
+        [
+          0,
+          966,
+          917,
+          315,
+          298,
+          16,
+          17
+        ],
+        [
+          0,
+          4,
+          1220,
+          317,
+          298,
+          16,
+          17
+        ],
+        [
+          0,
+          325,
+          1220,
+          317,
+          298,
+          16,
+          17
+        ],
+        [
+          0,
+          4,
+          614,
+          316,
+          299,
+          17,
+          16
+        ],
+        [
+          0,
+          324,
+          309,
+          316,
+          300,
+          17,
+          15
+        ],
+        [
+          0,
+          4,
+          4,
+          315,
+          301,
+          17,
+          14
+        ],
+        [
+          0,
+          323,
+          4,
+          315,
+          301,
+          17,
+          14
+        ],
+        [
+          0,
+          642,
+          4,
+          314,
+          301,
+          17,
+          14
+        ],
+        [
+          0,
+          644,
+          309,
+          313,
+          300,
+          17,
+          15
+        ],
+        [
+          0,
+          324,
+          614,
+          314,
+          299,
+          16,
+          16
+        ],
+        [
+          0,
+          642,
+          614,
+          313,
+          299,
+          16,
+          16
+        ],
+        [
+          0,
+          959,
+          614,
+          313,
+          299,
+          16,
+          16
+        ],
+        [
+          0,
+          646,
+          1220,
+          313,
+          298,
+          16,
+          17
+        ],
+        [
+          0,
+          963,
+          1220,
+          313,
+          298,
+          15,
+          17
+        ],
+        [
+          0,
+          1276,
+          614,
+          314,
+          299,
+          15,
+          16
+        ],
+        [
+          0,
+          4,
+          917,
+          314,
+          299,
+          15,
+          16
+        ],
+        [
+          0,
+          961,
+          309,
+          314,
+          300,
+          15,
+          15
+        ],
+        [
+          0,
+          960,
+          4,
+          315,
+          301,
+          15,
+          14
+        ],
+        [
+          0,
+          1279,
+          4,
+          315,
+          301,
+          15,
+          14
+        ],
+        [
+          0,
+          4,
+          309,
+          316,
+          301,
+          15,
+          14
+        ],
+        [
+          0,
+          1279,
+          309,
+          318,
+          300,
+          14,
+          15
+        ],
+        [
+          0,
+          322,
+          917,
+          318,
+          299,
+          14,
+          16
+        ],
+        [
+          0,
+          644,
+          917,
+          318,
+          299,
+          15,
+          16
+        ],
+        [
+          0,
+          1280,
+          1220,
+          317,
+          298,
+          16,
+          17
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "name": "giant_octopus_tentacle_grab",
+  "frame_width": 688,
+  "frame_height": 448,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 344.0,
+    "y": 245.7,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Giant Octopus tentacle grab: a coral tentacle that rises round a letter tile, curls over it, squeezes and pulls it down out of sight (16 frames at 12 fps, about 1.5 s). The pivot is the tile's centre (tile_rect is the tile); scale by on-screen tile / tile_size_px. Draw it in front of the tile. The game sinks the tile itself: tile_sink lists the frames and how far down (in tiles) the tile is in each, clipped at its slot's bottom edge, gone from the frame after; the tentacle then sinks too and only bubbles rise. The previews show the tile sinking with it.",
+  "tile_rect": [
+    248,
+    150,
+    192,
+    192
+  ],
+  "footprint": {
+    "tiles": [
+      1,
+      1
+    ],
+    "rect": [
+      248,
+      150,
+      192,
+      192
+    ],
+    "grid_gap_px": 12
+  },
+  "pivot": {
+    "x": 344.0,
+    "y": 245.7,
+    "kind": "tile_center"
+  },
+  "suggested_duration_ms": 1333,
+  "source": "anim/raw/giant-octopus-tentacle_grab-v1.png",
+  "scale_from_source": 1.609,
+  "tile_sink": {
+    "frames": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "tiles_down": [
+      0.15,
+      0.45,
+      0.8,
+      1.0
+    ],
+    "note": "move the grabbed tile down by tiles_down x the tile size in these frames, clipped at its slot's bottom edge; it is gone from the frame after"
+  },
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI 4 x 4 effect sheet, each frame registered on its cell's centre (the invisible tile's centre) and scaled so the tile is 192 px",
+    "ai_originals": [
+      {
+        "file": "raw/giant-octopus-tentacle_grab-v1.png",
+        "sha256": "d69847ff8b63678b17fde2d379eaa82415b030c08aa829a6bc35d5630a05dc33",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "atlas": {
+    "pages": [
+      {
+        "file": "giant_octopus_tentacle_grab_p0.webp",
+        "width": 1104,
+        "height": 1400
+      }
+    ],
+    "frames": [
+      [
+        0,
+        631,
+        1086,
+        173,
+        158,
+        257,
+        250
+      ],
+      [
+        0,
+        406,
+        740,
+        263,
+        335,
+        171,
+        73
+      ],
+      [
+        0,
+        478,
+        379,
+        398,
+        351,
+        126,
+        57
+      ],
+      [
+        0,
+        481,
+        4,
+        426,
+        362,
+        132,
+        46
+      ],
+      [
+        0,
+        4,
+        4,
+        473,
+        371,
+        110,
+        37
+      ],
+      [
+        0,
+        4,
+        379,
+        470,
+        357,
+        109,
+        51
+      ],
+      [
+        0,
+        4,
+        740,
+        398,
+        342,
+        134,
+        66
+      ],
+      [
+        0,
+        4,
+        1086,
+        375,
+        261,
+        147,
+        147
+      ],
+      [
+        0,
+        673,
+        740,
+        308,
+        275,
+        221,
+        121
+      ],
+      [
+        0,
+        383,
+        1086,
+        126,
+        186,
+        285,
+        208
+      ],
+      [
+        0,
+        513,
+        1086,
+        114,
+        184,
+        270,
+        154
+      ],
+      [
+        0,
+        808,
+        1086,
+        93,
+        143,
+        298,
+        199
+      ],
+      [
+        0,
+        905,
+        1086,
+        124,
+        126,
+        266,
+        152
+      ],
+      [
+        0,
+        1033,
+        1086,
+        65,
+        66,
+        304,
+        199
+      ],
+      [
+        0,
+        4,
+        1351,
+        44,
+        44,
+        306,
+        212
+      ],
+      [
+        0,
+        52,
+        1351,
+        27,
+        26,
+        324,
+        181
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "982f6b2efe8c4cd10914916732023c6794bef214bae479ff939e38f0d193273b",
+    "json": "db2983fa3d561b5f0ea03d571fe44c3f375dd585c16d3f4f13a86ab209647c12"
+  },
+  "pack": "boss-giant-octopus"
+}

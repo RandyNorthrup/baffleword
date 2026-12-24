@@ -1,0 +1,494 @@
+[
+  {
+    "name": "dragon_breath_loop",
+    "source": "fx/wave2/dragon_breath_loop",
+    "png": {
+      "sha256": "584f9ae1140e9662b477c054f536536c49dffe475acb2a67ed4f961d7d359236"
+    },
+    "json": {
+      "sha256": "0fb01b0390480f1aa99fd2f4efc4c1aaad0fc6a4ab2c81d099fe0ad746efd906"
+    },
+    "scale": 1,
+    "pack": "visitor-dragon",
+    "reuse": true
+  },
+  {
+    "name": "dragon_burning_tile_loop",
+    "source": "fx/wave2/dragon_burning_tile_loop",
+    "png": {
+      "sha256": "be6a8a152e7ea73e225a7303458017c0d50fc09e3450cabf5833f33a480625b0"
+    },
+    "json": {
+      "sha256": "6134d35c7a60ef18d6df3735fba385de28ad8203eeb492b55a09fa956439886b"
+    },
+    "scale": 1,
+    "pack": "visitor-dragon",
+    "reuse": true
+  },
+  {
+    "name": "dragon_flame_jet",
+    "source": "fx/wave2/dragon_flame_jet",
+    "png": {
+      "sha256": "1e6f1083e3694480154fe5178fdc9857844eb6b8178a89adaf7505c9f385d9f3"
+    },
+    "json": {
+      "sha256": "dc67f42b74b5a156d357290b08fb193afcaa21492d99bc7368b3520326abc200"
+    },
+    "scale": 1,
+    "pack": "visitor-dragon",
+    "reuse": true
+  },
+  {
+    "name": "dragon_flee",
+    "source": "fx/wave2/dragon_flee",
+    "png": {
+      "sha256": "e1de44f57ef8d88b068e7876b4089cc1df81bc9d2a034b8d558d97a608bfb073"
+    },
+    "json": {
+      "sha256": "9b38b2cbc60c08702ede12b7f0d625e56b15bbbf8db17aa58f48707c4bc35e74"
+    },
+    "scale": 1,
+    "pack": "visitor-dragon",
+    "reuse": true
+  },
+  {
+    "name": "dragon_flight_loop",
+    "source": "fx/wave2/dragon_flight_loop",
+    "png": {
+      "sha256": "c444532c8ee8f47021d4f3c21d97d464e1c8d0115c8830ee5fe77c735e32ba87"
+    },
+    "json": {
+      "sha256": "e52dda2f3fd7b6104f6c19ff1ddbc3d82d7610c38126f5798042b30a2e6dda95"
+    },
+    "scale": 1,
+    "pack": "visitor-dragon",
+    "reuse": false
+  },
+  {
+    "name": "dragon_hurt",
+    "source": "fx/wave2/dragon_hurt",
+    "png": {
+      "sha256": "9337ff6e833ea4d993af6ffb2e051db8e5d2d225efea9412ecb545e99dea292b"
+    },
+    "json": {
+      "sha256": "f51a7eaa2c541b617583e9541cd5456be296cbf0f82b52b9969a4ff83f334678"
+    },
+    "scale": 1,
+    "pack": "visitor-dragon",
+    "reuse": true
+  },
+  {
+    "name": "dragon_idle_loop",
+    "source": "fx/wave2/dragon_idle_loop",
+    "png": {
+      "sha256": "845dcd3ab1510282943e2eab5119798a7c92025e218ff7721c5bd244dfcbbc28"
+    },
+    "json": {
+      "sha256": "dd5bd0d1a882909d435ece044908686bba9d2f61d13885ac063e45f82d5a4fc8"
+    },
+    "scale": 1,
+    "pack": "visitor-dragon",
+    "reuse": true
+  },
+  {
+    "name": "dragon_inhale",
+    "source": "fx/wave2/dragon_inhale",
+    "png": {
+      "sha256": "5b3da275faf1213c0c4723c5ff2a4d92aff97e355e37aa36c82ca538f1183d2f"
+    },
+    "json": {
+      "sha256": "770904f1f04f8f64e201a523ff32107094b9ee81297290cc99be953cf0e95ee0"
+    },
+    "scale": 1,
+    "pack": "visitor-dragon",
+    "reuse": true
+  },
+  {
+    "name": "dragon_landing",
+    "source": "fx/wave2/dragon_landing",
+    "png": {
+      "sha256": "643a6b4afff82618f51f4fc6c0b2f670c2dba4ac1f710c28467c0633361ed2f0"
+    },
+    "json": {
+      "sha256": "bdadb6af3d35c9a6354441bd09a36a692ed2a7c3b9bceb6395637ebd5c72bd0a"
+    },
+    "scale": 1,
+    "pack": "visitor-dragon",
+    "reuse": false
+  },
+  {
+    "name": "dragon_landing_dust",
+    "source": "fx/wave2/dragon_landing_dust",
+    "png": {
+      "sha256": "2e32b883cb008321f99a23d65e4693572327641ab284209a41157e0660b86b81"
+    },
+    "json": {
+      "sha256": "25fa64f710f5afb1c07bb20248d4d6e8360abd7b263dd0f3dbfa262ee0ff1277"
+    },
+    "scale": 1,
+    "pack": "visitor-dragon",
+    "reuse": false,
+    "layer": null
+  },
+  {
+    "name": "dragon_landing_dust_back",
+    "source": "fx/wave2/dragon_landing_dust_back",
+    "png": {
+      "sha256": "ad88ebe76c10595627b8443f712d4f48a0b6283d4c0966c9102778a2e1f0b918"
+    },
+    "json": {
+      "sha256": "b4814c00725bdad5889330721afe43f73af28f6822f258c2f8b0d4494ee15bff"
+    },
+    "scale": 1,
+    "pack": "visitor-dragon",
+    "reuse": false,
+    "layer": null
+  },
+  {
+    "name": "dragon_wing_shadow",
+    "source": "fx/wave2/dragon_wing_shadow",
+    "png": {
+      "sha256": "88713b5d2a4a884684fbdb9a3f9742d72fc8123a54df4c6148c3a1c1227c0db5"
+    },
+    "json": {
+      "sha256": "845fa7b015f98dab85a37f5fed49cbec43ee16aa3a1c6c8ea37f63581852e529"
+    },
+    "scale": 1,
+    "pack": "visitor-dragon",
+    "reuse": false
+  },
+  {
+    "name": "mole_bonked",
+    "source": "fx/wave2/mole_bonked",
+    "png": {
+      "sha256": "912f7929bd31820b0e398b4bffb03871ba562047381de4e680c55a211d2197fa"
+    },
+    "json": {
+      "sha256": "5d595ed6eac946b1d2c350be3f57a8b0fc0cff795ad41d1b3f4acc3f554486fa"
+    },
+    "scale": 1,
+    "pack": "visitor-mole",
+    "reuse": true
+  },
+  {
+    "name": "mole_burrow_trail",
+    "source": "fx/wave2/mole_burrow_trail",
+    "png": {
+      "sha256": "08b44336103573ae550e4c480df8b4494d9cd567f8e5c4ec9dd11a080bda6892"
+    },
+    "json": {
+      "sha256": "3db1ffb43d468927c19e0315853645f57f8102dad499344056cea3c1af7a2fc5"
+    },
+    "scale": 1,
+    "pack": "visitor-mole",
+    "reuse": false
+  },
+  {
+    "name": "mole_hole_tile",
+    "source": "fx/wave2/mole_hole_tile",
+    "png": {
+      "sha256": "3a6b735c82dc68b3c9414c4b260958d35688039caa2658aa179fc785ceea092d"
+    },
+    "json": {
+      "sha256": "b76bcc49fd6c0df37e99b9e290da3bfd01d82edf5b920e235df5c9402a3fbe9e"
+    },
+    "scale": 1,
+    "pack": "visitor-mole",
+    "reuse": true
+  },
+  {
+    "name": "mole_letter_return",
+    "source": "fx/wave2/mole_letter_return",
+    "png": {
+      "sha256": "6c4143a99d18736e97bb449e24059a04773df7e4782b66ed2763ad4e81df25bb"
+    },
+    "json": {
+      "sha256": "7671a0ea626fa3d30a036071410c4cd114f22e908f1231322a60ea24e7cd822f"
+    },
+    "scale": 1,
+    "pack": "visitor-mole",
+    "reuse": true
+  },
+  {
+    "name": "mole_pop_up_steal",
+    "source": "fx/wave2/mole_pop_up_steal",
+    "png": {
+      "sha256": "4f607143f7b89646cdf5b8e7186f79e704cd372e7b215b2c2a3b9cec8e96e8d6"
+    },
+    "json": {
+      "sha256": "30251680600cc1549e7beb18d69437b977a5b5cecc4e8eb4d199d8514e65e582"
+    },
+    "scale": 1,
+    "pack": "visitor-mole",
+    "reuse": true
+  },
+  {
+    "name": "mole_trail_decal",
+    "source": "fx/wave2/mole_trail_decal",
+    "png": {
+      "sha256": "425fe251f60b9b452f4925730789640e9b7ee58991ad280036fc08adc78ad72d"
+    },
+    "json": {
+      "sha256": "d6ac4ab6a9a9a1846d0187eaaea6c3313ed71cbe1e2ba51678ccb65de0ce8fe4"
+    },
+    "scale": 1,
+    "pack": "visitor-mole",
+    "reuse": false
+  },
+  {
+    "name": "spider_descend",
+    "source": "fx/wave2/spider_descend",
+    "png": {
+      "sha256": "17585a6d80aec11aef97e36ee0efeb295e3df2e99b93cb6a362eda20d95d01d8"
+    },
+    "json": {
+      "sha256": "e406bafcb497fad7e8d03b507451718e51b238fa19d26dd7c742513da8f334c8"
+    },
+    "scale": 1,
+    "pack": "visitor-spider",
+    "reuse": false
+  },
+  {
+    "name": "spider_idle_loop",
+    "source": "fx/wave2/spider_idle_loop",
+    "png": {
+      "sha256": "88060dee86ca334c74fe989e80e315932375549277065464e5360e211305eabe"
+    },
+    "json": {
+      "sha256": "6f000793b1e9426ee2cb419dc60a1c7bbeacd5946a943af7e91e2006b8a2be0c"
+    },
+    "scale": 1,
+    "pack": "visitor-spider",
+    "reuse": false
+  },
+  {
+    "name": "spider_retreat",
+    "source": "fx/wave2/spider_retreat",
+    "png": {
+      "sha256": "0226485e0726cae101d8321dd698083fdaaf86990c23b2b99e8c08de7ee6b5c6"
+    },
+    "json": {
+      "sha256": "7c246e2f675f6c368fefa2c25afab7ec5c9c520532c6a99efa30934593f22d8c"
+    },
+    "scale": 1,
+    "pack": "visitor-spider",
+    "reuse": false
+  },
+  {
+    "name": "spider_spin_web",
+    "source": "fx/wave2/spider_spin_web",
+    "png": {
+      "sha256": "b560626b8fbbf25fee1798e67f2ca3acdd333f9d855735326afe3d070bd6685d"
+    },
+    "json": {
+      "sha256": "fcd8ac293035d8bc1a0316b67fc7dd5c82ee6e0843732433df40f575f5795f2f"
+    },
+    "scale": 1,
+    "pack": "visitor-spider",
+    "reuse": false
+  },
+  {
+    "name": "spider_web_3x3",
+    "source": "fx/wave2/spider_web_3x3",
+    "png": {
+      "sha256": "c3803c958740b65b6f7b28ade08ec13ab42553f30496f8a96fb2244f35afc01e"
+    },
+    "json": {
+      "sha256": "28bc5c23e3032f6836a5651c6251514014c49fdc0e700df79811e90c9ed81a5e"
+    },
+    "scale": 1,
+    "pack": "visitor-spider",
+    "reuse": false
+  },
+  {
+    "name": "spider_web_3x3_broken",
+    "source": "fx/wave2/spider_web_3x3_broken",
+    "png": {
+      "sha256": "3c19b02f99148f451623068ec9454fcbe6e13a70083b301b7fe58efaf6221ede"
+    },
+    "json": {
+      "sha256": "4b87d689fb83c4eb5337c58953c06541e2ca224633b6618a85dce1b06ad8d4c8"
+    },
+    "scale": 1,
+    "pack": "visitor-spider",
+    "reuse": false
+  },
+  {
+    "name": "spider_web_3x3_damaged",
+    "source": "fx/wave2/spider_web_3x3_damaged",
+    "png": {
+      "sha256": "1baf6b9b93f326133956aa8eb166e1f6cf9fe5029a969d601b9a8410e2cfbe23"
+    },
+    "json": {
+      "sha256": "bc4291d92f7da89c335ea8c9e2c07d21c9c184e7d4ccf6d664b2a669029450cc"
+    },
+    "scale": 1,
+    "pack": "visitor-spider",
+    "reuse": false
+  },
+  {
+    "name": "spider_web_bridge",
+    "source": "fx/wave2/spider_web_bridge",
+    "png": {
+      "sha256": "579582a699b79dd9f88241098270520f45dd6a1f5f929926d8cb501b13513879"
+    },
+    "json": {
+      "sha256": "f26c8b108c56552c13c1fe813b56f712f5fac399c06bdcb56397e76aa57652dc"
+    },
+    "scale": 1,
+    "pack": "visitor-spider",
+    "reuse": false
+  },
+  {
+    "name": "sloth_crawl_loop",
+    "source": "fx/wave2/sloth_crawl_loop",
+    "png": {
+      "sha256": "cf91bd1a5aebcf96755263dce5d785d79e5f8cfbf9410a69cafc2fc04f72d552"
+    },
+    "json": {
+      "sha256": "22b7bcdbb13e937a9aa39065312320284a4ca4b3f5bcbfe0df3da841c4138e5f"
+    },
+    "scale": 1,
+    "pack": "visitor-sloth",
+    "reuse": false
+  },
+  {
+    "name": "sloth_eat",
+    "source": "fx/wave2/sloth_eat",
+    "png": {
+      "sha256": "44ebdd29d186f625ef3f654f0599e8a623834b90fc61f43bacb011bde5521bc7"
+    },
+    "json": {
+      "sha256": "09a6ad92f6ddfb9e39d1945968c5b1464cb40ded7c4caa08dcf221917ffb6b70"
+    },
+    "scale": 1,
+    "pack": "visitor-sloth",
+    "reuse": false
+  },
+  {
+    "name": "sloth_lower_from_vine",
+    "source": "fx/wave2/sloth_lower_from_vine",
+    "png": {
+      "sha256": "1e7682a2c2025dca0bd5452637de58e584b70ae9b99bf1889b1022bb0900d0b6"
+    },
+    "json": {
+      "sha256": "a892e960f43b5b73b29cdd4ce2876931a53d4f7f274c12f7d8e3404f7c82da51"
+    },
+    "scale": 1,
+    "pack": "visitor-sloth",
+    "reuse": false
+  },
+  {
+    "name": "sloth_panic_leave",
+    "source": "fx/wave2/sloth_panic_leave",
+    "png": {
+      "sha256": "70f475b014180ce7ee09bb42fe984e5060748b4ecb57ad3b7ddfa7f0ab5cd1bc"
+    },
+    "json": {
+      "sha256": "8c1cf01b04a7e1c13b22665980f6594b96858db475d0023a060658152e8f685f"
+    },
+    "scale": 1,
+    "pack": "visitor-sloth",
+    "reuse": false
+  },
+  {
+    "name": "sloth_vine_segment",
+    "source": "fx/wave2/sloth_vine_segment",
+    "png": {
+      "sha256": "2f0537921c8a6e622c3b99d9b354bff11e2184af0acc5dcd39f27b7638e6d1c2"
+    },
+    "json": {
+      "sha256": "1111170f469a492a403c0d1d6ed866e554fcb17c291e299bf2e2aec12d8f1fd7"
+    },
+    "scale": 1,
+    "pack": "visitor-sloth",
+    "reuse": false
+  },
+  {
+    "name": "panther_claw_slash",
+    "source": "fx/wave2/panther_claw_slash",
+    "png": {
+      "sha256": "02ade1641f18a810677e5fea25fa364dc3f9ad8e643d39d7617801dacf72647c"
+    },
+    "json": {
+      "sha256": "2ad972883c71a2e1c806fca2d54ec1112488f30afaf28ba220b5d1c3498229af"
+    },
+    "scale": 1,
+    "pack": "visitor-panther",
+    "reuse": true
+  },
+  {
+    "name": "panther_eyes_loop",
+    "source": "fx/wave2/panther_eyes_loop",
+    "png": {
+      "sha256": "f68da623d6bbe03b2ee9cda06df2863f3290ad5f1f69e9a84dba9fe75d742e71"
+    },
+    "json": {
+      "sha256": "8a284f709908b78fbfd1604322b9823c4d2b51cd156563f0da725af8f16bf93b"
+    },
+    "scale": 1,
+    "pack": "visitor-panther",
+    "reuse": true
+  },
+  {
+    "name": "panther_hiss_retreat",
+    "source": "fx/wave2/panther_hiss_retreat",
+    "png": {
+      "sha256": "dc066abeb25be3048efb1d1e04d7c91efe59d8da02eae297295623d2c2793f93"
+    },
+    "json": {
+      "sha256": "b87ec9972382551f342774df457a7d2b6ce59ad2180c375b1ceadbd0a4707fc1"
+    },
+    "scale": 1,
+    "pack": "visitor-panther",
+    "reuse": true
+  },
+  {
+    "name": "panther_pounce",
+    "source": "fx/wave2/panther_pounce",
+    "png": {
+      "sha256": "6ac192825962592936a2b2bc18904320abe1a340004d7874db4525c296d18c56"
+    },
+    "json": {
+      "sha256": "e0c38a515e61852b848354347546c2340d130e3c145552a20214234f85c58c11"
+    },
+    "scale": 1,
+    "pack": "visitor-panther",
+    "reuse": true
+  },
+  {
+    "name": "panther_shredded_tile",
+    "source": "fx/wave2/panther_shredded_tile",
+    "png": {
+      "sha256": "1861f72901af55d5997b64c44e02992ab5231412659af796dfbd3d72c384c141"
+    },
+    "json": {
+      "sha256": "84684d48c025e8a2865aa1eb7c1fa61f4b4ea2e74e28a217efd7485d758176c7"
+    },
+    "scale": 1,
+    "pack": "visitor-panther",
+    "reuse": true
+  },
+  {
+    "name": "alien_ufo_idle_loop",
+    "source": "bosses/alien-ufo/anim/alien_ufo_idle_loop",
+    "png": {
+      "sha256": "18a5b1daa26dbd76b414f4f32355b94fd6a2916eed682959337d1c4699429451"
+    },
+    "json": {
+      "sha256": "7ade3195aef5bb362c57ad0cfb822549290918c5182d6613a50d0aa1152bffc5"
+    },
+    "scale": 1,
+    "pack": "boss-alien-ufo",
+    "layer": null,
+    "aura": {
+      "color": "#FF4FD8",
+      "strength_min": 0.32,
+      "strength_max": 0.62,
+      "pulse_period_ms": 450,
+      "spread_px": 11,
+      "blur_px": 16
+    },
+    "reuse": true
+  }
+]

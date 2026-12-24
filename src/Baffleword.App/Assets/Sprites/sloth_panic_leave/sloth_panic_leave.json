@@ -1,0 +1,235 @@
+{
+  "name": "sloth_panic_leave",
+  "frame_width": 400,
+  "frame_height": 416,
+  "frame_count": 19,
+  "columns": 5,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 8,
+  "loop": false,
+  "anchor": {
+    "x": 200.0,
+    "y": 298.0,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Sloth panic and leave (an explosion or dragon fire nearby): in slow motion its eyes go wide, a sweat drop, it reaches for its vine (which drops back down, frames 2-3, procedural) and climbs away up out of view. Frame 1 = the sitting pose (pixel-identical to sloth_lower_from_vine's last frame). The vine meets the frame top on the centre column: extend it with sloth_vine_segment, then pull it up after the last frame. Hazard clocks return to normal speed when it leaves.",
+  "tile_rect": [
+    104,
+    202,
+    192,
+    192
+  ],
+  "footprint": {
+    "tiles": [
+      1,
+      1
+    ],
+    "rect": [
+      104,
+      202,
+      192,
+      192
+    ],
+    "grid_gap_px": 12,
+    "note": "rect = the covered tile block in frame px for a board pitch of tile_size_px + grid_gap_px; place the pivot on the centre of the covered block"
+  },
+  "pivot": {
+    "x": 200.0,
+    "y": 298.0,
+    "kind": "tile_center"
+  },
+  "suggested_duration_ms": 2375,
+  "source": "raw/sloth_panic_v2.png",
+  "vine_top_x": 200.0,
+  "scale_from_source": 1.3292,
+  "sit_width_px": 214.0,
+  "atlas": {
+    "pages": [
+      {
+        "file": "sloth_panic_leave_p0.webp",
+        "width": 1340,
+        "height": 1612
+      }
+    ],
+    "frames": [
+      [
+        0,
+        414,
+        1243,
+        253,
+        294,
+        84,
+        101
+      ],
+      [
+        0,
+        1013,
+        424,
+        253,
+        395,
+        84,
+        0
+      ],
+      [
+        0,
+        4,
+        844,
+        253,
+        395,
+        84,
+        0
+      ],
+      [
+        0,
+        4,
+        4,
+        270,
+        416,
+        58,
+        0
+      ],
+      [
+        0,
+        278,
+        4,
+        259,
+        416,
+        76,
+        0
+      ],
+      [
+        0,
+        541,
+        4,
+        286,
+        416,
+        68,
+        0
+      ],
+      [
+        0,
+        831,
+        4,
+        317,
+        416,
+        47,
+        0
+      ],
+      [
+        0,
+        4,
+        424,
+        260,
+        416,
+        74,
+        0
+      ],
+      [
+        0,
+        268,
+        424,
+        243,
+        416,
+        81,
+        0
+      ],
+      [
+        0,
+        515,
+        424,
+        244,
+        416,
+        70,
+        0
+      ],
+      [
+        0,
+        763,
+        424,
+        246,
+        416,
+        76,
+        0
+      ],
+      [
+        0,
+        953,
+        844,
+        234,
+        382,
+        86,
+        0
+      ],
+      [
+        0,
+        261,
+        844,
+        233,
+        391,
+        97,
+        0
+      ],
+      [
+        0,
+        498,
+        844,
+        223,
+        391,
+        101,
+        0
+      ],
+      [
+        0,
+        725,
+        844,
+        224,
+        387,
+        76,
+        0
+      ],
+      [
+        0,
+        123,
+        1243,
+        172,
+        360,
+        100,
+        0
+      ],
+      [
+        0,
+        1191,
+        844,
+        143,
+        369,
+        121,
+        0
+      ],
+      [
+        0,
+        4,
+        1243,
+        115,
+        362,
+        147,
+        0
+      ],
+      [
+        0,
+        299,
+        1243,
+        111,
+        359,
+        149,
+        0
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "70f475b014180ce7ee09bb42fe984e5060748b4ecb57ad3b7ddfa7f0ab5cd1bc",
+    "json": "8c1cf01b04a7e1c13b22665980f6594b96858db475d0023a060658152e8f685f"
+  },
+  "pack": "visitor-sloth"
+}

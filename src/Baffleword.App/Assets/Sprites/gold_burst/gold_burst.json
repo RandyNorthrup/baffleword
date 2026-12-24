@@ -1,0 +1,27 @@
+{
+  "name": "gold_burst",
+  "image": "gold_burst_sheet.png",
+  "frame_width": 304,
+  "frame_height": 304,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 20,
+  "loop": false,
+  "anchor": {
+    "x": 152.0,
+    "y": 152.0,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Gold tile used: flash, burst, a fountain of star coins and glitter. Frame 1 is pixel-identical to gold_shimmer frame 12 (calm). Hide the tile and its letter from frame 4 (flash). Coins reach ~1.6x the tile edge, so allow overlap of neighbours. Generated from an uploaded reference (gold_shimmer base); v1 came back with a painted checkerboard and was regenerated.",
+  "source": "raw/gold_burst_v2.png",
+  "tile_rect": [
+    56,
+    56,
+    192,
+    192
+  ],
+  "suggested_duration_ms": 800
+}

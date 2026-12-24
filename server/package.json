@@ -1,0 +1,19 @@
+{
+  "name": "baffleword-online",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node tools/local.mjs",
+    "test": "vitest run",
+    "check": "tsc --noEmit",
+    "play": "node tools/local.mjs --play",
+    "judge:publish": "dotnet publish ArcadeJudge -c Release -o ArcadeJudge/bin/container -p:UseAppHost=false --nologo",
+    "deploy": "npm run judge:publish && wrangler d1 migrations apply DB --remote && wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261125.1",
+    "typescript": "6.0.3",
+    "vitest": "5.0.3",
+    "wrangler": "4.168.0"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "name": "mole_hole_tile",
+  "frame_width": 288,
+  "frame_height": 400,
+  "frame_count": 1,
+  "columns": 4,
+  "rows": 1,
+  "order": "row-major",
+  "fps": 1,
+  "loop": false,
+  "anchor": {
+    "x": 144.0,
+    "y": 264.0,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "The empty mole hole left on a tile after the steal (static). Covers the letter area; draw it over the tile (letter hidden). Pixel-identical to mole_pop_up_steal frames 15-16, mole_bonked frame 16 and mole_letter_return frame 1.",
+  "tile_rect": [
+    48,
+    168,
+    192,
+    192
+  ],
+  "suggested_duration_ms": 1000,
+  "footprint": {
+    "tiles": [
+      1,
+      1
+    ],
+    "rect": [
+      48,
+      168,
+      192,
+      192
+    ]
+  },
+  "pivot": {
+    "x": 144.0,
+    "y": 264.0,
+    "kind": "tile_center"
+  },
+  "source": "raw/mole_steal_v1.png frame 16",
+  "rim_outer_px": 204.0,
+  "atlas": {
+    "pages": [
+      {
+        "file": "mole_hole_tile_p0.webp",
+        "width": 244,
+        "height": 140
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        4,
+        234,
+        130,
+        23,
+        208
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "3a6b735c82dc68b3c9414c4b260958d35688039caa2658aa179fc785ceea092d",
+    "json": "b76bcc49fd6c0df37e99b9e290da3bfd01d82edf5b920e235df5c9402a3fbe9e"
+  },
+  "pack": "boss-mole-king"
+}

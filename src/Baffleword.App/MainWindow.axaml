@@ -1,0 +1,112 @@
+<!-- SPDX-FileCopyrightText: 2025-2026 Randy Northrup -->
+<!-- SPDX-License-Identifier: MIT -->
+<Window x:Class="Baffleword.App.MainWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:models="using:Baffleword.Core.Models"
+        xmlns:conv="using:Baffleword.App.Converters"
+        xmlns:controls="using:Baffleword.App.Controls"
+        xmlns:fx="using:Baffleword.Fx.Avalonia"
+        xmlns:views="using:Baffleword.App.Views"
+        Title="Baffleword"
+        Icon="/Assets/Icons/app_icon.ico"
+        Width="900"
+        Height="700"
+        MinWidth="800"
+        MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        XYFocus.NavigationModes="Enabled"
+        TextOptions.TextRenderingMode="Antialias"
+        Background="{DynamicResource PageBackgroundGradient}">
+  <!-- The arrow keys (a controller's D-pad, once Steam Input maps it to them) move the focus between controls by where
+       they are, on every screen: the setting is inherited by everything in the window.
+
+       Text is smoothed in shades of its own color, never with colored (subpixel) edges: those cannot be drawn while a
+       screen or a card fades, so the text would change weight as each fade ends, and they are wrong on a panel mounted
+       on its side, as the Steam Deck's is. -->
+  <Window.Resources>
+    <!-- The toast always shows the achievement's own badge art. -->
+    <conv:AchievementBadgeConverter x:Key="ToastBadgeConverter" IgnoreLockState="True" />
+
+    <!-- The toast container wraps this template so toasts built while reduced motion is on are marked
+         "still": they fade in without sliding (see Border.toast in AppStyles). The card is the look's parchment. -->
+    <DataTemplate x:Key="ToastTemplate" x:DataType="models:Achievement">
+      <Border Classes="toast" Width="380">
+        <controls:NineSliceFrame Classes="toast-card">
+          <Grid ColumnDefinitions="84,*">
+            <!-- Badge over the celebratory burst. The burst is wider than its column and fades
+                 out under a radial mask, gone before the text starts so it never lies behind a
+                 letter (on a dark card its light rays would); the card clips it at the rounded edge. -->
+            <Panel Grid.Column="0"
+                   Height="76"
+                   VerticalAlignment="Center">
+              <Image Classes="toast-burst"
+                     Source="avares://Baffleword/Assets/Images/toast_burst.png"
+                     Width="204"
+                     Height="70"
+                     Margin="-60,0"
+                     Stretch="Uniform"
+                     IsHitTestVisible="False"
+                     RenderOptions.BitmapInterpolationMode="HighQuality">
+                <Image.OpacityMask>
+                  <!-- Across, the mask reaches 24% of the burst's 204 px: 49 px from the badge's center, where the
+                       text column starts. Up and down it reaches the burst's full height, as before. -->
+                  <RadialGradientBrush Center="50%,50%" GradientOrigin="50%,50%" RadiusX="24%" RadiusY="50%">
+                    <GradientStop Color="#FF000000" Offset="0" />
+                    <GradientStop Color="#CC000000" Offset="0.45" />
+                    <GradientStop Color="#00000000" Offset="1" />
+                  </RadialGradientBrush>
+                </Image.OpacityMask>
+              </Image>
+              <Image Classes="badge"
+                     Width="64"
+                     Height="64"
+                     HorizontalAlignment="Center"
+                     VerticalAlignment="Center"
+                     RenderOptions.BitmapInterpolationMode="HighQuality"
+                     Source="{Binding Converter={StaticResource ToastBadgeConverter}}" />
+            </Panel>
+            <StackPanel Grid.Column="1"
+                        Margin="8,0,0,0"
+                        VerticalAlignment="Center">
+              <TextBlock Text="Achievement Unlocked" Classes="toast-overline" />
+              <TextBlock Text="{Binding Name}" Classes="title toast-title" />
+              <TextBlock Text="{Binding Description}" Classes="body toast-description" />
+            </StackPanel>
+          </Grid>
+        </controls:NineSliceFrame>
+      </Border>
+    </DataTemplate>
+  </Window.Resources>
+
+  <!-- Every screen, its toasts and their sparkles are laid out at the UI scale and drawn scaled, so they grow together. -->
+  <controls:UiScaleHost x:Name="ScaleHost">
+    <Grid>
+      <!-- The splash: the logo on the page gradient while the game loads, until the title replaces it. -->
+      <Image x:Name="Splash"
+             Width="640"
+             HorizontalAlignment="Center"
+             VerticalAlignment="Center"
+             Stretch="Uniform"
+             IsHitTestVisible="False"
+             RenderOptions.BitmapInterpolationMode="HighQuality" />
+
+      <!-- The screens, cross-fading one into the next (instantly under reduced motion). -->
+      <TransitioningContentControl x:Name="ContentArea" PageTransition="{x:Null}" />
+
+      <!-- ClipToBounds is off so each toast's soft shadow is not cut off at the container edge. -->
+      <ItemsControl x:Name="ToastContainer"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Bottom"
+                    Margin="0,0,16,16"
+                    ClipToBounds="False"
+                    IsHitTestVisible="False" />
+
+      <!-- The error banner: a failed start or load, said in a sentence at the top, over a screen that stays usable. -->
+      <views:ErrorBannerView x:Name="ErrorBanner" />
+
+      <!-- Gold sparkle over a toast's badge as it lands. -->
+      <fx:FxLayer x:Name="ToastFx" />
+    </Grid>
+  </controls:UiScaleHost>
+</Window>

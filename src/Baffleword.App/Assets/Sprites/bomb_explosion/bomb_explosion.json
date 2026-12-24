@@ -1,0 +1,192 @@
+{
+  "name": "bomb_explosion",
+  "frame_width": 272,
+  "frame_height": 272,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 20,
+  "loop": false,
+  "anchor": {
+    "x": 136.0,
+    "y": 136.0,
+    "kind": "blast_center (tile center)"
+  },
+  "tile_size_px": 160,
+  "notes": "Frames 1-3: lit bomb sitting on the tile (bomb body ~72% of the tile edge). Hide the tile from frame 4 (flash). The blast reaches ~1.5x the tile edge, so draw this frame centered on the tile and allow it to overlap neighbours.",
+  "source": "raw/bomb_explosion_v2.png",
+  "tile_rect": [
+    56,
+    56,
+    160,
+    160
+  ],
+  "suggested_duration_ms": 800,
+  "atlas": {
+    "pages": [
+      {
+        "file": "bomb_explosion_p0.webp",
+        "width": 724,
+        "height": 1008
+      }
+    ],
+    "frames": [
+      [
+        0,
+        551,
+        501,
+        132,
+        182,
+        79,
+        27
+      ],
+      [
+        0,
+        215,
+        704,
+        131,
+        178,
+        79,
+        34
+      ],
+      [
+        0,
+        427,
+        501,
+        120,
+        183,
+        76,
+        27
+      ],
+      [
+        0,
+        220,
+        501,
+        203,
+        190,
+        30,
+        35
+      ],
+      [
+        0,
+        246,
+        4,
+        226,
+        239,
+        20,
+        11
+      ],
+      [
+        0,
+        4,
+        4,
+        238,
+        255,
+        14,
+        3
+      ],
+      [
+        0,
+        4,
+        263,
+        233,
+        234,
+        19,
+        19
+      ],
+      [
+        0,
+        476,
+        4,
+        220,
+        237,
+        26,
+        17
+      ],
+      [
+        0,
+        241,
+        263,
+        222,
+        222,
+        25,
+        25
+      ],
+      [
+        0,
+        467,
+        263,
+        226,
+        207,
+        23,
+        34
+      ],
+      [
+        0,
+        4,
+        501,
+        212,
+        199,
+        30,
+        36
+      ],
+      [
+        0,
+        4,
+        704,
+        207,
+        181,
+        33,
+        44
+      ],
+      [
+        0,
+        350,
+        704,
+        193,
+        173,
+        39,
+        49
+      ],
+      [
+        0,
+        547,
+        704,
+        170,
+        164,
+        50,
+        55
+      ],
+      [
+        0,
+        4,
+        889,
+        130,
+        115,
+        71,
+        79
+      ],
+      [
+        0,
+        138,
+        889,
+        52,
+        53,
+        113,
+        85
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "ec6fc78e91bea0ecda59fd6d625aba669b0f7b61c5f4d2393dcd3398b2edf542",
+    "json": "fc9aaf062b61a0a92d643ca07f636d32260380d4b2f89f42658bec430d1247d3"
+  },
+  "pack": null,
+  "segments": {
+    "calm": [
+      7,
+      16
+    ]
+  }
+}

@@ -1,0 +1,185 @@
+<!-- SPDX-FileCopyrightText: 2025-2026 Randy Northrup -->
+<!-- SPDX-License-Identifier: MIT -->
+<UserControl x:Class="Baffleword.App.Views.HighScoresView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:b="using:Baffleword.App.Behaviors"
+             xmlns:vm="using:Baffleword.App.ViewModels"
+             xmlns:controls="using:Baffleword.App.Controls"
+             xmlns:fxa="using:Baffleword.Fx.Avalonia"
+             x:DataType="vm:HighScoresViewModel">
+  <UserControl.Styles>
+    <Style Selector="Button.tab">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="Padding" Value="10,7" />
+      <Setter Property="MinHeight" Value="38" />
+    </Style>
+    <Style Selector="TextBlock.filter-label">
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="HorizontalAlignment" Value="Right" />
+      <Setter Property="Margin" Value="0,0,12,6" />
+    </Style>
+  </UserControl.Styles>
+
+  <Grid RowDefinitions="Auto,Auto,*,Auto">
+    <fxa:LivingScene Grid.RowSpan="4" x:Name="Scene" Scene="{DynamicResource Look.Scene.HighScores}" />
+
+    <controls:NineSliceFrame Grid.Row="0" Classes="plaque room-title">
+      <controls:HeadingText Text="High Scores" Classes="h1" HorizontalAlignment="Center" />
+    </controls:NineSliceFrame>
+
+    <!-- The filters, each row labeled: the table, the board, and for Tournament and Seeded the letters (Classic,
+         Numbers or Cipher, each ranked apart). They sit on a card so the labels read on any scene. -->
+    <controls:NineSliceFrame Grid.Row="1" Classes="card room-content room-card" x:Name="Filters" Margin="24,0,24,12">
+      <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="12">
+        <TextBlock Grid.Row="0" Text="Table" Classes="label filter-label" x:Name="TableLabel" />
+        <UniformGrid Grid.Row="0"
+                     Grid.Column="1"
+                     Rows="1"
+                     x:Name="TableTabs"
+                     Margin="0,0,0,6">
+          <Button Content="Tournament"
+                  Command="{Binding ShowTournamentCommand}"
+                  Classes="secondary tab"
+                  Classes.mode-selected="{Binding IsTournamentSelected}"
+                  Margin="0,0,3,0" />
+          <Button Content="Seeded"
+                  Command="{Binding ShowSeededCommand}"
+                  Classes="secondary tab"
+                  Classes.mode-selected="{Binding IsSeededSelected}"
+                  Margin="3,0,3,0" />
+          <Button Content="Daily"
+                  Command="{Binding ShowDailyCommand}"
+                  Classes="secondary tab"
+                  Classes.mode-selected="{Binding IsDailySelected}"
+                  Margin="3,0,0,0" />
+        </UniformGrid>
+        <TextBlock Grid.Row="1" Text="Board" Classes="label filter-label" x:Name="BoardLabel" />
+        <UniformGrid Grid.Row="1"
+                     Grid.Column="1"
+                     Rows="1"
+                     Margin="0,0,0,6">
+          <Button Content="Standard"
+                  Command="{Binding ShowStandardCommand}"
+                  Classes="secondary tab"
+                  Classes.mode-selected="{Binding IsStandardSelected}"
+                  Margin="0,0,3,0" />
+          <Button Content="Big Board"
+                  Command="{Binding ShowBigBoardCommand}"
+                  Classes="secondary tab"
+                  Classes.mode-selected="{Binding IsBigBoardSelected}"
+                  Margin="3,0,3,0" />
+          <Button Content="Super Board"
+                  Command="{Binding ShowSuperBoardCommand}"
+                  Classes="secondary tab"
+                  Classes.mode-selected="{Binding IsSuperBoardSelected}"
+                  Margin="3,0,0,0" />
+        </UniformGrid>
+        <TextBlock Grid.Row="2" Text="Letters" Classes="label filter-label" x:Name="LettersLabel" IsVisible="{Binding ShowsVariantTabs}" Margin="0,0,12,0" />
+        <UniformGrid Grid.Row="2"
+                     Grid.Column="1"
+                     Rows="1"
+                     x:Name="VariantTabs"
+                     IsVisible="{Binding ShowsVariantTabs}"
+                     Margin="0">
+          <Button Content="Classic"
+                  Command="{Binding ShowPlainCommand}"
+                  Classes="secondary tab"
+                  Classes.mode-selected="{Binding IsPlainSelected}"
+                  MinHeight="34"
+                  Padding="10,4"
+                  Margin="0,0,3,0" />
+          <Button Content="Numbers"
+                  Command="{Binding ShowNumbersCommand}"
+                  Classes="secondary tab"
+                  Classes.mode-selected="{Binding IsNumbersSelected}"
+                  MinHeight="34"
+                  Padding="10,4"
+                  Margin="3,0,3,0" />
+          <Button Content="Cipher"
+                  Command="{Binding ShowCipherCommand}"
+                  Classes="secondary tab"
+                  Classes.mode-selected="{Binding IsCipherSelected}"
+                  MinHeight="34"
+                  Padding="10,4"
+                  Margin="3,0,0,0" />
+        </UniformGrid>
+      </Grid>
+    </controls:NineSliceFrame>
+
+    <!-- The table is capped and centered, as Statistics is, so its columns stay together on a wide window. -->
+    <controls:NineSliceFrame Grid.Row="2"
+                             Classes="list-panel room-content room-card"
+                             x:Name="ScoresPanel">
+      <Grid RowDefinitions="Auto,Auto,*">
+        <TextBlock Grid.Row="0"
+                   Text="{Binding TableNote}"
+                   Classes="caption"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,6" />
+        <!-- Header and rows share identical fixed column widths so the columns line up. -->
+        <Grid Grid.Row="1"
+              Margin="0,0,0,6"
+              ColumnDefinitions="48,70,70,*,96,116">
+          <TextBlock Grid.Column="0" Text="#" Classes="label" x:Name="RankHead" />
+          <TextBlock Grid.Column="1" Text="Score" Classes="label" />
+          <TextBlock Grid.Column="2" Text="Words" Classes="label" />
+          <TextBlock Grid.Column="3" Text="{Binding DetailHeader}" Classes="label" />
+          <TextBlock Grid.Column="4" Text="Complete" Classes="label" />
+          <TextBlock Grid.Column="5" Text="{Binding DateHeader}" Classes="label" />
+        </Grid>
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+          <StackPanel>
+            <TextBlock Text="{Binding EmptyText}"
+                       IsVisible="{Binding IsEmpty}"
+                       Classes="body"
+                       HorizontalAlignment="Center"
+                       Margin="0,14" />
+
+            <ItemsControl ItemsSource="{Binding Scores}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:HighScoreRowViewModel">
+                  <Grid Margin="0,3"
+                        ColumnDefinitions="48,70,70,*,96,116">
+                    <TextBlock Grid.Column="0"
+                               Text="{Binding RankText}"
+                               Classes="body rank"
+                               VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="1"
+                               Text="{Binding Score}"
+                               Classes="title accent" />
+                    <TextBlock Grid.Column="2"
+                               Text="{Binding WordsFound}"
+                               Classes="body"
+                               VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="3"
+                               Text="{Binding Detail}"
+                               Classes="body accent"
+                               VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="4"
+                               Text="{Binding CompletionText}"
+                               Classes="body"
+                               VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="5"
+                               Text="{Binding DateText}"
+                               Classes="caption"
+                               VerticalAlignment="Center" />
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </ScrollViewer>
+      </Grid>
+    </controls:NineSliceFrame>
+
+    <Grid Grid.Row="3" Classes="room-footer" ColumnDefinitions="Auto,*,Auto,12,Auto">
+      <Button Content="Back to Menu"
+              Command="{Binding BackCommand}"
+              b:InitialFocus.IsPrimary="True"
+              Classes="secondary" />
+      <Button Grid.Column="4" Classes="secondary" Content="Online Standings" Command="{Binding OnlineCommand}" />
+      <Button Grid.Column="2" Classes="secondary" Content="Math Records" Command="{Binding MathRecordsCommand}" />
+    </Grid>
+  </Grid>
+</UserControl>

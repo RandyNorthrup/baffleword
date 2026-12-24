@@ -1,0 +1,37 @@
+{
+  "name": "coin_spin_loop",
+  "image": "coin_spin_loop_sheet.png",
+  "frame_width": 128,
+  "frame_height": 128,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 16,
+  "loop": true,
+  "anchor": {
+    "x": 64.0,
+    "y": 64.0,
+    "kind": "coin_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Coin tile: a gold coin spinning on the tile. 16 frames = one half turn (0-168.75 deg in 11.25 deg steps); the two faces are identical so the last frame flows into frame 1. Built procedurally from AI layers (face-on coin + edge-on reeded rim): even pacing, the rim on the physically correct side, a reflection that sweeps across the face, a screen-space twinkle on frames 1-3 and a soft contact shadow (down-right). The anchor is the coin centre; the preview places it on the tile's top-right corner (suggested_placement) so the letter stays readable, but it can be centred anywhere. Coin diameter 96 px = 50% of tile_size_px (the pilot coin_sparkle geometry). For a calmer tile, hold frame 1 for 0.5-1.5 s between spins.",
+  "tile_rect": [
+    -101,
+    37,
+    192,
+    192
+  ],
+  "suggested_duration_ms": 1000,
+  "source": "raw/coin_layers_v1.png (face cell 1 + edge cell 2; procedural spin, coin3.py)",
+  "coin_diameter_px": 96,
+  "rim_thickness_px": 19.5,
+  "suggested_placement": {
+    "coin_center_from_tile_center_tiles": [
+      0.36,
+      -0.36
+    ],
+    "note": "top-right corner badge; overlaps the tile edge by ~4 px"
+  },
+  "degrees_per_frame": 11.25
+}

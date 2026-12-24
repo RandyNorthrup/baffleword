@@ -1,0 +1,571 @@
+{
+  "name": "wizard_idle_loop",
+  "frame_width": 576,
+  "frame_height": 592,
+  "frame_count": 24,
+  "columns": 5,
+  "rows": 5,
+  "order": "row-major",
+  "fps": 8,
+  "loop": true,
+  "anchor": {
+    "x": 290.5,
+    "y": 578.0,
+    "kind": "ground_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Wizard idle loop (3 s at 8 fps) while he stands in the scene above the board. Procedural animation of the model sheet's idle pose (pose 1), with no redrawn frame: two calm breaths, a slow weight shift, the floating spellbook bobbing on his palm, his beard's tip and the robe's hem swaying, the hat's curled tip nodding, one blink (frames 17-18), the staff's crystal and the book's pages pulsing cyan and twinkles on the crystal, the hat's star and the pages. Frame 1 is the exact model pose and is pixel-identical (pivot-aligned) to frame 1 of wizard_telegraph, wizard_hurt, wizard_enraged and wizard_defeat and to the last frame of wizard_attack.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 290.5,
+    "y": 578.0,
+    "kind": "ground_center"
+  },
+  "suggested_duration_ms": 3000,
+  "frame_durations_ms": [
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125
+  ],
+  "source": "picked model sheet pose 1 + procedural",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "the model sheet's idle pose (pose 1), animated procedurally (displacement warps, a painted blink, pulsing glows and twinkles)",
+    "ai_originals": [
+      {
+        "file": "../picked/wizard-model.png",
+        "sha256": "4e15611e117d357ed26303ea93bc04cbd77f51e3662418c7272669383e9be016",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.3,
+  "joins": "every Wizard sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "wizard_idle_loop",
+    "wizard_telegraph",
+    "wizard_attack",
+    "wizard_hurt",
+    "wizard_enraged",
+    "wizard_defeat"
+  ],
+  "placement": "the boss stands in the scene above the board, facing left; put the pivot (ground_center: the ground line under his idle pose's centre) on the boss's ground line and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 550,
+  "boss_width_px": 541,
+  "enraged_aura": {
+    "color": "#4FFFE0",
+    "rgb": [
+      79,
+      255,
+      224
+    ],
+    "strength": 0.48,
+    "strength_min": 0.34,
+    "strength_max": 0.62,
+    "pulse_period_ms": 700,
+    "spread_px": 11,
+    "blur_px": 16,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "wizard_enraged frames 6-end"
+    ],
+    "why": "bright aqua-cyan magic, his crystal's colour pushed toward mint so it is distinct from the Thunderbird's electric blue; it is the strongest contrast against his dark plum library, where his plum robes otherwise blend in (the model sheet's weak point)"
+  },
+  "atlas": {
+    "pages": [
+      {
+        "file": "wizard_idle_loop_p0.webp",
+        "width": 2804,
+        "height": 2880
+      }
+    ],
+    "frames": [
+      [
+        0,
+        1124,
+        2307,
+        555,
+        568,
+        10,
+        14
+      ],
+      [
+        0,
+        1683,
+        1733,
+        556,
+        569,
+        10,
+        13
+      ],
+      [
+        0,
+        2242,
+        1158,
+        555,
+        570,
+        11,
+        12
+      ],
+      [
+        0,
+        4,
+        1158,
+        555,
+        571,
+        12,
+        11
+      ],
+      [
+        0,
+        564,
+        581,
+        555,
+        572,
+        12,
+        10
+      ],
+      [
+        0,
+        4,
+        4,
+        555,
+        573,
+        12,
+        9
+      ],
+      [
+        0,
+        563,
+        4,
+        556,
+        573,
+        12,
+        9
+      ],
+      [
+        0,
+        1123,
+        4,
+        555,
+        573,
+        12,
+        9
+      ],
+      [
+        0,
+        1123,
+        581,
+        555,
+        572,
+        12,
+        10
+      ],
+      [
+        0,
+        563,
+        1158,
+        555,
+        571,
+        12,
+        11
+      ],
+      [
+        0,
+        4,
+        1733,
+        555,
+        570,
+        11,
+        12
+      ],
+      [
+        0,
+        2243,
+        1733,
+        556,
+        569,
+        10,
+        13
+      ],
+      [
+        0,
+        1683,
+        2307,
+        555,
+        568,
+        10,
+        14
+      ],
+      [
+        0,
+        4,
+        2307,
+        556,
+        569,
+        9,
+        13
+      ],
+      [
+        0,
+        563,
+        1733,
+        556,
+        570,
+        8,
+        12
+      ],
+      [
+        0,
+        1122,
+        1158,
+        556,
+        571,
+        8,
+        11
+      ],
+      [
+        0,
+        1682,
+        581,
+        557,
+        572,
+        7,
+        10
+      ],
+      [
+        0,
+        1682,
+        4,
+        556,
+        573,
+        7,
+        9
+      ],
+      [
+        0,
+        2242,
+        4,
+        556,
+        573,
+        7,
+        9
+      ],
+      [
+        0,
+        4,
+        581,
+        556,
+        573,
+        7,
+        9
+      ],
+      [
+        0,
+        2243,
+        581,
+        557,
+        572,
+        7,
+        10
+      ],
+      [
+        0,
+        1682,
+        1158,
+        556,
+        571,
+        8,
+        11
+      ],
+      [
+        0,
+        1123,
+        1733,
+        556,
+        570,
+        8,
+        12
+      ],
+      [
+        0,
+        564,
+        2307,
+        556,
+        569,
+        9,
+        13
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "a492ab8a53510b38b64d842f3168e44e43a40d0123cd35159f4a3a49b13392d1",
+    "json": "8cdf7bb7cf2a7a41093852d9f8e3ff1a36416f7a0957acb4aead89fc90985d60"
+  },
+  "pack": "boss-wizard",
+  "aura": {
+    "color": "#4FFFE0",
+    "strength_min": 0.34,
+    "strength_max": 0.62,
+    "pulse_period_ms": 700,
+    "spread_px": 11,
+    "blur_px": 16,
+    "pad_px": 59,
+    "scale": 2,
+    "frame_width": 347,
+    "frame_height": 355,
+    "atlas": {
+      "pages": [
+        {
+          "file": "wizard_idle_loop_aura_p0.webp",
+          "width": 1660,
+          "height": 1692
+        }
+      ],
+      "frames": [
+        [
+          0,
+          666,
+          1355,
+          326,
+          332,
+          11,
+          15
+        ],
+        [
+          0,
+          4,
+          681,
+          327,
+          333,
+          11,
+          14
+        ],
+        [
+          0,
+          335,
+          681,
+          327,
+          333,
+          11,
+          14
+        ],
+        [
+          0,
+          666,
+          681,
+          326,
+          333,
+          12,
+          14
+        ],
+        [
+          0,
+          665,
+          4,
+          326,
+          334,
+          12,
+          13
+        ],
+        [
+          0,
+          995,
+          4,
+          326,
+          334,
+          12,
+          13
+        ],
+        [
+          0,
+          4,
+          4,
+          326,
+          335,
+          12,
+          12
+        ],
+        [
+          0,
+          1325,
+          4,
+          326,
+          334,
+          12,
+          13
+        ],
+        [
+          0,
+          4,
+          343,
+          326,
+          334,
+          12,
+          13
+        ],
+        [
+          0,
+          996,
+          681,
+          326,
+          333,
+          12,
+          14
+        ],
+        [
+          0,
+          1326,
+          681,
+          327,
+          333,
+          11,
+          14
+        ],
+        [
+          0,
+          4,
+          1018,
+          327,
+          333,
+          11,
+          14
+        ],
+        [
+          0,
+          996,
+          1355,
+          326,
+          332,
+          11,
+          15
+        ],
+        [
+          0,
+          335,
+          1018,
+          327,
+          333,
+          10,
+          14
+        ],
+        [
+          0,
+          666,
+          1018,
+          327,
+          333,
+          10,
+          14
+        ],
+        [
+          0,
+          997,
+          1018,
+          327,
+          333,
+          10,
+          14
+        ],
+        [
+          0,
+          334,
+          343,
+          327,
+          334,
+          9,
+          13
+        ],
+        [
+          0,
+          665,
+          343,
+          327,
+          334,
+          9,
+          13
+        ],
+        [
+          0,
+          334,
+          4,
+          327,
+          335,
+          9,
+          12
+        ],
+        [
+          0,
+          996,
+          343,
+          327,
+          334,
+          9,
+          13
+        ],
+        [
+          0,
+          1327,
+          343,
+          327,
+          334,
+          9,
+          13
+        ],
+        [
+          0,
+          1328,
+          1018,
+          327,
+          333,
+          10,
+          14
+        ],
+        [
+          0,
+          4,
+          1355,
+          327,
+          333,
+          10,
+          14
+        ],
+        [
+          0,
+          335,
+          1355,
+          327,
+          333,
+          10,
+          14
+        ]
+      ]
+    }
+  }
+}

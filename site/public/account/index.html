@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- SPDX-FileCopyrightText: 2025-2026 Randy Northrup -->
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online account tools · Baffleword</title>
+  <meta name="description" content="Export your Baffleword online data or delete your online profile.">
+  <link rel="canonical" href="https://baffleword.com/account/">
+  <meta name="theme-color" content="#140d08">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">Baffleword</a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#download">Download</a>
+        <a href="/leaderboards/">Standings</a>
+        <a href="/support/">Support</a>
+        <a href="https://github.com/RandyNorthrup/baffleword">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <article class="panel prose">
+      <h1>Online account tools</h1>
+      <p id="status" role="status" aria-live="polite"></p>
+      <form id="signin">
+        <p>In the game, open <strong>Online play → Account</strong> and choose <strong>Copy Web Sign-in Code</strong>. The code works once and expires in five minutes.</p>
+        <label for="code">Web sign-in code</label><input id="code" type="password" autocomplete="off" required maxlength="43">
+        <div id="challenge"></div><button type="submit">Connect account</button>
+      </form>
+      <section id="profile" hidden><h2 id="handle"></h2>
+        <div class="account-actions">
+          <button type="button" id="export">Download my online data</button>
+          <button type="button" id="close">Sign out</button>
+        </div>
+        <form id="erase"><h2>Delete online profile</h2><p>This removes the online account and its game records. The local game save stays on your device.</p>
+          <label for="confirm">Type your current public handle</label><input id="confirm" autocomplete="off" required maxlength="32">
+          <button type="submit">Delete online profile</button>
+        </form>
+      </section><script src="/account/account.js" defer></script>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2025–2026 Randy Northrup</span>
+      <nav aria-label="Footer">
+        <a href="/support/">Support</a>
+        <a href="/press/">Press</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/online-terms/">Online play terms</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

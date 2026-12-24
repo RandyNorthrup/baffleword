@@ -1,0 +1,132 @@
+{
+  "name": "alien_ufo_tractor_beam",
+  "frame_width": 304,
+  "frame_height": 368,
+  "frame_count": 8,
+  "columns": 3,
+  "rows": 3,
+  "order": "row-major",
+  "fps": 12,
+  "loop": true,
+  "anchor": {
+    "x": 152.0,
+    "y": 12.0,
+    "kind": "beam_origin"
+  },
+  "tile_size_px": 192,
+  "notes": "Alien UFO tractor beam overlay, 8-frame loop at 12 fps: a cone of shimmering violet light, rings travelling down it and sparkles rising, ending in a glowing pool. Its pivot is the cone's apex (the top centre): put it on alien_ufo_attack's emitter_px from its impact_frame (3) and stretch it vertically (sy = the distance to the targeted tile's centre / length_px) so the pool lands on the tile; draw it behind the saucer and in front of the board. While it holds, lift the tile up the beam; when the UFO drops the tile back, play alien_ufo_drop_sparkle on it. The pool is about a tile wide (pool_width_px). The previews show it on a tile.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 152.0,
+    "y": 12.0,
+    "kind": "beam_origin"
+  },
+  "suggested_duration_ms": 667,
+  "source": "anim/raw/alien-ufo-tractor_beam-v1.png",
+  "scale_from_source": 0.683,
+  "length_px": 286.3,
+  "pool_width_px": 220.8,
+  "direction": "down",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI 4 x 2 beam sheet, split by components, registered on the cone's apex and scaled so its pool is about a tile wide; the AI cone (the low 20th percentile of its 8 frames) with procedural rings travelling down, rising sparkles and a pulsing pool",
+    "ai_originals": [
+      {
+        "file": "raw/alien-ufo-tractor_beam-v1.png",
+        "sha256": "b7c005d1796df653c20739d2c3907f2dd71f7553a69c64d4655ec8cc4aa939c7",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "atlas": {
+    "pages": [
+      {
+        "file": "alien_ufo_tractor_beam_p0.webp",
+        "width": 748,
+        "height": 1096
+      }
+    ],
+    "frames": [
+      [
+        0,
+        251,
+        4,
+        243,
+        358,
+        31,
+        10
+      ],
+      [
+        0,
+        4,
+        4,
+        243,
+        361,
+        31,
+        7
+      ],
+      [
+        0,
+        498,
+        4,
+        243,
+        358,
+        31,
+        10
+      ],
+      [
+        0,
+        4,
+        369,
+        243,
+        358,
+        31,
+        10
+      ],
+      [
+        0,
+        251,
+        369,
+        243,
+        358,
+        31,
+        10
+      ],
+      [
+        0,
+        498,
+        369,
+        243,
+        358,
+        31,
+        10
+      ],
+      [
+        0,
+        4,
+        731,
+        243,
+        358,
+        31,
+        10
+      ],
+      [
+        0,
+        251,
+        731,
+        247,
+        358,
+        29,
+        10
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "8e90a57d25c1ca6e231164f9b3375a159dd1992c25d57ee7cb10df30161a07d8",
+    "json": "1b2434c12893ebd598a8d258ce4ff43e01a8e05bceb31e8e30e9e8c082dd6368"
+  },
+  "pack": "boss-alien-ufo"
+}

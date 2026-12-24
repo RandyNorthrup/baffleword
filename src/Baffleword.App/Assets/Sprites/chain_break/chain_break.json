@@ -1,0 +1,298 @@
+{
+  "name": "chain_break",
+  "frame_width": 320,
+  "frame_height": 320,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 27,
+  "loop": false,
+  "anchor": {
+    "x": 160.0,
+    "y": 160.0,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Locked tile, first word (gap G-3): the chains pull taut, the padlock springs open, the central ring snaps with a white-blue flash and the links fly off; the tile stays on the board (the second word bursts it as a plain tile). Frame 1 is pixel-identical to chain_lock_loop frame 1. Draw it OVER the letter tile.",
+  "tile_rect": [
+    64,
+    64,
+    192,
+    192
+  ],
+  "suggested_duration_ms": 593,
+  "source": "raw/chain_break-v1.png (one AI 4x4 sheet, registered)",
+  "provenance": {
+    "generator": "OpenAI image generation via the Codex CLI",
+    "derived": true,
+    "originals": "raw/ (byte-identical to the Codex originals, C2PA caBX intact)"
+  },
+  "registration": [
+    {
+      "frame": 1,
+      "source_cell": 1,
+      "mode": "body",
+      "edge_touch": false
+    },
+    {
+      "frame": 2,
+      "source_cell": 2,
+      "mode": "body",
+      "edge_touch": false
+    },
+    {
+      "frame": 3,
+      "source_cell": 3,
+      "mode": "body",
+      "edge_touch": false
+    },
+    {
+      "frame": 4,
+      "source_cell": 4,
+      "mode": "body",
+      "edge_touch": false
+    },
+    {
+      "frame": 5,
+      "source_cell": 5,
+      "mode": "even",
+      "edge_touch": false
+    },
+    {
+      "frame": 6,
+      "source_cell": 6,
+      "mode": "even",
+      "edge_touch": false
+    },
+    {
+      "frame": 7,
+      "source_cell": 7,
+      "mode": "even",
+      "edge_touch": false
+    },
+    {
+      "frame": 8,
+      "source_cell": 8,
+      "mode": "even",
+      "edge_touch": false
+    },
+    {
+      "frame": 9,
+      "source_cell": 9,
+      "mode": "even",
+      "edge_touch": false
+    },
+    {
+      "frame": 10,
+      "source_cell": 10,
+      "mode": "even",
+      "edge_touch": false
+    },
+    {
+      "frame": 11,
+      "source_cell": 11,
+      "mode": "even",
+      "edge_touch": false
+    },
+    {
+      "frame": 12,
+      "source_cell": 12,
+      "mode": "even",
+      "edge_touch": false
+    },
+    {
+      "frame": 13,
+      "source_cell": 13,
+      "mode": "even",
+      "edge_touch": false
+    },
+    {
+      "frame": 14,
+      "source_cell": 14,
+      "mode": "even",
+      "edge_touch": false
+    },
+    {
+      "frame": 15,
+      "source_cell": 15,
+      "mode": "even",
+      "edge_touch": false
+    },
+    {
+      "frame": 16,
+      "source_cell": 16,
+      "mode": "even",
+      "edge_touch": false
+    }
+  ],
+  "scale_from_raw": 1.096,
+  "haze_removed": "alpha floor 10 subtracted and cell edges feathered 6% (the AI left a faint haze over the cells)",
+  "first_frame_matches": "chain_lock_loop frame 1",
+  "atlas": {
+    "pages": [
+      {
+        "file": "chain_break_p0.webp",
+        "width": 940,
+        "height": 1152
+      }
+    ],
+    "frames": [
+      [
+        0,
+        276,
+        613,
+        256,
+        264,
+        32,
+        35
+      ],
+      [
+        0,
+        322,
+        4,
+        297,
+        299,
+        11,
+        17
+      ],
+      [
+        0,
+        625,
+        316,
+        297,
+        289,
+        23,
+        23
+      ],
+      [
+        0,
+        4,
+        613,
+        268,
+        282,
+        26,
+        26
+      ],
+      [
+        0,
+        301,
+        316,
+        320,
+        292,
+        0,
+        17
+      ],
+      [
+        0,
+        4,
+        4,
+        314,
+        308,
+        0,
+        6
+      ],
+      [
+        0,
+        623,
+        4,
+        313,
+        299,
+        2,
+        6
+      ],
+      [
+        0,
+        4,
+        316,
+        293,
+        293,
+        1,
+        10
+      ],
+      [
+        0,
+        536,
+        613,
+        249,
+        257,
+        33,
+        18
+      ],
+      [
+        0,
+        4,
+        899,
+        258,
+        246,
+        32,
+        25
+      ],
+      [
+        0,
+        266,
+        899,
+        270,
+        241,
+        29,
+        25
+      ],
+      [
+        0,
+        694,
+        899,
+        176,
+        117,
+        70,
+        92
+      ],
+      [
+        0,
+        540,
+        899,
+        150,
+        128,
+        89,
+        101
+      ],
+      [
+        0,
+        874,
+        899,
+        26,
+        25,
+        135,
+        140
+      ],
+      [
+        0,
+        904,
+        899,
+        13,
+        13,
+        152,
+        146
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "1ca41a42aef345b5c6c8d2f0305b64930029cbedc29a70c8a666ecdaf2fbebfa",
+    "json": "8aa90151a9542d7d7e4ee95fc1cee34dad4def8b7b7b90e5536682bb0658979b"
+  },
+  "pack": "tricks",
+  "segments": {
+    "calm": [
+      7,
+      16
+    ]
+  }
+}

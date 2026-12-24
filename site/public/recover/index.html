@@ -1,0 +1,51 @@
+<!doctype html>
+<!-- SPDX-FileCopyrightText: 2025-2026 Randy Northrup -->
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Device recovery · Baffleword</title>
+  <meta name="description" content="Use a short-lived email code to recover your Baffleword online account.">
+  <link rel="canonical" href="https://baffleword.com/recover/">
+  <meta name="theme-color" content="#140d08">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">Baffleword</a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#download">Download</a>
+        <a href="/leaderboards/">Standings</a>
+        <a href="/support/">Support</a>
+        <a href="https://github.com/RandyNorthrup/baffleword">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <article class="panel prose">
+      <h1>Recover your device</h1>
+      <p>In Baffleword, open Online play and choose Recovery options. Paste the one-time code from your email, then confirm it. For an address you are adding to an existing profile, enter it in Account.</p>
+      <p id="result" role="status"></p>
+      <div id="recovery" hidden><label for="code">One-time code</label><input id="code" readonly autocomplete="off" spellcheck="false"><button id="copy" type="button">Copy code</button></div>
+      <script src="/recovery.js" defer></script>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2025–2026 Randy Northrup</span>
+      <nav aria-label="Footer">
+        <a href="/support/">Support</a>
+        <a href="/press/">Press</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/online-terms/">Online play terms</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

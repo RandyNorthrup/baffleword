@@ -1,0 +1,48 @@
+{
+  "name": "sloth_vine_segment",
+  "frame_width": 96,
+  "frame_height": 160,
+  "frame_count": 1,
+  "columns": 1,
+  "rows": 1,
+  "order": "row-major",
+  "fps": 1,
+  "loop": false,
+  "anchor": {
+    "x": 48,
+    "y": 80.0,
+    "kind": "vine_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Vertically tileable vine strip (96 x 160) for extending the sloth's vine from the top of the lower/panic frames up to the top of the screen. Repeat it upward with its centre on the frames' vine_top_x column.",
+  "source": "raw/sloth_lower_v1.png frame 1 (cross-faded seam)",
+  "tile_rect": null,
+  "footprint": null,
+  "suggested_duration_ms": 0,
+  "tileable": "vertical",
+  "atlas": {
+    "pages": [
+      {
+        "file": "sloth_vine_segment_p0.webp",
+        "width": 104,
+        "height": 168
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        4,
+        96,
+        160,
+        0,
+        0
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "2f0537921c8a6e622c3b99d9b354bff11e2184af0acc5dcd39f27b7638e6d1c2",
+    "json": "1111170f469a492a403c0d1d6ed866e554fcb17c291e299bf2e2aec12d8f1fd7"
+  },
+  "pack": "visitor-sloth"
+}

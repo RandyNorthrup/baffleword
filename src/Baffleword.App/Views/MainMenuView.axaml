@@ -1,0 +1,89 @@
+<!-- SPDX-FileCopyrightText: 2025-2026 Randy Northrup -->
+<!-- SPDX-License-Identifier: MIT -->
+<UserControl x:Class="Baffleword.App.Views.MainMenuView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:Baffleword.App.Controls"
+             xmlns:vm="using:Baffleword.App.ViewModels"
+             xmlns:fxa="using:Baffleword.Fx.Avalonia"
+             xmlns:b="using:Baffleword.App.Behaviors"
+             x:DataType="vm:MainMenuViewModel">
+  <UserControl.Styles>
+    <Style Selector="Button.title-link">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Left" />
+      <Setter Property="Padding" Value="10,6" />
+      <Setter Property="MinHeight" Value="43" />
+      <Setter Property="Foreground" Value="{DynamicResource OnSecondaryBrush}" />
+      <Setter Property="FontSize" Value="{StaticResource TitleTextSize}" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Name="LinkSurface" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="2" CornerRadius="7" Padding="{TemplateBinding Padding}">
+            <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                              Foreground="{TemplateBinding Foreground}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalAlignment="Center" />
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="Button.title-link:pointerover">
+      <Setter Property="Background" Value="#A3454430" />
+      <Setter Property="Foreground" Value="#FFF1B0" />
+    </Style>
+    <Style Selector="Button.title-link:focus-visible">
+      <Setter Property="BorderBrush" Value="#FFD979" />
+      <Setter Property="Background" Value="#D128352C" />
+    </Style>
+    <Style Selector="Button.title-link:pressed"><Setter Property="Background" Value="#E1433924" /></Style>
+    <Style Selector="Button.utility">
+      <Setter Property="FontSize" Value="{StaticResource ControlTextSize}" />
+      <Setter Property="Foreground" Value="{DynamicResource OnSecondaryBrush}" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="Padding" Value="4,5" />
+    </Style>
+    <Style Selector="Button.utility.danger"><Setter Property="Foreground" Value="{DynamicResource OnDangerBrush}" /></Style>
+  </UserControl.Styles>
+  <Grid Background="#19241F" ColumnDefinitions="0.43*,0.57*">
+    <fxa:LivingScene Grid.ColumnSpan="2" x:Name="Scene" Scene="{DynamicResource Look.Scene.Title}" />
+    <Border Grid.ColumnSpan="2" IsHitTestVisible="False">
+      <Border.Background>
+        <LinearGradientBrush StartPoint="0%,50%" EndPoint="100%,50%">
+          <GradientStop Offset="0" Color="#DC0E1917" />
+          <GradientStop Offset="0.28" Color="#BF101B18" />
+          <GradientStop Offset="0.43" Color="#69121B16" />
+          <GradientStop Offset="0.61" Color="#00121B16" />
+        </LinearGradientBrush>
+      </Border.Background>
+    </Border>
+    <Grid Grid.Column="0" MaxWidth="470" Margin="26,18,12,16" RowDefinitions="*,Auto">
+      <Grid VerticalAlignment="Center" RowDefinitions="Auto,Auto" RowSpacing="24">
+        <Grid MinHeight="90" MaxHeight="145">
+          <c:TitleWordmark x:Name="Wordmark"
+                 Art="{DynamicResource Look.Title}" Stretch="Uniform" HorizontalAlignment="Stretch" AutomationProperties.Name="Baffleword" />
+        </Grid>
+        <StackPanel Grid.Row="1" x:Name="Menu" MaxWidth="374" HorizontalAlignment="Stretch">
+          <Button x:Name="PlayButton" Content="Play" Command="{Binding PlayCommand}" Classes="primary"
+                  FontSize="{StaticResource SectionTextSize}" MinHeight="58" HorizontalAlignment="Stretch" Margin="0,0,0,14"
+                  b:InitialFocus.IsPrimary="True" />
+          <UniformGrid Rows="2" Columns="2">
+            <Button Classes="secondary title-link" Content="High Scores" Command="{Binding HighScoresCommand}" />
+            <Button Classes="secondary title-link" Content="Achievements" Command="{Binding AchievementsCommand}" />
+            <Button Classes="secondary title-link" Content="Statistics" Command="{Binding StatisticsCommand}" />
+            <Button Classes="secondary title-link" Content="How to Play" Command="{Binding HowToPlayCommand}" />
+          </UniformGrid>
+          <Border Height="1" Background="#8EAB9359" Margin="9,12,9,7" />
+          <UniformGrid Rows="1" Columns="3">
+            <Button Classes="secondary title-link utility" Content="Settings" Command="{Binding SettingsCommand}" />
+            <Button Classes="secondary title-link utility" Content="About" Command="{Binding AboutCommand}" />
+            <Button x:Name="QuitButton" Classes="danger title-link utility" Content="Quit" Command="{Binding QuitCommand}" />
+          </UniformGrid>
+        </StackPanel>
+      </Grid>
+      <TextBlock Grid.Row="1" x:Name="Footer" Text="{Binding VersionText, StringFormat='{}{0} · Randy Northrup'}" HorizontalAlignment="Center"
+                 Foreground="#E9DDC2" Margin="0,12,0,0" />
+    </Grid>
+  </Grid>
+</UserControl>

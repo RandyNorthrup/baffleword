@@ -1,0 +1,133 @@
+{
+  "name": "panther_claw_slash",
+  "frame_width": 304,
+  "frame_height": 304,
+  "frame_count": 10,
+  "columns": 4,
+  "rows": 3,
+  "order": "row-major",
+  "fps": 16,
+  "loop": false,
+  "anchor": {
+    "x": 152.0,
+    "y": 152.0,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Panther claw slash overlay on a tile: two sets of glowing emerald claw streaks rip across it, splinters fly, then six crossed dark gouges remain. Ends on panther_shredded_tile (frames 9-10 are that exact state). AI 4x4, tile = the central 50 % of each AI cell; the AI's 'identical' tail frames were replaced by their per-pixel median so the final state is perfectly still.",
+  "tile_rect": [
+    56,
+    56,
+    192,
+    192
+  ],
+  "suggested_duration_ms": 625,
+  "source": "raw/panther_claw_v2.png",
+  "atlas": {
+    "pages": [
+      {
+        "file": "panther_claw_slash_p0.webp",
+        "width": 800,
+        "height": 984
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        770,
+        192,
+        208,
+        78,
+        40
+      ],
+      [
+        0,
+        4,
+        4,
+        251,
+        278,
+        20,
+        23
+      ],
+      [
+        0,
+        259,
+        4,
+        271,
+        273,
+        14,
+        27
+      ],
+      [
+        0,
+        534,
+        4,
+        259,
+        263,
+        22,
+        40
+      ],
+      [
+        0,
+        4,
+        286,
+        269,
+        261,
+        24,
+        14
+      ],
+      [
+        0,
+        277,
+        286,
+        265,
+        253,
+        21,
+        19
+      ],
+      [
+        0,
+        450,
+        551,
+        236,
+        213,
+        22,
+        52
+      ],
+      [
+        0,
+        546,
+        286,
+        223,
+        215,
+        43,
+        52
+      ],
+      [
+        0,
+        4,
+        551,
+        219,
+        215,
+        41,
+        38
+      ],
+      [
+        0,
+        227,
+        551,
+        219,
+        215,
+        41,
+        38
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "02ade1641f18a810677e5fea25fa364dc3f9ad8e643d39d7617801dacf72647c",
+    "json": "2ad972883c71a2e1c806fca2d54ec1112488f30afaf28ba220b5d1c3498229af"
+  },
+  "pack": "boss-black-panther",
+  "segments": {}
+}

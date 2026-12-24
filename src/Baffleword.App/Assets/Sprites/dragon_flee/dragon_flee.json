@@ -1,0 +1,319 @@
+{
+  "name": "dragon_flee",
+  "frame_width": 784,
+  "frame_height": 768,
+  "frame_count": 12,
+  "columns": 4,
+  "rows": 3,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 386.0,
+    "y": 563.0,
+    "kind": "footprint_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Fire Dragon flee (design 5b step 6): hurt roar, crouch, leap and climb away toward the upper left. Frame 1 is the idle pose (pixel-identical, pivot-aligned, to dragon_idle_loop frame 1). AI poses with a procedural rise. At the end switch to dragon_flight_loop (start on its frame 1) with its pivot at flee pivot + handoff_to_flight.flight_pivot_offset_px and fly it off-screen; drop the Dragon Scale loot on the 2x2 block and reveal the covered tiles.",
+  "tile_rect": [
+    290,
+    467,
+    192,
+    192
+  ],
+  "footprint": {
+    "tiles": [
+      2,
+      2
+    ],
+    "rect": [
+      188,
+      365,
+      396,
+      396
+    ],
+    "grid_gap_px": 12,
+    "note": "rect = the covered tile block in frame px for a board pitch of tile_size_px + grid_gap_px; place the pivot on the centre of the covered block"
+  },
+  "pivot": {
+    "x": 386.0,
+    "y": 563.0,
+    "kind": "footprint_center"
+  },
+  "suggested_duration_ms": 1000,
+  "tile_rect_note": "tile_rect = one tile centred on the pivot (for tools that expect a single tile)",
+  "source": "raw/dragon_flee_v1.png + raw/dragon_model_v1.png pose 1",
+  "handoff_to_flight": {
+    "flight_frame": 1,
+    "flight_pivot_offset_px": [
+      -175.7,
+      -325.0
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.25,
+  "joins": "all grounded dragon sheets are built on one shared canvas and then trimmed; align them on the pivot (footprint centre) and shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "dragon_landing",
+    "dragon_idle_loop",
+    "dragon_inhale",
+    "dragon_breath_loop",
+    "dragon_hurt",
+    "dragon_flee"
+  ],
+  "atlas": {
+    "pages": [
+      {
+        "file": "dragon_flee_p0.webp",
+        "width": 1852,
+        "height": 2136
+      }
+    ],
+    "frames": [
+      [
+        0,
+        571,
+        624,
+        631,
+        518,
+        141,
+        239
+      ],
+      [
+        0,
+        1200,
+        1165,
+        611,
+        460,
+        95,
+        297
+      ],
+      [
+        0,
+        4,
+        1672,
+        611,
+        460,
+        87,
+        297
+      ],
+      [
+        0,
+        619,
+        1672,
+        611,
+        460,
+        94,
+        297
+      ],
+      [
+        0,
+        1234,
+        1672,
+        611,
+        460,
+        91,
+        297
+      ],
+      [
+        0,
+        1144,
+        4,
+        563,
+        537,
+        105,
+        220
+      ],
+      [
+        0,
+        4,
+        624,
+        563,
+        537,
+        105,
+        224
+      ],
+      [
+        0,
+        4,
+        1165,
+        594,
+        503,
+        89,
+        227
+      ],
+      [
+        0,
+        602,
+        1165,
+        594,
+        503,
+        81,
+        195
+      ],
+      [
+        0,
+        4,
+        4,
+        545,
+        616,
+        96,
+        120
+      ],
+      [
+        0,
+        1206,
+        624,
+        593,
+        504,
+        23,
+        108
+      ],
+      [
+        0,
+        553,
+        4,
+        587,
+        606,
+        11,
+        6
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "e1de44f57ef8d88b068e7876b4089cc1df81bc9d2a034b8d558d97a608bfb073",
+    "json": "9b38b2cbc60c08702ede12b7f0d625e56b15bbbf8db17aa58f48707c4bc35e74"
+  },
+  "pack": "boss-fire-dragon",
+  "aura": {
+    "color": "#FFC23D",
+    "strength_min": 0.34,
+    "strength_max": 0.6,
+    "pulse_period_ms": 900,
+    "spread_px": 10,
+    "blur_px": 15,
+    "pad_px": 55,
+    "scale": 2,
+    "frame_width": 447,
+    "frame_height": 439,
+    "atlas": {
+      "pages": [
+        {
+          "file": "dragon_flee_aura_p0.webp",
+          "width": 1076,
+          "height": 1260
+        }
+      ],
+      "frames": [
+        [
+          0,
+          337,
+          361,
+          362,
+          303,
+          77,
+          125
+        ],
+        [
+          0,
+          702,
+          680,
+          353,
+          276,
+          51,
+          153
+        ],
+        [
+          0,
+          4,
+          980,
+          353,
+          276,
+          47,
+          153
+        ],
+        [
+          0,
+          361,
+          980,
+          354,
+          276,
+          50,
+          153
+        ],
+        [
+          0,
+          719,
+          980,
+          353,
+          276,
+          49,
+          153
+        ],
+        [
+          0,
+          670,
+          4,
+          329,
+          315,
+          56,
+          114
+        ],
+        [
+          0,
+          4,
+          361,
+          329,
+          315,
+          56,
+          116
+        ],
+        [
+          0,
+          4,
+          680,
+          345,
+          296,
+          48,
+          120
+        ],
+        [
+          0,
+          353,
+          680,
+          345,
+          296,
+          44,
+          104
+        ],
+        [
+          0,
+          4,
+          4,
+          318,
+          353,
+          53,
+          65
+        ],
+        [
+          0,
+          703,
+          361,
+          345,
+          298,
+          15,
+          58
+        ],
+        [
+          0,
+          326,
+          4,
+          340,
+          348,
+          10,
+          8
+        ]
+      ]
+    }
+  }
+}

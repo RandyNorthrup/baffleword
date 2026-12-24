@@ -1,0 +1,81 @@
+{
+  "name": "tv_casing_plastic",
+  "frame_width": 224,
+  "frame_height": 256,
+  "frame_count": 2,
+  "columns": 2,
+  "rows": 1,
+  "order": "row-major",
+  "fps": 0,
+  "loop": false,
+  "anchor": {
+    "x": 112.0,
+    "y": 136.0,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Retro TV tile casing (plastic). Frame 1 = the complete TV (antenna at rest); frame 2 = the same body WITHOUT the antenna rods, to draw under antenna_wiggle_loop while the TV is tuned (put that sheet's anchor on antenna_mount). The SCREEN IS TRANSPARENT (alpha 0): draw the letter, static and CRT shader behind the casing inside screen_rect (rounded corners, screen_corner_radius_px), or clip with tv_casing_plastic_screen_mask.png (255 = visible screen). The TV replaces the normal tile face: the cabinet is 184 px wide, the feet stand 2 px above the tile bottom and the antenna tips rise above the tile top (draw TV tiles above their upper neighbour or accept the overlap). Both casings share one rod set, so antenna_wiggle_loop fits both.",
+  "suggested_duration_ms": 0,
+  "source": "raw/tv_casings_v1.png (plastic cell; rods replaced by the shared wood rods)",
+  "frames_meaning": [
+    "complete (antenna at rest)",
+    "body only (no rods)"
+  ],
+  "tile_rect": [
+    16,
+    40,
+    192,
+    192
+  ],
+  "screen_rect": [
+    49,
+    96,
+    126,
+    79
+  ],
+  "screen_corner_radius_px": 21.3,
+  "screen_mask": "tv_casing_plastic_screen_mask.png",
+  "antenna_mount": [
+    109,
+    60
+  ],
+  "antenna_sheet": "antenna_wiggle_loop",
+  "antenna_tip_above_tile_px": 25,
+  "frame_may_exceed_tile": true,
+  "static": true,
+  "atlas": {
+    "pages": [
+      {
+        "file": "tv_casing_plastic_p0.webp",
+        "width": 204,
+        "height": 416
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        4,
+        195,
+        224,
+        14,
+        11
+      ],
+      [
+        0,
+        4,
+        232,
+        195,
+        180,
+        14,
+        55
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "65092b6b3bbd44febe73c1ad82fa4f7ccdd51b73b7411a874597589329d12d31",
+    "json": "c0b6b2557d8b0df55902ed53ff02adda1c28306753ec26f0c71b9d2428954368"
+  },
+  "pack": "retro-tv",
+  "layer": "under_letter"
+}

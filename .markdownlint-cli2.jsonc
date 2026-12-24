@@ -1,0 +1,14 @@
+// SPDX-FileCopyrightText: 2025-2026 Randy Northrup
+// SPDX-License-Identifier: MIT
+{
+  "config": {
+    "default": true,
+    "MD013": false,
+    "MD024": { "siblings_only": true },
+    "MD033": false,
+    "MD041": false,
+    "MD060": false
+  },
+  "globs": ["**/*.md"],
+  "ignores": ["**/node_modules/**", "artifacts/**", "docs/delivery/**", "THIRD-PARTY-NOTICES.md", ".claude/**", "**/bin/**", "**/obj/**"]
+}

@@ -1,0 +1,72 @@
+{
+  "name": "spider_web_3x3_damaged",
+  "frame_width": 752,
+  "frame_height": 752,
+  "frame_count": 1,
+  "columns": 1,
+  "rows": 1,
+  "order": "row-major",
+  "fps": 1,
+  "loop": false,
+  "anchor": {
+    "x": 376.0,
+    "y": 376.0,
+    "kind": "block_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Giant Spider web, static overlay: after the first trace through it: torn gaps. Centre it on the middle tile of the 3x3 block (pivot = block centre); it spans the block plus 12 px. AI web (raw/spider_web_v1.png); the damaged/broken states are the same web with procedural tears, so the three states line up exactly.",
+  "tile_rect": [
+    280,
+    280,
+    192,
+    192
+  ],
+  "footprint": {
+    "tiles": [
+      3,
+      3
+    ],
+    "rect": [
+      76,
+      76,
+      600,
+      600
+    ],
+    "grid_gap_px": 12,
+    "note": "rect = the covered tile block in frame px for a board pitch of tile_size_px + grid_gap_px; place the pivot on the centre of the covered block"
+  },
+  "pivot": {
+    "x": 376.0,
+    "y": 376.0,
+    "kind": "block_center"
+  },
+  "suggested_duration_ms": 1000,
+  "tile_rect_note": "tile_rect = one tile centred on the pivot (for tools that expect a single tile)",
+  "source": "raw/spider_web_v1.png + procedural tears",
+  "state": "damaged",
+  "atlas": {
+    "pages": [
+      {
+        "file": "spider_web_3x3_damaged_p0.webp",
+        "width": 728,
+        "height": 716
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        4,
+        718,
+        708,
+        21,
+        25
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "1baf6b9b93f326133956aa8eb166e1f6cf9fe5029a969d601b9a8410e2cfbe23",
+    "json": "bc4291d92f7da89c335ea8c9e2c07d21c9c184e7d4ccf6d664b2a669029450cc"
+  },
+  "pack": "visitor-spider"
+}

@@ -1,0 +1,293 @@
+{
+  "name": "steampunk_robot_gear",
+  "frame_width": 496,
+  "frame_height": 496,
+  "frame_count": 19,
+  "columns": 5,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 20,
+  "loop": false,
+  "anchor": {
+    "x": 248.0,
+    "y": 248.0,
+    "kind": "block_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Gearmaster board gear: one big ornate brass gear laid over a 2 x 2 block of tiles to spin them (19 frames, about 1 s). It drops in over the block (frames 1-4, growing with a little overshoot), makes a quarter turn clockwise (frames 5-15, eased, with a mechanical clunk past the stop) and lifts away (frames 16-19; the last frame is empty). Rotate the block's four tiles one place clockwise during the turn frames (rotation.turn_frames; the gear's angle per frame is in rotation.angle_per_frame_deg), keeping each letter upright. The pivot is the block's centre (the corner the four tiles share); tile_rect is the 2 x 2 block (two tiles and the gap); scale by on-screen tile / tile_size_px. The four openings between the spokes sit over the four tiles, so the letters show through. Draw it in front of the tiles. The gear is four-fold symmetric, so an engine can also rotate the frame-5 gear itself. The previews show the tiles orbiting with it.",
+  "tile_rect": [
+    50,
+    50,
+    396,
+    396
+  ],
+  "footprint": {
+    "tiles": [
+      2,
+      2
+    ],
+    "rect": [
+      50,
+      50,
+      396,
+      396
+    ],
+    "grid_gap_px": 12
+  },
+  "pivot": {
+    "x": 248.0,
+    "y": 248.0,
+    "kind": "block_center"
+  },
+  "suggested_duration_ms": 980,
+  "frame_durations_ms": [
+    50,
+    50,
+    50,
+    60,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    70,
+    50,
+    50,
+    50,
+    50
+  ],
+  "source": "anim/raw/steampunk-robot-gear-v2.png",
+  "rotation": {
+    "degrees_clockwise": 90,
+    "turn_frames": [
+      5,
+      15
+    ],
+    "angle_per_frame_deg": [
+      -18.0,
+      -10.8,
+      -3.6,
+      0.0,
+      4.5,
+      13.9,
+      26.8,
+      41.5,
+      56.4,
+      70.1,
+      81.2,
+      88.3,
+      90.0,
+      92.5,
+      90.0,
+      90.0,
+      90.0,
+      90.0,
+      90.0
+    ]
+  },
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "one AI image (the gear, seen from above) scaled, rotated and faded procedurally",
+    "ai_originals": [
+      {
+        "file": "raw/steampunk-robot-gear-v2.png",
+        "sha256": "ba284148ab2074f6fba4653dbf096445df917a7af88be83cc882f0b76711974a",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "atlas": {
+    "pages": [
+      {
+        "file": "steampunk_robot_gear_p0.webp",
+        "width": 1876,
+        "height": 2232
+      }
+    ],
+    "frames": [
+      [
+        0,
+        437,
+        1806,
+        352,
+        350,
+        71,
+        72
+      ],
+      [
+        0,
+        4,
+        1806,
+        429,
+        420,
+        33,
+        37
+      ],
+      [
+        0,
+        4,
+        4,
+        490,
+        485,
+        3,
+        5
+      ],
+      [
+        0,
+        4,
+        1372,
+        433,
+        430,
+        31,
+        33
+      ],
+      [
+        0,
+        441,
+        1372,
+        435,
+        430,
+        30,
+        33
+      ],
+      [
+        0,
+        880,
+        1372,
+        436,
+        430,
+        31,
+        32
+      ],
+      [
+        0,
+        1320,
+        1372,
+        436,
+        430,
+        30,
+        33
+      ],
+      [
+        0,
+        1307,
+        493,
+        432,
+        434,
+        32,
+        30
+      ],
+      [
+        0,
+        436,
+        493,
+        431,
+        436,
+        34,
+        29
+      ],
+      [
+        0,
+        871,
+        493,
+        432,
+        435,
+        33,
+        30
+      ],
+      [
+        0,
+        4,
+        493,
+        428,
+        437,
+        34,
+        29
+      ],
+      [
+        0,
+        4,
+        934,
+        430,
+        434,
+        33,
+        31
+      ],
+      [
+        0,
+        872,
+        934,
+        430,
+        433,
+        33,
+        31
+      ],
+      [
+        0,
+        438,
+        934,
+        430,
+        434,
+        33,
+        31
+      ],
+      [
+        0,
+        1306,
+        934,
+        430,
+        433,
+        33,
+        31
+      ],
+      [
+        0,
+        1428,
+        4,
+        443,
+        445,
+        27,
+        25
+      ],
+      [
+        0,
+        968,
+        4,
+        456,
+        458,
+        20,
+        19
+      ],
+      [
+        0,
+        498,
+        4,
+        466,
+        468,
+        15,
+        14
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "4aaf8238d269c2c8393b22bb91f4b265e1f8fd46eb668518baa98cf3c78a210a",
+    "json": "d13090a4db4177e3e1d3f6634f67271e6689f490386737de68ddd9e315863fcb"
+  },
+  "pack": "boss-steampunk-robot"
+}

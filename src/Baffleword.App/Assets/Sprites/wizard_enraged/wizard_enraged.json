@@ -1,0 +1,322 @@
+{
+  "name": "wizard_enraged",
+  "frame_width": 736,
+  "frame_height": 736,
+  "frame_count": 21,
+  "columns": 5,
+  "rows": 5,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 453.5,
+    "y": 715.0,
+    "kind": "ground_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Wizard enraged (phase 2, below half health), one sheet in two segments: play the transition (frames 1-9) once, then loop frames 10-21 as his idle for the rest of the fight. Transition: a jolt of outrage with his eyes glowing cyan, he hunches over his staff gathering crackling cyan power, then rises into the air with a burst of light (frame 6: add a camera shake and a thunderous chord) into his enraged float, robes and beard billowing. Loop: the AI enraged float animated procedurally with no redrawn frames: breathing, a tremble, a gentle hovering bob, the crystal pulsing, sparkles circling him and the pulsing aqua aura. Frame 1 is the idle pose (pixel-identical, pivot-aligned, to wizard_idle_loop frame 1). From the loop, telegraph, hurt, attack and defeat cut in on their frame 2 (a pose change); draw the enraged_aura glow from the JSON over them while they play in phase 2. Use frame_durations_ms.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 453.5,
+    "y": 715.0,
+    "kind": "ground_center"
+  },
+  "suggested_duration_ms": 1830,
+  "frame_durations_ms": [
+    100,
+    70,
+    110,
+    90,
+    70,
+    70,
+    90,
+    100,
+    110,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85
+  ],
+  "source": "anim/raw/wizard-enraged-v1.png + picked model sheet",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI key poses registered on the planted back boot, the floating ones by the beard; procedural jolt, shake, power-up flash, aqua aura, breathing, tremble, a hovering bob, the crystal's pulse and circling sparkles",
+    "ai_originals": [
+      {
+        "file": "raw/wizard-enraged-v1.png",
+        "sha256": "4fa13ee13a1ba0dc28173ecddf1be7319a0132e9df311e8a766b93e07687a25c",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/wizard-model.png",
+        "sha256": "4e15611e117d357ed26303ea93bc04cbd77f51e3662418c7272669383e9be016",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.3,
+  "joins": "every Wizard sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "wizard_idle_loop",
+    "wizard_telegraph",
+    "wizard_attack",
+    "wizard_hurt",
+    "wizard_enraged",
+    "wizard_defeat"
+  ],
+  "placement": "the boss stands in the scene above the board, facing left; put the pivot (ground_center: the ground line under his idle pose's centre) on the boss's ground line and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 550,
+  "boss_width_px": 541,
+  "enraged_aura": {
+    "color": "#4FFFE0",
+    "rgb": [
+      79,
+      255,
+      224
+    ],
+    "strength": 0.48,
+    "strength_min": 0.34,
+    "strength_max": 0.62,
+    "pulse_period_ms": 700,
+    "spread_px": 11,
+    "blur_px": 16,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "wizard_enraged frames 6-end"
+    ],
+    "why": "bright aqua-cyan magic, his crystal's colour pushed toward mint so it is distinct from the Thunderbird's electric blue; it is the strongest contrast against his dark plum library, where his plum robes otherwise blend in (the model sheet's weak point)"
+  },
+  "segments": {
+    "transition": [
+      1,
+      9
+    ],
+    "loop": [
+      10,
+      21
+    ]
+  },
+  "loop_segment": [
+    10,
+    21
+  ],
+  "rage_tell": "the AI's glowing cyan eyes and crackling cyan aura, his robes and beard billowing as he floats, the pulsing aqua aura and the sparkles circling him",
+  "atlas": {
+    "pages": [
+      {
+        "file": "wizard_enraged_p0.webp",
+        "width": 2640,
+        "height": 3300
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        2725,
+        555,
+        568,
+        173,
+        151
+      ],
+      [
+        0,
+        563,
+        2725,
+        478,
+        540,
+        212,
+        173
+      ],
+      [
+        0,
+        1045,
+        2725,
+        487,
+        524,
+        206,
+        195
+      ],
+      [
+        0,
+        1536,
+        2725,
+        527,
+        475,
+        118,
+        247
+      ],
+      [
+        0,
+        2067,
+        2725,
+        527,
+        475,
+        121,
+        247
+      ],
+      [
+        0,
+        1963,
+        696,
+        673,
+        672,
+        8,
+        57
+      ],
+      [
+        0,
+        4,
+        4,
+        655,
+        688,
+        19,
+        39
+      ],
+      [
+        0,
+        658,
+        1375,
+        641,
+        671,
+        63,
+        32
+      ],
+      [
+        0,
+        4,
+        2051,
+        640,
+        670,
+        64,
+        29
+      ],
+      [
+        0,
+        648,
+        2051,
+        648,
+        670,
+        49,
+        19
+      ],
+      [
+        0,
+        1971,
+        4,
+        649,
+        675,
+        48,
+        13
+      ],
+      [
+        0,
+        663,
+        4,
+        651,
+        679,
+        48,
+        7
+      ],
+      [
+        0,
+        4,
+        696,
+        651,
+        675,
+        47,
+        10
+      ],
+      [
+        0,
+        4,
+        1375,
+        650,
+        672,
+        48,
+        14
+      ],
+      [
+        0,
+        659,
+        696,
+        650,
+        675,
+        48,
+        13
+      ],
+      [
+        0,
+        1318,
+        4,
+        649,
+        677,
+        48,
+        12
+      ],
+      [
+        0,
+        1303,
+        1375,
+        647,
+        671,
+        49,
+        19
+      ],
+      [
+        0,
+        1949,
+        2051,
+        646,
+        667,
+        50,
+        25
+      ],
+      [
+        0,
+        1300,
+        2051,
+        645,
+        669,
+        50,
+        23
+      ],
+      [
+        0,
+        1313,
+        696,
+        646,
+        674,
+        50,
+        18
+      ],
+      [
+        0,
+        1954,
+        1375,
+        647,
+        671,
+        49,
+        20
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "be742eb2bd8fa4f126a832cc49bfa3e32404f683cbd5784e55f00d7bd64143b8",
+    "json": "1b0613d4e47e2d004e5377db79a18e701365f5bd0ef103852486eaa3da347eb5"
+  },
+  "pack": "boss-wizard"
+}

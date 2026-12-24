@@ -1,0 +1,182 @@
+{
+  "name": "dragon_landing",
+  "frame_width": 800,
+  "frame_height": 800,
+  "frame_count": 12,
+  "columns": 4,
+  "rows": 3,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 375.0,
+    "y": 595.0,
+    "kind": "footprint_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Fire Dragon landing: glides down from the right (the last flight frames hand over to frame 1), brakes with flared wings, touches down on frame 5 (trigger screen shake, a 60 ms hit-stop and dragon_landing_dust anchored on the pivot), crouches, rises and settles into the idle stance. Frames 11-12 are pixel-identical to dragon_idle_loop frame 1 (same canvas and pivot). Covers a 2x2 tile block; the tiles under it stay covered until it leaves. The descent offsets for frames 1-4 are procedural (AI poses 1-2 moved along an arc); poses 3-5 are AI, registered on the claw centre and ground line; frames 11-12 are the model-sheet idle pose.",
+  "tile_rect": [
+    279,
+    499,
+    192,
+    192
+  ],
+  "footprint": {
+    "tiles": [
+      2,
+      2
+    ],
+    "rect": [
+      177,
+      397,
+      396,
+      396
+    ],
+    "grid_gap_px": 12,
+    "note": "rect = the covered tile block in frame px for a board pitch of tile_size_px + grid_gap_px; place the pivot on the centre of the covered block"
+  },
+  "pivot": {
+    "x": 375.0,
+    "y": 595.0,
+    "kind": "footprint_center"
+  },
+  "suggested_duration_ms": 1000,
+  "tile_rect_note": "tile_rect = one tile centred on the pivot (for tools that expect a single tile)",
+  "source": "raw/dragon_landing_v2.png + raw/dragon_model_v1.png pose 1",
+  "facing": "left",
+  "scale_from_source": 1.25,
+  "joins": "all grounded dragon sheets are built on one shared canvas and then trimmed; align them on the pivot (footprint centre) and shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "dragon_landing",
+    "dragon_idle_loop",
+    "dragon_inhale",
+    "dragon_breath_loop",
+    "dragon_hurt",
+    "dragon_flee"
+  ],
+  "impact_frame": 5,
+  "atlas": {
+    "pages": [
+      {
+        "file": "dragon_landing_p0.webp",
+        "width": 1848,
+        "height": 2396
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        4,
+        599,
+        605,
+        187,
+        9
+      ],
+      [
+        0,
+        607,
+        4,
+        599,
+        605,
+        167,
+        55
+      ],
+      [
+        0,
+        4,
+        1135,
+        724,
+        479,
+        25,
+        266
+      ],
+      [
+        0,
+        732,
+        1135,
+        724,
+        478,
+        13,
+        299
+      ],
+      [
+        0,
+        1164,
+        1618,
+        604,
+        427,
+        118,
+        361
+      ],
+      [
+        0,
+        620,
+        2056,
+        612,
+        326,
+        169,
+        463
+      ],
+      [
+        0,
+        4,
+        2056,
+        612,
+        335,
+        169,
+        454
+      ],
+      [
+        0,
+        584,
+        1618,
+        576,
+        429,
+        180,
+        360
+      ],
+      [
+        0,
+        4,
+        1618,
+        576,
+        434,
+        180,
+        356
+      ],
+      [
+        0,
+        1210,
+        4,
+        631,
+        526,
+        130,
+        263
+      ],
+      [
+        0,
+        4,
+        613,
+        631,
+        518,
+        130,
+        271
+      ],
+      [
+        0,
+        639,
+        613,
+        631,
+        518,
+        130,
+        271
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "643a6b4afff82618f51f4fc6c0b2f670c2dba4ac1f710c28467c0633361ed2f0",
+    "json": "bdadb6af3d35c9a6354441bd09a36a692ed2a7c3b9bceb6395637ebd5c72bd0a"
+  },
+  "pack": "visitor-dragon"
+}

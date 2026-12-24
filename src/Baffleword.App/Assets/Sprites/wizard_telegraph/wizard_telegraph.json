@@ -1,0 +1,386 @@
+{
+  "name": "wizard_telegraph",
+  "frame_width": 624,
+  "frame_height": 656,
+  "frame_count": 13,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 332.5,
+    "y": 643.0,
+    "kind": "ground_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Wizard attack telegraph: the wind-up before he casts a spell at the board, built so players read it at a glance. Frame 1 is the idle pose (pixel-identical, pivot-aligned, to wizard_idle_loop frame 1). Frames 1-6 wind up (AI key poses: he lifts his staff and raises it high overhead with a mischievous grin while a swirl of cyan magic gathers around the crystal and the spellbook's pages flutter). Frames 7-12 are a loopable hold: the peak pose trembles, the crystal pulses bright and sparkles orbit it; loop them until the attack countdown ends. Frame 13 is the clean peak pose and is pixel-identical to wizard_attack frame 1. Use frame_durations_ms. tell_point_px is the crystal.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 332.5,
+    "y": 643.0,
+    "kind": "ground_center"
+  },
+  "suggested_duration_ms": 1270,
+  "frame_durations_ms": [
+    120,
+    120,
+    110,
+    110,
+    110,
+    120,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    100
+  ],
+  "source": "anim/raw/wizard-telegraph-v2.png + picked model sheet",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI key poses registered on the planted back boot and normalised to the model sheet's scale; procedural tremble, a pulsing glow on the crystal and sparkles orbiting it",
+    "ai_originals": [
+      {
+        "file": "raw/wizard-telegraph-v2.png",
+        "sha256": "d6679716beb70792b4d10ebd88589717ac134af6e9e8f5e0d74dc6c77da013e3",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/wizard-model.png",
+        "sha256": "4e15611e117d357ed26303ea93bc04cbd77f51e3662418c7272669383e9be016",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.3,
+  "joins": "every Wizard sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "wizard_idle_loop",
+    "wizard_telegraph",
+    "wizard_attack",
+    "wizard_hurt",
+    "wizard_enraged",
+    "wizard_defeat"
+  ],
+  "placement": "the boss stands in the scene above the board, facing left; put the pivot (ground_center: the ground line under his idle pose's centre) on the boss's ground line and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 550,
+  "boss_width_px": 541,
+  "enraged_aura": {
+    "color": "#4FFFE0",
+    "rgb": [
+      79,
+      255,
+      224
+    ],
+    "strength": 0.48,
+    "strength_min": 0.34,
+    "strength_max": 0.62,
+    "pulse_period_ms": 700,
+    "spread_px": 11,
+    "blur_px": 16,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "wizard_enraged frames 6-end"
+    ],
+    "why": "bright aqua-cyan magic, his crystal's colour pushed toward mint so it is distinct from the Thunderbird's electric blue; it is the strongest contrast against his dark plum library, where his plum robes otherwise blend in (the model sheet's weak point)"
+  },
+  "segments": {
+    "windup": [
+      1,
+      6
+    ],
+    "hold_loop": [
+      7,
+      12
+    ],
+    "release": [
+      13,
+      13
+    ]
+  },
+  "tell_point_px": [
+    263.0,
+    98.3
+  ],
+  "tell_point_note": "the staff's crystal raised high in its swirl of cyan magic (frames 4-13): anchor an extra warning glow or a charge-up sound here",
+  "atlas": {
+    "pages": [
+      {
+        "file": "wizard_telegraph_p0.webp",
+        "width": 1748,
+        "height": 3116
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        2542,
+        555,
+        568,
+        52,
+        79
+      ],
+      [
+        0,
+        1165,
+        1915,
+        577,
+        597,
+        29,
+        50
+      ],
+      [
+        0,
+        570,
+        1915,
+        591,
+        622,
+        11,
+        25
+      ],
+      [
+        0,
+        4,
+        1915,
+        562,
+        623,
+        48,
+        24
+      ],
+      [
+        0,
+        4,
+        1286,
+        571,
+        625,
+        42,
+        22
+      ],
+      [
+        0,
+        579,
+        1286,
+        568,
+        625,
+        43,
+        22
+      ],
+      [
+        0,
+        4,
+        646,
+        569,
+        636,
+        42,
+        11
+      ],
+      [
+        0,
+        4,
+        4,
+        569,
+        638,
+        43,
+        9
+      ],
+      [
+        0,
+        577,
+        4,
+        569,
+        638,
+        42,
+        9
+      ],
+      [
+        0,
+        1150,
+        4,
+        569,
+        638,
+        42,
+        9
+      ],
+      [
+        0,
+        577,
+        646,
+        569,
+        636,
+        43,
+        11
+      ],
+      [
+        0,
+        1150,
+        646,
+        569,
+        636,
+        42,
+        11
+      ],
+      [
+        0,
+        1151,
+        1286,
+        568,
+        625,
+        43,
+        22
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "67af32717b430403e9257615fb20996f5b9907c5cc2818201ec0c7e82da45fc8",
+    "json": "f1669e232800d62521a175a6b3b939c9ffe27b4e0f9ba071889322fb48d7e331"
+  },
+  "pack": "boss-wizard",
+  "aura": {
+    "color": "#4FFFE0",
+    "strength_min": 0.34,
+    "strength_max": 0.62,
+    "pulse_period_ms": 700,
+    "spread_px": 11,
+    "blur_px": 16,
+    "pad_px": 59,
+    "scale": 2,
+    "frame_width": 371,
+    "frame_height": 387,
+    "atlas": {
+      "pages": [
+        {
+          "file": "wizard_telegraph_aura_p0.webp",
+          "width": 1024,
+          "height": 1800
+        }
+      ],
+      "frames": [
+        [
+          0,
+          4,
+          1462,
+          326,
+          332,
+          32,
+          47
+        ],
+        [
+          0,
+          684,
+          1099,
+          336,
+          346,
+          19,
+          33
+        ],
+        [
+          0,
+          4,
+          1099,
+          343,
+          359,
+          10,
+          20
+        ],
+        [
+          0,
+          351,
+          1099,
+          329,
+          359,
+          28,
+          20
+        ],
+        [
+          0,
+          4,
+          735,
+          333,
+          360,
+          25,
+          19
+        ],
+        [
+          0,
+          341,
+          735,
+          333,
+          360,
+          25,
+          19
+        ],
+        [
+          0,
+          677,
+          4,
+          332,
+          361,
+          25,
+          18
+        ],
+        [
+          0,
+          4,
+          4,
+          333,
+          362,
+          25,
+          17
+        ],
+        [
+          0,
+          4,
+          370,
+          332,
+          361,
+          25,
+          18
+        ],
+        [
+          0,
+          341,
+          4,
+          332,
+          362,
+          25,
+          17
+        ],
+        [
+          0,
+          340,
+          370,
+          332,
+          361,
+          26,
+          18
+        ],
+        [
+          0,
+          676,
+          370,
+          332,
+          361,
+          25,
+          18
+        ],
+        [
+          0,
+          678,
+          735,
+          333,
+          360,
+          25,
+          19
+        ]
+      ]
+    }
+  }
+}

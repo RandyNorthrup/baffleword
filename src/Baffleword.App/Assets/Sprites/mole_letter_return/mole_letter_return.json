@@ -1,0 +1,306 @@
+{
+  "name": "mole_letter_return",
+  "frame_width": 288,
+  "frame_height": 400,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 14,
+  "loop": false,
+  "anchor": {
+    "x": 144.0,
+    "y": 264.0,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Mole letter return (after a bonk): the hole glows, golden sparkles burst out, the soil fills in and vanishes, a shine ring heals the tile. The letter pops back on frame 3 with an overshoot: draw the tile letter yourself per letter_track (scale 0.55 -> 1.22 -> 0.97 -> 1.0) and show the normal tile letter again after the last frame. Frame 1 is pixel-identical to mole_hole_tile. Add the bonus score pop on frame 3.",
+  "tile_rect": [
+    48,
+    168,
+    192,
+    192
+  ],
+  "suggested_duration_ms": 1143,
+  "footprint": {
+    "tiles": [
+      1,
+      1
+    ],
+    "rect": [
+      48,
+      168,
+      192,
+      192
+    ]
+  },
+  "pivot": {
+    "x": 144.0,
+    "y": 264.0,
+    "kind": "tile_center"
+  },
+  "source": "raw/mole_return_v1.png",
+  "rim_outer_px": 204.0,
+  "letter_track": [
+    null,
+    null,
+    {
+      "x": 144.0,
+      "y": 264.0,
+      "scale": 0.55,
+      "alpha": 1.0,
+      "rot": 0
+    },
+    {
+      "x": 144.0,
+      "y": 246.0,
+      "scale": 1.22,
+      "alpha": 1.0,
+      "rot": 0
+    },
+    {
+      "x": 144.0,
+      "y": 256.0,
+      "scale": 1.08,
+      "alpha": 1.0,
+      "rot": 0
+    },
+    {
+      "x": 144.0,
+      "y": 264.0,
+      "scale": 0.97,
+      "alpha": 1.0,
+      "rot": 0
+    },
+    {
+      "x": 144.0,
+      "y": 264.0,
+      "scale": 1.02,
+      "alpha": 1.0,
+      "rot": 0
+    },
+    {
+      "x": 144.0,
+      "y": 264.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "rot": 0
+    },
+    {
+      "x": 144.0,
+      "y": 264.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "rot": 0
+    },
+    {
+      "x": 144.0,
+      "y": 264.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "rot": 0
+    },
+    {
+      "x": 144.0,
+      "y": 264.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "rot": 0
+    },
+    {
+      "x": 144.0,
+      "y": 264.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "rot": 0
+    },
+    {
+      "x": 144.0,
+      "y": 264.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "rot": 0
+    },
+    {
+      "x": 144.0,
+      "y": 264.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "rot": 0
+    },
+    {
+      "x": 144.0,
+      "y": 264.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "rot": 0
+    },
+    {
+      "x": 144.0,
+      "y": 264.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "rot": 0
+    }
+  ],
+  "atlas": {
+    "pages": [
+      {
+        "file": "mole_letter_return_p0.webp",
+        "width": 764,
+        "height": 964
+      }
+    ],
+    "frames": [
+      [
+        0,
+        217,
+        821,
+        234,
+        130,
+        23,
+        208
+      ],
+      [
+        0,
+        496,
+        4,
+        239,
+        217,
+        26,
+        128
+      ],
+      [
+        0,
+        4,
+        4,
+        243,
+        270,
+        22,
+        76
+      ],
+      [
+        0,
+        251,
+        4,
+        241,
+        236,
+        22,
+        108
+      ],
+      [
+        0,
+        4,
+        278,
+        247,
+        214,
+        21,
+        130
+      ],
+      [
+        0,
+        517,
+        278,
+        242,
+        178,
+        26,
+        166
+      ],
+      [
+        0,
+        206,
+        496,
+        232,
+        157,
+        34,
+        207
+      ],
+      [
+        0,
+        236,
+        667,
+        232,
+        146,
+        37,
+        202
+      ],
+      [
+        0,
+        255,
+        278,
+        258,
+        180,
+        14,
+        164
+      ],
+      [
+        0,
+        442,
+        496,
+        244,
+        157,
+        44,
+        187
+      ],
+      [
+        0,
+        4,
+        667,
+        228,
+        150,
+        31,
+        166
+      ],
+      [
+        0,
+        4,
+        821,
+        209,
+        137,
+        43,
+        173
+      ],
+      [
+        0,
+        4,
+        496,
+        198,
+        167,
+        38,
+        227
+      ],
+      [
+        0,
+        472,
+        667,
+        165,
+        141,
+        54,
+        153
+      ],
+      [
+        0,
+        455,
+        821,
+        158,
+        99,
+        64,
+        180
+      ],
+      [
+        0,
+        617,
+        821,
+        44,
+        51,
+        134,
+        221
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "6c4143a99d18736e97bb449e24059a04773df7e4782b66ed2763ad4e81df25bb",
+    "json": "7671a0ea626fa3d30a036071410c4cd114f22e908f1231322a60ea24e7cd822f"
+  },
+  "pack": "boss-mole-king"
+}

@@ -1,0 +1,705 @@
+{
+  "name": "thunderbird_defeat",
+  "frame_width": 1248,
+  "frame_height": 1200,
+  "frame_count": 29,
+  "columns": 6,
+  "rows": 5,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 751.0,
+    "y": 614.0,
+    "kind": "body_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Thunderbird defeat: the exit (about 2.6 s). The final word zaps it with its own lightning (frame 2: white hit flash and arcs; add a hit-stop, a big camera shake and a thunderclap); it tumbles down in an accelerating fall (ground_drop_px below its hover point) into a frazzled heap with a wisp of smoke and dizzy eyes, shakes itself off, takes off and flies away toward the upper left with its own hover wing beat, getting smaller and fading out. The last frame is empty. Frame 1 is the idle pose (pixel-identical, pivot-aligned, to thunderbird_idle_loop frame 1). Use frame_durations_ms.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 751.0,
+    "y": 614.0,
+    "kind": "body_center"
+  },
+  "suggested_duration_ms": 2160,
+  "frame_durations_ms": [
+    90,
+    60,
+    70,
+    60,
+    60,
+    60,
+    60,
+    110,
+    100,
+    100,
+    100,
+    100,
+    80,
+    70,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    200
+  ],
+  "source": "anim/raw/thunderbird-defeat-v1.png, anim/raw/thunderbird-idle-v2.png + picked model sheet",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI key poses registered on its white bib; procedural zap arcs, hit flash, a falling arc, a landing squash, a dazed sway, and the fly-off: the AI hover flap cycle moved along an ease-in path up-left, tilted nose-up, shrinking to 60% and fading out",
+    "ai_originals": [
+      {
+        "file": "raw/thunderbird-defeat-v1.png",
+        "sha256": "f3025748bf5f9151a073c9899d4e2631daf7f6466d6d54a2858bc70aa0519ab6",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "raw/thunderbird-idle-v2.png",
+        "sha256": "936bff67776c72f32c9630802ab325375898a3b3c55ba6d050ab013bd05c41b2",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/thunderbird-model.png",
+        "sha256": "062ac726121bb339f496bd7fdfec8c5b6489c9cb8918b0977a68dc290e8f585a",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.5,
+  "joins": "every Thunderbird sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "thunderbird_idle_loop",
+    "thunderbird_telegraph",
+    "thunderbird_attack",
+    "thunderbird_hurt",
+    "thunderbird_enraged",
+    "thunderbird_defeat"
+  ],
+  "placement": "the boss hovers in the scene above the board, facing left; put the pivot (body_center: the bottom of its white bib, the same point in every hovering frame) where the boss should hover, and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 551,
+  "boss_width_px": 612,
+  "enraged_aura": {
+    "color": "#59D8FF",
+    "rgb": [
+      89,
+      216,
+      255
+    ],
+    "strength": 0.48,
+    "strength_min": 0.3,
+    "strength_max": 0.66,
+    "pulse_period_ms": 320,
+    "spread_px": 12,
+    "blur_px": 16,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "thunderbird_enraged frames 6-end"
+    ],
+    "why": "electric cyan, the colour of its lightning, with a fast flicker (320 ms) like crackling electricity, unlike the Ice Dragon's slow icy pulse; it reads strongly against the dark Storm Coast"
+  },
+  "segments": {
+    "knockout": [
+      1,
+      3
+    ],
+    "fall": [
+      4,
+      7
+    ],
+    "frazzled": [
+      8,
+      13
+    ],
+    "take_off": [
+      14,
+      14
+    ],
+    "fly_off": [
+      15,
+      28
+    ],
+    "empty": [
+      29,
+      29
+    ]
+  },
+  "exit": "the last frame is empty: the boss has left the scene",
+  "impact_frame": 2,
+  "ground_drop_px": 410,
+  "atlas": {
+    "pages": [
+      {
+        "file": "thunderbird_defeat_p0.webp",
+        "width": 2976,
+        "height": 3468
+      }
+    ],
+    "frames": [
+      [
+        0,
+        1271,
+        700,
+        620,
+        560,
+        498,
+        282
+      ],
+      [
+        0,
+        1214,
+        4,
+        690,
+        616,
+        497,
+        277
+      ],
+      [
+        0,
+        1908,
+        4,
+        690,
+        616,
+        505,
+        273
+      ],
+      [
+        0,
+        4,
+        700,
+        641,
+        614,
+        529,
+        303
+      ],
+      [
+        0,
+        593,
+        4,
+        617,
+        661,
+        557,
+        368
+      ],
+      [
+        0,
+        4,
+        4,
+        585,
+        692,
+        584,
+        495
+      ],
+      [
+        0,
+        552,
+        1834,
+        662,
+        472,
+        546,
+        546
+      ],
+      [
+        0,
+        1895,
+        700,
+        629,
+        512,
+        559,
+        517
+      ],
+      [
+        0,
+        4,
+        1318,
+        630,
+        512,
+        559,
+        517
+      ],
+      [
+        0,
+        638,
+        1318,
+        629,
+        512,
+        559,
+        517
+      ],
+      [
+        0,
+        1271,
+        1318,
+        629,
+        512,
+        559,
+        517
+      ],
+      [
+        0,
+        4,
+        2328,
+        653,
+        448,
+        579,
+        636
+      ],
+      [
+        0,
+        661,
+        2328,
+        672,
+        434,
+        568,
+        644
+      ],
+      [
+        0,
+        1904,
+        1318,
+        687,
+        498,
+        534,
+        584
+      ],
+      [
+        0,
+        649,
+        700,
+        618,
+        566,
+        478,
+        359
+      ],
+      [
+        0,
+        1337,
+        2328,
+        700,
+        425,
+        438,
+        491
+      ],
+      [
+        0,
+        2041,
+        2328,
+        589,
+        410,
+        528,
+        535
+      ],
+      [
+        0,
+        1327,
+        2780,
+        581,
+        360,
+        485,
+        520
+      ],
+      [
+        0,
+        1218,
+        1834,
+        601,
+        468,
+        410,
+        362
+      ],
+      [
+        0,
+        4,
+        1834,
+        544,
+        490,
+        417,
+        301
+      ],
+      [
+        0,
+        1823,
+        1834,
+        510,
+        466,
+        392,
+        289
+      ],
+      [
+        0,
+        1912,
+        2780,
+        573,
+        349,
+        325,
+        362
+      ],
+      [
+        0,
+        2489,
+        2780,
+        480,
+        334,
+        362,
+        362
+      ],
+      [
+        0,
+        4,
+        3172,
+        470,
+        291,
+        291,
+        313
+      ],
+      [
+        0,
+        438,
+        2780,
+        481,
+        374,
+        193,
+        149
+      ],
+      [
+        0,
+        4,
+        2780,
+        430,
+        388,
+        161,
+        62
+      ],
+      [
+        0,
+        923,
+        2780,
+        400,
+        366,
+        101,
+        12
+      ],
+      [
+        0,
+        478,
+        3172,
+        445,
+        271,
+        7,
+        28
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "5fb0cf57be6b68f54507545809d79c15dcbf2ad6fcffd9e19598e0d6ede89428",
+    "json": "ae17c2ff5ae1271ec79fbed7a4d5a42748d9b30c01e9387fd4280c1a469b35b5"
+  },
+  "pack": "boss-thunderbird",
+  "aura": {
+    "color": "#59D8FF",
+    "strength_min": 0.3,
+    "strength_max": 0.66,
+    "pulse_period_ms": 320,
+    "spread_px": 12,
+    "blur_px": 16,
+    "pad_px": 60,
+    "scale": 2,
+    "frame_width": 684,
+    "frame_height": 660,
+    "atlas": {
+      "pages": [
+        {
+          "file": "thunderbird_defeat_aura_p0.webp",
+          "width": 1760,
+          "height": 2052
+        }
+      ],
+      "frames": [
+        [
+          0,
+          766,
+          404,
+          361,
+          329,
+          254,
+          147
+        ],
+        [
+          0,
+          1089,
+          4,
+          395,
+          354,
+          254,
+          148
+        ],
+        [
+          0,
+          4,
+          404,
+          395,
+          354,
+          258,
+          146
+        ],
+        [
+          0,
+          714,
+          4,
+          371,
+          357,
+          270,
+          157
+        ],
+        [
+          0,
+          351,
+          4,
+          359,
+          381,
+          284,
+          189
+        ],
+        [
+          0,
+          4,
+          4,
+          343,
+          396,
+          297,
+          253
+        ],
+        [
+          0,
+          684,
+          1069,
+          379,
+          282,
+          279,
+          281
+        ],
+        [
+          0,
+          1131,
+          404,
+          364,
+          303,
+          285,
+          266
+        ],
+        [
+          0,
+          4,
+          762,
+          364,
+          303,
+          285,
+          266
+        ],
+        [
+          0,
+          372,
+          762,
+          364,
+          303,
+          285,
+          266
+        ],
+        [
+          0,
+          740,
+          762,
+          364,
+          303,
+          285,
+          266
+        ],
+        [
+          0,
+          1376,
+          1069,
+          377,
+          274,
+          293,
+          322
+        ],
+        [
+          0,
+          4,
+          1367,
+          386,
+          267,
+          288,
+          326
+        ],
+        [
+          0,
+          1108,
+          762,
+          394,
+          298,
+          272,
+          298
+        ],
+        [
+          0,
+          403,
+          404,
+          359,
+          332,
+          244,
+          186
+        ],
+        [
+          0,
+          394,
+          1367,
+          400,
+          263,
+          225,
+          251
+        ],
+        [
+          0,
+          798,
+          1367,
+          346,
+          253,
+          268,
+          274
+        ],
+        [
+          0,
+          4,
+          1638,
+          341,
+          228,
+          248,
+          266
+        ],
+        [
+          0,
+          330,
+          1069,
+          350,
+          284,
+          210,
+          187
+        ],
+        [
+          0,
+          4,
+          1069,
+          322,
+          294,
+          214,
+          157
+        ],
+        [
+          0,
+          1067,
+          1069,
+          305,
+          282,
+          201,
+          151
+        ],
+        [
+          0,
+          600,
+          1638,
+          337,
+          224,
+          168,
+          187
+        ],
+        [
+          0,
+          941,
+          1638,
+          291,
+          216,
+          186,
+          187
+        ],
+        [
+          0,
+          1236,
+          1638,
+          285,
+          193,
+          151,
+          163
+        ],
+        [
+          0,
+          1416,
+          1367,
+          290,
+          236,
+          102,
+          81
+        ],
+        [
+          0,
+          1148,
+          1367,
+          264,
+          241,
+          86,
+          39
+        ],
+        [
+          0,
+          349,
+          1638,
+          247,
+          228,
+          57,
+          15
+        ],
+        [
+          0,
+          4,
+          1870,
+          265,
+          176,
+          12,
+          25
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  }
+}

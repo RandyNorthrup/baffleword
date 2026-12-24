@@ -1,0 +1,117 @@
+{
+  "name": "lava_bomb_loop",
+  "frame_width": 128,
+  "frame_height": 128,
+  "frame_count": 8,
+  "columns": 4,
+  "rows": 2,
+  "order": "row-major",
+  "fps": 12,
+  "loop": true,
+  "anchor": {
+    "x": 64.0,
+    "y": 95.0,
+    "kind": "rock_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Eruption lava bomb (gap G-9): a molten rock with glowing cracks, falling straight down with a smoke and ember trail above it. 8-frame loop at 12 fps: the rock turns a full circle, the trail cross-fades between two AI states, the cracks pulse. `anchor` is the rock centre; rotate the whole sprite to the fall direction, then land it in bomb_explosion (wave 1) on the target tile. Built from one AI 2x2 layer sheet (complete, rock, trail A, trail B), so the rock never boils.",
+  "tile_rect": null,
+  "suggested_duration_ms": 667,
+  "source": "raw/lava_bomb_layers-v1.png (AI layer sheet: rock + two trail states) + procedural rotation and cross-fade",
+  "provenance": {
+    "generator": "OpenAI image generation via the Codex CLI",
+    "derived": true,
+    "originals": "raw/ (byte-identical to the Codex originals, C2PA caBX intact)"
+  },
+  "fall_direction": "down",
+  "rock_diameter_px": 50,
+  "tile_size_notes": "Nominal: the rock is about a quarter of a 192 px tile, the frame two thirds of one.",
+  "atlas": {
+    "pages": [
+      {
+        "file": "lava_bomb_loop_p0.webp",
+        "width": 252,
+        "height": 256
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        4,
+        58,
+        122,
+        35,
+        2
+      ],
+      [
+        0,
+        126,
+        130,
+        58,
+        121,
+        35,
+        2
+      ],
+      [
+        0,
+        66,
+        4,
+        58,
+        122,
+        35,
+        2
+      ],
+      [
+        0,
+        128,
+        4,
+        56,
+        122,
+        36,
+        2
+      ],
+      [
+        0,
+        188,
+        4,
+        58,
+        122,
+        35,
+        2
+      ],
+      [
+        0,
+        188,
+        130,
+        58,
+        121,
+        35,
+        2
+      ],
+      [
+        0,
+        4,
+        130,
+        58,
+        122,
+        35,
+        2
+      ],
+      [
+        0,
+        66,
+        130,
+        56,
+        122,
+        36,
+        2
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "1d361a48b6702c6e529d217561e408e1e021c989a8296dbe19ad77c37ce9cde6",
+    "json": "ffd71f0878aadb57f9dda5dde7851c3d676d436a81d9e5c7c607ce58960170c4"
+  },
+  "pack": null
+}

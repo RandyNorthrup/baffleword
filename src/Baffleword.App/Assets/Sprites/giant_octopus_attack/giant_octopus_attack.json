@@ -1,0 +1,286 @@
+{
+  "name": "giant_octopus_attack",
+  "frame_width": 720,
+  "frame_height": 720,
+  "frame_count": 8,
+  "columns": 3,
+  "rows": 3,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 282.0,
+    "y": 244.0,
+    "kind": "body_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Giant Octopus attack: the tentacle slam. Frame 1 is pixel-identical to giant_octopus_telegraph frame 13 (play it straight after the telegraph's hold). Frame 2 strikes; frame 3 (impact_frame) lunges toward the lower left with two thick tentacles slammed down (slam_px): play giant_octopus_tentacle_grab on each targeted tile then (it drags the tile under), and giant_octopus_ink_splat on any tile it inks. It grips, pulls back and floats again; the last frame is pixel-identical to giant_octopus_idle_loop frame 1. Use frame_durations_ms.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 282.0,
+    "y": 244.0,
+    "kind": "body_center"
+  },
+  "suggested_duration_ms": 820,
+  "frame_durations_ms": [
+    70,
+    70,
+    100,
+    110,
+    110,
+    120,
+    110,
+    130
+  ],
+  "source": "anim/raw/giant-octopus-attack-v1.png, anim/raw/giant-octopus-telegraph-v1.png + picked model sheet",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI key poses registered on the pearl of its diadem, normalised to the model sheet's scale, with a procedural lunge toward the lower left; frame 1 is the telegraph's release frame",
+    "ai_originals": [
+      {
+        "file": "raw/giant-octopus-attack-v1.png",
+        "sha256": "bf0ec900d678220d3dc85ad6ff2734f828a43d19a4644c0b2405f69597eb7693",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "raw/giant-octopus-telegraph-v1.png",
+        "sha256": "4f59588307a2cd4a41ed2fbfd5b58745740b9067e75375348c5d179ba183ef6b",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/giant-octopus-model.png",
+        "sha256": "798b5d5ed195eb185ef043b88962c9a121eac58ce3feb4024ec3f9b525c2f5b2",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.3,
+  "joins": "every Giant Octopus sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "giant_octopus_idle_loop",
+    "giant_octopus_telegraph",
+    "giant_octopus_attack",
+    "giant_octopus_hurt",
+    "giant_octopus_enraged",
+    "giant_octopus_defeat"
+  ],
+  "placement": "the boss floats in the scene above the board, facing left; put the pivot (body_center: the bottom of the pearl in its diadem, the same point in every floating frame) where it should float, and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 557,
+  "boss_width_px": 548,
+  "enraged_aura": {
+    "color": "#FF4A3D",
+    "rgb": [
+      255,
+      74,
+      61
+    ],
+    "strength": 0.46,
+    "strength_min": 0.32,
+    "strength_max": 0.6,
+    "pulse_period_ms": 800,
+    "spread_px": 11,
+    "blur_px": 16,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "giant_octopus_enraged frames 6-end"
+    ],
+    "why": "deep red-coral, the flush of its enraged skin, with a slow underwater pulse; it reads strongly against the blue water of Atlantis"
+  },
+  "impact_frame": 3,
+  "effects": {
+    "giant_octopus_tentacle_grab": "on each targeted tile from impact_frame (it drags the tile under)",
+    "giant_octopus_ink_splat": "on the tiles it inks"
+  },
+  "slam_px": [
+    231.6,
+    509.6
+  ],
+  "atlas": {
+    "pages": [
+      {
+        "file": "giant_octopus_attack_p0.webp",
+        "width": 1272,
+        "height": 2216
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        4,
+        617,
+        583,
+        13,
+        76
+      ],
+      [
+        0,
+        577,
+        1154,
+        604,
+        537,
+        103,
+        61
+      ],
+      [
+        0,
+        4,
+        591,
+        629,
+        559,
+        73,
+        9
+      ],
+      [
+        0,
+        637,
+        591,
+        629,
+        559,
+        75,
+        11
+      ],
+      [
+        0,
+        571,
+        1696,
+        589,
+        507,
+        102,
+        21
+      ],
+      [
+        0,
+        4,
+        1696,
+        563,
+        514,
+        64,
+        132
+      ],
+      [
+        0,
+        4,
+        1154,
+        569,
+        538,
+        87,
+        130
+      ],
+      [
+        0,
+        625,
+        4,
+        555,
+        565,
+        51,
+        146
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "fca04f2d1a539d002fbd7561f4413e9188945f09fb4faa4e1623cbd05b9fb0c0",
+    "json": "88ae8b91f3b16675b737c60cb3afe44b06ead269ec8533845a9c80830aae1305"
+  },
+  "pack": "boss-giant-octopus",
+  "aura": {
+    "color": "#FF4A3D",
+    "strength_min": 0.32,
+    "strength_max": 0.6,
+    "pulse_period_ms": 800,
+    "spread_px": 11,
+    "blur_px": 16,
+    "pad_px": 59,
+    "scale": 2,
+    "frame_width": 419,
+    "frame_height": 419,
+    "atlas": {
+      "pages": [
+        {
+          "file": "giant_octopus_attack_aura_p0.webp",
+          "width": 748,
+          "height": 1328
+        }
+      ],
+      "frames": [
+        [
+          0,
+          4,
+          4,
+          358,
+          342,
+          12,
+          41
+        ],
+        [
+          0,
+          345,
+          686,
+          355,
+          320,
+          55,
+          34
+        ],
+        [
+          0,
+          4,
+          350,
+          367,
+          332,
+          40,
+          8
+        ],
+        [
+          0,
+          375,
+          350,
+          367,
+          332,
+          41,
+          9
+        ],
+        [
+          0,
+          343,
+          1011,
+          347,
+          306,
+          54,
+          14
+        ],
+        [
+          0,
+          4,
+          1011,
+          335,
+          310,
+          35,
+          69
+        ],
+        [
+          0,
+          4,
+          686,
+          337,
+          321,
+          47,
+          68
+        ],
+        [
+          0,
+          366,
+          4,
+          331,
+          335,
+          28,
+          76
+        ]
+      ]
+    }
+  }
+}

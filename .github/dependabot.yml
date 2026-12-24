@@ -1,0 +1,51 @@
+# SPDX-FileCopyrightText: 2025-2026 Randy Northrup
+# SPDX-License-Identifier: MIT
+#
+# Weekly version updates, grouped so that each ecosystem opens one pull request for its minor and patch updates. A
+# version must be 7 days old before it is proposed, so one that is pulled soon after its release never gets here.
+# Security updates are switched on in the repository settings and don't wait.
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /
+    schedule: { interval: weekly, day: monday }
+    cooldown: { default-days: 7 }
+    open-pull-requests-limit: 3
+    groups:
+      nuget:
+        update-types: [minor, patch]
+    # .NET 10 has long-term support. A move to the next one is planned work, not an update.
+    ignore:
+      - dependency-name: "Microsoft.Extensions.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "System.*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: npm
+    directory: /server
+    schedule: { interval: weekly, day: monday }
+    cooldown: { default-days: 7 }
+    open-pull-requests-limit: 3
+    groups:
+      npm:
+        update-types: [minor, patch]
+  - package-ecosystem: pip
+    directory: /tools
+    schedule: { interval: weekly, day: monday }
+    cooldown: { default-days: 7 }
+    open-pull-requests-limit: 2
+    groups:
+      python:
+        patterns: ["*"]
+  - package-ecosystem: docker
+    directory: /server/ArcadeJudge
+    schedule: { interval: weekly, day: monday }
+    cooldown: { default-days: 7 }
+    open-pull-requests-limit: 2
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly, day: monday }
+    cooldown: { default-days: 7 }
+    open-pull-requests-limit: 2
+    groups:
+      actions:
+        patterns: ["*"]

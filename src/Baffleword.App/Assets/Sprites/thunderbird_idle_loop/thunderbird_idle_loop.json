@@ -1,0 +1,234 @@
+{
+  "name": "thunderbird_idle_loop",
+  "frame_width": 752,
+  "frame_height": 608,
+  "frame_count": 6,
+  "columns": 3,
+  "rows": 2,
+  "order": "row-major",
+  "fps": 9,
+  "loop": true,
+  "anchor": {
+    "x": 321.0,
+    "y": 352.0,
+    "kind": "body_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Thunderbird idle loop (0.69 s, one wing beat) while it hovers in the scene above the board: the AI hover flap cycle (six poses: wings up, the downstroke, wings down, the recovery, the upstroke, almost up), registered on its white bib so the head and chest stay steady, with a procedural bob synced to the beat (it rises on the downstroke). Frame 1 is pixel-identical (pivot-aligned) to frame 1 of thunderbird_telegraph, thunderbird_hurt, thunderbird_enraged and thunderbird_defeat and to the last frame of thunderbird_attack.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 321.0,
+    "y": 352.0,
+    "kind": "body_center"
+  },
+  "suggested_duration_ms": 690,
+  "frame_durations_ms": [
+    120,
+    110,
+    120,
+    110,
+    110,
+    120
+  ],
+  "source": "anim/raw/thunderbird-idle-v2.png + picked model sheet",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI loop poses registered on the body point and normalised to the model sheet's scale, plus a procedural bob",
+    "ai_originals": [
+      {
+        "file": "raw/thunderbird-idle-v2.png",
+        "sha256": "936bff67776c72f32c9630802ab325375898a3b3c55ba6d050ab013bd05c41b2",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/thunderbird-model.png",
+        "sha256": "062ac726121bb339f496bd7fdfec8c5b6489c9cb8918b0977a68dc290e8f585a",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.5,
+  "joins": "every Thunderbird sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "thunderbird_idle_loop",
+    "thunderbird_telegraph",
+    "thunderbird_attack",
+    "thunderbird_hurt",
+    "thunderbird_enraged",
+    "thunderbird_defeat"
+  ],
+  "placement": "the boss hovers in the scene above the board, facing left; put the pivot (body_center: the bottom of its white bib, the same point in every hovering frame) where the boss should hover, and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 551,
+  "boss_width_px": 612,
+  "enraged_aura": {
+    "color": "#59D8FF",
+    "rgb": [
+      89,
+      216,
+      255
+    ],
+    "strength": 0.48,
+    "strength_min": 0.3,
+    "strength_max": 0.66,
+    "pulse_period_ms": 320,
+    "spread_px": 12,
+    "blur_px": 16,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "thunderbird_enraged frames 6-end"
+    ],
+    "why": "electric cyan, the colour of its lightning, with a fast flicker (320 ms) like crackling electricity, unlike the Ice Dragon's slow icy pulse; it reads strongly against the dark Storm Coast"
+  },
+  "atlas": {
+    "pages": [
+      {
+        "file": "thunderbird_idle_loop_p0.webp",
+        "width": 1448,
+        "height": 1544
+      }
+    ],
+    "frames": [
+      [
+        0,
+        650,
+        4,
+        620,
+        560,
+        68,
+        20
+      ],
+      [
+        0,
+        707,
+        573,
+        734,
+        460,
+        9,
+        119
+      ],
+      [
+        0,
+        4,
+        1103,
+        652,
+        436,
+        57,
+        164
+      ],
+      [
+        0,
+        660,
+        1103,
+        656,
+        405,
+        43,
+        166
+      ],
+      [
+        0,
+        4,
+        573,
+        699,
+        526,
+        16,
+        47
+      ],
+      [
+        0,
+        4,
+        4,
+        642,
+        565,
+        68,
+        7
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "52d9fb4866c2d060e7b9dd97c789738e59610b82953a59eef28de89ab9e4aed4",
+    "json": "d1d2fa9887c6412c429cb2f35aa7861f3478b0cca33c708d8b9e369432f8d058"
+  },
+  "pack": "boss-thunderbird",
+  "aura": {
+    "color": "#59D8FF",
+    "strength_min": 0.3,
+    "strength_max": 0.66,
+    "pulse_period_ms": 320,
+    "spread_px": 12,
+    "blur_px": 16,
+    "pad_px": 60,
+    "scale": 2,
+    "frame_width": 436,
+    "frame_height": 364,
+    "atlas": {
+      "pages": [
+        {
+          "file": "thunderbird_idle_loop_aura_p0.webp",
+          "width": 832,
+          "height": 928
+        }
+      ],
+      "frames": [
+        [
+          0,
+          379,
+          4,
+          361,
+          329,
+          39,
+          16
+        ],
+        [
+          0,
+          409,
+          340,
+          418,
+          279,
+          9,
+          66
+        ],
+        [
+          0,
+          4,
+          655,
+          376,
+          266,
+          33,
+          88
+        ],
+        [
+          0,
+          384,
+          655,
+          378,
+          251,
+          27,
+          90
+        ],
+        [
+          0,
+          4,
+          340,
+          401,
+          311,
+          13,
+          30
+        ],
+        [
+          0,
+          4,
+          4,
+          371,
+          332,
+          39,
+          10
+        ]
+      ]
+    }
+  }
+}

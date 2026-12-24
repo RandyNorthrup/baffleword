@@ -1,0 +1,203 @@
+{
+  "name": "mole_king_dirt_burst",
+  "frame_width": 480,
+  "frame_height": 320,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 16,
+  "loop": false,
+  "anchor": {
+    "x": 240.0,
+    "y": 255.6,
+    "kind": "impact_point"
+  },
+  "tile_size_px": 192,
+  "notes": "Mole King dirt burst: the soil erupting where his sceptre slams the ground (mole_king_attack impact_frame), 16-frame one-shot at 16 fps: a warm flash, chunky meadow soil clods, grass bits and daisy petals spraying up and out with a rolling dust ring, then the clods land and the dust fades. The pivot is the impact point on the ground. Attach it at mole_king_attack's impact_px on its impact frame, drawn IN FRONT of the Mole King, at his scale. Reuse it on each board tile whose letter he steals (scale x0.6 so the ring spans about one tile, pivot on the tile centre), then show wave 2's mole_hole_tile on that tile; the bonk and the letter's return reuse mole_bonked / mole_letter_return. The previews show that board use (x0.6 on a tile, the hole fading in under it); mole_king_attack's previews show it at the sceptre.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 240.0,
+    "y": 255.6,
+    "kind": "impact_point"
+  },
+  "suggested_duration_ms": 1000,
+  "source": "anim/raw/mole-king-dirt_burst-v2.png",
+  "scale_from_source": 1.25,
+  "play_on": "mole_king_attack impact_frame, at impact_px",
+  "tile_scale_hint": 0.6,
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI 4 x 4 effect sheet, split by components (a few dust edges crossed a row border), registered on its impact point",
+    "ai_originals": [
+      {
+        "file": "raw/mole-king-dirt_burst-v2.png",
+        "sha256": "1914318c22acaa3899dfa1651d7521c66077c49e09ebb03744123460326d4d92",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "atlas": {
+    "pages": [
+      {
+        "file": "mole_king_dirt_burst_p0.webp",
+        "width": 1120,
+        "height": 1368
+      }
+    ],
+    "frames": [
+      [
+        0,
+        426,
+        945,
+        320,
+        153,
+        77,
+        137
+      ],
+      [
+        0,
+        453,
+        296,
+        368,
+        232,
+        50,
+        61
+      ],
+      [
+        0,
+        455,
+        4,
+        420,
+        274,
+        22,
+        25
+      ],
+      [
+        0,
+        4,
+        4,
+        447,
+        288,
+        12,
+        16
+      ],
+      [
+        0,
+        4,
+        296,
+        445,
+        252,
+        18,
+        19
+      ],
+      [
+        0,
+        4,
+        552,
+        444,
+        212,
+        14,
+        62
+      ],
+      [
+        0,
+        452,
+        552,
+        450,
+        197,
+        12,
+        81
+      ],
+      [
+        0,
+        439,
+        768,
+        437,
+        172,
+        17,
+        106
+      ],
+      [
+        0,
+        4,
+        945,
+        418,
+        165,
+        34,
+        104
+      ],
+      [
+        0,
+        4,
+        768,
+        431,
+        173,
+        17,
+        95
+      ],
+      [
+        0,
+        408,
+        1114,
+        398,
+        120,
+        39,
+        141
+      ],
+      [
+        0,
+        4,
+        1114,
+        400,
+        136,
+        38,
+        124
+      ],
+      [
+        0,
+        338,
+        1254,
+        334,
+        106,
+        83,
+        127
+      ],
+      [
+        0,
+        4,
+        1254,
+        330,
+        107,
+        69,
+        127
+      ],
+      [
+        0,
+        837,
+        1254,
+        278,
+        84,
+        95,
+        147
+      ],
+      [
+        0,
+        676,
+        1254,
+        157,
+        96,
+        145,
+        132
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "7b6d6d444f87427a076a9ae68c989f89f74dbbecbbe81311a47645dc19571443",
+    "json": "e07505852c7648d73189585d8b7b59e76cfbfef68a3aaa03f6fc3cebc7636583"
+  },
+  "pack": "boss-mole-king"
+}

@@ -1,0 +1,186 @@
+{
+  "name": "ice_melt",
+  "frame_width": 288,
+  "frame_height": 288,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 144.0,
+    "y": 144.0,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Wave-1 fix. Generated from an uploaded reference (ice_shatter frame 1); frame 1 is pixel-identical to ice_shatter frame 1. The ice melts top-down in 16 even steps; every pixel (ice, beads, water) stays inside tile_rect, so nothing spills onto the tile below. Registered on the slab's fixed bottom edge and sides.",
+  "source": "raw/ice_melt_v4.png",
+  "tile_rect": [
+    48,
+    48,
+    192,
+    192
+  ],
+  "suggested_duration_ms": 1333,
+  "atlas": {
+    "pages": [
+      {
+        "file": "ice_melt_p0.webp",
+        "width": 628,
+        "height": 968
+      }
+    ],
+    "frames": [
+      [
+        0,
+        207,
+        4,
+        204,
+        204,
+        42,
+        43
+      ],
+      [
+        0,
+        214,
+        213,
+        201,
+        198,
+        43,
+        45
+      ],
+      [
+        0,
+        419,
+        213,
+        204,
+        198,
+        42,
+        45
+      ],
+      [
+        0,
+        4,
+        213,
+        206,
+        200,
+        41,
+        46
+      ],
+      [
+        0,
+        4,
+        4,
+        199,
+        205,
+        44,
+        42
+      ],
+      [
+        0,
+        415,
+        4,
+        204,
+        202,
+        42,
+        44
+      ],
+      [
+        0,
+        4,
+        417,
+        205,
+        188,
+        40,
+        60
+      ],
+      [
+        0,
+        213,
+        417,
+        204,
+        169,
+        42,
+        76
+      ],
+      [
+        0,
+        421,
+        417,
+        198,
+        160,
+        45,
+        86
+      ],
+      [
+        0,
+        4,
+        609,
+        202,
+        154,
+        42,
+        92
+      ],
+      [
+        0,
+        210,
+        609,
+        200,
+        142,
+        43,
+        104
+      ],
+      [
+        0,
+        414,
+        609,
+        205,
+        129,
+        43,
+        118
+      ],
+      [
+        0,
+        205,
+        767,
+        197,
+        104,
+        45,
+        140
+      ],
+      [
+        0,
+        4,
+        767,
+        197,
+        110,
+        45,
+        133
+      ],
+      [
+        0,
+        406,
+        767,
+        197,
+        87,
+        44,
+        157
+      ],
+      [
+        0,
+        4,
+        881,
+        194,
+        82,
+        48,
+        163
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "04b18449c261ca0717b6c6c1ac627e96faac1a1ca9f8ba416b81577de6d203f8",
+    "json": "4d853ff8267b05943ffe90cb741b47e87d5b13d43503a9de55f80a631efab7a3"
+  },
+  "pack": null
+}

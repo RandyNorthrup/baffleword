@@ -1,0 +1,60 @@
+{
+  "name": "visit_sandworm",
+  "frame_width": 320,
+  "frame_height": 320,
+  "frame_count": 3,
+  "columns": 3,
+  "rows": 1,
+  "order": "row-major",
+  "fps": 4,
+  "loop": false,
+  "anchor": {
+    "x": 160,
+    "y": 160,
+    "kind": "body_center"
+  },
+  "tile_size_px": 192,
+  "atlas": {
+    "pages": [
+      {
+        "file": "visit_sandworm_p0.webp",
+        "width": 312,
+        "height": 528
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        379,
+        288,
+        143,
+        16,
+        88
+      ],
+      [
+        0,
+        4,
+        4,
+        251,
+        196,
+        34,
+        62
+      ],
+      [
+        0,
+        4,
+        204,
+        304,
+        171,
+        8,
+        74
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "97685304d740dd3bbe8c92f30f1b19c34831580b0e661b400fd3870676e7f93c",
+    "json": "c5610edcfcd87a25220046cad0b87a6c3ecd49ad147228962a5d7c768e915941"
+  },
+  "pack": "visitor-sandworm"
+}

@@ -1,0 +1,96 @@
+<!-- SPDX-FileCopyrightText: 2025-2026 Randy Northrup -->
+<!-- SPDX-License-Identifier: MIT -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Baffleword.App.ViewModels"
+             xmlns:core="using:Baffleword.Core.Arcade"
+             xmlns:c="using:Baffleword.App.Controls"
+             xmlns:conv="using:Baffleword.App.Converters"
+             xmlns:fx="using:Baffleword.Fx.Avalonia"
+             xmlns:b="using:Baffleword.App.Behaviors"
+             x:Class="Baffleword.App.Views.TileopediaView"
+             x:DataType="vm:TileopediaViewModel">
+  <UserControl.Resources>
+    <conv:ArcadeIconConverter x:Key="JournalIcon" />
+  </UserControl.Resources>
+  <UserControl.Styles>
+    <Style Selector="TextBlock.demo-lit"><Setter Property="TextDecorations" Value="Underline" /></Style>
+  </UserControl.Styles>
+  <Grid RowDefinitions="Auto,*,Auto">
+    <fx:LivingScene Grid.RowSpan="3" Scene="{DynamicResource Look.Scene.HowToPlay}" />
+    <c:NineSliceFrame Classes="plaque room-title">
+      <c:HeadingText Classes="h1" Text="{Binding Title}" />
+    </c:NineSliceFrame>
+    <Grid Grid.Row="1" ColumnDefinitions="0.95*,16,1.4*" Margin="24,0" MaxWidth="1040">
+      <c:NineSliceFrame Classes="card" Padding="20,16">
+        <Grid RowDefinitions="Auto,Auto,Auto,*" RowSpacing="8">
+          <c:HeadingText Text="{Binding WorldName}" Classes="h2" IsVisible="{Binding IsSpellbook}" />
+          <ComboBox IsVisible="{Binding !IsSpellbook}" Classes="game-picker" ItemsSource="{x:Static vm:TileopediaViewModel.Groups}"
+                    SelectedIndex="{Binding Group, Mode=TwoWay}"
+                    HorizontalAlignment="Stretch"
+                    AutomationProperties.Name="Entry category" />
+          <TextBox Classes="game-entry" Grid.Row="1"
+                   Text="{Binding Filter, Mode=TwoWay}"
+                   PlaceholderText="{Binding SearchPrompt}"
+                   AutomationProperties.Name="Find a journal entry" />
+          <TextBlock Grid.Row="2" Classes="caption" Text="{Binding Progress}" />
+          <ListBox Classes="game-list" Grid.Row="3"
+                   ItemsSource="{Binding Pages}"
+                   SelectedItem="{Binding Selected, Mode=TwoWay}"
+                   AutomationProperties.Name="Field guide entries">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="core:IntroCard">
+                <TextBlock Text="{Binding Name}" Classes="item" TextWrapping="Wrap" />
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </Grid>
+      </c:NineSliceFrame>
+      <c:NineSliceFrame Grid.Column="2" Classes="card" Padding="26,20">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <Grid>
+            <TextBlock Text="No matching entries" TextWrapping="Wrap"
+                       Classes="body"
+                       IsVisible="{Binding Selected, Converter={x:Static ObjectConverters.IsNull}}"
+                       TextAlignment="Center" />
+            <StackPanel Spacing="12" IsVisible="{Binding Selected, Converter={x:Static ObjectConverters.IsNotNull}}">
+              <Grid RowDefinitions="Auto,Auto,Auto" RowSpacing="6">
+                <Grid Height="136" ClipToBounds="True">
+                  <c:WeatherAtmosphere Weather="{Binding ExampleSky}" IsHitTestVisible="False" />
+                  <Image Width="112" Height="112" Source="{Binding Icon, Converter={StaticResource JournalIcon}}" HorizontalAlignment="Center"
+                         IsVisible="{Binding PreviewAct, Converter={x:Static ObjectConverters.IsNull}}" />
+                  <c:BossSprite IsPortrait="True" Act="{Binding PreviewAct}" IsReducedMotion="{Binding ReducedPreview}" />
+                </Grid>
+                <ItemsControl Grid.Row="1" ItemsSource="{Binding ExampleDice}" HorizontalAlignment="Center">
+                  <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="3" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:GuideDie">
+                      <Border Padding="5,2" MinWidth="26" CornerRadius="5" Background="{DynamicResource SurfaceMutedBrush}" BorderThickness="1" BorderBrush="{DynamicResource OutlineBrush}">
+                        <TextBlock Text="{Binding Face}" Foreground="{DynamicResource TextStrongBrush}" HorizontalAlignment="Center" Classes="item" Classes.demo-lit="{Binding Lit}" />
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <Grid Grid.Row="2" ColumnDefinitions="*,8,Auto" IsVisible="{Binding !IsHiddenSpell}">
+                  <TextBlock Text="{Binding ExampleAction}" Classes="caption" VerticalAlignment="Center" TextWrapping="Wrap" />
+                  <Button Grid.Column="2" Content="Next Step" Command="{Binding StepPreviewCommand}" Classes="secondary" Padding="18,8"
+                          AutomationProperties.Name="Next demonstration step" />
+                </Grid>
+              </Grid>
+              <c:HeadingText Text="{Binding Selected?.Name}" Classes="h2" HorizontalAlignment="Center" TextWrapping="Wrap" />
+              <TextBlock Classes="caption" Text="{Binding Discovery}" TextAlignment="Center" />
+              <TextBlock Classes="body strong" Text="{Binding Keepsake}" TextAlignment="Center" TextWrapping="Wrap"
+                         IsVisible="{Binding Keepsake, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+              <TextBlock Classes="reading" TextWrapping="Wrap" Text="{Binding Selected?.Does}" />
+              <TextBlock Classes="reading" TextWrapping="Wrap" Text="{Binding Selected?.Tip}"
+                         IsVisible="{Binding Selected?.Tip, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            </StackPanel>
+          </Grid>
+        </ScrollViewer>
+      </c:NineSliceFrame>
+    </Grid>
+    <Grid Grid.Row="2" Classes="room-footer" MaxWidth="1040">
+      <Button Content="Back" Classes="secondary" Command="{Binding BackCommand}" b:InitialFocus.IsPrimary="True" />
+    </Grid>
+  </Grid>
+</UserControl>

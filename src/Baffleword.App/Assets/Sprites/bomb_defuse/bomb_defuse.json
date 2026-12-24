@@ -1,0 +1,186 @@
+{
+  "name": "bomb_defuse",
+  "frame_width": 272,
+  "frame_height": 272,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 14,
+  "loop": false,
+  "anchor": {
+    "x": 136.0,
+    "y": 136.0,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 160,
+  "notes": "Bomb defused in time: a cyan shimmer ring, the spark turns blue and is snuffed with a pop, a smoke puff curls away, the bomb squashes with relief and settles unlit. Same geometry as bomb_explosion and bomb_fuse_loop (tile 160 px, body 72 % of the tile); frame 1 is pixel-identical to bomb_fuse_loop frame 1. Registered on the body's base so the relief squash stays grounded. Follow with the neighbour-clear bonus.",
+  "source": "raw/bomb_defuse_v1.png",
+  "tile_rect": [
+    56,
+    56,
+    160,
+    160
+  ],
+  "suggested_duration_ms": 1143,
+  "atlas": {
+    "pages": [
+      {
+        "file": "bomb_defuse_p0.webp",
+        "width": 584,
+        "height": 656
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        4,
+        145,
+        189,
+        78,
+        19
+      ],
+      [
+        0,
+        113,
+        197,
+        132,
+        166,
+        82,
+        43
+      ],
+      [
+        0,
+        236,
+        369,
+        115,
+        146,
+        83,
+        62
+      ],
+      [
+        0,
+        113,
+        369,
+        119,
+        151,
+        83,
+        56
+      ],
+      [
+        0,
+        369,
+        197,
+        141,
+        165,
+        75,
+        43
+      ],
+      [
+        0,
+        153,
+        4,
+        125,
+        184,
+        77,
+        24
+      ],
+      [
+        0,
+        282,
+        4,
+        122,
+        182,
+        80,
+        26
+      ],
+      [
+        0,
+        408,
+        4,
+        123,
+        178,
+        82,
+        29
+      ],
+      [
+        0,
+        249,
+        197,
+        116,
+        166,
+        81,
+        42
+      ],
+      [
+        0,
+        4,
+        197,
+        105,
+        168,
+        84,
+        40
+      ],
+      [
+        0,
+        4,
+        369,
+        105,
+        152,
+        84,
+        56
+      ],
+      [
+        0,
+        468,
+        369,
+        109,
+        126,
+        82,
+        83
+      ],
+      [
+        0,
+        229,
+        525,
+        115,
+        117,
+        78,
+        90
+      ],
+      [
+        0,
+        4,
+        525,
+        109,
+        126,
+        82,
+        81
+      ],
+      [
+        0,
+        117,
+        525,
+        108,
+        125,
+        82,
+        82
+      ],
+      [
+        0,
+        355,
+        369,
+        109,
+        129,
+        82,
+        78
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "75071d37f4c324fff61724a4f070b2d4b49218a93d275cf7949a89a25ccb0ef1",
+    "json": "288b781ce0a2e566961cd25d9f58458e10df394986777869e844916518b50ed4"
+  },
+  "pack": null
+}

@@ -1,0 +1,120 @@
+[
+  {
+    "id": "bonus-tiles",
+    "prompt": "Original production-ready Baffleword UI artwork, matching a polished cozy fantasy tabletop game. Transparent PNG sprite atlas. Bold colored illustrated miniature objects with golden edge lighting, chunky recognizable silhouettes, slight 3D depth, consistent three-quarter perspective, legible as 24px tile markers. Large empty transparent gutters between ALL rows and columns: each illustration individually centered in its evenly spaced square cell and at most 60 percent of a cell in width and height. Never let a shadow, ray or tip touch another cell. No outer frame, backing tiles, text, words, numbers, letters, caption, badge counts, grid lines, or scenery. 12 separate inventory emblems, a precise four-column by three-row grid. In row-major order: row one (1) compact closed walnut treasure chest with gold latch (2) similar but distinct purple mimic chest, a playful tooth peeking through its lid (3) cream speckled egg with a teal crack (4) emerald seed with two little green sprouts. Row two (1) vivid paper-fringed donkey pi\u00f1ata (2) red horseshoe magnet with steel tips (3) overlapping pair of translucent blue echo crystals of unequal size with curved echo rings (4) polished triangular glass prism splitting one narrow beam into three colors. Row three (1) craggy cracked grey stone boulder (2) a plump silver-blue fog wisp around a little pearl (3) a golden heat-shimmer mirage of a small palm with a displaced reflection (4) sharp hanging cluster of three pale turquoise icicles.",
+    "columns": 4,
+    "rows": [
+      [
+        "chest",
+        "mimic",
+        "egg",
+        "seed"
+      ],
+      [
+        "pinata",
+        "magnet",
+        "echo",
+        "prism"
+      ],
+      [
+        "stone",
+        "fog",
+        "mirage",
+        "icicle"
+      ]
+    ],
+    "file": "bonus-tiles.png",
+    "sha256": "bba424adf64d9fcff80c40a723f26cf9b8718fe86be484e57e16ba225a4a0d30"
+  },
+  {
+    "id": "weather",
+    "prompt": "Original production-ready Baffleword UI artwork, matching a polished cozy fantasy tabletop game. Transparent PNG sprite atlas. Bold colored illustrated miniature objects with golden edge lighting, chunky recognizable silhouettes, slight 3D depth, consistent three-quarter perspective, legible as 24px tile markers. Large empty transparent gutters between ALL rows and columns: each illustration individually centered in its evenly spaced square cell and at most 60 percent of a cell in width and height. Never let a shadow, ray or tip touch another cell. No outer frame, backing tiles, text, words, numbers, letters, caption, badge counts, grid lines, or scenery. Six separate weather emblems in exactly three columns by two rows. Top row: (1) a cracked slab of brown earth with two offset pieces and flying dust, Earthquake (2) teal spiralling tornado funnel with one leaf (3) bright orange sun with three gold heat waves below. Bottom row: (1) curving emerald-violet northern lights ribbon over two tiny stars, Aurora (2) a clear bright four-stripe rainbow with a small ivory cloud on one end (3) rolling ochre boulder with two motion trails. No written names.",
+    "columns": 3,
+    "rows": [
+      [
+        "earthquake",
+        "tornado",
+        "heatwave"
+      ],
+      [
+        "aurora",
+        "rainbow",
+        "boulder-run"
+      ]
+    ],
+    "file": "weather.png",
+    "sha256": "f878117d86ee626e45452f72cb6e97ff83092d5b137ebc22b06edfbd27c8368e"
+  },
+  {
+    "id": "shield",
+    "prompt": "Single premium fantasy board-game inventory icon, a protective shield consumable for Baffleword. Isolated front three-quarter view of a chunky teal enamel heater shield with golden brass edging and one luminous ivory four-point ward star in the middle. Warm painterly bevels, polished highlights, coherent silhouette readable at 24 pixels, cozy tabletop fantasy game look. A subtle amethyst jewel near the lower tip. Center it inside a square with generous completely transparent margins. No background, floor, panel, cast shadow, words, letters, numbers, quantity badge, people, or other props.",
+    "columns": 1,
+    "rows": [
+      [
+        "shield"
+      ]
+    ],
+    "file": "shield.png",
+    "sha256": "042a76d3f6f379fe182e4c76a511bffbdcc41e89377a343431ead202b1fffc55"
+  },
+  {
+    "id": "mastery",
+    "prompt": "Production atlas of TWELVE premium gold mastery tile faces for Baffleword, an illustrated tabletop word game. Precisely four columns by three rows, twelve isolated identical-size rounded-SQUARE die faces, front view straight-on, no tilt or perspective extrusion. Transparent background between tiles, distinct generous 18% empty gutters in both axes. Each tile has a broad matte light-gold or pale champagne center occupying the central 78 percent, completely blank for a dark letter to be drawn later. Beautiful hand-crafted bevels, tactile materials, and a tiny world-specific enamel detail worked ONLY into the outside rim, with no art intruding in the broad empty middle. Each tile feels different and richly painted. Row 1: spring leaf scroll and warm honey wood; etched cool-blue glacier crystal rim; coal-black volcanic edge with glowing amber fissures; sea-blue rope and thundercloud ornament. Row 2: desert turquoise scarab filigree; clockwork brass gear teeth; violet library rune inlays; midnight celestial silver stars. Row 3: subtle retro cyan-magenta pixels; jade jungle vine carving; turquoise pearl and shell ornament; rose-gold carnival candy striping. All twelve faces have legible matte center for black type, consistent size. Absolutely NO letters, words, numerals, typography, badges over the face, raised numbers, apparatus, shadows outside the isolated tiles, scenery, captions, guidelines, labels or watermark. This is an actual transparent sprite sheet, not a mockup.",
+    "columns": 4,
+    "rows": [
+      [
+        "meadow",
+        "glacier",
+        "caldera",
+        "storm"
+      ],
+      [
+        "sands",
+        "foundry",
+        "library",
+        "void"
+      ],
+      [
+        "neon",
+        "jungle",
+        "atlantis",
+        "amusement"
+      ]
+    ],
+    "file": "mastery.png",
+    "sha256": "a0a029b3d6be762d40228dd1b4dde1f7126628f9cc4cc258fcf5c109e6e65308"
+  },
+  {
+    "id": "collection",
+    "prompt": "Transparent 3-column 1-row atlas of three isolated compact Baffleword game UI icons, centered separately with broad transparent gutters. Premium warm painted tabletop fantasy style, bold silhouette, brass edging and gentle illustrated highlights. Left: a single bright magenta-and-gold five-petaled flower in full bloom with two small emerald leaves, viewed front-on, a bonus tile pictogram. Middle: a golden star set into a small lapis enamel experience medallion, no words, no letters. Right: a tiny cream parchment quest card with two brass rivets, a green check mark and a red wax seal, with absolutely no writing. Consistent scale. No backing tile, outlines around whole image, text, numbers, count badges, ground or scenic elements. Each icon wholly inside the center 65 percent of its square cell. Wide landscape format.",
+    "columns": 3,
+    "rows": [
+      [
+        "blossom",
+        "experience",
+        "quest_stamp"
+      ]
+    ],
+    "file": "collection.png",
+    "sha256": "5185455a3fb16759bda311d714707692ef07b688e9b08a20a1b02b030b96c2ed"
+  },
+  {
+    "id": "equipment",
+    "prompt": "Game inventory sprite atlas, exactly three columns and two rows on fully transparent background. Cozy premium tabletop fantasy illustration with strong iconic silhouette and brass edge lighting, crisply readable at 24px. Each icon centered wholly within its equally sized cell with generous empty transparent gutters. Top row left to right: a spiked purple briar twig with three vivid crimson thorns; a single golden firefly insect with luminous pale-green abdomen and two translucent wings; a little brass-and-teal hand-powered vacuum bellows with a short suction nozzle. Bottom row: an iron and brass brace shaped as two crossed reinforcing beams with bolted anchors; a jade temple vault medallion with three engraved geometric glyphs and a tiny key; a single polished red candy wrapped in turquoise-striped paper. No quantities or badges, no text or letters, no containers framing the cells, no scenery, no crossing boundaries. All six pictograms distinct and visibly separated.",
+    "columns": 3,
+    "rows": [
+      [
+        "thorn",
+        "firefly",
+        "vacuum"
+      ],
+      [
+        "brace",
+        "vault",
+        "candy"
+      ]
+    ],
+    "file": "equipment.png",
+    "sha256": "4e7e0c0ee9bf607e16f988f0a58765558152b876779dc2fe1584a6f218a056cd"
+  }
+]

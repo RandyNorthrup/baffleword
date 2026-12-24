@@ -1,0 +1,52 @@
+{
+  "name": "ice_crack_1",
+  "frame_width": 288,
+  "frame_height": 288,
+  "frame_count": 1,
+  "columns": 4,
+  "rows": 1,
+  "order": "row-major",
+  "fps": 1,
+  "loop": false,
+  "anchor": {
+    "x": 144.0,
+    "y": 144.0,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Frozen tile after the first hit (2 layers left). Exact ice_shatter frame 1 slab with grafted cracks from the top-right corner and one chipped notch. Swap it in for the frozen frame on the hit, with a short white flash.",
+  "tile_rect": [
+    48,
+    48,
+    192,
+    192
+  ],
+  "suggested_duration_ms": 0,
+  "source": "raw/ice_cracks_v1.png (cell 2) grafted onto ice_shatter frame 1",
+  "static": true,
+  "atlas": {
+    "pages": [
+      {
+        "file": "ice_crack_1_p0.webp",
+        "width": 212,
+        "height": 212
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        4,
+        204,
+        204,
+        42,
+        43
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "34d98dca073667b6fda48e42ba8b413061650e3d541f2f1140d409bf8eb4dd02",
+    "json": "093e7ec8471cc3fab4a0337b4449ec566abe2edc35628f9d06ada59e6d093459"
+  },
+  "pack": null
+}

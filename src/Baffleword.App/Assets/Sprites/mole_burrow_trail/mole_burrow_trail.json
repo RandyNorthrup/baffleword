@@ -1,0 +1,168 @@
+{
+  "name": "mole_burrow_trail",
+  "frame_width": 288,
+  "frame_height": 400,
+  "frame_count": 12,
+  "columns": 4,
+  "rows": 3,
+  "order": "row-major",
+  "fps": 12,
+  "loop": true,
+  "anchor": {
+    "x": 144.0,
+    "y": 264.0,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Mole burrowing: an in-place 12-frame loop of the dirt mound digging along (squash-stretch, wobble, soil clods popping off the top, the pink nose peeks out on frames 5-9). Procedural animation of the AI mound layer (raw/mole_layers_v1.png cells 2 and 3: nose grafted onto the cell-2 mound). The engine moves it along the tunnel path under the tiles (about 1 tile per 0.6 s) and stamps mole_trail_decal behind it; letters it passes under get swapped (design 5b). The mound sits on the tile, slightly below its centre (pivot = tile centre).",
+  "tile_rect": [
+    48,
+    168,
+    192,
+    192
+  ],
+  "suggested_duration_ms": 1000,
+  "footprint": {
+    "tiles": [
+      1,
+      1
+    ],
+    "rect": [
+      48,
+      168,
+      192,
+      192
+    ]
+  },
+  "pivot": {
+    "x": 144.0,
+    "y": 264.0,
+    "kind": "tile_center"
+  },
+  "source": "raw/mole_layers_v1.png cells 2-3 (procedural)",
+  "move_speed_tiles_per_s": 1.6,
+  "atlas": {
+    "pages": [
+      {
+        "file": "mole_burrow_trail_p0.webp",
+        "width": 728,
+        "height": 840
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        637,
+        233,
+        198,
+        26,
+        126
+      ],
+      [
+        0,
+        465,
+        4,
+        229,
+        208,
+        31,
+        116
+      ],
+      [
+        0,
+        4,
+        4,
+        227,
+        214,
+        32,
+        110
+      ],
+      [
+        0,
+        235,
+        4,
+        226,
+        212,
+        30,
+        112
+      ],
+      [
+        0,
+        475,
+        222,
+        226,
+        204,
+        27,
+        120
+      ],
+      [
+        0,
+        4,
+        222,
+        230,
+        207,
+        25,
+        117
+      ],
+      [
+        0,
+        238,
+        222,
+        233,
+        206,
+        26,
+        118
+      ],
+      [
+        0,
+        244,
+        433,
+        236,
+        199,
+        27,
+        124
+      ],
+      [
+        0,
+        485,
+        637,
+        238,
+        190,
+        26,
+        133
+      ],
+      [
+        0,
+        241,
+        637,
+        240,
+        196,
+        23,
+        127
+      ],
+      [
+        0,
+        484,
+        433,
+        238,
+        199,
+        21,
+        124
+      ],
+      [
+        0,
+        4,
+        433,
+        236,
+        200,
+        22,
+        123
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "08b44336103573ae550e4c480df8b4494d9cd567f8e5c4ec9dd11a080bda6892",
+    "json": "3db1ffb43d468927c19e0315853645f57f8102dad499344056cea3c1af7a2fc5"
+  },
+  "pack": "visitor-mole"
+}

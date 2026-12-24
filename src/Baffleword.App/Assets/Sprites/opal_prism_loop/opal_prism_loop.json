@@ -1,0 +1,188 @@
+{
+  "name": "opal_prism_loop",
+  "frame_width": 240,
+  "frame_height": 240,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 10,
+  "loop": true,
+  "anchor": {
+    "x": 120.0,
+    "y": 120.0,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Fire Opal tile idle loop: the stone's play-of-colour drifts (cross-fade between two AI states of the same face) and a spectral refraction streak sweeps across in the first half. Opaque gem face: draw it UNDER the letter (dark ink, e.g. #2E0E1E). Built from one AI layer sheet (tile, face A, bezel, face B), so the bezel and silhouette never move.",
+  "tile_rect": [
+    24,
+    24,
+    192,
+    192
+  ],
+  "suggested_duration_ms": 1600,
+  "source": "raw/opal_layers_v2.png (layers) + procedural cross-fade and spectral sweep",
+  "layer": "under_letter",
+  "letter_ink": "#2E0E1E",
+  "atlas": {
+    "pages": [
+      {
+        "file": "opal_prism_loop_p0.webp",
+        "width": 844,
+        "height": 796
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        4,
+        206,
+        194,
+        17,
+        23
+      ],
+      [
+        0,
+        214,
+        4,
+        206,
+        194,
+        17,
+        23
+      ],
+      [
+        0,
+        424,
+        4,
+        206,
+        194,
+        17,
+        23
+      ],
+      [
+        0,
+        634,
+        4,
+        206,
+        194,
+        17,
+        23
+      ],
+      [
+        0,
+        4,
+        202,
+        206,
+        194,
+        17,
+        23
+      ],
+      [
+        0,
+        214,
+        202,
+        206,
+        194,
+        17,
+        23
+      ],
+      [
+        0,
+        424,
+        202,
+        206,
+        194,
+        17,
+        23
+      ],
+      [
+        0,
+        634,
+        202,
+        206,
+        194,
+        17,
+        23
+      ],
+      [
+        0,
+        4,
+        400,
+        206,
+        194,
+        17,
+        23
+      ],
+      [
+        0,
+        214,
+        400,
+        206,
+        194,
+        17,
+        23
+      ],
+      [
+        0,
+        424,
+        400,
+        206,
+        194,
+        17,
+        23
+      ],
+      [
+        0,
+        634,
+        400,
+        206,
+        194,
+        17,
+        23
+      ],
+      [
+        0,
+        4,
+        598,
+        206,
+        194,
+        17,
+        23
+      ],
+      [
+        0,
+        214,
+        598,
+        206,
+        194,
+        17,
+        23
+      ],
+      [
+        0,
+        424,
+        598,
+        206,
+        194,
+        17,
+        23
+      ],
+      [
+        0,
+        634,
+        598,
+        206,
+        194,
+        17,
+        23
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "4e92739069bc228894c6851bdcc664112131a34d6f95be557c732abb5cdf3d4a",
+    "json": "2ffdcf8c8e6a2cee80c382e9553f516dc51b8009e67f606ad466234989b0a829"
+  },
+  "pack": null
+}

@@ -1,0 +1,571 @@
+{
+  "name": "jester_in_the_box_idle_loop",
+  "frame_width": 496,
+  "frame_height": 592,
+  "frame_count": 24,
+  "columns": 5,
+  "rows": 5,
+  "order": "row-major",
+  "fps": 8,
+  "loop": true,
+  "anchor": {
+    "x": 247.5,
+    "y": 575.0,
+    "kind": "ground_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Jester in the Box idle loop (3 s at 8 fps) while he stands in the scene above the board. Procedural animation of the model sheet's idle pose (pose 1), with no redrawn frame: he bobs on his spring (twice per loop) while the box stays put, waves cheerfully, his cap's bells jingle, he blinks (frames 17-18), the marquee bulbs on the box's rim chase round twice per loop and gold glints twinkle on the stars and bells. Frame 1 is the exact model pose and is pixel-identical (pivot-aligned) to frame 1 of jester_in_the_box_telegraph, jester_in_the_box_hurt, jester_in_the_box_enraged and jester_in_the_box_defeat and to the last frame of jester_in_the_box_attack.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 247.5,
+    "y": 575.0,
+    "kind": "ground_center"
+  },
+  "suggested_duration_ms": 3000,
+  "frame_durations_ms": [
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125
+  ],
+  "source": "picked model sheet pose 1 + procedural",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "the model sheet's idle pose (pose 1), animated procedurally (a bob on the spring, a wave, jingling bells, a painted blink, chasing marquee bulbs and glints)",
+    "ai_originals": [
+      {
+        "file": "../picked/jester-in-the-box-model.png",
+        "sha256": "36fd170dfddbea894ec7c7fa27e223532915696b720724813a5f7a57829b109d",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.3,
+  "joins": "every Jester in the Box sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "jester_in_the_box_idle_loop",
+    "jester_in_the_box_telegraph",
+    "jester_in_the_box_attack",
+    "jester_in_the_box_hurt",
+    "jester_in_the_box_enraged",
+    "jester_in_the_box_defeat"
+  ],
+  "placement": "the boss's box stands in the scene above the board, facing left; put the pivot (ground_center: the ground line under his idle pose's centre) on the boss's ground line and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 556,
+  "boss_width_px": 461,
+  "enraged_aura": {
+    "color": "#FFC23D",
+    "rgb": [
+      255,
+      194,
+      61
+    ],
+    "strength": 0.47,
+    "strength_min": 0.32,
+    "strength_max": 0.62,
+    "pulse_period_ms": 400,
+    "spread_px": 11,
+    "blur_px": 16,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "jester_in_the_box_enraged frames 6-end"
+    ],
+    "why": "warm marquee gold, the glow of his blazing bulbs and bells when enraged, with a quick chasing-lights pulse; it reads on the dark fairground and fits his friendly character better than a red"
+  },
+  "atlas": {
+    "pages": [
+      {
+        "file": "jester_in_the_box_idle_loop_p0.webp",
+        "width": 2372,
+        "height": 2848
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        1149,
+        468,
+        564,
+        14,
+        16
+      ],
+      [
+        0,
+        1892,
+        1149,
+        468,
+        562,
+        14,
+        18
+      ],
+      [
+        0,
+        1420,
+        1717,
+        468,
+        560,
+        14,
+        20
+      ],
+      [
+        0,
+        1892,
+        1717,
+        468,
+        560,
+        14,
+        20
+      ],
+      [
+        0,
+        4,
+        2283,
+        468,
+        560,
+        14,
+        20
+      ],
+      [
+        0,
+        4,
+        1717,
+        468,
+        562,
+        14,
+        18
+      ],
+      [
+        0,
+        476,
+        1149,
+        468,
+        564,
+        14,
+        16
+      ],
+      [
+        0,
+        477,
+        577,
+        469,
+        567,
+        13,
+        13
+      ],
+      [
+        0,
+        950,
+        4,
+        469,
+        568,
+        13,
+        12
+      ],
+      [
+        0,
+        4,
+        4,
+        469,
+        569,
+        13,
+        11
+      ],
+      [
+        0,
+        1423,
+        4,
+        469,
+        568,
+        13,
+        12
+      ],
+      [
+        0,
+        950,
+        577,
+        469,
+        567,
+        13,
+        13
+      ],
+      [
+        0,
+        948,
+        1149,
+        468,
+        564,
+        14,
+        16
+      ],
+      [
+        0,
+        476,
+        1717,
+        468,
+        562,
+        14,
+        18
+      ],
+      [
+        0,
+        476,
+        2283,
+        468,
+        560,
+        14,
+        20
+      ],
+      [
+        0,
+        948,
+        2283,
+        468,
+        560,
+        14,
+        20
+      ],
+      [
+        0,
+        1420,
+        2283,
+        468,
+        560,
+        14,
+        20
+      ],
+      [
+        0,
+        948,
+        1717,
+        468,
+        562,
+        14,
+        18
+      ],
+      [
+        0,
+        1420,
+        1149,
+        468,
+        564,
+        14,
+        16
+      ],
+      [
+        0,
+        1423,
+        577,
+        469,
+        567,
+        13,
+        13
+      ],
+      [
+        0,
+        1896,
+        4,
+        469,
+        568,
+        13,
+        12
+      ],
+      [
+        0,
+        477,
+        4,
+        469,
+        569,
+        13,
+        11
+      ],
+      [
+        0,
+        4,
+        577,
+        469,
+        568,
+        13,
+        12
+      ],
+      [
+        0,
+        1896,
+        577,
+        469,
+        567,
+        13,
+        13
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "3a9394fe72f4ed53e55b20c55a05ac90aff8b424a19c12f03e86a8b8fe6f9fb4",
+    "json": "510190cf4c7bfbf3a75759ecb23723ec6222977c9975089c2beeab2902c0e69e"
+  },
+  "pack": "boss-jester-in-the-box",
+  "aura": {
+    "color": "#FFC23D",
+    "strength_min": 0.32,
+    "strength_max": 0.62,
+    "pulse_period_ms": 400,
+    "spread_px": 11,
+    "blur_px": 16,
+    "pad_px": 59,
+    "scale": 2,
+    "frame_width": 307,
+    "frame_height": 355,
+    "atlas": {
+      "pages": [
+        {
+          "file": "jester_in_the_box_idle_loop_aura_p0.webp",
+          "width": 1452,
+          "height": 1688
+        }
+      ],
+      "frames": [
+        [
+          0,
+          4,
+          681,
+          285,
+          333,
+          11,
+          11
+        ],
+        [
+          0,
+          1160,
+          681,
+          285,
+          331,
+          11,
+          13
+        ],
+        [
+          0,
+          871,
+          1018,
+          285,
+          330,
+          11,
+          14
+        ],
+        [
+          0,
+          1160,
+          1018,
+          285,
+          330,
+          11,
+          14
+        ],
+        [
+          0,
+          4,
+          1353,
+          285,
+          330,
+          11,
+          14
+        ],
+        [
+          0,
+          4,
+          1018,
+          285,
+          331,
+          11,
+          13
+        ],
+        [
+          0,
+          293,
+          681,
+          285,
+          333,
+          11,
+          11
+        ],
+        [
+          0,
+          582,
+          4,
+          285,
+          334,
+          11,
+          10
+        ],
+        [
+          0,
+          871,
+          4,
+          285,
+          334,
+          11,
+          10
+        ],
+        [
+          0,
+          4,
+          4,
+          285,
+          335,
+          11,
+          9
+        ],
+        [
+          0,
+          1160,
+          4,
+          285,
+          334,
+          11,
+          10
+        ],
+        [
+          0,
+          4,
+          343,
+          285,
+          334,
+          11,
+          10
+        ],
+        [
+          0,
+          582,
+          681,
+          285,
+          333,
+          11,
+          11
+        ],
+        [
+          0,
+          293,
+          1018,
+          285,
+          331,
+          11,
+          13
+        ],
+        [
+          0,
+          293,
+          1353,
+          285,
+          330,
+          11,
+          14
+        ],
+        [
+          0,
+          582,
+          1353,
+          285,
+          330,
+          11,
+          14
+        ],
+        [
+          0,
+          871,
+          1353,
+          285,
+          330,
+          11,
+          14
+        ],
+        [
+          0,
+          582,
+          1018,
+          285,
+          331,
+          11,
+          13
+        ],
+        [
+          0,
+          871,
+          681,
+          285,
+          333,
+          11,
+          11
+        ],
+        [
+          0,
+          293,
+          343,
+          285,
+          334,
+          11,
+          10
+        ],
+        [
+          0,
+          582,
+          343,
+          285,
+          334,
+          11,
+          10
+        ],
+        [
+          0,
+          293,
+          4,
+          285,
+          335,
+          11,
+          9
+        ],
+        [
+          0,
+          871,
+          343,
+          285,
+          334,
+          11,
+          10
+        ],
+        [
+          0,
+          1160,
+          343,
+          285,
+          334,
+          11,
+          10
+        ]
+      ]
+    }
+  }
+}

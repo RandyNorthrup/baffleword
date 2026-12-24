@@ -1,0 +1,34 @@
+<!-- SPDX-FileCopyrightText: 2025-2026 Randy Northrup -->
+<!-- SPDX-License-Identifier: MIT -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Render-thread effects engine. Baffleword.Fx.Engine is SkiaSharp-only (deterministic, testable offscreen);
+    Baffleword.Fx.Avalonia hosts it in a CompositionCustomVisual. Avalonia, Avalonia.Skia and SkiaSharp use the
+    exact versions the app resolves, so the solution never loads two Skia builds.
+  -->
+  <PropertyGroup>
+    <RootNamespace>Baffleword.Fx</RootNamespace>
+    <AssemblyName>Baffleword.Fx</AssemblyName>
+    <!-- Function pointers into SkiaSharp's native library keep the particle batch draw allocation-free. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.0.3" />
+    <PackageReference Include="Avalonia.Skia" Version="12.0.3" />
+    <PackageReference Include="SkiaSharp" Version="3.119.4-preview.1.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Baffleword.Fx.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Bundled display face (Inter Display ExtraBold 4.1, SIL OFL 1.1): effects never depend on OS fonts. -->
+    <EmbeddedResource Include="Assets\Fonts\InterDisplay-ExtraBold.ttf" LogicalName="Baffleword.Fx.Fonts.InterDisplay-ExtraBold.ttf" />
+    <EmbeddedResource Include="Assets\Fonts\Inter-OFL.txt" LogicalName="Baffleword.Fx.Fonts.Inter-OFL.txt" />
+    <None Include="Assets\Fonts\Inter-OFL.txt" Link="Licenses\Inter-OFL.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

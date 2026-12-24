@@ -1,0 +1,47 @@
+<!-- SPDX-FileCopyrightText: 2025-2026 Randy Northrup -->
+<!-- SPDX-License-Identifier: MIT -->
+<UserControl x:Class="Baffleword.App.Views.TrophyStageView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:Baffleword.App.Controls">
+  <!-- The trophy stage's centerpiece, over the look's trophy scene: the medallion with the live score over its glow,
+       which turns slowly (still under reduced motion), and the ribbon with the moment's heading in the look's
+       colourway. -->
+  <Grid x:Name="Stage" Height="352" Width="560" HorizontalAlignment="Center" ClipToBounds="False">
+    <Image x:Name="Glow"
+           Source="{DynamicResource Look.Celebration.MedallionGlow}"
+           Opacity="{DynamicResource Look.Celebration.GlowOpacity}"
+           Width="460"
+           Height="460"
+           HorizontalAlignment="Center"
+           VerticalAlignment="Top"
+           Margin="0,-88,0,0"
+           IsHitTestVisible="False"
+           RenderTransformOrigin="50%,50%">
+      <Image.RenderTransform>
+        <RotateTransform />
+      </Image.RenderTransform>
+    </Image>
+    <Panel Width="248" Height="241" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,24,0,0">
+      <Image Source="{DynamicResource Look.Celebration.Medallion}" Stretch="Uniform" />
+      <controls:HeadingText x:Name="ScoreLine"
+                            Classes="h1"
+                            FontSize="{StaticResource HeroTextSize}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Margin="0,0,0,8" />
+    </Panel>
+    <controls:RibbonBanner x:Name="Ribbon"
+                           Art="{DynamicResource Look.Celebration.Ribbon}"
+                           RibbonHeight="88"
+                           MinWidth="440"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Bottom">
+      <TextBlock x:Name="HeadingLine"
+                 Foreground="{DynamicResource Look.Celebration.RibbonText}"
+                 Classes="h2"
+                 HorizontalAlignment="Center"
+                 VerticalAlignment="Center" />
+    </controls:RibbonBanner>
+  </Grid>
+</UserControl>

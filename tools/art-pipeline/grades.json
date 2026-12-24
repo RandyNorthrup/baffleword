@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "description": "Colour grades for derived variants (fit_frame.py --dark-from, and 'grade' in a build_look.py manifest). Each runs in linear light on straight colour, and alpha is untouched: exposure scales by 2^exposure; highlights, by the original luminance from highlightStart up, are multiplied toward highlightGain (R, G, B); shadows below shadowEnd are pulled down by up to shadowDepth; saturation scales colour around its luminance.",
+  "presets": {
+    "lamplight": {
+      "description": "Evening lamplight for dark variants: lower exposure, warmer highlights, deeper shadows. Fitted on 2026-10-21 to the light and dark frames of the three placeholder looks (the approved dark theme): mean error 0.021 per channel over 1,492,116 solid pixels, against 0.072 for the light art unchanged.",
+      "exposure": -0.26,
+      "highlightGain": [1.06, 1.04, 0.97],
+      "highlightStart": 0.26,
+      "shadowDepth": 0.42,
+      "shadowEnd": 0.19,
+      "saturation": 1.03
+    },
+    "plank-even": {
+      "description": "Evens out a wooden plaque's plank so live text reads anywhere on it: luminance above 0.085 (linear) keeps 15% of its excess, so the glossy streak becomes a soft sheen while the darker grain is untouched; nothing else changes. Used on the inside of the tabletop plaque, within its brass rim, so cream labels reach 4.5:1 on every pixel of the plank.",
+      "exposure": 0.0,
+      "highlightGain": [1.0, 1.0, 1.0],
+      "highlightStart": 0.5,
+      "shadowDepth": 0.0,
+      "shadowEnd": 0.1,
+      "saturation": 1.0,
+      "ceiling": 0.085,
+      "ceilingSlope": 0.15
+    },
+    "felt-even": {
+      "description": "Evens out a felt button face so its label reads anywhere on it: luminance above 0.12 (linear) keeps 20% of its excess, so the felt's light fibres calm down while its colour and grain stay; nothing else changes. Used on the inside of the tabletop's secondary button, within its bezel, so cream labels reach 4.5:1 on every pixel of the felt.",
+      "exposure": 0.0,
+      "highlightGain": [1.0, 1.0, 1.0],
+      "highlightStart": 0.5,
+      "shadowDepth": 0.0,
+      "shadowEnd": 0.1,
+      "saturation": 1.0,
+      "ceiling": 0.12,
+      "ceilingSlope": 0.2
+    },
+    "gloss-even": {
+      "description": "Evens out a glossy face so a light label reads anywhere on it: luminance above 0.11 (linear) keeps 15% of its excess, so a gloss streak or a bright fleck becomes a soft sheen while the face's colour stays; nothing else changes. Used on the inside of the world and scape looks' frames whose faces carry light text (danger buttons, panels, plaques), within their rims, where the light tokens would otherwise miss 4.5:1 on the face's brightest pixels.",
+      "exposure": 0.0,
+      "highlightGain": [1.0, 1.0, 1.0],
+      "highlightStart": 0.5,
+      "shadowDepth": 0.0,
+      "shadowEnd": 0.1,
+      "saturation": 1.0,
+      "ceiling": 0.11,
+      "ceilingSlope": 0.15
+    },
+    "lamplight-props": {
+      "description": "Evening lamplight for the title's sprites (props, stand-ins and creatures without a generated dark): about a third darker, warmer in the highlights. Fitted on 2026-10-21 to the four generated sprite darks of art wave UI-2 (logo, spellbook, TV, jade idol), interior pixels only and glowing pixels left out: mean error 0.058 per channel over 11,547 pixels, against 0.069 for lamplight and 0.095 for the light art unchanged; luminance -31%, as in the generated darks (-31%).",
+      "exposure": -0.9,
+      "highlightGain": [1.15, 1.08, 1.05],
+      "highlightStart": 0.325,
+      "shadowDepth": 0.225,
+      "shadowEnd": 0.4,
+      "saturation": 1.018
+    }
+  }
+}

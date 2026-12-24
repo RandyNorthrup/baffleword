@@ -1,0 +1,119 @@
+{
+  "name": "dragon_flame_jet",
+  "frame_width": 864,
+  "frame_height": 320,
+  "frame_count": 8,
+  "columns": 3,
+  "rows": 3,
+  "order": "row-major",
+  "fps": 16,
+  "loop": true,
+  "anchor": {
+    "x": 852.0,
+    "y": 160.0,
+    "kind": "jet_origin"
+  },
+  "tile_size_px": 192,
+  "notes": "Fire Dragon breath jet overlay, 8-frame loop at 16 fps. Points LEFT from its origin (the pivot, at the right end). Attach the pivot to dragon_breath_loop's mouth_px and rotate it about the pivot to aim along the targeted row/column (natural aim: aim_deg); scale it along its length to reach the last target tile, and sweep it across the targets during the breath. Add flame particles and a heat-distortion pass on top (design 5b step 4). Burning tiles then use dragon_burning_tile_loop.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 852.0,
+    "y": 160.0,
+    "kind": "jet_origin"
+  },
+  "suggested_duration_ms": 500,
+  "source": "raw/dragon_flame_jet_v1.png",
+  "scale_from_source": 1.15,
+  "direction": "left",
+  "length_px": 852,
+  "aim_deg": 17,
+  "atlas": {
+    "pages": [
+      {
+        "file": "dragon_flame_jet_p0.webp",
+        "width": 852,
+        "height": 2128
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        1348,
+        831,
+        257,
+        28,
+        26
+      ],
+      [
+        0,
+        4,
+        1086,
+        842,
+        258,
+        17,
+        26
+      ],
+      [
+        0,
+        4,
+        555,
+        839,
+        263,
+        21,
+        27
+      ],
+      [
+        0,
+        4,
+        281,
+        842,
+        270,
+        17,
+        19
+      ],
+      [
+        0,
+        4,
+        1868,
+        843,
+        253,
+        16,
+        33
+      ],
+      [
+        0,
+        4,
+        1609,
+        839,
+        255,
+        20,
+        33
+      ],
+      [
+        0,
+        4,
+        822,
+        838,
+        260,
+        21,
+        32
+      ],
+      [
+        0,
+        4,
+        4,
+        841,
+        273,
+        19,
+        31
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "1e6f1083e3694480154fe5178fdc9857844eb6b8178a89adaf7505c9f385d9f3",
+    "json": "dc67f42b74b5a156d357290b08fb193afcaa21492d99bc7368b3520326abc200"
+  },
+  "pack": "boss-fire-dragon"
+}

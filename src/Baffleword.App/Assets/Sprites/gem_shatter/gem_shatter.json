@@ -1,0 +1,186 @@
+{
+  "name": "gem_shatter",
+  "frame_width": 192,
+  "frame_height": 192,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 20,
+  "loop": false,
+  "anchor": {
+    "x": 96.0,
+    "y": 96.0,
+    "kind": "gem_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Gem tile badge used: glint, light-cracks, shatter into faceted shards, sparkle tail. Frame 1 is the static gem badge (gem height = 50% of tile_size_px, like coin_sparkle); the preview pins it to the tile's top-right corner. The shards reach ~1.8x the gem size.",
+  "source": "raw/gem_shatter_v1.png",
+  "tile_rect": [
+    0,
+    0,
+    192,
+    192
+  ],
+  "suggested_duration_ms": 800,
+  "atlas": {
+    "pages": [
+      {
+        "file": "gem_shatter_p0.webp",
+        "width": 576,
+        "height": 632
+      }
+    ],
+    "frames": [
+      [
+        0,
+        221,
+        514,
+        103,
+        103,
+        45,
+        44
+      ],
+      [
+        0,
+        4,
+        514,
+        104,
+        113,
+        44,
+        35
+      ],
+      [
+        0,
+        112,
+        514,
+        105,
+        105,
+        43,
+        44
+      ],
+      [
+        0,
+        304,
+        362,
+        144,
+        140,
+        21,
+        23
+      ],
+      [
+        0,
+        4,
+        4,
+        180,
+        182,
+        6,
+        5
+      ],
+      [
+        0,
+        188,
+        4,
+        173,
+        175,
+        9,
+        9
+      ],
+      [
+        0,
+        365,
+        4,
+        170,
+        173,
+        11,
+        11
+      ],
+      [
+        0,
+        4,
+        190,
+        162,
+        168,
+        15,
+        13
+      ],
+      [
+        0,
+        170,
+        190,
+        163,
+        157,
+        15,
+        19
+      ],
+      [
+        0,
+        337,
+        190,
+        154,
+        154,
+        19,
+        19
+      ],
+      [
+        0,
+        4,
+        362,
+        142,
+        148,
+        25,
+        21
+      ],
+      [
+        0,
+        150,
+        362,
+        150,
+        146,
+        22,
+        24
+      ],
+      [
+        0,
+        452,
+        362,
+        117,
+        120,
+        39,
+        36
+      ],
+      [
+        0,
+        328,
+        514,
+        100,
+        85,
+        43,
+        57
+      ],
+      [
+        0,
+        432,
+        514,
+        71,
+        40,
+        57,
+        75
+      ],
+      [
+        0,
+        507,
+        514,
+        35,
+        34,
+        81,
+        75
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "1e82564dae49897fdac869bafd6245b5b846174b8cb6afa957838cc9091239a8",
+    "json": "ebae1a104823430852af6626d45895ea4fc5455db13e936dfb2a829f413c874f"
+  },
+  "pack": null
+}

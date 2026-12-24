@@ -1,0 +1,434 @@
+{
+  "schema": 1,
+  "id": "amusement-park",
+  "name": "Amusement Park",
+  "kind": "world",
+  "placeholder": false,
+  "styles": [],
+  "defaultFor": [],
+  "variants": [
+    "dark"
+  ],
+  "particles": {
+    "image": {
+      "dark": "particles/particles-dark.png"
+    },
+    "columns": 4,
+    "rows": 2,
+    "emitters": [
+      {
+        "frames": [
+          1,
+          2,
+          3
+        ],
+        "motion": "drift",
+        "rate": 0.6,
+        "size": [
+          0.025,
+          0.045
+        ]
+      },
+      {
+        "frames": [
+          4,
+          5,
+          6
+        ],
+        "motion": "twinkle",
+        "rate": 0.7,
+        "size": [
+          0.02,
+          0.035
+        ]
+      },
+      {
+        "frames": [
+          7
+        ],
+        "motion": "drift",
+        "rate": 0.2,
+        "size": [
+          0.03,
+          0.045
+        ]
+      },
+      {
+        "frames": [
+          8
+        ],
+        "motion": "drift",
+        "rate": 0.5,
+        "size": [
+          0.012,
+          0.02
+        ]
+      }
+    ]
+  },
+  "scene": {
+    "image": {
+      "dark": "scene/scene-dark.jpg"
+    },
+    "depth": {
+      "dark": "scene/depth-dark.png"
+    },
+    "rooms": {
+      "trophy": {
+        "image": {
+          "dark": "scene/trophy-dark.jpg"
+        },
+        "depth": {
+          "dark": "scene/trophy-depth-dark.png"
+        }
+      }
+    },
+    "thumbnail": {
+      "dark": "scene/thumb-dark.jpg"
+    },
+    "safeArea": [
+      0.0625,
+      0.0859,
+      0.875,
+      0.8281
+    ],
+    "contentArea": [
+      0.74,
+      0.86
+    ],
+    "parallax": 0.006,
+    "depthOfField": 0.65,
+    "vignette": 0.2
+  },
+  "frames": {
+    "panel": {
+      "image": {
+        "dark": "frames/panel-dark.png"
+      },
+      "insets": [
+        49,
+        47,
+        49,
+        48
+      ],
+      "padding": [
+        42,
+        26,
+        42,
+        26
+      ],
+      "narrowPadding": [
+        26,
+        44,
+        27,
+        44
+      ],
+      "scale": 2,
+      "edges": "tile"
+    },
+    "card": {
+      "image": {
+        "dark": "frames/card-dark.png"
+      },
+      "insets": [
+        49,
+        48,
+        49,
+        48
+      ],
+      "padding": [
+        41,
+        27,
+        41,
+        26
+      ],
+      "narrowPadding": [
+        27,
+        44,
+        27,
+        43
+      ],
+      "scale": 2,
+      "edges": "tile"
+    },
+    "listPanel": {
+      "image": {
+        "dark": "frames/listPanel-dark.png"
+      },
+      "insets": [
+        49,
+        62,
+        49,
+        63
+      ],
+      "padding": [
+        42,
+        26,
+        42,
+        26
+      ],
+      "narrowPadding": [
+        26,
+        45,
+        26,
+        45
+      ],
+      "scale": 2,
+      "edges": "tile",
+      "center": "tile"
+    },
+    "plaque": {
+      "image": {
+        "dark": "frames/plaque-dark.png"
+      },
+      "insets": [
+        48,
+        36,
+        49,
+        36
+      ],
+      "padding": [
+        27,
+        18,
+        27,
+        19
+      ],
+      "narrowPadding": [
+        19,
+        26,
+        19,
+        28
+      ],
+      "scale": 2,
+      "edges": "tile"
+    },
+    "button": {
+      "image": {
+        "dark": "frames/button-dark.png"
+      },
+      "insets": [
+        28,
+        28,
+        28,
+        28
+      ],
+      "padding": [
+        28,
+        17,
+        28,
+        19
+      ],
+      "narrowPadding": [
+        18,
+        28,
+        18,
+        27
+      ],
+      "scale": 2
+    },
+    "buttonPrimary": {
+      "image": {
+        "dark": "frames/buttonPrimary-dark.png"
+      },
+      "insets": [
+        28,
+        38,
+        28,
+        38
+      ],
+      "padding": [
+        28,
+        18,
+        28,
+        19
+      ],
+      "narrowPadding": [
+        18,
+        29,
+        18,
+        29
+      ],
+      "scale": 2,
+      "states": {
+        "pressed": {
+          "dark": "frames/buttonPrimary-pressed-dark.png"
+        },
+        "focus": {
+          "dark": "frames/buttonPrimary-focus-dark.png"
+        }
+      }
+    },
+    "buttonDanger": {
+      "image": {
+        "dark": "frames/buttonDanger-dark.png"
+      },
+      "insets": [
+        28,
+        36,
+        28,
+        36
+      ],
+      "padding": [
+        25,
+        31,
+        24,
+        18
+      ],
+      "narrowPadding": [
+        17,
+        36,
+        17,
+        28
+      ],
+      "scale": 2
+    },
+    "iconButton": {
+      "image": {
+        "dark": "frames/iconButton-dark.png"
+      },
+      "insets": [
+        54,
+        54,
+        54,
+        54
+      ],
+      "scale": 2
+    },
+    "timerBar": {
+      "image": {
+        "dark": "frames/timerBar-dark.png"
+      },
+      "insets": [
+        24,
+        22,
+        24,
+        22
+      ],
+      "scale": 2
+    },
+    "timerFill": {
+      "image": {
+        "dark": "frames/timerFill-dark.png"
+      },
+      "insets": [
+        16,
+        14,
+        16,
+        14
+      ],
+      "scale": 2
+    },
+    "timerFillWarning": {
+      "image": {
+        "dark": "frames/timerFillWarning-dark.png"
+      },
+      "insets": [
+        16,
+        14,
+        16,
+        14
+      ],
+      "scale": 2
+    },
+    "tray": {
+      "image": {
+        "dark": "frames/tray-dark.png"
+      },
+      "insets": [
+        61,
+        59,
+        62,
+        60
+      ],
+      "scale": 2,
+      "edges": "tile"
+    },
+    "trayInner": {
+      "image": {
+        "dark": "frames/trayInner-dark.png"
+      },
+      "insets": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "scale": 2
+    },
+    "tileNormal": {
+      "image": {
+        "dark": "frames/tileNormal-dark.png"
+      },
+      "insets": [
+        26,
+        26,
+        26,
+        26
+      ],
+      "scale": 2
+    },
+    "tileLit": {
+      "image": {
+        "dark": "frames/tileLit-dark.png"
+      },
+      "insets": [
+        26,
+        26,
+        26,
+        26
+      ],
+      "scale": 2
+    },
+    "tileSelected": {
+      "image": {
+        "dark": "frames/tileSelected-dark.png"
+      },
+      "insets": [
+        26,
+        26,
+        26,
+        26
+      ],
+      "scale": 2
+    }
+  },
+  "colors": {
+    "dark": {
+      "TextStrong": "#EBF0FA",
+      "TextBody": "#E3E9F4",
+      "TextMuted": "#E4E9F2",
+      "Primary": "#FBE7B2",
+      "Success": "#CAF2D0",
+      "Error": "#FAA79E",
+      "GoldText": "#F8D677",
+      "Surface": "#041136",
+      "SurfaceMuted": "#152658",
+      "AccentFaint": "#3F4559",
+      "Outline": "#76809D",
+      "OnPrimary": "#2B1A0C",
+      "OnSecondary": "#EFF3FB",
+      "OnDanger": "#FFF2EC",
+      "OnPanel": "#EFF3FB",
+      "OnPanelMuted": "#CDD7EA",
+      "TileText": "#2B1D12",
+      "TileTextHalo": "#FBF6EC",
+      "SelectedTileText": "#0E2A47",
+      "SelectedTileTextHalo": "#D9F1FD",
+      "HeadingFillTop": "#FFF0B8",
+      "HeadingFillBottom": "#E9A93A",
+      "HeadingOutline": "#0A111F",
+      "HeadingShadow": "#80000000",
+      "FocusRing": "#FFF1C2",
+      "FocusRingInner": "#0A111F",
+      "TrailOutline": "#990F1A2E",
+      "TrailGlow": "#73FFD15C",
+      "TrailBody": "#C0E8FC",
+      "TrailCore": "#FFFFFF",
+      "Scrim": "#B30A111F"
+    }
+  },
+  "celebration": {
+    "colourway": "gold",
+    "glow": 0.7
+  }
+}

@@ -1,0 +1,207 @@
+<!-- SPDX-FileCopyrightText: 2025-2026 Randy Northrup -->
+<!-- SPDX-License-Identifier: MIT -->
+<UserControl x:Class="Baffleword.App.Views.StatisticsView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:b="using:Baffleword.App.Behaviors"
+             xmlns:vm="using:Baffleword.App.ViewModels"
+             xmlns:controls="using:Baffleword.App.Controls"
+             xmlns:fxa="using:Baffleword.Fx.Avalonia"
+             x:DataType="vm:StatisticsViewModel">
+  <UserControl.Styles>
+    <Style Selector="Button.tab">
+      <Setter Property="Padding" Value="12,5" />
+      <Setter Property="MinHeight" Value="36" />
+      <Setter Property="Margin" Value="3,0" />
+    </Style>
+  </UserControl.Styles>
+
+  <Grid RowDefinitions="Auto,*,Auto">
+    <fxa:LivingScene Grid.RowSpan="3" x:Name="Scene" Scene="{DynamicResource Look.Scene.Statistics}" />
+
+    <StackPanel Grid.Row="0">
+      <controls:NineSliceFrame Classes="plaque room-title">
+        <StackPanel>
+          <controls:HeadingText Text="Statistics"
+                                Classes="h1"
+                                HorizontalAlignment="Center" />
+          <TextBlock Text="{Binding ScopeText}"
+                     x:Name="ScopeLine"
+                     HorizontalAlignment="Center"
+                     Margin="0,0,0,2" />
+        </StackPanel>
+      </controls:NineSliceFrame>
+
+      <!-- Statistics are kept per play style, board and variant: the tabs pick which to show. -->
+      <ItemsControl ItemsSource="{Binding Styles}" HorizontalAlignment="Center" x:Name="StyleTabs">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel Orientation="Horizontal" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:StatisticsFilterViewModel">
+            <Button Content="{Binding Label}"
+                    Command="{Binding SelectCommand}"
+                    Classes="secondary tab"
+                    Classes.mode-selected="{Binding IsSelected}" />
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+      <ItemsControl ItemsSource="{Binding Boards}" HorizontalAlignment="Center" Margin="0,5,0,0" x:Name="BoardTabs">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel Orientation="Horizontal" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:StatisticsFilterViewModel">
+            <Button Content="{Binding Label}"
+                    Command="{Binding SelectCommand}"
+                    Classes="secondary tab"
+                    Classes.mode-selected="{Binding IsSelected}" />
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+      <ItemsControl ItemsSource="{Binding Variants}" HorizontalAlignment="Center" Margin="0,5,0,8" x:Name="VariantTabs">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel Orientation="Horizontal" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:StatisticsFilterViewModel">
+            <Button Content="{Binding Label}"
+                    Command="{Binding SelectCommand}"
+                    Classes="secondary tab"
+                    Classes.mode-selected="{Binding IsSelected}" />
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+
+    <ScrollViewer Grid.Row="1"
+                  Classes="room-content"
+                  HorizontalScrollBarVisibility="Disabled"
+                  VerticalScrollBarVisibility="Auto">
+      <StackPanel>
+        <controls:NineSliceFrame Classes="card"
+                                 Margin="6"
+                                 Padding="24,20"
+                                 IsVisible="{Binding HasScopeNote}">
+          <TextBlock Text="{Binding ScopeNote}"
+                     Classes="caption"
+                     HorizontalAlignment="Center"
+                     TextWrapping="Wrap"
+                     TextAlignment="Center" />
+        </controls:NineSliceFrame>
+
+        <controls:NineSliceFrame Classes="card"
+                                 Margin="6"
+                                 x:Name="LoadFailedCard"
+                                 IsVisible="{Binding LoadFailed}">
+          <TextBlock Text="{x:Static vm:StatisticsViewModel.LoadFailedText}"
+                     Classes="body"
+                     TextWrapping="Wrap"
+                     TextAlignment="Center"
+                     HorizontalAlignment="Center" />
+        </controls:NineSliceFrame>
+
+        <controls:NineSliceFrame Classes="card"
+                                 Margin="6"
+                                 IsVisible="{Binding ShowEmptyState}">
+          <TextBlock Text="{Binding EmptyStateText}"
+                     Classes="body"
+                     TextWrapping="Wrap"
+                     TextAlignment="Center"
+                     HorizontalAlignment="Center" />
+        </controls:NineSliceFrame>
+
+        <UniformGrid Columns="3"
+                     IsVisible="{Binding HasPlayed}">
+          <controls:NineSliceFrame Classes="card stat-tile">
+            <StackPanel>
+              <TextBlock Text="Rounds Played" Classes="caption" />
+              <Viewbox Classes="stat-value">
+                <TextBlock Text="{Binding RoundsPlayedText}" Classes="score" />
+              </Viewbox>
+            </StackPanel>
+          </controls:NineSliceFrame>
+          <controls:NineSliceFrame Classes="card stat-tile">
+            <StackPanel>
+              <TextBlock Text="Total Score" Classes="caption" />
+              <Viewbox Classes="stat-value">
+                <TextBlock Text="{Binding TotalScoreText}" Classes="score" />
+              </Viewbox>
+            </StackPanel>
+          </controls:NineSliceFrame>
+          <controls:NineSliceFrame Classes="card stat-tile">
+            <StackPanel>
+              <TextBlock Text="Average Score / Round" Classes="caption" TextWrapping="Wrap" />
+              <Viewbox Classes="stat-value">
+                <TextBlock Text="{Binding AverageScoreText}" Classes="score" />
+              </Viewbox>
+            </StackPanel>
+          </controls:NineSliceFrame>
+          <controls:NineSliceFrame Classes="card stat-tile">
+            <StackPanel>
+              <TextBlock Text="{Binding HighestRoundScoreLabel}" Classes="caption" TextWrapping="Wrap" />
+              <Viewbox Classes="stat-value">
+                <TextBlock Text="{Binding HighestRoundScoreText}" Classes="score" />
+              </Viewbox>
+            </StackPanel>
+          </controls:NineSliceFrame>
+          <controls:NineSliceFrame Classes="card stat-tile">
+            <StackPanel>
+              <TextBlock Text="Words Found" Classes="caption" />
+              <Viewbox Classes="stat-value">
+                <TextBlock Text="{Binding TotalWordsFoundText}" Classes="score" />
+              </Viewbox>
+            </StackPanel>
+          </controls:NineSliceFrame>
+          <controls:NineSliceFrame Classes="card stat-tile">
+            <StackPanel>
+              <TextBlock Text="Average Words / Round" Classes="caption" TextWrapping="Wrap" />
+              <Viewbox Classes="stat-value">
+                <TextBlock Text="{Binding AverageWordsText}" Classes="score" />
+              </Viewbox>
+            </StackPanel>
+          </controls:NineSliceFrame>
+          <controls:NineSliceFrame Classes="card stat-tile">
+            <StackPanel>
+              <TextBlock Text="Longest Word" Classes="caption" />
+              <Viewbox Classes="stat-value">
+                <TextBlock Text="{Binding LongestWordText}" Classes="score" />
+              </Viewbox>
+            </StackPanel>
+          </controls:NineSliceFrame>
+          <controls:NineSliceFrame Classes="card stat-tile">
+            <StackPanel>
+              <TextBlock Text="Best Completion" Classes="caption" />
+              <Viewbox Classes="stat-value">
+                <TextBlock Text="{Binding BestCompletionText}" Classes="score" />
+              </Viewbox>
+            </StackPanel>
+          </controls:NineSliceFrame>
+          <controls:NineSliceFrame Classes="card stat-tile">
+            <StackPanel>
+              <TextBlock Text="Total Play Time" Classes="caption" />
+              <Viewbox Classes="stat-value">
+                <TextBlock Text="{Binding TotalPlayTimeText}" Classes="score" />
+              </Viewbox>
+            </StackPanel>
+          </controls:NineSliceFrame>
+        </UniformGrid>
+      </StackPanel>
+    </ScrollViewer>
+
+    <Grid Grid.Row="2" Classes="room-footer" ColumnDefinitions="Auto,*,Auto,12,Auto">
+      <Button Content="Back to Menu"
+              Command="{Binding BackCommand}"
+              b:InitialFocus.IsPrimary="True"
+              Classes="secondary" />
+      <Button Grid.Column="4" Classes="secondary" Content="Player Progress" Command="{Binding PlayerProgressCommand}" />
+      <Button Grid.Column="2" Classes="secondary" Content="Math Records" Command="{Binding MathRecordsCommand}" />
+    </Grid>
+  </Grid>
+</UserControl>

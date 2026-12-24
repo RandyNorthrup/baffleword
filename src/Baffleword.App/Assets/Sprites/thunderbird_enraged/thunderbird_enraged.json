@@ -1,0 +1,327 @@
+{
+  "name": "thunderbird_enraged",
+  "frame_width": 848,
+  "frame_height": 800,
+  "frame_count": 21,
+  "columns": 5,
+  "rows": 5,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 383.0,
+    "y": 442.0,
+    "kind": "body_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Thunderbird enraged (phase 2, below half health), one sheet in two segments: play the transition (frames 1-9) once, then loop frames 10-21 as its hover for the rest of the fight. Transition: a jolt of fury, gathering power with lightning crackling over its feathers, then a mighty screech with a burst of light (frame 6: add a camera shake and a thunderclap) into its enraged hover. Loop: the AI enraged pose animated procedurally with no redrawn frames: heavy breathing, a tremble, the fast-flickering electric aura and fresh lightning arcs crackling over its wings. Frame 1 is the idle pose (pixel-identical, pivot-aligned, to thunderbird_idle_loop frame 1). From the loop, telegraph, hurt, attack and defeat cut in on their frame 2 (a pose change); draw the enraged_aura glow from the JSON over them while they play in phase 2. Use frame_durations_ms.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 383.0,
+    "y": 442.0,
+    "kind": "body_center"
+  },
+  "suggested_duration_ms": 1770,
+  "frame_durations_ms": [
+    100,
+    70,
+    110,
+    90,
+    70,
+    70,
+    90,
+    100,
+    110,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80
+  ],
+  "source": "anim/raw/thunderbird-enraged-v1.png, anim/raw/thunderbird-idle-v2.png + picked model sheet",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI key poses registered on its white bib; procedural jolt, shake, power-up flash, electric aura, breathing, tremble and crackling lightning arcs",
+    "ai_originals": [
+      {
+        "file": "raw/thunderbird-enraged-v1.png",
+        "sha256": "87d782c9135c6272136cf6623cfaec6076a9d5b58961bd475a7cae8c2cc121b7",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "raw/thunderbird-idle-v2.png",
+        "sha256": "936bff67776c72f32c9630802ab325375898a3b3c55ba6d050ab013bd05c41b2",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/thunderbird-model.png",
+        "sha256": "062ac726121bb339f496bd7fdfec8c5b6489c9cb8918b0977a68dc290e8f585a",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.5,
+  "joins": "every Thunderbird sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "thunderbird_idle_loop",
+    "thunderbird_telegraph",
+    "thunderbird_attack",
+    "thunderbird_hurt",
+    "thunderbird_enraged",
+    "thunderbird_defeat"
+  ],
+  "placement": "the boss hovers in the scene above the board, facing left; put the pivot (body_center: the bottom of its white bib, the same point in every hovering frame) where the boss should hover, and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 551,
+  "boss_width_px": 612,
+  "enraged_aura": {
+    "color": "#59D8FF",
+    "rgb": [
+      89,
+      216,
+      255
+    ],
+    "strength": 0.48,
+    "strength_min": 0.3,
+    "strength_max": 0.66,
+    "pulse_period_ms": 320,
+    "spread_px": 12,
+    "blur_px": 16,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "thunderbird_enraged frames 6-end"
+    ],
+    "why": "electric cyan, the colour of its lightning, with a fast flicker (320 ms) like crackling electricity, unlike the Ice Dragon's slow icy pulse; it reads strongly against the dark Storm Coast"
+  },
+  "segments": {
+    "transition": [
+      1,
+      9
+    ],
+    "loop": [
+      10,
+      21
+    ]
+  },
+  "loop_segment": [
+    10,
+    21
+  ],
+  "rage_tell": "electric-cyan lightning crackling over its spread wings and body, blazing white-yellow eyes, the fast-flickering electric-cyan aura, and fresh procedural arcs in every frame",
+  "atlas": {
+    "pages": [
+      {
+        "file": "thunderbird_enraged_p0.webp",
+        "width": 3208,
+        "height": 3352
+      }
+    ],
+    "frames": [
+      [
+        0,
+        1248,
+        2714,
+        620,
+        560,
+        130,
+        110
+      ],
+      [
+        0,
+        4,
+        2714,
+        612,
+        632,
+        95,
+        13
+      ],
+      [
+        0,
+        620,
+        2714,
+        624,
+        608,
+        89,
+        37
+      ],
+      [
+        0,
+        1872,
+        2714,
+        549,
+        484,
+        180,
+        174
+      ],
+      [
+        0,
+        2425,
+        2714,
+        549,
+        484,
+        183,
+        174
+      ],
+      [
+        0,
+        2330,
+        2042,
+        833,
+        657,
+        7,
+        118
+      ],
+      [
+        0,
+        4,
+        4,
+        810,
+        679,
+        14,
+        107
+      ],
+      [
+        0,
+        818,
+        4,
+        810,
+        677,
+        20,
+        108
+      ],
+      [
+        0,
+        1632,
+        4,
+        789,
+        675,
+        34,
+        75
+      ],
+      [
+        0,
+        4,
+        1366,
+        776,
+        672,
+        44,
+        72
+      ],
+      [
+        0,
+        2425,
+        4,
+        779,
+        675,
+        41,
+        68
+      ],
+      [
+        0,
+        784,
+        1366,
+        776,
+        672,
+        44,
+        68
+      ],
+      [
+        0,
+        1554,
+        2042,
+        772,
+        667,
+        45,
+        72
+      ],
+      [
+        0,
+        1569,
+        687,
+        775,
+        673,
+        44,
+        71
+      ],
+      [
+        0,
+        4,
+        687,
+        778,
+        675,
+        43,
+        68
+      ],
+      [
+        0,
+        2348,
+        687,
+        776,
+        673,
+        43,
+        67
+      ],
+      [
+        0,
+        4,
+        2042,
+        771,
+        668,
+        46,
+        72
+      ],
+      [
+        0,
+        1564,
+        1366,
+        776,
+        672,
+        44,
+        72
+      ],
+      [
+        0,
+        786,
+        687,
+        779,
+        675,
+        42,
+        68
+      ],
+      [
+        0,
+        2344,
+        1366,
+        776,
+        672,
+        44,
+        67
+      ],
+      [
+        0,
+        779,
+        2042,
+        771,
+        668,
+        45,
+        72
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "429d93d6dba414bdc43f2b8fa7bfc94d0097359e4bdeaca6b5221d8fc4cc6d1d",
+    "json": "ee9229f8dad8fbc9c659445864f8f1151674ba027459eb47432192f3879895ac"
+  },
+  "pack": "boss-thunderbird"
+}

@@ -1,0 +1,300 @@
+{
+  "name": "opal_use",
+  "frame_width": 352,
+  "frame_height": 352,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 20,
+  "loop": false,
+  "anchor": {
+    "x": 176.0,
+    "y": 176.0,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Fire Opal used (gap G-2): the stone flares, light cracks spread, a white flash with a prismatic ring, then it shatters into glossy opal shards and rainbow sparkles; the centre is empty from frame 7, so the plain letter tile shows again. Frame 1 is pixel-identical to opal_prism_loop frame 1 (centred in this frame). Pair with the x3 score pop. Opaque skin in frames 1-6: draw it UNDER the letter like the loop, or over it if the letter should vanish with the stone.",
+  "tile_rect": [
+    80,
+    80,
+    192,
+    192
+  ],
+  "suggested_duration_ms": 800,
+  "source": "raw/opal_use-v1.png (one AI 4x4 sheet, registered)",
+  "provenance": {
+    "generator": "OpenAI image generation via the Codex CLI",
+    "derived": true,
+    "originals": "raw/ (byte-identical to the Codex originals, C2PA caBX intact)"
+  },
+  "registration": [
+    {
+      "frame": 1,
+      "source_cell": 1,
+      "mode": "body",
+      "edge_touch": false
+    },
+    {
+      "frame": 2,
+      "source_cell": 2,
+      "mode": "body",
+      "edge_touch": false
+    },
+    {
+      "frame": 3,
+      "source_cell": 3,
+      "mode": "body",
+      "edge_touch": false
+    },
+    {
+      "frame": 4,
+      "source_cell": 4,
+      "mode": "body",
+      "edge_touch": false
+    },
+    {
+      "frame": 5,
+      "source_cell": 5,
+      "mode": "body",
+      "edge_touch": false
+    },
+    {
+      "frame": 6,
+      "source_cell": 6,
+      "mode": "even",
+      "edge_touch": false
+    },
+    {
+      "frame": 7,
+      "source_cell": 7,
+      "mode": "even",
+      "edge_touch": false
+    },
+    {
+      "frame": 8,
+      "source_cell": 8,
+      "mode": "even",
+      "edge_touch": false
+    },
+    {
+      "frame": 9,
+      "source_cell": 9,
+      "mode": "even",
+      "edge_touch": false
+    },
+    {
+      "frame": 10,
+      "source_cell": 10,
+      "mode": "even",
+      "edge_touch": false
+    },
+    {
+      "frame": 11,
+      "source_cell": 11,
+      "mode": "even",
+      "edge_touch": false
+    },
+    {
+      "frame": 12,
+      "source_cell": 12,
+      "mode": "even",
+      "edge_touch": false
+    },
+    {
+      "frame": 13,
+      "source_cell": 13,
+      "mode": "even",
+      "edge_touch": false
+    },
+    {
+      "frame": 14,
+      "source_cell": 14,
+      "mode": "even",
+      "edge_touch": false
+    },
+    {
+      "frame": 15,
+      "source_cell": 15,
+      "mode": "even",
+      "edge_touch": false
+    },
+    {
+      "frame": 16,
+      "source_cell": 16,
+      "mode": "even",
+      "edge_touch": false
+    }
+  ],
+  "scale_from_raw": 1.0879,
+  "haze_removed": "alpha floor 10 subtracted and cell edges feathered 6% (the AI left a faint haze over the cells)",
+  "layer": "under_letter",
+  "letter_ink": "#2E0E1E",
+  "first_frame_matches": "opal_prism_loop frame 1",
+  "atlas": {
+    "pages": [
+      {
+        "file": "opal_use_p0.webp",
+        "width": 1008,
+        "height": 1092
+      }
+    ],
+    "frames": [
+      [
+        0,
+        417,
+        878,
+        206,
+        194,
+        73,
+        79
+      ],
+      [
+        0,
+        4,
+        878,
+        210,
+        209,
+        69,
+        74
+      ],
+      [
+        0,
+        4,
+        609,
+        269,
+        265,
+        40,
+        44
+      ],
+      [
+        0,
+        575,
+        326,
+        267,
+        268,
+        42,
+        42
+      ],
+      [
+        0,
+        4,
+        326,
+        280,
+        279,
+        39,
+        37
+      ],
+      [
+        0,
+        4,
+        4,
+        337,
+        318,
+        3,
+        8
+      ],
+      [
+        0,
+        277,
+        609,
+        259,
+        255,
+        47,
+        41
+      ],
+      [
+        0,
+        345,
+        4,
+        305,
+        307,
+        24,
+        8
+      ],
+      [
+        0,
+        654,
+        4,
+        314,
+        303,
+        22,
+        17
+      ],
+      [
+        0,
+        288,
+        326,
+        283,
+        269,
+        39,
+        33
+      ],
+      [
+        0,
+        540,
+        609,
+        239,
+        227,
+        55,
+        48
+      ],
+      [
+        0,
+        783,
+        609,
+        217,
+        218,
+        64,
+        55
+      ],
+      [
+        0,
+        218,
+        878,
+        195,
+        201,
+        74,
+        66
+      ],
+      [
+        0,
+        627,
+        878,
+        162,
+        144,
+        100,
+        103
+      ],
+      [
+        0,
+        793,
+        878,
+        163,
+        96,
+        98,
+        130
+      ],
+      [
+        0,
+        960,
+        878,
+        41,
+        41,
+        101,
+        154
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "df4e815f501fce24df3fbd311d90230a39d29ab692b44ea400c27c84f961bb06",
+    "json": "adbdaf8eade0b4c2744ceebe97d150e61a97cb2135d3ad134541dc4ae03b87cb"
+  },
+  "pack": null,
+  "segments": {
+    "calm": [
+      7,
+      16
+    ]
+  }
+}

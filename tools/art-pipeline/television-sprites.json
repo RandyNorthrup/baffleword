@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "description": "Owner-authored CRT casings and antenna animation.",
+  "sheets": [
+    {
+      "name": "tv_casing_plastic",
+      "source": "fx/wave3/tv_casing_plastic",
+      "png": {
+        "sha256": "65092b6b3bbd44febe73c1ad82fa4f7ccdd51b73b7411a874597589329d12d31"
+      },
+      "json": {
+        "sha256": "c0b6b2557d8b0df55902ed53ff02adda1c28306753ec26f0c71b9d2428954368"
+      },
+      "scale": 1,
+      "pack": "retro-tv",
+      "layer": "under_letter"
+    },
+    {
+      "name": "tv_casing_wood",
+      "source": "fx/wave3/tv_casing_wood",
+      "png": {
+        "sha256": "58050ca4189c705951a282cfb9769d218e4d8182bb3511e120b58ea346b080ea"
+      },
+      "json": {
+        "sha256": "91bc6b411c3a5c0225e0857bb9931a4b5fb365f271fc65d3faec3b9ad78c9bfb"
+      },
+      "scale": 1,
+      "pack": "retro-tv",
+      "layer": "under_letter"
+    },
+    {
+      "name": "antenna_wiggle_loop",
+      "source": "fx/wave3/antenna_wiggle_loop",
+      "png": {
+        "sha256": "cc5cfe91a8b281d5d5628d7023a4f5278b1dc5ace5303a97eb7bb0ebcca89a4a"
+      },
+      "json": {
+        "sha256": "9d9217ab66f113572c1f9740a16d2dfc34417af2f7d1ac2b69dbb6bd8096ca6c"
+      },
+      "scale": 1,
+      "pack": "retro-tv",
+      "layer": "under_letter"
+    }
+  ]
+}

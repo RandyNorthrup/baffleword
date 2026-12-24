@@ -1,0 +1,386 @@
+{
+  "name": "ice_dragon_telegraph",
+  "frame_width": 640,
+  "frame_height": 624,
+  "frame_count": 13,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 326.0,
+    "y": 588.0,
+    "kind": "ground_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Ice Dragon attack telegraph: the deep breath before its frost breath, built so players read it at a glance. Frame 1 is the idle pose (pixel-identical, pivot-aligned, to ice_dragon_idle_loop frame 1). Frames 1-6 wind up (AI key poses: the head lifts with a curl of frost, a small crouch, then it rears up on its hind legs with its throat and chest glowing icy cyan). Frames 7-12 are a loopable hold: the peak pose trembles, the throat glow pulses and frost crystals orbit its jaws; loop them until the attack countdown ends. Frame 13 is the clean peak pose and is pixel-identical to ice_dragon_attack frame 1. Use frame_durations_ms (fps is a fallback). tell_point_px is the glowing chest.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 326.0,
+    "y": 588.0,
+    "kind": "ground_center"
+  },
+  "suggested_duration_ms": 1220,
+  "frame_durations_ms": [
+    120,
+    110,
+    80,
+    100,
+    110,
+    120,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    100
+  ],
+  "source": "anim/raw/ice-dragon-telegraph-v1.png + picked model sheet",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI key poses registered on the planted near hind foot and normalised to the model sheet's scale; procedural crouch, tremble, pulsing throat glow and orbiting frost crystals",
+    "ai_originals": [
+      {
+        "file": "raw/ice-dragon-telegraph-v1.png",
+        "sha256": "0aa50b6160c651e2d0b138a5e4dcaed52ac332df6a23ea88f26a1816bebb599d",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/ice-dragon-model.png",
+        "sha256": "387a951d0383f51cffcb810b70b74ef9b2309623de991489ca5b5b5ef0fba6a4",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.5,
+  "joins": "every Ice Dragon sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "ice_dragon_idle_loop",
+    "ice_dragon_telegraph",
+    "ice_dragon_attack",
+    "ice_dragon_hurt",
+    "ice_dragon_enraged",
+    "ice_dragon_defeat"
+  ],
+  "placement": "the boss stands in the scene above the board, facing left; put the pivot (ground_center: the ground line under its idle pose's centre) on the boss's ground line and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 499,
+  "boss_width_px": 528,
+  "enraged_aura": {
+    "color": "#7FDBFF",
+    "rgb": [
+      127,
+      219,
+      255
+    ],
+    "strength": 0.47,
+    "strength_min": 0.34,
+    "strength_max": 0.6,
+    "pulse_period_ms": 900,
+    "spread_px": 10,
+    "blur_px": 15,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "ice_dragon_enraged frames 6-end"
+    ],
+    "why": "icy blue-white, as the coordinator suggested: a cold, slow pulse that matches its glowing crystal spikes; a little more saturated than white so it still reads on the snowy Glacier Peaks scene"
+  },
+  "segments": {
+    "windup": [
+      1,
+      6
+    ],
+    "hold_loop": [
+      7,
+      12
+    ],
+    "release": [
+      13,
+      13
+    ]
+  },
+  "tell_point_px": [
+    200.6,
+    252.7
+  ],
+  "tell_point_note": "the glowing throat and chest at the peak (frames 6-13): anchor an extra warning glow or sound here",
+  "atlas": {
+    "pages": [
+      {
+        "file": "ice_dragon_telegraph_p0.webp",
+        "width": 1708,
+        "height": 2788
+      }
+    ],
+    "frames": [
+      [
+        0,
+        572,
+        1726,
+        539,
+        509,
+        54,
+        104
+      ],
+      [
+        0,
+        1115,
+        1726,
+        570,
+        509,
+        20,
+        100
+      ],
+      [
+        0,
+        4,
+        2290,
+        581,
+        493,
+        12,
+        115
+      ],
+      [
+        0,
+        573,
+        4,
+        561,
+        577,
+        66,
+        21
+      ],
+      [
+        0,
+        1138,
+        4,
+        544,
+        569,
+        72,
+        28
+      ],
+      [
+        0,
+        4,
+        4,
+        565,
+        586,
+        49,
+        11
+      ],
+      [
+        0,
+        1140,
+        594,
+        564,
+        561,
+        44,
+        35
+      ],
+      [
+        0,
+        4,
+        594,
+        563,
+        563,
+        45,
+        33
+      ],
+      [
+        0,
+        4,
+        1726,
+        564,
+        560,
+        44,
+        36
+      ],
+      [
+        0,
+        571,
+        594,
+        565,
+        562,
+        43,
+        34
+      ],
+      [
+        0,
+        4,
+        1161,
+        562,
+        561,
+        46,
+        35
+      ],
+      [
+        0,
+        570,
+        1161,
+        564,
+        561,
+        44,
+        35
+      ],
+      [
+        0,
+        1138,
+        1161,
+        563,
+        561,
+        45,
+        35
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "61a99911373a8225532f559fc3f5b790a9e879453a8ffe38b1bf5851a3617fa7",
+    "json": "028310399bd03de633a0e8df40c6cefc3cf7644280f5363ce73b887d08840181"
+  },
+  "pack": "boss-ice-dragon",
+  "aura": {
+    "color": "#7FDBFF",
+    "strength_min": 0.34,
+    "strength_max": 0.6,
+    "pulse_period_ms": 900,
+    "spread_px": 10,
+    "blur_px": 15,
+    "pad_px": 55,
+    "scale": 2,
+    "frame_width": 375,
+    "frame_height": 367,
+    "atlas": {
+      "pages": [
+        {
+          "file": "ice_dragon_telegraph_aura_p0.webp",
+          "width": 996,
+          "height": 1620
+        }
+      ],
+      "frames": [
+        [
+          0,
+          334,
+          999,
+          315,
+          298,
+          33,
+          58
+        ],
+        [
+          0,
+          653,
+          999,
+          330,
+          296,
+          16,
+          58
+        ],
+        [
+          0,
+          4,
+          1326,
+          336,
+          288,
+          12,
+          66
+        ],
+        [
+          0,
+          335,
+          4,
+          327,
+          331,
+          36,
+          17
+        ],
+        [
+          0,
+          666,
+          4,
+          319,
+          325,
+          40,
+          22
+        ],
+        [
+          0,
+          4,
+          4,
+          327,
+          335,
+          32,
+          13
+        ],
+        [
+          0,
+          4,
+          343,
+          327,
+          324,
+          28,
+          24
+        ],
+        [
+          0,
+          335,
+          343,
+          326,
+          324,
+          29,
+          24
+        ],
+        [
+          0,
+          4,
+          999,
+          326,
+          323,
+          29,
+          25
+        ],
+        [
+          0,
+          665,
+          343,
+          327,
+          324,
+          28,
+          24
+        ],
+        [
+          0,
+          4,
+          671,
+          326,
+          324,
+          29,
+          24
+        ],
+        [
+          0,
+          334,
+          671,
+          326,
+          324,
+          29,
+          24
+        ],
+        [
+          0,
+          664,
+          671,
+          326,
+          324,
+          29,
+          24
+        ]
+      ]
+    }
+  }
+}

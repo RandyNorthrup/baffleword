@@ -1,0 +1,31 @@
+{
+  "name": "gold_shimmer",
+  "image": "gold_shimmer_sheet.png",
+  "frame_width": 256,
+  "frame_height": 256,
+  "frame_count": 12,
+  "columns": 4,
+  "rows": 3,
+  "order": "row-major",
+  "fps": 12,
+  "loop": true,
+  "anchor": {
+    "x": 128.0,
+    "y": 128.0,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Gold tile skin with a molten-gold sheen. Opaque face: draw it UNDER the letter (dark ink, e.g. #3A2306, reads on both themes). Frames 1-7 sweep the sheen top-left to bottom-right, 8-9 twinkle on the top-right ornament, 10-12 calm. For a calmer board, play once then hold frame 12 for ~1.5 s before repeating (idle_hold_ms). Static base = median of the AI's calm frames, so the gold never boils.",
+  "tile_rect": [
+    32,
+    32,
+    192,
+    192
+  ],
+  "suggested_duration_ms": 1000,
+  "source": "raw/gold_shimmer_v1.png",
+  "layer": "under_letter",
+  "letter_ink": "#3A2306",
+  "idle_hold_ms": 1500,
+  "idle_frame": 12
+}

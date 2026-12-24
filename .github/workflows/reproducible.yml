@@ -1,0 +1,86 @@
+# SPDX-FileCopyrightText: 2025-2026 Randy Northrup
+# SPDX-License-Identifier: MIT
+#
+# Builds the Linux download twice, on two machines and in two folders, and fails unless both files are the same bit for
+# bit. It also starts the game from the download.
+name: Reproducible build
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/reproducible.yml"
+      - "build/**"
+      - "Directory.Build.*"
+      - "global.json"
+      - "**/*.csproj"
+      - "**/packages.lock.json"
+  schedule:
+    - cron: "41 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reproducible-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  build:
+    name: Build in ${{ matrix.folder }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        folder: [first, second/deeper]
+    outputs:
+      first: ${{ steps.sum.outputs.first }}
+      second: ${{ steps.sum.outputs.second }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: ${{ matrix.folder }}
+          persist-credentials: false
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Build the download
+        working-directory: ${{ matrix.folder }}
+        run: python3 build/package.py linux-x64
+
+      - name: Note its checksum
+        id: sum
+        working-directory: ${{ matrix.folder }}
+        env:
+          FOLDER: ${{ matrix.folder }}
+        run: |
+          sum=$(sha256sum artifacts/release/Baffleword-linux-x64.tar.gz | cut -d ' ' -f 1)
+          echo "${FOLDER%%/*}=$sum" | tee -a "$GITHUB_OUTPUT"
+
+      - name: Start the game
+        if: matrix.folder == 'first'
+        working-directory: ${{ matrix.folder }}
+        run: xvfb-run --auto-servernum python3 build/smoke.py artifacts/release/Baffleword-linux-x64.tar.gz
+
+  compare:
+    name: Both files are the same
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Compare
+        env:
+          FIRST: ${{ needs.build.outputs.first }}
+          SECOND: ${{ needs.build.outputs.second }}
+        run: |
+          echo "$FIRST"
+          echo "$SECOND"
+          test -n "$FIRST" && test "$FIRST" = "$SECOND"

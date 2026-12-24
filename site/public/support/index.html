@@ -1,0 +1,87 @@
+<!doctype html>
+<!-- SPDX-FileCopyrightText: 2025-2026 Randy Northrup -->
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support · Baffleword</title>
+  <meta name="description" content="Get help with Baffleword: starting it the first time, your saved game, online play and reporting a bug.">
+  <link rel="canonical" href="https://baffleword.com/support/">
+  <meta name="theme-color" content="#140d08">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">Baffleword</a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#download">Download</a>
+        <a href="/leaderboards/">Standings</a>
+        <a href="/support/" aria-current="page">Support</a>
+        <a href="https://github.com/RandyNorthrup/baffleword">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <article class="panel prose">
+      <h1>Support</h1>
+      <p class="updated">Baffleword is free and made by one person. Answers can take a few days.</p>
+
+      <h2>My system won't start the game</h2>
+      <p>Baffleword doesn't have a paid Windows or Apple certificate, so your system asks before the first start.</p>
+      <ul>
+        <li><strong>Windows:</strong> choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+        <li><strong>Mac:</strong> open Baffleword once, then go to <strong>System Settings → Privacy &amp; Security</strong> and choose <strong>Open Anyway</strong>. Mac downloads come in two kinds: Apple silicon (M1 or later) and Intel. <strong>Apple menu → About This Mac</strong> says which you have.</li>
+        <li><strong>Linux:</strong> unpack the file with <code>tar -xf Baffleword-linux-x64.tar.gz</code> and start <code>Baffleword/Baffleword</code>.</li>
+      </ul>
+
+      <h2>How do I update?</h2>
+      <p>Download the new version and use it instead of the old folder. Your progress is kept somewhere else and carries over. If you installed version 1.5.7 or older on Windows, copy your save file before you uninstall it: the old uninstaller deletes the folder it's in.</p>
+
+      <h2>Contact</h2>
+      <p>If you use GitHub, <a href="https://github.com/RandyNorthrup/baffleword/issues">look for your problem or report it there</a>. Otherwise email <a href="mailto:support@baffleword.com">support@baffleword.com</a>. Please include your operating system, the game's version (it's on the main menu and the About screen), and what happened.</p>
+
+      <h2>Reporting a bug</h2>
+      <p>The game writes logs that help find problems. The newest one is worth attaching to your report. Logs can have your user name in file paths.</p>
+      <ul>
+        <li>Windows: <code>%LOCALAPPDATA%\Baffleword\Logs</code> (paste that into the File Explorer address bar)</li>
+        <li>macOS: <code>~/Library/Application Support/Baffleword/Logs</code></li>
+        <li>Linux: <code>~/.local/share/Baffleword/Logs</code></li>
+      </ul>
+      <p>If the game ever shows an error screen at start-up, it lists the log folder and keeps your data untouched.</p>
+
+      <h2>Where is my progress saved?</h2>
+      <p>Everything (high scores, statistics, achievements and settings) is saved on your computer in the <code>Baffleword</code> folder next to the logs. Back up that folder if you want to keep your progress when you move to a new computer.</p>
+
+      <h2>Online play</h2>
+      <p>Online play is optional. If you connect a device, your public handle, verified scores, match ratings and friends are kept on our server. Choose <strong>Back Up Recovery Key</strong> under <strong>Online play → Account</strong> and keep the key somewhere safe: it's how you get your online profile back on another computer. You can download your online data or delete your profile there, or with the <a href="/account/">web account tools</a>. The <a href="/privacy/">privacy policy</a> and <a href="/online-terms/">online play terms</a> have the details.</p>
+      <p>To report another player, open <strong>Online play → Friends</strong>, or email us with their handle.</p>
+
+      <h2>How do I start fresh?</h2>
+      <p>Close the game and delete the <code>Baffleword</code> folder. The next time you start the game it creates a new, empty save.</p>
+
+      <h2>A word wasn't accepted</h2>
+      <p>Baffleword accepts the 196,494 words of the North American tournament list (NWL2023) that have 3 to 15 letters. Names, abbreviations and hyphenated words aren't on it. Some words that British dictionaries have aren't either. The Big and Super boards need at least 4 letters.</p>
+
+      <h2>Accessibility</h2>
+      <p>Settings has light and dark themes, a reduced-motion option that turns off shakes and flashes, an effects quality setting, and separate volume controls for music and sound effects. The menus work with the keyboard as well as the mouse.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2025–2026 Randy Northrup</span>
+      <nav aria-label="Footer">
+        <a href="/support/" aria-current="page">Support</a>
+        <a href="/press/">Press</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/online-terms/">Online play terms</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

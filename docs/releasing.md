@@ -1,0 +1,36 @@
+# Making a release
+
+GitHub Actions makes every release from a tag. Nothing on the release page comes from a personal computer.
+
+1. Set the version in `Directory.Build.props` and describe the changes under that version in
+   [CHANGELOG.md](../CHANGELOG.md). Raise the major version when a saved game or the online service of the old version no
+   longer works with the new one.
+2. If the word list, the rules or the server changed, deploy `server/` first (see [its README](../server/README.md)).
+   Ranked play needs the game and the service to have the same word list.
+3. Merge to `main` and wait for every check.
+4. Tag that commit and push the tag:
+
+   ```bash
+   git tag --annotate v2.0.1 --message "Baffleword 2.0.1"
+   git push origin v2.0.1
+   ```
+
+5. The [release workflow](../.github/workflows/release.yml) checks that the tag matches the version and has notes. It
+   builds each download on its own system, starts it to see that it runs, writes `SHA256SUMS` and the list of components,
+   attests all of it and publishes the release.
+6. Download one file from the release page, [check it](../SECURITY.md#check-a-download) and start it.
+
+The website links to the newest release, so it needs no change.
+
+A published release and its tag can't be changed. If something is wrong with it, fix the problem and release the next
+version. If the workflow fails before it publishes, fix the cause and run it again from the tag.
+
+## Build a download yourself
+
+```bash
+python build/package.py linux-x64
+python build/smoke.py artifacts/release/Baffleword-linux-x64.tar.gz
+```
+
+The same commit gives the same files. A workflow builds the Linux download twice in different folders and compares them.
+macOS downloads need a Mac.

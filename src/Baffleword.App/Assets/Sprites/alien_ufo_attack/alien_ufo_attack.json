@@ -1,0 +1,286 @@
+{
+  "name": "alien_ufo_attack",
+  "frame_width": 624,
+  "frame_height": 576,
+  "frame_count": 8,
+  "columns": 3,
+  "rows": 3,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 335.0,
+    "y": 339.0,
+    "kind": "body_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Alien UFO attack: the tractor beam. Frame 1 is pixel-identical to alien_ufo_telegraph frame 13 (play it straight after the telegraph's hold). Frame 2 dips with the emitter flaring; frame 3 (impact_frame) switches the beam on, the pilot pointing with a cheeky grin: start alien_ufo_tractor_beam there with its pivot on emitter_px, stretched down to the targeted tile, and lift the tile up the beam; when it drops the tile back, play alien_ufo_drop_sparkle there. The saucer holds, then levels out; the last frame is pixel-identical to alien_ufo_idle_loop frame 1. Use frame_durations_ms. The preview shows the beam attached.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 335.0,
+    "y": 339.0,
+    "kind": "body_center"
+  },
+  "suggested_duration_ms": 830,
+  "frame_durations_ms": [
+    70,
+    80,
+    100,
+    110,
+    110,
+    120,
+    110,
+    130
+  ],
+  "source": "anim/raw/alien-ufo-attack-v2.png, anim/raw/alien-ufo-telegraph-v1.png + picked model sheet",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI key poses registered on the saucer's band, normalised to the model sheet's scale; a procedural flare at the emitter; frame 1 is the telegraph's release frame",
+    "ai_originals": [
+      {
+        "file": "raw/alien-ufo-attack-v2.png",
+        "sha256": "057efcb8b17b148d380332fd2e0482ae80e0be60c262fd4c7dfc1c48c72444cf",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "raw/alien-ufo-telegraph-v1.png",
+        "sha256": "05c8e249ab8bb4f129d594ac2749f4ac63d34540acd11683664750ac2c45a86e",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/alien-ufo-model.png",
+        "sha256": "91c1aff7c846b3ccd91a8884b417a6132b6ffae326fa24e1e8a86c27668e115d",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.3,
+  "joins": "every Alien UFO sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "alien_ufo_idle_loop",
+    "alien_ufo_telegraph",
+    "alien_ufo_attack",
+    "alien_ufo_hurt",
+    "alien_ufo_enraged",
+    "alien_ufo_defeat"
+  ],
+  "placement": "the boss hovers in the scene above the board, facing left; put the pivot (body_center: the middle of its saucer's violet band, the same point in every hovering frame) where the boss should hover, and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 435,
+  "boss_width_px": 561,
+  "enraged_aura": {
+    "color": "#FF4FD8",
+    "rgb": [
+      255,
+      79,
+      216
+    ],
+    "strength": 0.47,
+    "strength_min": 0.32,
+    "strength_max": 0.62,
+    "pulse_period_ms": 450,
+    "spread_px": 11,
+    "blur_px": 16,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "alien_ufo_enraged frames 6-end"
+    ],
+    "why": "hot magenta-pink, the colour its saucer glows when enraged in the model sheet, with a quick pulse; it pops against the deep violet void"
+  },
+  "impact_frame": 3,
+  "effects": {
+    "alien_ufo_tractor_beam": "from emitter_px down to the targeted tile, from impact_frame while the beam holds",
+    "alien_ufo_drop_sparkle": "where the beamed tile is dropped back onto the board"
+  },
+  "emitter_px": [
+    318.1,
+    417.1
+  ],
+  "atlas": {
+    "pages": [
+      {
+        "file": "alien_ufo_attack_p0.webp",
+        "width": 1164,
+        "height": 1984
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        4,
+        585,
+        530,
+        29,
+        36
+      ],
+      [
+        0,
+        570,
+        538,
+        569,
+        486,
+        9,
+        24
+      ],
+      [
+        0,
+        593,
+        4,
+        562,
+        516,
+        40,
+        15
+      ],
+      [
+        0,
+        4,
+        538,
+        562,
+        496,
+        40,
+        13
+      ],
+      [
+        0,
+        4,
+        1038,
+        568,
+        474,
+        38,
+        23
+      ],
+      [
+        0,
+        4,
+        1516,
+        573,
+        462,
+        35,
+        12
+      ],
+      [
+        0,
+        576,
+        1038,
+        582,
+        466,
+        25,
+        10
+      ],
+      [
+        0,
+        581,
+        1516,
+        569,
+        442,
+        20,
+        9
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "84b57a02ec84da6481defc2e4794ab59619f9db250ec021d33a179ef5a2962b8",
+    "json": "2d63a68020477b52b562f7456bf11fabd7b2e6739f76e4a8ff1aa708806f4649"
+  },
+  "pack": "boss-alien-ufo",
+  "aura": {
+    "color": "#FF4FD8",
+    "strength_min": 0.32,
+    "strength_max": 0.62,
+    "pulse_period_ms": 450,
+    "spread_px": 11,
+    "blur_px": 16,
+    "pad_px": 59,
+    "scale": 2,
+    "frame_width": 371,
+    "frame_height": 347,
+    "atlas": {
+      "pages": [
+        {
+          "file": "alien_ufo_attack_aura_p0.webp",
+          "width": 692,
+          "height": 1192
+        }
+      ],
+      "frames": [
+        [
+          0,
+          4,
+          4,
+          345,
+          315,
+          18,
+          21
+        ],
+        [
+          0,
+          341,
+          323,
+          336,
+          290,
+          9,
+          16
+        ],
+        [
+          0,
+          353,
+          4,
+          333,
+          297,
+          24,
+          11
+        ],
+        [
+          0,
+          4,
+          323,
+          333,
+          291,
+          24,
+          10
+        ],
+        [
+          0,
+          4,
+          618,
+          334,
+          285,
+          24,
+          15
+        ],
+        [
+          0,
+          4,
+          907,
+          337,
+          278,
+          22,
+          10
+        ],
+        [
+          0,
+          342,
+          618,
+          344,
+          282,
+          16,
+          8
+        ],
+        [
+          0,
+          345,
+          907,
+          336,
+          274,
+          14,
+          8
+        ]
+      ]
+    }
+  }
+}

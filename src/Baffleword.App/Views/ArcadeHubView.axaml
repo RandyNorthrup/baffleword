@@ -1,0 +1,314 @@
+<!-- SPDX-FileCopyrightText: 2025-2026 Randy Northrup -->
+<!-- SPDX-License-Identifier: MIT -->
+<UserControl x:Class="Baffleword.App.Views.ArcadeHubView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:b="using:Baffleword.App.Behaviors"
+             xmlns:vm="using:Baffleword.App.ViewModels"
+             xmlns:controls="using:Baffleword.App.Controls"
+             xmlns:conv="using:Baffleword.App.Converters"
+             xmlns:fxa="using:Baffleword.Fx.Avalonia"
+             x:DataType="vm:ArcadeHubViewModel">
+  <UserControl.Resources>
+    <conv:ArcadeIconConverter x:Key="ArcadeIcon" />
+  </UserControl.Resources>
+
+  <UserControl.Styles>
+    <!-- Under the Arcade primer the hub dims and blurs, as a round does under its dialogs. -->
+    <Style Selector=":is(Control).under-primer">
+      <Setter Property="Opacity" Value="0.55" />
+      <Setter Property="Effect" Value="blur(20)" />
+      <Setter Property="IsHitTestVisible" Value="False" />
+    </Style>
+    <!-- The hub is the one room with a collection to browse, so it opens wider than the others where there is room. -->
+    <Style Selector=":is(Control).room-content, Grid.room-footer">
+      <Setter Property="MaxWidth" Value="1220" />
+    </Style>
+    <Style Selector="controls|NineSliceFrame.hub-section">
+      <Setter Property="Padding" Value="14,12,14,10" />
+      <Setter Property="Margin" Value="0,0,0,12" />
+    </Style>
+    <Style Selector="controls|NineSliceFrame.world-card">
+      <Setter Property="Padding" Value="12,10" />
+      <Setter Property="Margin" Value="5" />
+    </Style>
+    <!-- A world's picture card: its thumbnail with its name over the art on a dark band (white on at least 72%
+         black reads on any picture), a lock while it is locked, and chips under it. -->
+    <Style Selector="Border.world-picture">
+      <Setter Property="Height" Value="118" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="ClipToBounds" Value="True" />
+    </Style>
+    <Style Selector="Border.world-band">
+      <Setter Property="Background" Value="#B8000000" />
+      <Setter Property="Padding" Value="10,4,10,5" />
+      <Setter Property="VerticalAlignment" Value="Bottom" />
+    </Style>
+    <Style Selector="Border.world-band TextBlock">
+      <Setter Property="Foreground" Value="#FFFFFF" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+    <!-- With no Play button beside them, a world's chips sit under the middle of its picture, as its name does. -->
+    <Style Selector="WrapPanel.world-chips">
+      <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="WrapPanel.world-chips.beside-play">
+      <Setter Property="HorizontalAlignment" Value="Left" />
+      <Setter Property="Margin" Value="-3,0,0,0" />
+    </Style>
+    <Style Selector="Border.world-lock">
+      <Setter Property="Width" Value="34" />
+      <Setter Property="Height" Value="34" />
+      <Setter Property="CornerRadius" Value="17" />
+      <Setter Property="Background" Value="#B8000000" />
+      <Setter Property="Margin" Value="0,8,8,0" />
+      <Setter Property="HorizontalAlignment" Value="Right" />
+      <Setter Property="VerticalAlignment" Value="Top" />
+    </Style>
+    <Style Selector="Border.world-chip">
+      <Setter Property="Background" Value="{DynamicResource SurfaceMutedBrush}" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Padding" Value="8,1" />
+      <Setter Property="Margin" Value="3,0,3,4" />
+    </Style>
+    <Style Selector="Border.world-chip TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource TextBodyBrush}" />
+    </Style>
+    <Style Selector="TextBlock.coins">
+      <Setter Property="Foreground" Value="{DynamicResource OnPanelBrush}" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+  </UserControl.Styles>
+
+  <Grid RowDefinitions="Auto,*,Auto">
+    <fxa:LivingScene Grid.RowSpan="3" x:Name="Scene" Scene="{DynamicResource Look.Scene.Play}" />
+
+    <controls:NineSliceFrame Grid.Row="0" Classes="plaque room-title" Classes.under-primer="{Binding ShowPrimer}" IsVisible="{Binding !IsEnteringRun}">
+      <StackPanel>
+        <controls:HeadingText Text="{x:Static vm:ArcadeHubViewModel.HubTitle}" Classes="h1" HorizontalAlignment="Center" />
+        <TextBlock Text="{x:Static vm:ArcadeHubViewModel.HubSubtitle}"
+                   HorizontalAlignment="Center"
+                   TextWrapping="Wrap"
+                   TextAlignment="Center" />
+      </StackPanel>
+    </controls:NineSliceFrame>
+
+    <ScrollViewer Grid.Row="1" Classes.under-primer="{Binding ShowPrimer}" IsVisible="{Binding !IsEnteringRun}" IsEnabled="{Binding !ShowPrimer}"
+                  x:Name="HubScroller"
+                  Classes="room-content"
+                  HorizontalScrollBarVisibility="Disabled"
+                  VerticalScrollBarVisibility="Auto">
+      <StackPanel>
+        <!-- Coins, stars and the bank. -->
+        <controls:NineSliceFrame Classes="panel hub-section">
+          <Grid ColumnDefinitions="Auto,Auto,*,Auto" x:Name="WalletSection" Margin="0,0,0,6">
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" Margin="6,0,24,0" VerticalAlignment="Center">
+              <Image Width="32" Height="32" Source="{x:Static conv:ArcadeIconConverter.Coin}" />
+              <StackPanel>
+                <TextBlock Text="{Binding CoinsText}" Classes="score coins" x:Name="CoinsValue" />
+                <TextBlock Text="coins" Classes="panel-caption" />
+              </StackPanel>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Margin="0,0,24,0" VerticalAlignment="Center">
+              <TextBlock Text="{Binding TotalStarsText}" Classes="score coins" x:Name="StarsValue" />
+              <TextBlock Text="{Binding CampaignProgress}" Classes="panel-caption" />
+            </StackPanel>
+            <StackPanel Grid.Column="2" VerticalAlignment="Center">
+              <TextBlock Text="Bank" Classes="panel-caption strong" />
+              <TextBlock Text="Buy your first tool in the shop between levels."
+                         Classes="panel-caption"
+                         TextWrapping="Wrap"
+                         IsVisible="{Binding IsBankEmpty}" />
+              <ItemsControl ItemsSource="{Binding BankPreview}" x:Name="BankList">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <WrapPanel />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:ArcadeBankItemViewModel">
+                    <StackPanel Margin="0,2,10,2"
+                                Orientation="Horizontal"
+                                Spacing="4"
+                                ToolTip.Tip="{Binding Description}"
+                                AutomationProperties.Name="{Binding SpokenName}">
+                      <Image Width="28" Height="28" Source="{Binding Icon, Converter={StaticResource ArcadeIcon}}" />
+                      <TextBlock Text="{Binding CountText}" Classes="panel-caption strong" VerticalAlignment="Center" />
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <TextBlock Text="{Binding BankRemainder}" Classes="panel-caption" IsVisible="{Binding BankRemainder, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            </StackPanel>
+            <Button Grid.Column="3" Content="Loadout" Command="{Binding LoadoutCommand}" Classes="secondary" Padding="20,8" Margin="8,0,0,0" VerticalAlignment="Center" />
+          </Grid>
+        </controls:NineSliceFrame>
+
+        <!-- The worlds in order: reached or locked by total stars; all twelve worlds have ten score stages and a boss. -->
+        <controls:NineSliceFrame Classes="panel hub-section">
+          <StackPanel x:Name="WorldsSection">
+            <Grid ColumnDefinitions="*,Auto" Margin="6,0,6,4">
+              <controls:HeadingText Text="Level Run" Classes="h2" VerticalAlignment="Center" />
+              <Button Grid.Column="1" x:Name="OtherModesButton" Content="Other Modes" Classes="secondary" Padding="20,8" Click="OnOtherModes"
+                      AutomationProperties.Name="Go to Endless, Weekly Gauntlet and Boss Rush" />
+            </Grid>
+            <TextBlock Text="Earn stars to unlock more worlds. Meet each level’s target to keep your run going."
+                       Classes="panel-caption"
+                       TextWrapping="Wrap"
+                       Margin="6,1,6,4" />
+            <ItemsControl ItemsSource="{Binding Worlds}" x:Name="WorldList">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <controls:ColumnsPanel MinColumnWidth="350" MaxColumns="3" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:ArcadeWorldCardViewModel">
+                  <controls:NineSliceFrame Classes="card world-card"
+                                           Classes.locked="{Binding IsLocked}"
+                                           AutomationProperties.Name="{Binding SpokenName}">
+                    <StackPanel Spacing="8">
+                      <Border Classes="world-picture" Background="{Binding Accent}">
+                        <Panel>
+                          <Image Source="{Binding Thumbnail}" Stretch="UniformToFill" IsVisible="{Binding HasThumbnail}" />
+                          <Border Classes="world-band">
+                            <TextBlock Text="{Binding Name}" Classes="title" />
+                          </Border>
+                          <Border Classes="world-lock" IsVisible="{Binding IsLocked}">
+                            <Viewbox Width="16" Height="16">
+                              <Canvas Width="24" Height="24">
+                                <Path Stroke="#FFFFFF" StrokeThickness="2.6" Data="M7,11 L7,7.5 A5,5 0 0 1 17,7.5 L17,11" />
+                                <Path Fill="#FFFFFF" Data="M5,11 L19,11 L19,22 L5,22 Z" />
+                              </Canvas>
+                            </Viewbox>
+                          </Border>
+                        </Panel>
+                      </Border>
+                      <!-- As tall as the Play button in every card, so a locked world's chip sits level with the others'. -->
+                      <Grid ColumnDefinitions="*,Auto" MinHeight="44">
+                        <WrapPanel Grid.Column="0" Classes="world-chips" Classes.beside-play="{Binding CanPlay}" VerticalAlignment="Center">
+                          <Border Classes="world-chip" IsVisible="{Binding CanPlay}">
+                            <TextBlock Text="{Binding StarsText}" />
+                          </Border>
+                          <Border Classes="world-chip" IsVisible="{Binding CanPlay}">
+                            <TextBlock Text="{Binding LevelsText}" />
+                          </Border>
+                          <Border Classes="world-chip unlock" IsVisible="{Binding IsLocked}">
+                            <TextBlock Text="{Binding UnlockText}" />
+                          </Border>
+                          <Border Classes="world-chip" IsVisible="{Binding IsComingLater}">
+                            <TextBlock Text="Levels coming later" />
+                          </Border>
+                        </WrapPanel>
+                        <Button Grid.Column="1"
+                                Content="Play"
+                                Command="{Binding PlayCommand}"
+                                IsVisible="{Binding CanPlay}"
+                                Classes="primary"
+                                b:InitialFocus.IsPrimary="True"
+                                VerticalAlignment="Center"
+                                AutomationProperties.Name="{Binding Name, StringFormat='Play {0}'}" />
+                      </Grid>
+                    </StackPanel>
+                  </controls:NineSliceFrame>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </controls:NineSliceFrame>
+        <!-- Endless: no levels, a clock that runs faster every wave. -->
+        <controls:NineSliceFrame Classes="panel hub-section">
+          <Grid ColumnDefinitions="*,Auto" x:Name="EndlessSection" Margin="6,0,6,6">
+            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+              <controls:HeadingText Text="Endless" Classes="h2" />
+              <TextBlock Text="{Binding EndlessBestText}" Classes="panel-caption strong" />
+              <TextBlock Text="{Binding EndlessLongestText}" Classes="panel-caption" TextWrapping="Wrap" />
+            </StackPanel>
+            <Button Grid.Column="1"
+                    x:Name="PlayEndlessButton"
+                    Content="Play Endless"
+                    Command="{Binding PlayEndlessCommand}"
+                    Classes="primary"
+                    VerticalAlignment="Center"
+                    MinWidth="150" />
+          </Grid>
+        </controls:NineSliceFrame>
+
+        <Grid ColumnDefinitions="*,12,*" Margin="6,4">
+          <controls:NineSliceFrame Classes="card" Padding="20,16">
+            <StackPanel Spacing="8">
+              <controls:HeadingText Text="Weekly Gauntlet" Classes="h2" />
+              <TextBlock Classes="body" TextWrapping="Wrap" Text="Three seeded stages, the same all week. Play with the letters and hazards on the board." />
+              <TextBlock Classes="caption" TextWrapping="Wrap" Text="{Binding WeeklyScores}" />
+              <Button Classes="primary" Content="Play Weekly Course" Command="{Binding WeeklyCommand}" IsEnabled="{Binding !IsLoading}" HorizontalAlignment="Stretch" />
+            </StackPanel>
+          </controls:NineSliceFrame>
+          <controls:NineSliceFrame Grid.Column="2" Classes="card" Padding="20,16">
+            <StackPanel Spacing="8">
+              <controls:HeadingText Text="Boss Rush" Classes="h2" />
+              <TextBlock Classes="body" TextWrapping="Wrap" Text="Face the bosses of the worlds you’ve cleared, back to back. One defeat ends the rush." />
+              <TextBlock Classes="caption" TextWrapping="Wrap" Text="Clear your first world to unlock." IsVisible="{Binding !CanRush}" />
+              <Button Classes="secondary" Content="Start Boss Rush" Command="{Binding RushCommand}" HorizontalAlignment="Stretch" />
+            </StackPanel>
+          </controls:NineSliceFrame>
+        </Grid>
+      </StackPanel>
+    </ScrollViewer>
+
+    <Grid Grid.Row="2" Classes="room-footer" Classes.under-primer="{Binding ShowPrimer}" IsVisible="{Binding !IsEnteringRun}" IsEnabled="{Binding !ShowPrimer}"
+          ColumnDefinitions="Auto,*,Auto,12,Auto,12,Auto">
+      <Button Grid.Column="2" Classes="secondary" Content="Tileopedia" Command="{Binding JournalCommand}" />
+      <Button Grid.Column="4" Classes="secondary" Content="Board Styles" Command="{Binding StylesCommand}" />
+      <Button Grid.Column="6" Classes="secondary" Content="Player Progress" Command="{Binding ProgressCommand}" />
+      <Button x:Name="BackButton"
+              Content="Back to Play"
+              Command="{Binding BackCommand}"
+              Classes="secondary" />
+    </Grid>
+
+    <!-- The Arcade primer: once, before the first run. -->
+    <Grid Grid.RowSpan="3"
+          Classes="overlay"
+          x:Name="PrimerOverlay"
+          IsVisible="{Binding ShowPrimer}"
+          Background="{DynamicResource ScrimBrush}">
+      <controls:NineSliceFrame Classes="card dialog"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               MaxWidth="690"
+                               Margin="24"
+                               Padding="30,22,30,26">
+        <StackPanel>
+          <controls:HeadingText Text="Before Your First Run"
+                                Classes="h1"
+                                HorizontalAlignment="Center"
+                                Margin="0,0,0,14" />
+          <ItemsControl ItemsSource="{Binding OpeningPoints}" x:Name="PrimerPoints">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="x:String">
+                <Grid ColumnDefinitions="Auto,*" Margin="0,0,0,8">
+                  <TextBlock Grid.Column="0" Text="&#x2022;" Classes="reading" Margin="0,0,10,0" />
+                  <TextBlock Grid.Column="1" Text="{Binding}" Classes="reading" TextWrapping="Wrap" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <Button Content="Let's Go"
+                  x:Name="PrimerContinueButton"
+                  b:InitialFocus.IsPrimary="True"
+                  Command="{Binding ContinueFromPrimerCommand}"
+                  Classes="primary"
+                  IsDefault="{Binding ShowPrimer}"
+                  HorizontalAlignment="Stretch"
+                  Margin="0,10,0,0" />
+        </StackPanel>
+      </controls:NineSliceFrame>
+    </Grid>
+    <Grid Grid.RowSpan="3" IsVisible="{Binding IsEnteringRun}" Background="{DynamicResource ScrimBrush}">
+      <controls:NineSliceFrame Classes="card" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="30,22">
+        <controls:HeadingText Text="Preparing the board…" Classes="h2" AutomationProperties.LiveSetting="Polite" />
+      </controls:NineSliceFrame>
+    </Grid>
+  </Grid>
+</UserControl>

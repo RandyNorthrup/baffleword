@@ -1,0 +1,322 @@
+{
+  "name": "steampunk_robot_enraged",
+  "frame_width": 752,
+  "frame_height": 704,
+  "frame_count": 21,
+  "columns": 5,
+  "rows": 5,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 370.0,
+    "y": 644.0,
+    "kind": "ground_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Gearmaster enraged (phase 2, below half health), one sheet in two segments: play the transition (frames 1-9) once, then loop frames 10-21 as its idle for the rest of the fight. Transition: a jolt, its eyes flaring and the wind-up key spinning hard, it gathers pressure with its copper plates starting to glow, then overheats with its fists raised and every vent blasting steam (frame 6: a burst of furnace light; add a camera shake and a whistle) into its enraged stance. Loop: the AI enraged stance animated procedurally with no redrawn frames: heavy breathing, a tremble, the gears spinning fast behind the furnace-bright porthole, its flickering glow, steam puffing from both vents and the pulsing furnace-orange aura. Frame 1 is the idle pose (pixel-identical, pivot-aligned, to steampunk_robot_idle_loop frame 1). From the loop, telegraph, hurt, attack and defeat cut in on their frame 2 (a pose change); draw the enraged_aura glow from the JSON over them while they play in phase 2. Use frame_durations_ms.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 370.0,
+    "y": 644.0,
+    "kind": "ground_center"
+  },
+  "suggested_duration_ms": 1830,
+  "frame_durations_ms": [
+    100,
+    70,
+    110,
+    90,
+    70,
+    70,
+    90,
+    100,
+    110,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85
+  ],
+  "source": "anim/raw/steampunk-robot-enraged-v1.png + picked model sheet",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI key poses registered on the planted back foot; procedural jolt, shake, overheat flash, furnace-orange aura, breathing, tremble, the porthole's gears spinning, a flickering porthole glow and steam puffs",
+    "ai_originals": [
+      {
+        "file": "raw/steampunk-robot-enraged-v1.png",
+        "sha256": "094dc4bc4c2f2af13ed75a5d1c835e8e3d03f99b6f2e201db84414c845616ab6",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/steampunk-robot-model.png",
+        "sha256": "d87d1518426844eec0066f471044010d0ca0d4094119f6f6a27766dd8c4952f2",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.35,
+  "joins": "every Gearmaster sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "steampunk_robot_idle_loop",
+    "steampunk_robot_telegraph",
+    "steampunk_robot_attack",
+    "steampunk_robot_hurt",
+    "steampunk_robot_enraged",
+    "steampunk_robot_defeat"
+  ],
+  "placement": "the boss stands in the scene above the board, facing left; put the pivot (ground_center: the ground line under its idle pose's centre) on the boss's ground line and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 535,
+  "boss_width_px": 556,
+  "enraged_aura": {
+    "color": "#FF7A2E",
+    "rgb": [
+      255,
+      122,
+      46
+    ],
+    "strength": 0.46,
+    "strength_min": 0.32,
+    "strength_max": 0.6,
+    "pulse_period_ms": 600,
+    "spread_px": 10,
+    "blur_px": 15,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "steampunk_robot_enraged frames 6-end"
+    ],
+    "why": "furnace orange, the glow of its overheating copper plates, with a steady engine-like pulse; it reads against the warm foundry because it is far more saturated than the scene's golds"
+  },
+  "segments": {
+    "transition": [
+      1,
+      9
+    ],
+    "loop": [
+      10,
+      21
+    ]
+  },
+  "loop_segment": [
+    10,
+    21
+  ],
+  "rage_tell": "the AI's glowing hot-orange copper plates and furnace-bright porthole, the gears spinning fast behind it, steam venting from both shoulders, the blazing teal eyes and the pulsing furnace-orange aura",
+  "atlas": {
+    "pages": [
+      {
+        "file": "steampunk_robot_enraged_p0.webp",
+        "width": 2996,
+        "height": 3148
+      }
+    ],
+    "frames": [
+      [
+        0,
+        1267,
+        2537,
+        565,
+        542,
+        88,
+        105
+      ],
+      [
+        0,
+        1335,
+        1925,
+        584,
+        606,
+        108,
+        35
+      ],
+      [
+        0,
+        667,
+        2537,
+        596,
+        589,
+        100,
+        58
+      ],
+      [
+        0,
+        1836,
+        2537,
+        575,
+        496,
+        63,
+        151
+      ],
+      [
+        0,
+        2415,
+        2537,
+        575,
+        496,
+        66,
+        151
+      ],
+      [
+        0,
+        1421,
+        4,
+        724,
+        670,
+        15,
+        25
+      ],
+      [
+        0,
+        4,
+        4,
+        705,
+        686,
+        25,
+        9
+      ],
+      [
+        0,
+        713,
+        4,
+        704,
+        685,
+        31,
+        9
+      ],
+      [
+        0,
+        1335,
+        1311,
+        680,
+        608,
+        12,
+        86
+      ],
+      [
+        0,
+        1923,
+        1925,
+        661,
+        606,
+        28,
+        88
+      ],
+      [
+        0,
+        670,
+        694,
+        663,
+        612,
+        26,
+        83
+      ],
+      [
+        0,
+        2149,
+        4,
+        664,
+        615,
+        27,
+        80
+      ],
+      [
+        0,
+        4,
+        1311,
+        661,
+        610,
+        27,
+        84
+      ],
+      [
+        0,
+        4,
+        2537,
+        659,
+        604,
+        29,
+        89
+      ],
+      [
+        0,
+        2019,
+        1311,
+        659,
+        608,
+        29,
+        85
+      ],
+      [
+        0,
+        4,
+        694,
+        662,
+        613,
+        27,
+        81
+      ],
+      [
+        0,
+        1337,
+        694,
+        664,
+        612,
+        26,
+        83
+      ],
+      [
+        0,
+        4,
+        1925,
+        664,
+        608,
+        27,
+        87
+      ],
+      [
+        0,
+        669,
+        1311,
+        662,
+        610,
+        27,
+        84
+      ],
+      [
+        0,
+        2005,
+        694,
+        659,
+        611,
+        29,
+        82
+      ],
+      [
+        0,
+        672,
+        1925,
+        659,
+        607,
+        28,
+        86
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "3ecc70d5a5e02a4d7881a012390774fae65e73aa9152ff930f6be88450aeae73",
+    "json": "a70997f21ada16626ebec159adca902f500a872b2e892ce10d7139e19f9a8144"
+  },
+  "pack": "boss-steampunk-robot"
+}

@@ -1,0 +1,8 @@
+<!-- SPDX-FileCopyrightText: 2025-2026 Randy Northrup -->
+<!-- SPDX-License-Identifier: MIT -->
+<Project>
+  <PropertyGroup Condition="'$(IsTestProject)' == 'true'">
+    <!-- Keep public xUnit tests readable without production API/documentation noise. -->
+    <NoWarn>$(NoWarn);CA1515;CA1707;CA1806;CA2007;SA1600;CS1591</NoWarn>
+  </PropertyGroup>
+</Project>

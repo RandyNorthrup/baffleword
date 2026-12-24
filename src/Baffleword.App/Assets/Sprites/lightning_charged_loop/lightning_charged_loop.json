@@ -1,0 +1,186 @@
+{
+  "name": "lightning_charged_loop",
+  "frame_width": 288,
+  "frame_height": 288,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 14,
+  "loop": true,
+  "anchor": {
+    "x": 144.0,
+    "y": 144.0,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Lightning tile charged loop: a glowing electric rim on the tile border with 2-3 crackling arcs that jump to new spots every frame (16 different frames, any order loops). Registered on the rim (robust bbox of the bright border), scaled so the rim = the tile edge. Arcs reach ~12% of a tile outside the tile, so draw it above neighbours. For the 'about to discharge' warning, raise fps to 24.",
+  "source": "raw/lightning_charged_v1.png",
+  "tile_rect": [
+    48,
+    48,
+    192,
+    192
+  ],
+  "suggested_duration_ms": 1143,
+  "atlas": {
+    "pages": [
+      {
+        "file": "lightning_charged_loop_p0.webp",
+        "width": 1032,
+        "height": 1016
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        770,
+        249,
+        239,
+        13,
+        20
+      ],
+      [
+        0,
+        253,
+        265,
+        242,
+        248,
+        22,
+        18
+      ],
+      [
+        0,
+        513,
+        519,
+        248,
+        242,
+        18,
+        24
+      ],
+      [
+        0,
+        499,
+        265,
+        247,
+        248,
+        26,
+        12
+      ],
+      [
+        0,
+        773,
+        4,
+        253,
+        251,
+        19,
+        23
+      ],
+      [
+        0,
+        4,
+        265,
+        245,
+        250,
+        22,
+        19
+      ],
+      [
+        0,
+        520,
+        4,
+        249,
+        253,
+        19,
+        12
+      ],
+      [
+        0,
+        512,
+        770,
+        264,
+        238,
+        18,
+        24
+      ],
+      [
+        0,
+        765,
+        519,
+        257,
+        241,
+        10,
+        21
+      ],
+      [
+        0,
+        257,
+        770,
+        251,
+        239,
+        20,
+        24
+      ],
+      [
+        0,
+        750,
+        265,
+        257,
+        247,
+        15,
+        21
+      ],
+      [
+        0,
+        251,
+        519,
+        258,
+        245,
+        14,
+        18
+      ],
+      [
+        0,
+        4,
+        4,
+        254,
+        257,
+        16,
+        17
+      ],
+      [
+        0,
+        4,
+        519,
+        243,
+        247,
+        26,
+        27
+      ],
+      [
+        0,
+        780,
+        770,
+        247,
+        237,
+        21,
+        30
+      ],
+      [
+        0,
+        262,
+        4,
+        254,
+        255,
+        16,
+        18
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "8dda234bfcbd8daf2bb9fccec06ed6e4b0e1a407a7e9e1b05565c52b0a87e5ae",
+    "json": "a63f5817b3eb3c4390873de39fd5e6bbdc7bbc636ddbbb2b06aa020e7abfee9a"
+  },
+  "pack": null
+}

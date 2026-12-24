@@ -1,0 +1,455 @@
+[
+  {
+    "category": "Music",
+    "title": "Cozy Puzzle Clear (Jingle)",
+    "author": "MintoDog",
+    "source": "https://opengameart.org/content/cozy-puzzle-jingle-result",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution": "\"Cozy Puzzle Clear (Jingle)\" from \"Cozy Puzzle Jingle & Result\" by MintoDog (https://opengameart.org/content/cozy-puzzle-jingle-result), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Credit is optional.",
+    "aiGenerated": false,
+    "notes": "Music/results_clear.ogg (MusicTrack.ResultsClear) from Cozy Puzzle Clear (Jingle).ogg: resampled from 44.1 kHz to 48 kHz, trailing silence trimmed, loudness-normalized to -18 LUFS integrated, converted to 48 kHz stereo Ogg Vorbis q6. Provenance: Cozy Puzzle Clear (Jingle).ogg from ogg_cozy_puzzle_jingle_result.zip on the OpenGameArt page, downloaded 2026-10-19.",
+    "files": [
+      "Music/results_clear.ogg"
+    ]
+  },
+  {
+    "category": "Music",
+    "title": "Cozy Puzzle In-Game 1",
+    "author": "MintoDog",
+    "source": "https://opengameart.org/content/cozy-puzzle-in-game-1",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution": "\"Cozy Puzzle In-Game 1\" by MintoDog (https://opengameart.org/content/cozy-puzzle-in-game-1), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Credit is optional.",
+    "aiGenerated": false,
+    "notes": "Music/focus_2.ogg (MusicTrack.Focus2) from cozy_puzzle_in-game_1_bpm118_0.ogg: resampled from 44.1 kHz to 48 kHz, loudness-normalized to -20 LUFS integrated, converted to 48 kHz stereo Ogg Vorbis q6. Provenance: cozy_puzzle_in-game_1_bpm118_0.ogg from the OpenGameArt page, downloaded 2026-10-19.",
+    "files": [
+      "Music/focus_2.ogg"
+    ]
+  },
+  {
+    "category": "Music",
+    "title": "Cozy Puzzle In-Game 2",
+    "author": "MintoDog",
+    "source": "https://opengameart.org/content/cozy-puzzle-in-game-2",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution": "\"Cozy Puzzle In-Game 2\" by MintoDog (https://opengameart.org/content/cozy-puzzle-in-game-2), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Credit is optional.",
+    "aiGenerated": false,
+    "notes": "Music/focus_3.ogg (MusicTrack.Focus3) from cozy_puzzle_in-game_2_bpm90_0.ogg: resampled from 44.1 kHz to 48 kHz, loudness-normalized to -20 LUFS integrated, converted to 48 kHz stereo Ogg Vorbis q6. Provenance: cozy_puzzle_in-game_2_bpm90_0.ogg from the OpenGameArt page, downloaded 2026-10-19.",
+    "files": [
+      "Music/focus_3.ogg"
+    ]
+  },
+  {
+    "category": "Music",
+    "title": "Cozy Puzzle Title",
+    "author": "MintoDog",
+    "source": "https://opengameart.org/content/cozy-puzzle-title",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution": "\"Cozy Puzzle Title\" by MintoDog (https://opengameart.org/content/cozy-puzzle-title), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Credit is optional.",
+    "aiGenerated": false,
+    "notes": "Music/menu.ogg (MusicTrack.Menu) from cozy_puzzle_title_bpm95_0.ogg: resampled from 44.1 kHz to 48 kHz, loudness-normalized to -20 LUFS integrated, converted to 48 kHz stereo Ogg Vorbis q6. Provenance: cozy_puzzle_title_bpm95_0.ogg from the OpenGameArt page, downloaded 2026-10-19.",
+    "files": [
+      "Music/menu.ogg"
+    ]
+  },
+  {
+    "category": "Music",
+    "title": "Lively Meadow (Victory Fanfare)",
+    "author": "Matthew Pablo",
+    "source": "https://opengameart.org/content/lively-meadow-victory-fanfare-and-song",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "attribution": "\"Lively Meadow (Victory Fanfare)\" by Matthew Pablo (https://opengameart.org/content/lively-meadow-victory-fanfare-and-song), licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Music by Matthew Pablo, www.matthewpablo.com. Changes: resampled from 44.1 kHz to 48 kHz, trailing silence trimmed, loudness-normalized to -18 LUFS, converted to Ogg Vorbis.",
+    "aiGenerated": false,
+    "notes": "Music/new_high_score.ogg (MusicTrack.NewHighScore) from Lively Meadow Victory Fanfare.wav: resampled from 44.1 kHz to 48 kHz, trailing silence trimmed, loudness-normalized to -18 LUFS integrated, converted to 48 kHz stereo Ogg Vorbis q6. Provenance: Lively Meadow Victory Fanfare.wav from Lively Meadow Collection_0.zip on the OpenGameArt page, downloaded 2026-10-19.",
+    "files": [
+      "Music/new_high_score.ogg"
+    ]
+  },
+  {
+    "category": "Music",
+    "title": "Pleasant Creek (Loop)",
+    "author": "Matthew Pablo",
+    "source": "https://opengameart.org/content/pleasant-creek",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "attribution": "\"Pleasant Creek (Loop)\" by Matthew Pablo (https://opengameart.org/content/pleasant-creek), licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Music by Matthew Pablo, www.matthewpablo.com. Changes: resampled from 44.1 kHz to 48 kHz, loudness-normalized to -20 LUFS, converted to Ogg Vorbis.",
+    "aiGenerated": false,
+    "notes": "Music/focus_1.ogg (MusicTrack.Focus1) from Pleasant Creek Loop.wav: resampled from 44.1 kHz to 48 kHz, loudness-normalized to -20 LUFS integrated, converted to 48 kHz stereo Ogg Vorbis q6. Provenance: Pleasant Creek Loop.wav from Pleasant Creek Pack.zip on the OpenGameArt page, downloaded 2026-10-19.",
+    "files": [
+      "Music/focus_1.ogg"
+    ]
+  },
+  {
+    "category": "Sound",
+    "title": "Board Start.mp3",
+    "author": "el_boss",
+    "source": "https://freesound.org/s/546121/",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution": "Board Start.mp3 by el_boss -- https://freesound.org/s/546121/ -- License: Creative Commons 0",
+    "aiGenerated": false,
+    "notes": "Sounds/board_turn.ogg (BoardTurn (board rotates a quarter turn)) from 546121__el_boss__board-start.mp3: mono-folded, trimmed and faded, loudness-normalized to -17 LUFS (100 ms max), converted to 48 kHz stereo Ogg Vorbis q6. Provenance: Freesound original (MP3 48 kHz mono, 130 kbps; wooden chess pieces scattered on a wooden board, recorded by the uploader for Chess Puzzle Blitz), license verified on the sound page 2026-10-20.",
+    "files": [
+      "Sounds/board_turn.ogg"
+    ]
+  },
+  {
+    "category": "Sound",
+    "title": "GLEAM-GLOW-SFX-CHIME.wav",
+    "author": "newagesoup",
+    "source": "https://freesound.org/s/351408/",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution": "GLEAM-GLOW-SFX-CHIME.wav by newagesoup -- https://freesound.org/s/351408/ -- License: Creative Commons 0",
+    "aiGenerated": false,
+    "notes": "Sounds/word_valid_epic.ogg (WordValidEpic (7+ letters)) from golden_word__351408__gleam-glow-sfx-chime.wav: first 1100 ms used with a 400 ms fade-out, layered with 2 other sources at +60 ms and -3 dB, trimmed and faded, loudness-normalized to -12 LUFS (100 ms max), converted to 48 kHz stereo Ogg Vorbis q6. Provenance: Freesound original (WAV 48 kHz 24-bit stereo), license verified on the sound page 2026-10-19.",
+    "files": [
+      "Sounds/word_valid_epic.ogg"
+    ]
+  },
+  {
+    "category": "Sound",
+    "title": "harp flourish",
+    "author": "nathanmanaker",
+    "source": "https://freesound.org/s/486952/",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution": "harp flourish by nathanmanaker -- https://freesound.org/s/486952/ -- License: Creative Commons 0",
+    "aiGenerated": false,
+    "notes": "Sounds/finish_sting.ogg (FinishSting (untimed round finished)) from 486952__nathanmanaker__harp-flourish.mp3: resampled from 44.1 kHz to 48 kHz, first 1600 ms used with a 600 ms fade-out, trimmed and faded, loudness-normalized to -14 LUFS (100 ms max), peak-limited by 1.14 dB, converted to 48 kHz stereo Ogg Vorbis q6. Provenance: Freesound original (MP3 44.1 kHz stereo, 173 kbps), license verified on the sound page 2026-10-20.",
+    "files": [
+      "Sounds/finish_sting.ogg"
+    ]
+  },
+  {
+    "category": "Sound",
+    "title": "Interface Sounds (1.0)",
+    "author": "Kenney (www.kenney.nl)",
+    "source": "https://kenney.nl/assets/interface-sounds",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution": "Interface Sounds by Kenney (www.kenney.nl), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Credit is optional.",
+    "aiGenerated": false,
+    "notes": "Sounds/pause.ogg (Pause) from minimize_008.ogg: resampled from 44.1 kHz to 48 kHz, mono-folded, trimmed and faded, loudness-normalized to -17 LUFS (100 ms max), converted to 48 kHz stereo Ogg Vorbis q6; Sounds/resume.ogg (Resume) from maximize_008.ogg: resampled from 44.1 kHz to 48 kHz, mono-folded, trimmed and faded, loudness-normalized to -17 LUFS (100 ms max), converted to 48 kHz stereo Ogg Vorbis q6; Sounds/tile_click_01.ogg (TileClick (tile select, alternate 1)) from select_001.ogg: resampled from 44.1 kHz to 48 kHz, mono-folded, trimmed and faded, loudness-normalized to -18 LUFS (100 ms max), converted to 48 kHz stereo Ogg Vorbis q6; Sounds/tile_click_02.ogg (TileClick (tile select, alternate 2)) from select_002.ogg: resampled from 44.1 kHz to 48 kHz, mono-folded, trimmed and faded, loudness-normalized to -18 LUFS (100 ms max), converted to 48 kHz stereo Ogg Vorbis q6; Sounds/timer_tick.ogg (TimerTick (last 10 s)) from tick_002.ogg: resampled from 44.1 kHz to 48 kHz, mono-folded, trimmed and faded, loudness-normalized to -23 LUFS (100 ms max), converted to 48 kHz stereo Ogg Vorbis q6; Sounds/timer_warning.ogg (TimerWarning (last 5 s)) from tick_004.ogg: resampled from 44.1 kHz to 48 kHz, mono-folded, trimmed and faded, loudness-normalized to -15 LUFS (100 ms max), converted to 48 kHz stereo Ogg Vorbis q6; Sounds/word_invalid.ogg (WordInvalid) from error_006.ogg: resampled from 44.1 kHz to 48 kHz, mono-folded, trimmed and faded, loudness-normalized to -16 LUFS (100 ms max), converted to 48 kHz stereo Ogg Vorbis q6; Sounds/word_valid.ogg (WordValid (3-4 letters)) from confirmation_001.ogg: resampled from 44.1 kHz to 48 kHz, mono-folded, trimmed and faded, loudness-normalized to -15 LUFS (100 ms max), converted to 48 kHz stereo Ogg Vorbis q6; Sounds/word_valid_epic.ogg (WordValidEpic (7+ letters)) from confirmation_001.ogg: resampled from 44.1 kHz to 48 kHz, layered with 2 other sources at +0 ms and +0 dB, trimmed and faded, loudness-normalized to -12 LUFS (100 ms max), converted to 48 kHz stereo Ogg Vorbis q6; Sounds/word_valid_epic.ogg (WordValidEpic (7+ letters)) from confirmation_002.ogg: resampled from 44.1 kHz to 48 kHz, layered with 2 other sources at +130 ms and -1 dB, trimmed and faded, loudness-normalized to -12 LUFS (100 ms max), converted to 48 kHz stereo Ogg Vorbis q6; Sounds/word_valid_long.ogg (WordValidLong (5-6 letters)) from confirmation_002.ogg: resampled from 44.1 kHz to 48 kHz, mono-folded, trimmed and faded, loudness-normalized to -14 LUFS (100 ms max), converted to 48 kHz stereo Ogg Vorbis q6. Provenance: kenney_interface-sounds.zip, SHA-256 f2193d072726d6758a5f7871b2dcc54dcce0d5c35c6f0a62f92549b327c81232, downloaded 2026-10-19.",
+    "files": [
+      "Sounds/pause.ogg",
+      "Sounds/resume.ogg",
+      "Sounds/tile_click_01.ogg",
+      "Sounds/tile_click_02.ogg",
+      "Sounds/timer_tick.ogg",
+      "Sounds/timer_warning.ogg",
+      "Sounds/word_invalid.ogg",
+      "Sounds/word_valid.ogg",
+      "Sounds/word_valid_epic.ogg",
+      "Sounds/word_valid_long.ogg"
+    ]
+  },
+  {
+    "category": "Sound",
+    "title": "Jingle_Achievement_00.wav",
+    "author": "LittleRobotSoundFactory",
+    "source": "https://freesound.org/s/270404/",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "\"Jingle_Achievement_00.wav\" by LittleRobotSoundFactory (https://freesound.org/s/270404/), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: shortened to 2.8 s with a fade-out, loudness-normalized and peak-limited, converted to Ogg Vorbis.",
+    "aiGenerated": false,
+    "notes": "Sounds/board_cleared_fanfare.ogg (BoardCleared (every word found)) from 270404__littlerobotsoundfactory__jingle_achievement_00.wav: first 2900 ms used with a 1000 ms fade-out, trimmed and faded, loudness-normalized to -13 LUFS (100 ms max), peak-limited by 2.21 dB, converted to 48 kHz stereo Ogg Vorbis q6. Provenance: Freesound original (WAV 48 kHz 24-bit stereo), license verified on the sound page 2026-10-20.",
+    "files": [
+      "Sounds/board_cleared_fanfare.ogg"
+    ]
+  },
+  {
+    "category": "Sound",
+    "title": "Marimba - F#5 (Marimba_hit_Outrigger_G4_loud_01.wav)",
+    "author": "sgossner (Versilian Studios Chamber Orchestra 2: Community Edition)",
+    "source": "https://freesound.org/s/373586/",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution": "Marimba - F#5 (Marimba_hit_Outrigger_G4_loud_01.wav) by sgossner -- https://freesound.org/s/373586/ -- License: Creative Commons 0",
+    "aiGenerated": false,
+    "notes": "Sounds/length_tick.ogg (LengthComplete (all words of one length found)) from 373586__sgossner__marimba-f5-marimba_hit_outrigger_g4_loud_01.wav: resampled from 44.1 kHz to 48 kHz, first 270 ms used with a 190 ms fade-out, mono-folded, trimmed and faded, loudness-normalized to -20 LUFS (100 ms max), converted to 48 kHz stereo Ogg Vorbis q6. Provenance: Freesound original (WAV 44.1 kHz 24-bit stereo, Versilian Studios CO2 Community Edition one-shot), license verified on the sound page 2026-10-20.",
+    "files": [
+      "Sounds/length_tick.ogg"
+    ]
+  },
+  {
+    "category": "Sound",
+    "title": "Music Jingles",
+    "author": "Kenney (www.kenney.nl)",
+    "source": "https://kenney.nl/assets/music-jingles",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution": "Music Jingles by Kenney (www.kenney.nl), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Credit is optional.",
+    "aiGenerated": false,
+    "notes": "Sounds/achievement_unlock.ogg (AchievementUnlock) from jingles_STEEL10.ogg: resampled from 44.1 kHz to 48 kHz, trimmed and faded, loudness-normalized to -12 LUFS (100 ms max), peak-limited by 0.44 dB, converted to 48 kHz stereo Ogg Vorbis q6; Sounds/round_end.ogg (RoundEnd) from jingles_PIZZI11.ogg: resampled from 44.1 kHz to 48 kHz, trimmed and faded, loudness-normalized to -12 LUFS (100 ms max), converted to 48 kHz stereo Ogg Vorbis q6; Sounds/round_start.ogg (RoundStart) from jingles_PIZZI10.ogg: resampled from 44.1 kHz to 48 kHz, trimmed and faded, loudness-normalized to -12 LUFS (100 ms max), converted to 48 kHz stereo Ogg Vorbis q6. Provenance: kenney_music-jingles.zip, SHA-256 b729ba57959bd58793d2c5cafa348aaf2655d354f3da35ec4729e03ec77197b8, downloaded 2026-10-19.",
+    "files": [
+      "Sounds/achievement_unlock.ogg",
+      "Sounds/round_end.ogg",
+      "Sounds/round_start.ogg"
+    ]
+  },
+  {
+    "category": "Sound",
+    "title": "Percussion - C#6 (BellTree_Stroke3_v1_Sum.wav)",
+    "author": "sgossner (Versilian Studios Chamber Orchestra 2: Community Edition)",
+    "source": "https://freesound.org/s/373395/",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution": "Percussion - C#6 (BellTree_Stroke3_v1_Sum.wav) by sgossner -- https://freesound.org/s/373395/ -- License: Creative Commons 0",
+    "aiGenerated": false,
+    "notes": "Sounds/hint_chime.ogg (HintChime (hint reveal)) from 373395__sgossner__percussion-c6-belltree_stroke3_v1_sum.wav: resampled from 44.1 kHz to 48 kHz, first 820 ms used with a 420 ms fade-out, mono-folded, trimmed and faded, loudness-normalized to -16 LUFS (100 ms max), converted to 48 kHz stereo Ogg Vorbis q6. Provenance: Freesound original (WAV 44.1 kHz 16-bit stereo, Versilian Studios CO2 Community Edition one-shot), license verified on the sound page 2026-10-20.",
+    "files": [
+      "Sounds/hint_chime.ogg"
+    ]
+  },
+  {
+    "category": "Sound",
+    "title": "Sound effects made with ElevenLabs Sound Effects",
+    "author": "ElevenLabs Sound Effects (AI-generated for Baffleword)",
+    "source": "https://elevenlabs.io/sound-effects",
+    "license": "ElevenLabs commercial license (paid plan)",
+    "licenseUrl": "https://elevenlabs.io/sound-effects-terms",
+    "attribution": "Sound effects generated with ElevenLabs (https://elevenlabs.io). Credit is optional on paid plans.",
+    "aiGenerated": true,
+    "notes": "Sounds/slowmo_use.ogg (SlowMoUsed), clock_freeze_use.ogg (ClockFreezeUsed), plus15_use.ogg (AddTimeUsed), shake_use.ogg (ShakeUsed), purchase_coin.ogg (Purchase), cascade_tumble.ogg (Cascade), level_failed.ogg (LevelFailed), daily_complete.ogg (DailyComplete), share_confirm.ogg (ShareConfirm), cipher_reveal.ogg (CipherReveal) and cipher_solved.ogg (CipherSolved), and torch_use.ogg (TorchUsed), shears_use.ogg (ShearsUsed), defuse_use.ogg (DefuseUsed), pump_use.ogg (PumpUsed), anchor_use.ogg (AnchorUsed), wild_use.ogg (WildUsed), swap_use.ogg (SwapUsed), hammer_use.ogg (HammerUsed) and lightning_rod_use.ogg (LightningRodUsed): generated 2026-11-14 with ElevenLabs Sound Effects (eleven_text_to_sound_v3, 48 kHz WAV) through the API on the owner's paid Pro plan, one prompt per sound, the take picked by measurement; trimmed and faded, mono-folded unless stereo, loudness-normalized to the stinger/feedback/ui/subtle tiers and converted to 48 kHz stereo Ogg Vorbis q6 by tools/audio/build_audio_assets.py (tools/audio/audio_sources.json). The licence allows them in a game but not as isolated audio files, so they ship packed inside the game. Per-file prompts, settings and hashes: baffleword-art/sound/m-ui-4/manifest.json and baffleword-art/sound/m7/manifest.json. Arcade tile, weather and boss cues were generated for Baffleword and loudness-normalized to their sound tiers. Source hashes are recorded in the audio source manifest.",
+    "files": [
+      "Sounds/anchor_hold.ogg",
+      "Sounds/anchor_use.ogg",
+      "Sounds/ash_crumble.ogg",
+      "Sounds/ash_settle.ogg",
+      "Sounds/blizzard_loop.ogg",
+      "Sounds/blizzard_start.ogg",
+      "Sounds/board_turn_warning.ogg",
+      "Sounds/bomb_chain.ogg",
+      "Sounds/bomb_defuse.ogg",
+      "Sounds/bomb_explode_01.ogg",
+      "Sounds/bomb_explode_02.ogg",
+      "Sounds/bomb_fuse_loop.ogg",
+      "Sounds/bomb_fuse_warning.ogg",
+      "Sounds/boss_countdown_tick.ogg",
+      "Sounds/boss_damage_01.ogg",
+      "Sounds/boss_damage_02.ogg",
+      "Sounds/boss_damage_03.ogg",
+      "Sounds/boss_defeated.ogg",
+      "Sounds/boss_phase_two.ogg",
+      "Sounds/burning_loop.ogg",
+      "Sounds/cascade_tumble.ogg",
+      "Sounds/chain_break.ogg",
+      "Sounds/chain_rattle.ogg",
+      "Sounds/cipher_reveal.ogg",
+      "Sounds/cipher_solved.ogg",
+      "Sounds/clock_freeze_use.ogg",
+      "Sounds/clock_tile.ogg",
+      "Sounds/coin_land_01.ogg",
+      "Sounds/coin_land_02.ogg",
+      "Sounds/coin_land_03.ogg",
+      "Sounds/coin_tile.ogg",
+      "Sounds/daily_complete.ogg",
+      "Sounds/defuse_use.ogg",
+      "Sounds/eruption_start.ogg",
+      "Sounds/fade_out.ogg",
+      "Sounds/fire_dragon_arrival.ogg",
+      "Sounds/fire_dragon_breath.ogg",
+      "Sounds/fire_dragon_enraged.ogg",
+      "Sounds/fire_dragon_flee.ogg",
+      "Sounds/fire_dragon_hurt_01.ogg",
+      "Sounds/fire_dragon_hurt_02.ogg",
+      "Sounds/fire_dragon_hurt_03.ogg",
+      "Sounds/fire_dragon_inhale.ogg",
+      "Sounds/fire_dragon_interrupted.ogg",
+      "Sounds/flood_drain.ogg",
+      "Sounds/flood_rise.ogg",
+      "Sounds/frost_form.ogg",
+      "Sounds/gem_charge.ogg",
+      "Sounds/gem_shatter.ogg",
+      "Sounds/golden_hour.ogg",
+      "Sounds/golden_hour_loop.ogg",
+      "Sounds/hammer_use.ogg",
+      "Sounds/ice_avalanche.ogg",
+      "Sounds/ice_crack_01.ogg",
+      "Sounds/ice_crack_02.ogg",
+      "Sounds/ice_crack_03.ogg",
+      "Sounds/ice_dragon_breath.ogg",
+      "Sounds/ice_dragon_defeat.ogg",
+      "Sounds/ice_dragon_enraged.ogg",
+      "Sounds/ice_dragon_hurt_01.ogg",
+      "Sounds/ice_dragon_hurt_02.ogg",
+      "Sounds/ice_dragon_hurt_03.ogg",
+      "Sounds/ice_dragon_intro.ogg",
+      "Sounds/ice_dragon_telegraph.ogg",
+      "Sounds/ice_melt.ogg",
+      "Sounds/ice_shatter.ogg",
+      "Sounds/intro_card_close.ogg",
+      "Sounds/intro_card_open.ogg",
+      "Sounds/lava_bomb_fall.ogg",
+      "Sounds/lava_bomb_impact.ogg",
+      "Sounds/lava_cool.ogg",
+      "Sounds/lava_ignite.ogg",
+      "Sounds/lava_loop.ogg",
+      "Sounds/letter_return.ogg",
+      "Sounds/level_failed.ogg",
+      "Sounds/lightning_chain.ogg",
+      "Sounds/lightning_charged_loop.ogg",
+      "Sounds/lightning_discharge.ogg",
+      "Sounds/lightning_rod_use.ogg",
+      "Sounds/mole_king_bonk.ogg",
+      "Sounds/mole_king_defeat.ogg",
+      "Sounds/mole_king_enraged.ogg",
+      "Sounds/mole_king_hurt_01.ogg",
+      "Sounds/mole_king_hurt_02.ogg",
+      "Sounds/mole_king_hurt_03.ogg",
+      "Sounds/mole_king_intro.ogg",
+      "Sounds/mole_king_steal.ogg",
+      "Sounds/mole_king_telegraph.ogg",
+      "Sounds/opal_use.ogg",
+      "Sounds/pearl_use.ogg",
+      "Sounds/plus15_use.ogg",
+      "Sounds/pump_use.ogg",
+      "Sounds/purchase_coin.ogg",
+      "Sounds/rain_loop.ogg",
+      "Sounds/revive.ogg",
+      "Sounds/shake_use.ogg",
+      "Sounds/share_confirm.ogg",
+      "Sounds/shears_use.ogg",
+      "Sounds/slowmo_use.ogg",
+      "Sounds/spinner_flip.ogg",
+      "Sounds/swap_use.ogg",
+      "Sounds/target_cancel.ogg",
+      "Sounds/target_mode.ogg",
+      "Sounds/target_pick.ogg",
+      "Sounds/thunder_roll.ogg",
+      "Sounds/thunder_strike_01.ogg",
+      "Sounds/thunder_strike_02.ogg",
+      "Sounds/thunderbird_defeat.ogg",
+      "Sounds/thunderbird_enraged.ogg",
+      "Sounds/thunderbird_gust.ogg",
+      "Sounds/thunderbird_hover_loop.ogg",
+      "Sounds/thunderbird_hurt_01.ogg",
+      "Sounds/thunderbird_hurt_02.ogg",
+      "Sounds/thunderbird_hurt_03.ogg",
+      "Sounds/thunderbird_intro.ogg",
+      "Sounds/thunderbird_telegraph.ogg",
+      "Sounds/tile_flip_01.ogg",
+      "Sounds/tile_flip_02.ogg",
+      "Sounds/tile_flip_03.ogg",
+      "Sounds/torch_use.ogg",
+      "Sounds/vine_cut_01.ogg",
+      "Sounds/vine_cut_02.ogg",
+      "Sounds/vine_grow.ogg",
+      "Sounds/water_loop.ogg",
+      "Sounds/weather_end.ogg",
+      "Sounds/weather_warning.ogg",
+      "Sounds/weather_warning_good.ogg",
+      "Sounds/wild_use.ogg",
+      "Sounds/wind_gust.ogg",
+      "Sounds/wind_gust_warning.ogg"
+    ]
+  },
+  {
+    "category": "Sound",
+    "title": "Tada Fanfare A",
+    "author": "plasterbrain",
+    "source": "https://freesound.org/s/397355/",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution": "Tada Fanfare A by plasterbrain -- https://freesound.org/s/397355/ -- License: Creative Commons 0",
+    "aiGenerated": false,
+    "notes": "Sounds/new_high_score.ogg (NewHighScore (banner)) from fanfare__397355__tada-fanfare-a.flac: resampled from 44.1 kHz to 48 kHz, trimmed and faded, loudness-normalized to -12 LUFS (100 ms max), peak-limited by 1.14 dB, converted to 48 kHz stereo Ogg Vorbis q6. Provenance: Freesound original (FLAC 44.1 kHz 16-bit stereo), license verified on the sound page 2026-10-19.",
+    "files": [
+      "Sounds/new_high_score.ogg"
+    ]
+  },
+  {
+    "category": "Sound",
+    "title": "UI Audio (UI SFX Set)",
+    "author": "Kenney (www.kenney.nl)",
+    "source": "https://kenney.nl/assets/ui-audio",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution": "UI Audio by Kenney (www.kenney.nl), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Credit is optional.",
+    "aiGenerated": false,
+    "notes": "Sounds/button_click.ogg (ButtonClick) from click2.ogg: resampled from 44.1 kHz to 48 kHz, mono-folded, trimmed and faded, loudness-normalized to -18 LUFS (100 ms max), converted to 48 kHz stereo Ogg Vorbis q6; Sounds/button_hover.ogg (ButtonHover) from rollover2.ogg: resampled from 44.1 kHz to 48 kHz, mono-folded, trimmed and faded, loudness-normalized to -23 LUFS (100 ms max), converted to 48 kHz stereo Ogg Vorbis q6. Provenance: kenney_ui-audio.zip, SHA-256 946fc23a63d535d693eb31b2eabb80c8c28d6351e2186b344ceb71b2cb1d5eb6, downloaded 2026-10-19.",
+    "files": [
+      "Sounds/button_click.ogg",
+      "Sounds/button_hover.ogg"
+    ]
+  },
+  {
+    "category": "Sound",
+    "title": "Whoosh",
+    "author": "qubodup",
+    "source": "https://freesound.org/s/60013/",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution": "Whoosh by qubodup -- https://freesound.org/s/60013/ -- License: Creative Commons 0",
+    "aiGenerated": false,
+    "notes": "Sounds/toast_whoosh.ogg (ToastWhoosh (toast slide-in)) from combo_whoosh__60013__whoosh.flac: resampled from 44.1 kHz to 48 kHz, trimmed and faded, loudness-normalized to -18 LUFS (100 ms max), converted to 48 kHz stereo Ogg Vorbis q6. Provenance: Freesound original (FLAC 44.1 kHz 24-bit stereo), license verified on the sound page 2026-10-19.",
+    "files": [
+      "Sounds/toast_whoosh.ogg"
+    ]
+  },
+  {
+    "category": "Music",
+    "title": "Thunderbird Wrath (Thunderbird boss theme)",
+    "author": "ElevenLabs Music (AI-generated for Baffleword)",
+    "source": "https://elevenlabs.io/music",
+    "license": "ElevenLabs Music commercial license (paid Pro plan, Indie Game use)",
+    "licenseUrl": "https://elevenlabs.io/music-terms",
+    "attribution": "\"Thunderbird Wrath\" generated with Eleven Music by ElevenLabs (https://elevenlabs.io). Credit is optional on paid plans.",
+    "aiGenerated": true,
+    "notes": "Generated 2026-11-15 with Music v2.5 from a text prompt, instrumental. Music/boss_thunderbird.ogg and Music/boss_thunderbird_phase2.ogg are two 96 s whole-file loops cut on bar lines from the two halves of one generation (same tempo and length), cross-faded one beat at the wrap, main loop at -20 LUFS integrated and phase 2 at the same gain, 48 kHz stereo Ogg Vorbis q6. The loops were loudness-normalized and converted to 48 kHz stereo Ogg Vorbis.",
+    "files": [
+      "Music/boss_thunderbird.ogg",
+      "Music/boss_thunderbird_phase2.ogg"
+    ]
+  },
+  {
+    "category": "Music",
+    "title": "Ember Tyrant (Fire Dragon boss theme)",
+    "author": "ElevenLabs Music (AI-generated for Baffleword)",
+    "source": "https://elevenlabs.io/music",
+    "license": "ElevenLabs Music commercial license (paid Pro plan, Indie Game use)",
+    "licenseUrl": "https://elevenlabs.io/music-terms",
+    "attribution": "\"Ember Tyrant\" generated with Eleven Music by ElevenLabs (https://elevenlabs.io). Credit is optional on paid plans.",
+    "aiGenerated": true,
+    "notes": "Generated 2026-11-15 with Music v2.5 from a text prompt, instrumental. Music/boss_fire_dragon.ogg and Music/boss_fire_dragon_phase2.ogg are two 96 s whole-file loops cut on bar lines from the two halves of one generation (same tempo and length), cross-faded one beat at the wrap, main loop at -20 LUFS integrated and phase 2 at the same gain, 48 kHz stereo Ogg Vorbis q6. The loops were loudness-normalized and converted to 48 kHz stereo Ogg Vorbis.",
+    "files": [
+      "Music/boss_fire_dragon.ogg",
+      "Music/boss_fire_dragon_phase2.ogg"
+    ]
+  },
+  {
+    "category": "Music",
+    "title": "Frozen Dominion (Ice Dragon boss theme)",
+    "author": "ElevenLabs Music (AI-generated for Baffleword)",
+    "source": "https://elevenlabs.io/music",
+    "license": "ElevenLabs Music commercial license (paid Pro plan, Indie Game use)",
+    "licenseUrl": "https://elevenlabs.io/music-terms",
+    "attribution": "\"Frozen Dominion\" generated with Eleven Music by ElevenLabs (https://elevenlabs.io). Credit is optional on paid plans.",
+    "aiGenerated": true,
+    "notes": "Generated 2026-11-15 with Music v2.5 from a text prompt, instrumental. Music/boss_ice_dragon.ogg and Music/boss_ice_dragon_phase2.ogg are two 96 s whole-file loops cut on bar lines from the two halves of one generation (same tempo and length), cross-faded one beat at the wrap, main loop at -20 LUFS integrated and phase 2 at the same gain, 48 kHz stereo Ogg Vorbis q6. The loops were loudness-normalized and converted to 48 kHz stereo Ogg Vorbis.",
+    "files": [
+      "Music/boss_ice_dragon.ogg",
+      "Music/boss_ice_dragon_phase2.ogg"
+    ]
+  },
+  {
+    "category": "Music",
+    "title": "Mole King Mayhem (Mole King boss theme)",
+    "author": "ElevenLabs Music (AI-generated for Baffleword)",
+    "source": "https://elevenlabs.io/music",
+    "license": "ElevenLabs Music commercial license (paid Pro plan, Indie Game use)",
+    "licenseUrl": "https://elevenlabs.io/music-terms",
+    "attribution": "\"Mole King Mayhem\" generated with Eleven Music by ElevenLabs (https://elevenlabs.io). Credit is optional on paid plans.",
+    "aiGenerated": true,
+    "notes": "Generated 2026-11-15 with Music v2.5 from a text prompt, instrumental. Music/boss_mole_king.ogg and Music/boss_mole_king_phase2.ogg are two 94.2857 s whole-file loops cut on bar lines from the two halves of one generation (same tempo and length), cross-faded one beat at the wrap, main loop at -20 LUFS integrated and phase 2 at the same gain, 48 kHz stereo Ogg Vorbis q6. The loops were loudness-normalized and converted to 48 kHz stereo Ogg Vorbis.",
+    "files": [
+      "Music/boss_mole_king.ogg",
+      "Music/boss_mole_king_phase2.ogg"
+    ]
+  }
+]

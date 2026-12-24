@@ -1,0 +1,571 @@
+{
+  "name": "sphinx_idle_loop",
+  "frame_width": 528,
+  "frame_height": 560,
+  "frame_count": 24,
+  "columns": 5,
+  "rows": 5,
+  "order": "row-major",
+  "fps": 8,
+  "loop": true,
+  "anchor": {
+    "x": 262.0,
+    "y": 514.0,
+    "kind": "ground_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Sphinx idle loop (3 s at 8 fps) while it sits in the scene above the board like a guardian. Procedural animation of the model sheet's idle pose (pose 1), with no redrawn frame, so nothing boils: two calm breaths, a slow weight shift, the folded wing lifting and settling, the tail's tuft flicking, a slight head turn, one blink (frames 17-18) and twinkles on the collar's turquoise gem and the headcloth's band. Frame 1 is the exact model pose and is pixel-identical (pivot-aligned) to frame 1 of sphinx_telegraph, sphinx_hurt, sphinx_enraged and sphinx_defeat and to the last frame of sphinx_attack.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 262.0,
+    "y": 514.0,
+    "kind": "ground_center"
+  },
+  "suggested_duration_ms": 3000,
+  "frame_durations_ms": [
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125
+  ],
+  "source": "picked model sheet pose 1 + procedural",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "the model sheet's idle pose (pose 1), animated procedurally (displacement warps, painted eyelids, twinkles and puffs)",
+    "ai_originals": [
+      {
+        "file": "../picked/sphinx-model.png",
+        "sha256": "ec83adc1c463886751eda52781983a07c492197219d9cc0ee6378b38a0e3bb58",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.4,
+  "joins": "every Sphinx sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "sphinx_idle_loop",
+    "sphinx_telegraph",
+    "sphinx_attack",
+    "sphinx_hurt",
+    "sphinx_enraged",
+    "sphinx_defeat"
+  ],
+  "placement": "the boss sits or stands in the scene above the board, facing left; put the pivot (ground_center: the ground line under its idle pose's centre) on the boss's ground line and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 523,
+  "boss_width_px": 504,
+  "enraged_aura": {
+    "color": "#33E0CC",
+    "rgb": [
+      51,
+      224,
+      204
+    ],
+    "strength": 0.46,
+    "strength_min": 0.32,
+    "strength_max": 0.6,
+    "pulse_period_ms": 1100,
+    "spread_px": 10,
+    "blur_px": 15,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "sphinx_enraged frames 6-end"
+    ],
+    "why": "turquoise, the colour of its glowing eyes and lapis stripes when enraged, with a slow, regal pulse; it stands out against the golden desert, where a red-orange would blend into the sand"
+  },
+  "atlas": {
+    "pages": [
+      {
+        "file": "sphinx_idle_loop_p0.webp",
+        "width": 2588,
+        "height": 2696
+      }
+    ],
+    "frames": [
+      [
+        0,
+        1038,
+        2159,
+        511,
+        531,
+        7,
+        17
+      ],
+      [
+        0,
+        1553,
+        1622,
+        513,
+        532,
+        7,
+        16
+      ],
+      [
+        0,
+        2066,
+        1084,
+        513,
+        533,
+        7,
+        15
+      ],
+      [
+        0,
+        4,
+        1084,
+        512,
+        534,
+        7,
+        14
+      ],
+      [
+        0,
+        517,
+        544,
+        511,
+        535,
+        7,
+        13
+      ],
+      [
+        0,
+        4,
+        4,
+        510,
+        536,
+        7,
+        12
+      ],
+      [
+        0,
+        518,
+        4,
+        509,
+        536,
+        7,
+        12
+      ],
+      [
+        0,
+        1031,
+        4,
+        509,
+        536,
+        7,
+        12
+      ],
+      [
+        0,
+        1032,
+        544,
+        510,
+        535,
+        7,
+        13
+      ],
+      [
+        0,
+        520,
+        1084,
+        511,
+        534,
+        7,
+        14
+      ],
+      [
+        0,
+        4,
+        1622,
+        512,
+        533,
+        7,
+        15
+      ],
+      [
+        0,
+        2070,
+        1622,
+        513,
+        532,
+        7,
+        16
+      ],
+      [
+        0,
+        1553,
+        2159,
+        513,
+        531,
+        7,
+        17
+      ],
+      [
+        0,
+        4,
+        2159,
+        513,
+        532,
+        7,
+        16
+      ],
+      [
+        0,
+        520,
+        1622,
+        513,
+        533,
+        7,
+        15
+      ],
+      [
+        0,
+        1035,
+        1084,
+        512,
+        534,
+        7,
+        14
+      ],
+      [
+        0,
+        1546,
+        544,
+        511,
+        535,
+        7,
+        13
+      ],
+      [
+        0,
+        1544,
+        4,
+        510,
+        536,
+        7,
+        12
+      ],
+      [
+        0,
+        2058,
+        4,
+        509,
+        536,
+        7,
+        12
+      ],
+      [
+        0,
+        4,
+        544,
+        509,
+        536,
+        7,
+        12
+      ],
+      [
+        0,
+        2061,
+        544,
+        509,
+        535,
+        7,
+        13
+      ],
+      [
+        0,
+        1551,
+        1084,
+        511,
+        534,
+        7,
+        14
+      ],
+      [
+        0,
+        1037,
+        1622,
+        512,
+        533,
+        7,
+        15
+      ],
+      [
+        0,
+        521,
+        2159,
+        513,
+        532,
+        7,
+        16
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "75f038b6fd0dad6119b2dadec1f176150ae9a0bd9d401059ee705ec3507a8db5",
+    "json": "72111d857579ffc94c7a4395897718c89a3606b6af823d847dd6040db3d9fee8"
+  },
+  "pack": "boss-sphinx",
+  "aura": {
+    "color": "#33E0CC",
+    "strength_min": 0.32,
+    "strength_max": 0.6,
+    "pulse_period_ms": 1100,
+    "spread_px": 10,
+    "blur_px": 15,
+    "pad_px": 55,
+    "scale": 2,
+    "frame_width": 319,
+    "frame_height": 335,
+    "atlas": {
+      "pages": [
+        {
+          "file": "sphinx_idle_loop_aura_p0.webp",
+          "width": 1548,
+          "height": 1596
+        }
+      ],
+      "frames": [
+        [
+          0,
+          620,
+          1277,
+          303,
+          312,
+          7,
+          13
+        ],
+        [
+          0,
+          1232,
+          642,
+          305,
+          313,
+          7,
+          12
+        ],
+        [
+          0,
+          4,
+          960,
+          304,
+          313,
+          7,
+          12
+        ],
+        [
+          0,
+          310,
+          323,
+          304,
+          314,
+          7,
+          11
+        ],
+        [
+          0,
+          618,
+          323,
+          303,
+          314,
+          7,
+          11
+        ],
+        [
+          0,
+          4,
+          4,
+          303,
+          315,
+          7,
+          10
+        ],
+        [
+          0,
+          311,
+          4,
+          302,
+          315,
+          7,
+          10
+        ],
+        [
+          0,
+          617,
+          4,
+          302,
+          315,
+          7,
+          10
+        ],
+        [
+          0,
+          925,
+          323,
+          302,
+          314,
+          7,
+          11
+        ],
+        [
+          0,
+          1231,
+          323,
+          303,
+          314,
+          7,
+          11
+        ],
+        [
+          0,
+          312,
+          960,
+          304,
+          313,
+          7,
+          12
+        ],
+        [
+          0,
+          620,
+          960,
+          304,
+          313,
+          7,
+          12
+        ],
+        [
+          0,
+          927,
+          1277,
+          304,
+          312,
+          7,
+          13
+        ],
+        [
+          0,
+          928,
+          960,
+          305,
+          313,
+          7,
+          12
+        ],
+        [
+          0,
+          1237,
+          960,
+          304,
+          313,
+          7,
+          12
+        ],
+        [
+          0,
+          4,
+          642,
+          304,
+          314,
+          7,
+          11
+        ],
+        [
+          0,
+          312,
+          642,
+          303,
+          314,
+          7,
+          11
+        ],
+        [
+          0,
+          923,
+          4,
+          303,
+          315,
+          7,
+          10
+        ],
+        [
+          0,
+          1230,
+          4,
+          302,
+          315,
+          7,
+          10
+        ],
+        [
+          0,
+          4,
+          323,
+          302,
+          315,
+          7,
+          10
+        ],
+        [
+          0,
+          619,
+          642,
+          302,
+          314,
+          7,
+          11
+        ],
+        [
+          0,
+          925,
+          642,
+          303,
+          314,
+          7,
+          11
+        ],
+        [
+          0,
+          4,
+          1277,
+          304,
+          313,
+          7,
+          12
+        ],
+        [
+          0,
+          312,
+          1277,
+          304,
+          313,
+          7,
+          12
+        ]
+      ]
+    }
+  }
+}

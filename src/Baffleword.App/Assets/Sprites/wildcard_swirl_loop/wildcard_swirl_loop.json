@@ -1,0 +1,27 @@
+{
+  "name": "wildcard_swirl_loop",
+  "image": "wildcard_swirl_loop_sheet.png",
+  "frame_width": 256,
+  "frame_height": 256,
+  "frame_count": 24,
+  "columns": 4,
+  "rows": 6,
+  "order": "row-major",
+  "fps": 10,
+  "loop": true,
+  "anchor": {
+    "x": 128.0,
+    "y": 128.0,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Wildcard star tile idle loop: the galaxy swirl turns once per loop (24 frames, 15 degrees per frame), the star breathes and three twinkles blink. Opaque tile skin (no letter until the wildcard is used; then play wildcard_reveal, whose frame 1 is this sheet's frame 1). Built from one AI layer sheet (complete tile, swirl disc, star, rim) and rotated procedurally, so nothing boils.",
+  "tile_rect": [
+    32,
+    32,
+    192,
+    192
+  ],
+  "suggested_duration_ms": 2400,
+  "source": "raw/wildcard_layers_v1.png (layers) + procedural rotation"
+}

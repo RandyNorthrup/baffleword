@@ -1,0 +1,204 @@
+{
+  "name": "thunderbird_wing_gust",
+  "frame_width": 816,
+  "frame_height": 320,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 16,
+  "loop": false,
+  "anchor": {
+    "x": 408.0,
+    "y": 179.6,
+    "kind": "gust_origin"
+  },
+  "tile_size_px": 192,
+  "notes": "Thunderbird wing gust: the blast of storm wind its wing beat sends across the board in the gust phase, 16-frame one-shot at 16 fps: white-cyan wind ribbons, swirls, sea spray and a few electric sparks rush from right to left and fade. The pivot is the gust's origin (its right end). Play it from thunderbird_attack's impact_frame with the pivot at the right end of the targeted row, stretched along its length to span the row and rotated for a column (mirror it to blow to the right), and pair it with wave 3's wind_streaks_loop over the swept row and the tile flips. The previews show it entering the top row from the right.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 408.0,
+    "y": 179.6,
+    "kind": "gust_origin"
+  },
+  "suggested_duration_ms": 1000,
+  "source": "anim/raw/thunderbird-wing_gust-v1.png",
+  "scale_from_source": 1.15,
+  "direction": "left",
+  "play_on": "thunderbird_attack impact_frame (gust phase)",
+  "pair": "wave3 wind_streaks_loop",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI 4 x 4 effect sheet, split by components and registered on the gust's origin",
+    "ai_originals": [
+      {
+        "file": "raw/thunderbird-wing_gust-v1.png",
+        "sha256": "77d796462abce64c2cbc905152c1f46e04c50b74a59db4f6855dead542a6ab23",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "atlas": {
+    "pages": [
+      {
+        "file": "thunderbird_wing_gust_p0.webp",
+        "width": 864,
+        "height": 1260
+      }
+    ],
+    "frames": [
+      [
+        0,
+        361,
+        1026,
+        173,
+        116,
+        286,
+        122
+      ],
+      [
+        0,
+        406,
+        483,
+        278,
+        193,
+        167,
+        80
+      ],
+      [
+        0,
+        433,
+        4,
+        403,
+        235,
+        32,
+        67
+      ],
+      [
+        0,
+        4,
+        4,
+        425,
+        249,
+        14,
+        46
+      ],
+      [
+        0,
+        4,
+        257,
+        393,
+        222,
+        64,
+        46
+      ],
+      [
+        0,
+        4,
+        483,
+        398,
+        195,
+        46,
+        61
+      ],
+      [
+        0,
+        4,
+        682,
+        398,
+        187,
+        31,
+        76
+      ],
+      [
+        0,
+        406,
+        682,
+        405,
+        157,
+        31,
+        95
+      ],
+      [
+        0,
+        401,
+        257,
+        377,
+        200,
+        74,
+        49
+      ],
+      [
+        0,
+        4,
+        873,
+        354,
+        149,
+        86,
+        84
+      ],
+      [
+        0,
+        4,
+        1026,
+        353,
+        124,
+        75,
+        94
+      ],
+      [
+        0,
+        538,
+        1026,
+        322,
+        116,
+        106,
+        105
+      ],
+      [
+        0,
+        362,
+        873,
+        305,
+        138,
+        139,
+        76
+      ],
+      [
+        0,
+        4,
+        1154,
+        327,
+        101,
+        105,
+        93
+      ],
+      [
+        0,
+        335,
+        1154,
+        305,
+        101,
+        112,
+        80
+      ],
+      [
+        0,
+        644,
+        1154,
+        114,
+        39,
+        295,
+        141
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "d5ad868387af34e4580564189ba3a402c407696b6945a558943a8abc39671309",
+    "json": "07c9045b5c31532e5e1e1222b6681459987d7756b0f66fdd53d841b56ff38ab9"
+  },
+  "pack": "boss-thunderbird"
+}

@@ -1,0 +1,45 @@
+<!-- SPDX-FileCopyrightText: 2025-2026 Randy Northrup -->
+<!-- SPDX-License-Identifier: MIT -->
+<UserControl x:Class="Baffleword.App.Views.ErrorBannerView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Baffleword.App.ViewModels"
+             xmlns:controls="using:Baffleword.App.Controls"
+             x:DataType="vm:ErrorBannerViewModel"
+             HorizontalAlignment="Center"
+             VerticalAlignment="Top">
+  <!-- The game's one error surface: a card at the top of the window over whatever is showing, which stays usable. -->
+  <controls:NineSliceFrame Classes="card error-banner"
+                           x:Name="Card"
+                           Padding="18,12"
+                           Margin="16,16,16,0"
+                           MaxWidth="620"
+                           IsVisible="{Binding IsShown, FallbackValue=False}">
+    <Grid ColumnDefinitions="Auto,*,Auto">
+      <Border Grid.Column="0"
+              Width="30"
+              Height="30"
+              CornerRadius="15"
+              Background="{DynamicResource DangerSurfaceBrush}"
+              VerticalAlignment="Center">
+        <TextBlock Text="!"
+                   Classes="title"
+                   Foreground="{DynamicResource OnDangerBrush}"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center" />
+      </Border>
+      <TextBlock Grid.Column="1"
+                 x:Name="Message"
+                 Text="{Binding Message}"
+                 Classes="body"
+                 TextWrapping="Wrap"
+                 VerticalAlignment="Center"
+                 Margin="14,0,16,0" />
+      <Button Grid.Column="2"
+              Content="Dismiss"
+              Command="{Binding DismissCommand}"
+              Classes="secondary"
+              VerticalAlignment="Center" />
+    </Grid>
+  </controls:NineSliceFrame>
+</UserControl>

@@ -1,0 +1,1234 @@
+<!-- SPDX-FileCopyrightText: 2025-2026 Randy Northrup -->
+<!-- SPDX-License-Identifier: MIT -->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:b="using:Baffleword.App.Behaviors"
+        xmlns:controls="using:Baffleword.App.Controls"
+        xmlns:looks="using:Baffleword.App.Looks"
+        xmlns:fxa="using:Baffleword.Fx.Avalonia">
+  <!--
+    The kit: the game-night tabletop in walnut, brass, felt and cream. Screens draw their frames from the showing look
+    (NineSliceFrame with a Look.Frame.* skin), their backdrop from it (LivingScene with a Look.Scene.* scene) and their
+    titles in the display face (HeadingText). Every label is live text.
+
+    Fonts are bundled, never the system's, so text measures the same on Windows, macOS and Linux (and the Steam Deck):
+      BodyFontFamily     Nunito (SIL OFL 1.1), instructions, buttons and HUD labels
+      DisplayFontFamily  Lilita One (SIL OFL 1.1), headings and plaques
+      MonoFontFamily     Fira Mono Medium (SIL OFL 1.1), board codes
+
+    One type scale for every screen. The display face carries titles and numbers; the body face carries everything read
+    or pressed, SemiBold, or Bold where it names or stresses something. A view picks a role by class and sets no font of
+    its own; only letters drawn on tiles are sized by their tile.
+      HeroTextSize     54  a trophy's score
+      ScreenTextSize   34  HeadingText.h1, TextBlock.figure (the clock, a result's score)
+      SectionTextSize  24  HeadingText (h2, section), TextBlock.h2, TextBlock.score, the menu's Play
+      TitleTextSize    18  TextBlock.title (a card, a rail panel, an item with a description), code, the menu's links
+      ControlTextSize  16  buttons, chips, pickers, entries, TextBlock.item (a name in a row), TextBlock.reading
+      BodyTextSize     14  TextBlock.body, caption, detail, label (a field's name), and any text without a class
+
+    Theme palette. Every key exists in both the Light and Dark dictionaries and is referenced with DynamicResource, so
+    switching Application.RequestedThemeVariant re-skins the whole app live. The values here are the tabletop's; while a
+    look shows, its color tokens (Assets/Looks/<id>/look.json) override the keys they name, because the look's
+    dictionary is merged into the application's resources, which outrank these. Keys name a role, not a color:
+      PageBackgroundGradient            the window behind the scene (shows only before a scene is drawn)
+      Surface / SurfaceHover / SurfacePressed / SurfaceMuted   parchment surfaces and the plain fills on them
+      PanelSurface / SecondarySurface / DangerSurface          felt panel, secondary button, danger button: the
+                                        fills drawn when a frame has no look art, and the colors text is checked on
+      LockedCard, CardBorder, Outline, AccentSubtle, AccentFaint   plain fills and outlines on parchment
+      TextStrong / TextBody / TextMuted text on parchment
+      Primary / PrimaryHover / PrimaryShade / OnPrimary   accent text on parchment; text on the gold primary button
+      OnSecondary / OnDanger / OnPanel / OnPanelMuted       text on felt buttons, danger buttons and felt panels
+      PrimaryButtonGradient(+Hover)     the gold of the primary button when it has no look art
+      Success / Error / ErrorSurface    good and bad news on parchment
+      Gold / OnGold / GoldText          celebration fill, text on it, gold-toned text on parchment
+      ToastBackground                   the achievement toast without look art
+      Tile / TileText / TileTextHalo    tile face (without look art), letters and their outline over the trail
+      SelectedTileText / SelectedTileTextHalo   letters on the traced path and their outline
+      OnPrimaryHalo                     outline of text on the primary fill
+      HeadingFill (top and bottom) / HeadingOutline / HeadingShadow   the display headings
+      FocusRing / FocusRingInner        the two-tone keyboard focus ring
+      Scrim                             modal overlay
+    The readability gates check text against the pixels actually drawn behind it, in both themes and the scapes.
+  -->
+  <Styles.Resources>
+    <ResourceDictionary>
+      <FontFamily x:Key="BodyFontFamily">avares://Baffleword/Assets/Fonts#Nunito</FontFamily>
+      <FontFamily x:Key="DisplayFontFamily">avares://Baffleword/Assets/Fonts#Lilita One</FontFamily>
+      <FontFamily x:Key="MonoFontFamily">avares://Baffleword/Assets/Fonts#Fira Mono</FontFamily>
+      <!-- Fluent's controls take their font from this key: point it at the bundled face too. -->
+      <FontFamily x:Key="ContentControlThemeFontFamily">avares://Baffleword/Assets/Fonts#Nunito</FontFamily>
+
+      <x:Double x:Key="HeroTextSize">54</x:Double>
+      <x:Double x:Key="ScreenTextSize">34</x:Double>
+      <x:Double x:Key="SectionTextSize">24</x:Double>
+      <x:Double x:Key="TitleTextSize">18</x:Double>
+      <x:Double x:Key="ControlTextSize">16</x:Double>
+      <x:Double x:Key="BodyTextSize">14</x:Double>
+
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <LinearGradientBrush x:Key="PageBackgroundGradient" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Color="#9A6A3E" Offset="0" />
+            <GradientStop Color="#6B4423" Offset="1" />
+          </LinearGradientBrush>
+          <SolidColorBrush x:Key="SurfaceBrush" Color="#F6EBD3" />
+          <SolidColorBrush x:Key="SurfaceHoverBrush" Color="#FBF4E4" />
+          <SolidColorBrush x:Key="SurfacePressedBrush" Color="#EADBBE" />
+          <SolidColorBrush x:Key="SurfaceMutedBrush" Color="#EADCBC" />
+          <SolidColorBrush x:Key="PanelSurfaceBrush" Color="#386340" />
+          <SolidColorBrush x:Key="SecondarySurfaceBrush" Color="#2F6439" />
+          <SolidColorBrush x:Key="DangerSurfaceBrush" Color="#A63B30" />
+          <SolidColorBrush x:Key="LockedCardBrush" Color="#EFE3C8" />
+          <SolidColorBrush x:Key="CardBorderBrush" Color="#8C6239" />
+          <SolidColorBrush x:Key="OutlineBrush" Color="#9C7A52" />
+          <SolidColorBrush x:Key="AccentSubtleBrush" Color="#D9C08A" />
+          <SolidColorBrush x:Key="AccentFaintBrush" Color="#F3E6C4" />
+          <SolidColorBrush x:Key="TextStrongBrush" Color="#2B1A0C" />
+          <SolidColorBrush x:Key="TextBodyBrush" Color="#3F2A17" />
+          <SolidColorBrush x:Key="TextMutedBrush" Color="#5E4630" />
+          <SolidColorBrush x:Key="PrimaryBrush" Color="#7A4510" />
+          <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#8A5216" />
+          <SolidColorBrush x:Key="PrimaryShadeBrush" Color="#5E340B" />
+          <SolidColorBrush x:Key="OnPrimaryBrush" Color="#2B1A0C" />
+          <SolidColorBrush x:Key="OnSecondaryBrush" Color="#FFF6E2" />
+          <SolidColorBrush x:Key="OnDangerBrush" Color="#FFF2EC" />
+          <SolidColorBrush x:Key="OnPanelBrush" Color="#FFF4DC" />
+          <SolidColorBrush x:Key="OnPanelMutedBrush" Color="#FFF1D2" />
+          <LinearGradientBrush x:Key="PrimaryButtonGradient" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Color="#F8D774" Offset="0" />
+            <GradientStop Color="#EAAE3E" Offset="1" />
+          </LinearGradientBrush>
+          <LinearGradientBrush x:Key="PrimaryButtonHoverGradient" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Color="#FBE08E" Offset="0" />
+            <GradientStop Color="#EFB850" Offset="1" />
+          </LinearGradientBrush>
+          <SolidColorBrush x:Key="SuccessBrush" Color="#1F6B33" />
+          <SolidColorBrush x:Key="ErrorBrush" Color="#A3261B" />
+          <SolidColorBrush x:Key="ErrorSurfaceBrush" Color="#F4D6CF" />
+          <SolidColorBrush x:Key="GoldBrush" Color="#E9B13A" />
+          <Color x:Key="ScrollBarThumbBackgroundColor">#E9B13A</Color>
+          <x:Double x:Key="ScrollBarSize">10</x:Double>
+          <SolidColorBrush x:Key="ScrollBarThumbFillPointerOver" Color="#F2C35A" />
+          <SolidColorBrush x:Key="ScrollBarThumbFillPressed" Color="#D49A25" />
+          <SolidColorBrush x:Key="ScrollBarTrackFill" Color="#665A3A1E" />
+          <SolidColorBrush x:Key="ScrollBarTrackFillPointerOver" Color="#805A3A1E" />
+          <SolidColorBrush x:Key="ScrollBarTrackStroke" Color="#00000000" />
+          <SolidColorBrush x:Key="ScrollBarTrackStrokePointerOver" Color="#00000000" />
+          <SolidColorBrush x:Key="OnGoldBrush" Color="#2B1A0C" />
+          <SolidColorBrush x:Key="GoldTextBrush" Color="#7A4A0C" />
+          <LinearGradientBrush x:Key="ToastBackgroundBrush" StartPoint="0%,50%" EndPoint="100%,50%">
+            <GradientStop Color="#FFF0C8" Offset="0" />
+            <GradientStop Color="#F6EBD3" Offset="0.42" />
+          </LinearGradientBrush>
+          <SolidColorBrush x:Key="TileBrush" Color="#FFFBF2" />
+          <SolidColorBrush x:Key="TileTextBrush" Color="#2B1D12" />
+          <SolidColorBrush x:Key="TileTextHaloBrush" Color="#FBF5E8" />
+          <SolidColorBrush x:Key="SelectedTileTextBrush" Color="#0E2A47" />
+          <SolidColorBrush x:Key="SelectedTileTextHaloBrush" Color="#D3ECFC" />
+          <SolidColorBrush x:Key="OnPrimaryHaloBrush" Color="#FBE7A8" />
+          <SolidColorBrush x:Key="HeadingFillTopBrush" Color="#FFF0B8" />
+          <SolidColorBrush x:Key="HeadingFillBottomBrush" Color="#E9A93A" />
+          <LinearGradientBrush x:Key="HeadingFillBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+            <GradientStop Color="#FFF0B8" Offset="0" />
+            <GradientStop Color="#E9A93A" Offset="1" />
+          </LinearGradientBrush>
+          <SolidColorBrush x:Key="HeadingOutlineBrush" Color="#3A2210" />
+          <SolidColorBrush x:Key="HeadingShadowBrush" Color="#80000000" />
+          <SolidColorBrush x:Key="FocusRingBrush" Color="#FFF1C2" />
+          <SolidColorBrush x:Key="FocusRingInnerBrush" Color="#2B1A0C" />
+          <SolidColorBrush x:Key="ScrimBrush" Color="#8C1A0F06" />
+          <BoxShadows x:Key="CardShadow">0 4 16 0 #33000000</BoxShadows>
+          <BoxShadows x:Key="ControlShadow">0 2 8 0 #26000000</BoxShadows>
+          <BoxShadows x:Key="TileShadow">0 2 8 0 #2E000000</BoxShadows>
+          <BoxShadows x:Key="ToastShadow">0 10 28 0 #59000000</BoxShadows>
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Dark">
+          <LinearGradientBrush x:Key="PageBackgroundGradient" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Color="#3A2414" Offset="0" />
+            <GradientStop Color="#1C1009" Offset="1" />
+          </LinearGradientBrush>
+          <SolidColorBrush x:Key="SurfaceBrush" Color="#E8D9B8" />
+          <SolidColorBrush x:Key="SurfaceHoverBrush" Color="#EFE3C8" />
+          <SolidColorBrush x:Key="SurfacePressedBrush" Color="#DCCAA4" />
+          <SolidColorBrush x:Key="SurfaceMutedBrush" Color="#DCCBA6" />
+          <SolidColorBrush x:Key="PanelSurfaceBrush" Color="#24432C" />
+          <SolidColorBrush x:Key="SecondarySurfaceBrush" Color="#214D35" />
+          <SolidColorBrush x:Key="DangerSurfaceBrush" Color="#962F25" />
+          <SolidColorBrush x:Key="LockedCardBrush" Color="#DFCFAC" />
+          <SolidColorBrush x:Key="CardBorderBrush" Color="#5C3A1E" />
+          <SolidColorBrush x:Key="OutlineBrush" Color="#8A6A44" />
+          <SolidColorBrush x:Key="AccentSubtleBrush" Color="#C9AE78" />
+          <SolidColorBrush x:Key="AccentFaintBrush" Color="#EADCB8" />
+          <SolidColorBrush x:Key="TextStrongBrush" Color="#2B1A0C" />
+          <SolidColorBrush x:Key="TextBodyBrush" Color="#3A2614" />
+          <SolidColorBrush x:Key="TextMutedBrush" Color="#57412B" />
+          <SolidColorBrush x:Key="PrimaryBrush" Color="#713F0E" />
+          <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#7E4A12" />
+          <SolidColorBrush x:Key="PrimaryShadeBrush" Color="#55300A" />
+          <SolidColorBrush x:Key="OnPrimaryBrush" Color="#2B1A0C" />
+          <SolidColorBrush x:Key="OnSecondaryBrush" Color="#FFF4DC" />
+          <SolidColorBrush x:Key="OnDangerBrush" Color="#FFF2EC" />
+          <SolidColorBrush x:Key="OnPanelBrush" Color="#FFF0D4" />
+          <SolidColorBrush x:Key="OnPanelMutedBrush" Color="#D9C79F" />
+          <LinearGradientBrush x:Key="PrimaryButtonGradient" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Color="#EFC860" Offset="0" />
+            <GradientStop Color="#D79A2E" Offset="1" />
+          </LinearGradientBrush>
+          <LinearGradientBrush x:Key="PrimaryButtonHoverGradient" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Color="#F4D274" Offset="0" />
+            <GradientStop Color="#E0A843" Offset="1" />
+          </LinearGradientBrush>
+          <SolidColorBrush x:Key="SuccessBrush" Color="#17522A" />
+          <SolidColorBrush x:Key="ErrorBrush" Color="#9A2318" />
+          <SolidColorBrush x:Key="ErrorSurfaceBrush" Color="#EBC8BF" />
+          <SolidColorBrush x:Key="GoldBrush" Color="#E0A82E" />
+          <Color x:Key="ScrollBarThumbBackgroundColor">#E0A82E</Color>
+          <x:Double x:Key="ScrollBarSize">10</x:Double>
+          <SolidColorBrush x:Key="ScrollBarThumbFillPointerOver" Color="#EDB948" />
+          <SolidColorBrush x:Key="ScrollBarThumbFillPressed" Color="#C99422" />
+          <SolidColorBrush x:Key="ScrollBarTrackFill" Color="#80301C0C" />
+          <SolidColorBrush x:Key="ScrollBarTrackFillPointerOver" Color="#99301C0C" />
+          <SolidColorBrush x:Key="ScrollBarTrackStroke" Color="#00000000" />
+          <SolidColorBrush x:Key="ScrollBarTrackStrokePointerOver" Color="#00000000" />
+          <SolidColorBrush x:Key="OnGoldBrush" Color="#2B1A0C" />
+          <SolidColorBrush x:Key="GoldTextBrush" Color="#6E420A" />
+          <LinearGradientBrush x:Key="ToastBackgroundBrush" StartPoint="0%,50%" EndPoint="100%,50%">
+            <GradientStop Color="#F4E3BC" Offset="0" />
+            <GradientStop Color="#E8D9B8" Offset="0.42" />
+          </LinearGradientBrush>
+          <SolidColorBrush x:Key="TileBrush" Color="#F6EEDC" />
+          <SolidColorBrush x:Key="TileTextBrush" Color="#2B1D12" />
+          <SolidColorBrush x:Key="TileTextHaloBrush" Color="#F1E7D1" />
+          <SolidColorBrush x:Key="SelectedTileTextBrush" Color="#0E2A47" />
+          <SolidColorBrush x:Key="SelectedTileTextHaloBrush" Color="#C8E6F9" />
+          <SolidColorBrush x:Key="OnPrimaryHaloBrush" Color="#F6DC8E" />
+          <SolidColorBrush x:Key="HeadingFillTopBrush" Color="#FFE9A6" />
+          <SolidColorBrush x:Key="HeadingFillBottomBrush" Color="#E09E2E" />
+          <LinearGradientBrush x:Key="HeadingFillBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+            <GradientStop Color="#FFE9A6" Offset="0" />
+            <GradientStop Color="#E09E2E" Offset="1" />
+          </LinearGradientBrush>
+          <SolidColorBrush x:Key="HeadingOutlineBrush" Color="#2A1709" />
+          <SolidColorBrush x:Key="HeadingShadowBrush" Color="#99000000" />
+          <SolidColorBrush x:Key="FocusRingBrush" Color="#FFE9A6" />
+          <SolidColorBrush x:Key="FocusRingInnerBrush" Color="#1A0F06" />
+          <SolidColorBrush x:Key="ScrimBrush" Color="#B30C0603" />
+          <BoxShadows x:Key="CardShadow">0 6 20 0 #66000000</BoxShadows>
+          <BoxShadows x:Key="ControlShadow">0 2 8 0 #4D000000</BoxShadows>
+          <BoxShadows x:Key="TileShadow">0 2 8 0 #59000000</BoxShadows>
+          <BoxShadows x:Key="ToastShadow">0 12 32 0 #80000000</BoxShadows>
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Styles.Resources>
+
+  <Style Selector="Grid.overlay">
+    <Setter Property="KeyboardNavigation.TabNavigation" Value="Cycle" />
+  </Style>
+
+  <!-- Shared fields retain their native input and popup behavior. The parchment face carries dark ink in both themes. -->
+  <!-- A list passes its own scrolling choices to the viewer inside it, so it must ask for the kit's always-shown bar. -->
+  <Style Selector="ListBox">
+    <Setter Property="ScrollViewer.AllowAutoHide" Value="False" />
+  </Style>
+  <Style Selector="ListBox.game-list">
+    <Setter Property="Background" Value="{DynamicResource SurfaceHoverBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextStrongBrush}" />
+  </Style>
+  <Style Selector="ListBox.game-list ListBoxItem TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource TextStrongBrush}" />
+  </Style>
+  <Style Selector="ListBox.game-list ListBoxItem /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource SurfaceHoverBrush}" />
+    <Setter Property="CornerRadius" Value="6" />
+  </Style>
+  <Style Selector="ListBox.game-list ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AccentFaintBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+    <Setter Property="BorderThickness" Value="2" />
+  </Style>
+
+  <Style Selector="ComboBox.game-picker">
+    <Setter Property="FontFamily" Value="{StaticResource BodyFontFamily}" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="FontSize" Value="{StaticResource ControlTextSize}" />
+    <Setter Property="MinHeight" Value="40" />
+    <Setter Property="Padding" Value="12,6" />
+    <Setter Property="CornerRadius" Value="7" />
+    <Setter Property="Background" Value="{DynamicResource SurfaceHoverBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextStrongBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource OutlineBrush}" />
+    <Setter Property="BorderThickness" Value="2" />
+  </Style>
+
+  <Style Selector="ComboBox.game-picker:pointerover /template/ Border#Background, ComboBox.game-picker:pressed /template/ Border#Background">
+    <Setter Property="Background" Value="{DynamicResource SurfaceHoverBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+  </Style>
+  <Style Selector="ComboBox.game-picker:focus /template/ Border#HighlightBackground">
+    <Setter Property="Background" Value="{DynamicResource AccentFaintBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+  </Style>
+  <Style Selector="ComboBox.game-picker /template/ ContentControl#ContentPresenter, ComboBox.game-picker /template/ PathIcon#DropDownGlyph">
+    <Setter Property="Foreground" Value="{DynamicResource TextStrongBrush}" />
+  </Style>
+
+  <!-- An open picker's list is parchment in the kit's outline, its rows as easy to hit as the field itself. (Fluent's
+       template sets the list's own colors, and only a conditional style outranks a template: hence "while open".) -->
+  <Style Selector="ComboBox[IsDropDownOpen=True] /template/ Border#PopupBorder">
+    <Setter Property="Background" Value="{DynamicResource SurfaceHoverBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}" />
+    <Setter Property="BorderThickness" Value="2" />
+    <Setter Property="CornerRadius" Value="9" />
+    <Setter Property="Padding" Value="4" />
+  </Style>
+  <Style Selector="ComboBoxItem">
+    <Setter Property="FontFamily" Value="{StaticResource BodyFontFamily}" />
+    <Setter Property="FontSize" Value="{StaticResource ControlTextSize}" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="MinHeight" Value="40" />
+    <Setter Property="Padding" Value="12,8" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Foreground" Value="{DynamicResource TextStrongBrush}" />
+  </Style>
+  <Style Selector="ComboBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter, ComboBoxItem:pressed /template/ ContentPresenter#PART_ContentPresenter, ComboBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Foreground" Value="{DynamicResource TextStrongBrush}" />
+  </Style>
+  <Style Selector="ComboBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AccentFaintBrush}" />
+  </Style>
+  <Style Selector="ComboBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter, ComboBoxItem:pressed /template/ ContentPresenter#PART_ContentPresenter, ComboBoxItem:focus-visible /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AccentSubtleBrush}" />
+  </Style>
+
+  <!-- Tooltips are small parchment notes, drawn at the screen's UI scale. -->
+  <Style Selector="ToolTip">
+    <Setter Property="Background" Value="{DynamicResource SurfaceHoverBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextStrongBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}" />
+    <Setter Property="BorderThickness" Value="2" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="Padding" Value="12,8" />
+    <Setter Property="FontFamily" Value="{StaticResource BodyFontFamily}" />
+    <Setter Property="FontSize" Value="{StaticResource BodyTextSize}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="MaxWidth" Value="Infinity" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <LayoutTransformControl LayoutTransform="{TemplateBinding (controls:UiScaleHost.Scale), Converter={x:Static controls:UiScaleHost.ToTransform}}">
+          <!-- The note is the presenter itself: the base theme slides a tooltip's Border, whose transform belongs to
+               the scaling here. -->
+          <ContentPresenter Name="PART_ContentPresenter"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Padding="{TemplateBinding Padding}"
+                            MaxWidth="340"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            TextWrapping="Wrap" />
+        </LayoutTransformControl>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <Style Selector="TextBox.game-entry">
+    <Setter Property="FontFamily" Value="{StaticResource BodyFontFamily}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="FontSize" Value="{StaticResource ControlTextSize}" />
+    <Setter Property="MinHeight" Value="44" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Foreground" Value="{DynamicResource TextStrongBrush}" />
+    <Setter Property="CaretBrush" Value="{DynamicResource TextStrongBrush}" />
+    <Setter Property="CornerRadius" Value="9" />
+  </Style>
+  <Style Selector="TextBox.game-entry:focus">
+    <Setter Property="Foreground" Value="{DynamicResource TextStrongBrush}" />
+  </Style>
+  <Style Selector="TextBox.game-entry /template/ TextBlock#PART_Placeholder">
+    <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+    <Setter Property="FontSize" Value="{StaticResource ControlTextSize}" />
+  </Style>
+  <Style Selector="TextBox.game-entry /template/ Border#PART_BorderElement">
+    <Setter Property="Background" Value="{DynamicResource SurfaceHoverBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource OutlineBrush}" />
+    <Setter Property="BorderThickness" Value="2" />
+  </Style>
+  <Style Selector="TextBox.game-entry:pointerover /template/ Border#PART_BorderElement">
+    <Setter Property="Background" Value="{DynamicResource SurfaceHoverBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}" />
+  </Style>
+  <Style Selector="TextBox.game-entry:focus /template/ Border#PART_BorderElement">
+    <Setter Property="Background" Value="{DynamicResource SurfaceHoverBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+    <Setter Property="BorderThickness" Value="2" />
+  </Style>
+
+  <Style Selector="TextBox.game-entry.code-entry">
+    <Setter Property="FontFamily" Value="{StaticResource MonoFontFamily}" />
+    <Setter Property="FontWeight" Value="Medium" />
+  </Style>
+
+  <!-- Text inherits its color from the window (or from a frame or button, which sets the contrast color of its own
+       surface), so the TextBlock base style deliberately sets no Foreground. -->
+  <Style Selector="Window">
+    <Setter Property="Foreground" Value="{DynamicResource TextBodyBrush}" />
+    <Setter Property="FontFamily" Value="{StaticResource BodyFontFamily}" />
+    <Setter Property="FontSize" Value="{StaticResource BodyTextSize}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+
+  <Style Selector="TextBlock">
+    <Setter Property="FontFamily" Value="{StaticResource BodyFontFamily}" />
+  </Style>
+
+  <!-- Display headings: live text in Lilita One, gold over a dark outline with a soft shadow. -->
+  <Style Selector="controls|HeadingText">
+    <Setter Property="FontFamily" Value="{StaticResource DisplayFontFamily}" />
+    <Setter Property="FontWeight" Value="Normal" />
+    <Setter Property="FontSize" Value="{StaticResource SectionTextSize}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextStrongBrush}" />
+    <Setter Property="Fill" Value="{DynamicResource HeadingFillBrush}" />
+    <Setter Property="Outline" Value="{DynamicResource HeadingOutlineBrush}" />
+    <Setter Property="Shadow" Value="{DynamicResource HeadingShadowBrush}" />
+    <Setter Property="Padding" Value="4,1,4,4" />
+  </Style>
+
+  <Style Selector="controls|HeadingText.h1">
+    <Setter Property="FontSize" Value="{StaticResource ScreenTextSize}" />
+  </Style>
+
+  <Style Selector="controls|HeadingText.logo">
+    <Setter Property="FontSize" Value="{StaticResource HeroTextSize}" />
+    <Setter Property="LetterSpacing" Value="1" />
+  </Style>
+
+  <!-- Titles and numbers without the headings' outline: the display face, which has one weight. -->
+  <Style Selector="TextBlock.h2, TextBlock.title, TextBlock.score, TextBlock.figure">
+    <Setter Property="FontFamily" Value="{StaticResource DisplayFontFamily}" />
+    <Setter Property="FontWeight" Value="Normal" />
+    <Setter Property="FontSize" Value="{StaticResource SectionTextSize}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextStrongBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.title">
+    <Setter Property="FontSize" Value="{StaticResource TitleTextSize}" />
+  </Style>
+
+  <Style Selector="TextBlock.score, TextBlock.figure">
+    <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.figure">
+    <Setter Property="FontSize" Value="{StaticResource ScreenTextSize}" />
+  </Style>
+
+  <Style Selector="TextBlock.figure.warning">
+    <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.body">
+    <Setter Property="FontSize" Value="{StaticResource BodyTextSize}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource TextBodyBrush}" />
+  </Style>
+
+  <!-- Captions are 14 px, the smallest text anywhere: every label stays legible at 800 x 600 and on the Steam Deck. -->
+  <Style Selector="TextBlock.caption">
+    <Setter Property="FontSize" Value="{StaticResource BodyTextSize}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+  </Style>
+
+  <!-- The name of a field or a group of choices, beside or above it. -->
+  <Style Selector="TextBlock.label">
+    <Setter Property="FontSize" Value="{StaticResource BodyTextSize}" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="Foreground" Value="{DynamicResource TextStrongBrush}" />
+  </Style>
+
+  <!-- Text to read through: a guide's pages, a coach's lines, what the last word did. -->
+  <Style Selector="TextBlock.reading">
+    <Setter Property="FontSize" Value="{StaticResource ControlTextSize}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource TextBodyBrush}" />
+  </Style>
+
+  <!-- A name in a row or on a button, in the color of what it sits on. -->
+  <Style Selector="TextBlock.item">
+    <Setter Property="FontSize" Value="{StaticResource ControlTextSize}" />
+    <Setter Property="FontWeight" Value="Bold" />
+  </Style>
+
+  <!-- The smaller line beside or under such a name, in the same color. -->
+  <Style Selector="TextBlock.detail">
+    <Setter Property="FontSize" Value="{StaticResource BodyTextSize}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+
+  <!-- Role colors for text inside item templates. A DynamicResource set directly on an element in a DataTemplate has
+       template priority and would lose to the .body/.caption style, so templated text takes its color from a class
+       declared after those styles instead. -->
+  <Style Selector="TextBlock.points">
+    <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.accent">
+    <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.code">
+    <Setter Property="FontFamily" Value="{StaticResource MonoFontFamily}" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="FontSize" Value="{StaticResource TitleTextSize}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextStrongBrush}" />
+  </Style>
+
+    <!-- Tile letters live in their own layer above the path trail. A plain letter's halo is its face's own color,
+         invisible on the face; a selected letter's halo is the selected face's color, which keeps it clear of the
+         bright trail running beneath it. Tiles use the bundled Inter on every platform, so a tile looks and measures
+         the same on Windows, macOS and Linux (Steam Deck). -->
+    <Style Selector="controls|TileGlyph.tile-letter">
+      <Setter Property="FontFamily" Value="fonts:Inter#Inter" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="Foreground" Value="{DynamicResource TileTextBrush}" />
+      <Setter Property="Halo" Value="{DynamicResource TileTextHaloBrush}" />
+    </Style>
+    <Style Selector="controls|TileGlyph.tile-letter.selected">
+      <Setter Property="Foreground" Value="{DynamicResource SelectedTileTextBrush}" />
+      <Setter Property="Halo" Value="{DynamicResource SelectedTileTextHaloBrush}" />
+    </Style>
+    <!-- A Numbers tile's text may take 92% of the tile's width, halo included, before it is drawn smaller, and its
+         halo is a little thinner than a letter's: a two-letter tile such as 17·21 stays on its tile, at 20 px or more
+         on 4 x 4 and 12 px or more on 6 x 6, and one-letter tiles keep the board's font size. -->
+    <Style Selector="controls|TileGlyph.tile-letter.numbers">
+      <Setter Property="FitRatio" Value="0.92" />
+      <Setter Property="HaloRatio" Value="0.06" />
+    </Style>
+    <!-- Cipher symbols on the tiles are drawn like the letters: tile text over a face-coloured halo, and the selected
+         tile's colors. A revealed letter's corner mark is quieter, with no halo. -->
+    <Style Selector="controls|CipherGlyph.tile-symbol">
+      <Setter Property="Foreground" Value="{DynamicResource TileTextBrush}" />
+      <Setter Property="Halo" Value="{DynamicResource TileTextHaloBrush}" />
+    </Style>
+    <Style Selector="controls|CipherGlyph.tile-symbol.selected">
+      <Setter Property="Foreground" Value="{DynamicResource SelectedTileTextBrush}" />
+      <Setter Property="Halo" Value="{DynamicResource SelectedTileTextHaloBrush}" />
+    </Style>
+    <Style Selector="controls|CipherGlyph.tile-mark">
+      <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+      <Setter Property="HaloRatio" Value="0" />
+    </Style>
+    <Style Selector="controls|CipherGlyph.tile-mark.selected">
+      <Setter Property="Foreground" Value="{DynamicResource SelectedTileTextBrush}" />
+    </Style>
+    <Style Selector="controls|CipherGlyph.word-symbol">
+      <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}" />
+      <Setter Property="HaloRatio" Value="0" />
+    </Style>
+    <Style Selector="controls|CipherGlyph.key-symbol">
+      <Setter Property="Foreground" Value="{DynamicResource TextStrongBrush}" />
+      <Setter Property="HaloRatio" Value="0" />
+    </Style>
+
+  <!-- Frames. Each class draws one of the look's frame slots; without look art it draws the plain fill below it. -->
+  <Style Selector="controls|NineSliceFrame">
+    <Setter Property="FocusRingBrush" Value="{DynamicResource FocusRingBrush}" />
+    <Setter Property="FocusRingInnerBrush" Value="{DynamicResource FocusRingInnerBrush}" />
+  </Style>
+
+  <Style Selector="controls|NineSliceFrame.card">
+    <Setter Property="Skin" Value="{DynamicResource Look.Frame.Card}" />
+    <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}" />
+    <Setter Property="BorderThickness" Value="2" />
+    <Setter Property="CornerRadius" Value="13" />
+    <Setter Property="Padding" Value="22" />
+    <Setter Property="TextElement.Foreground" Value="{DynamicResource TextBodyBrush}" />
+  </Style>
+
+  <!-- Lists sit on the look's unruled card parchment (audit n7): a ruled panel's rules can't follow rows of different
+       heights, and where they crossed a word or its points the text lost its contrast at larger scales. -->
+  <Style Selector="controls|NineSliceFrame.list-panel">
+    <Setter Property="Skin" Value="{DynamicResource Look.Frame.Card}" />
+    <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}" />
+    <Setter Property="BorderThickness" Value="2" />
+    <Setter Property="CornerRadius" Value="13" />
+    <Setter Property="Padding" Value="22" />
+    <Setter Property="TextElement.Foreground" Value="{DynamicResource TextBodyBrush}" />
+  </Style>
+
+  <Style Selector="controls|NineSliceFrame.panel">
+    <Setter Property="Skin" Value="{DynamicResource Look.Frame.Panel}" />
+    <Setter Property="Background" Value="{DynamicResource PanelSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}" />
+    <Setter Property="BorderThickness" Value="2" />
+    <Setter Property="CornerRadius" Value="15" />
+    <Setter Property="Padding" Value="24" />
+    <Setter Property="TextElement.Foreground" Value="{DynamicResource OnPanelBrush}" />
+  </Style>
+
+  <!-- Text set straight on a felt panel says so with its class, so text in a card on the panel keeps the card's
+       colors. -->
+  <Style Selector="TextBlock.panel-caption">
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="FontSize" Value="{StaticResource BodyTextSize}" />
+    <Setter Property="Foreground" Value="{DynamicResource OnPanelMutedBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.panel-body">
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="FontSize" Value="{StaticResource BodyTextSize}" />
+    <Setter Property="Foreground" Value="{DynamicResource OnPanelBrush}" />
+  </Style>
+
+  <!-- A value or a status that stands out from the text around it. -->
+  <Style Selector="TextBlock.strong">
+    <Setter Property="FontWeight" Value="Bold" />
+  </Style>
+
+  <Style Selector="controls|NineSliceFrame.plaque">
+    <Setter Property="Skin" Value="{DynamicResource Look.Frame.Plaque}" />
+    <Setter Property="Background" Value="{DynamicResource CardBorderBrush}" />
+    <Setter Property="CornerRadius" Value="13" />
+    <Setter Property="Padding" Value="30,8,30,10" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="TextElement.Foreground" Value="{DynamicResource OnPanelBrush}" />
+  </Style>
+
+  <Style Selector="controls|NineSliceFrame.room-title">
+    <Setter Property="Margin" Value="24,14,24,12" />
+  </Style>
+
+  <Style Selector=":is(Control).room-content">
+    <Setter Property="MaxWidth" Value="880" />
+    <Setter Property="Margin" Value="24,0" />
+  </Style>
+
+  <Style Selector="Grid.room-footer">
+    <Setter Property="MaxWidth" Value="880" />
+    <Setter Property="Margin" Value="24,12,24,14" />
+  </Style>
+
+  <Style Selector="Grid.room-footer > Button">
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="MinWidth" Value="146" />
+  </Style>
+
+  <Style Selector="controls|NineSliceFrame.room-card">
+    <Setter Property="Padding" Value="24,18" />
+  </Style>
+
+  <!-- The board: the tray frame, the felt inside it, and the tile faces (normal, lit by a hint, on the traced path). -->
+  <Style Selector="controls|NineSliceFrame.tray">
+    <Setter Property="Skin" Value="{DynamicResource Look.Frame.Tray}" />
+    <Setter Property="Background" Value="{DynamicResource CardBorderBrush}" />
+    <Setter Property="CornerRadius" Value="20" />
+    <Setter Property="Padding" Value="16" />
+  </Style>
+
+  <Style Selector="controls|NineSliceFrame.tray-inner">
+    <Setter Property="Skin" Value="{DynamicResource Look.Frame.TrayInner}" />
+    <Setter Property="Background" Value="{DynamicResource PanelSurfaceBrush}" />
+    <Setter Property="CornerRadius" Value="9" />
+  </Style>
+
+  <Style Selector="controls|NineSliceFrame.tile">
+    <Setter Property="Skin" Value="{DynamicResource Look.Frame.TileNormal}" />
+    <Setter Property="Background" Value="{DynamicResource TileBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource OutlineBrush}" />
+    <Setter Property="BorderThickness" Value="2" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+
+  <Style Selector="controls|NineSliceFrame.tile.lit">
+    <Setter Property="Skin" Value="{DynamicResource Look.Frame.TileLit}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GoldBrush}" />
+  </Style>
+
+  <Style Selector="controls|NineSliceFrame.tile:focus-visible">
+    <Setter Property="ShowsFocus" Value="True" />
+  </Style>
+
+  <Style Selector="controls|NineSliceFrame.tile.selected">
+    <Setter Property="Skin" Value="{DynamicResource Look.Frame.TileSelected}" />
+    <Setter Property="Background" Value="{DynamicResource SelectedTileTextHaloBrush}" />
+  </Style>
+
+  <!-- A blocked square: the plain face, grayed, with the crossed circle. -->
+  <Style Selector="controls|NineSliceFrame.tile.blocked">
+    <Setter Property="State" Value="Disabled" />
+    <Setter Property="Cursor" Value="Arrow" />
+  </Style>
+
+  <!-- Buttons draw the look's button frames: felt for secondary, gold for primary, red for danger. Hover, pressed and
+       disabled show their own art or a tint of it, and keyboard focus draws the two-tone ring around the frame. -->
+  <Style Selector="Button">
+    <Setter Property="b:ButtonSoundBehavior.EnableSounds" Value="True" />
+    <Setter Property="MinHeight" Value="44" />
+    <Setter Property="Padding" Value="24,11" />
+    <Setter Property="CornerRadius" Value="12" />
+    <Setter Property="FontFamily" Value="{StaticResource BodyFontFamily}" />
+    <Setter Property="FontSize" Value="{StaticResource ControlTextSize}" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="FocusAdorner" Value="{x:Null}" />
+    <!-- The focus ring is drawn just outside the frame, so the button must not clip it. -->
+    <Setter Property="ClipToBounds" Value="False" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Background" Value="{DynamicResource SecondarySurfaceBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource OnSecondaryBrush}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <!-- The frame holds the button's padding, so a look whose rim needs more room takes the larger of the two
+             rather than both. -->
+        <controls:NineSliceFrame Name="ButtonBorder"
+                                 Skin="{DynamicResource Look.Frame.Button}"
+                                 Background="{TemplateBinding Background}"
+                                 BorderBrush="{TemplateBinding BorderBrush}"
+                                 BorderThickness="{TemplateBinding BorderThickness}"
+                                 CornerRadius="{TemplateBinding CornerRadius}"
+                                 Padding="{TemplateBinding Padding}">
+          <!-- The label inherits the button's Foreground, which each button class sets to the contrast color of its
+               own frame. -->
+          <ContentPresenter Name="PART_ContentPresenter"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Foreground="{TemplateBinding Foreground}"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+        </controls:NineSliceFrame>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <Style Selector="Button:pointerover /template/ controls|NineSliceFrame#ButtonBorder">
+    <Setter Property="State" Value="Hover" />
+  </Style>
+
+  <Style Selector="Button:pressed /template/ controls|NineSliceFrame#ButtonBorder">
+    <Setter Property="State" Value="Pressed" />
+  </Style>
+
+  <Style Selector="Button:disabled /template/ controls|NineSliceFrame#ButtonBorder">
+    <Setter Property="State" Value="Disabled" />
+  </Style>
+
+  <!-- Fluent paints its own fill and text color on a button's label while the button is hovered, pressed or disabled.
+       The frame already shows the state, so the label keeps a clear background and the button's own ink. -->
+  <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button:pressed /template/ ContentPresenter#PART_ContentPresenter, Button:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="Foreground" Value="{Binding $parent[Button].Foreground}" />
+  </Style>
+
+  <!-- A disabled label fades with its frame (WCAG exempts inactive controls from the contrast minimum). -->
+  <Style Selector="Button:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Opacity" Value="0.6" />
+  </Style>
+  <Style Selector="Button:focus-visible /template/ controls|NineSliceFrame#ButtonBorder">
+    <Setter Property="ShowsFocus" Value="True" />
+  </Style>
+
+  <Style Selector="Button.secondary">
+    <Setter Property="Background" Value="{DynamicResource SecondarySurfaceBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource OnSecondaryBrush}" />
+  </Style>
+
+  <Style Selector="Button.primary">
+    <Setter Property="Background" Value="{DynamicResource PrimaryButtonGradient}" />
+    <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
+  </Style>
+
+  <Style Selector="Button.primary /template/ controls|NineSliceFrame#ButtonBorder">
+    <Setter Property="Skin" Value="{DynamicResource Look.Frame.ButtonPrimary}" />
+  </Style>
+
+  <Style Selector="Button.danger">
+    <Setter Property="Background" Value="{DynamicResource DangerSurfaceBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource OnDangerBrush}" />
+  </Style>
+
+  <Style Selector="Button.danger /template/ controls|NineSliceFrame#ButtonBorder">
+    <Setter Property="Skin" Value="{DynamicResource Look.Frame.ButtonDanger}" />
+  </Style>
+
+  <!-- A selected tab is gold, like the primary button; unselected tabs stay felt. -->
+  <Style Selector="Button.secondary.mode-selected">
+    <Setter Property="Background" Value="{DynamicResource PrimaryButtonGradient}" />
+    <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
+  </Style>
+
+  <Style Selector="Button.secondary.mode-selected /template/ controls|NineSliceFrame#ButtonBorder">
+    <Setter Property="Skin" Value="{DynamicResource Look.Frame.ButtonPrimary}" />
+  </Style>
+
+  <!-- The round icon button (Pause): the brass medallion frame. -->
+  <Style Selector="Button.icon">
+    <Setter Property="Padding" Value="10" />
+    <Setter Property="MinHeight" Value="48" />
+    <Setter Property="MinWidth" Value="48" />
+    <Setter Property="CornerRadius" Value="24" />
+  </Style>
+
+  <Style Selector="Button.icon /template/ controls|NineSliceFrame#ButtonBorder">
+    <Setter Property="Skin" Value="{DynamicResource Look.Frame.IconButton}" />
+  </Style>
+
+  <!-- Chips are radio buttons in a group: felt when free, gold when picked. -->
+  <Style Selector="RadioButton.chip">
+    <Setter Property="b:ButtonSoundBehavior.EnableSounds" Value="True" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Foreground" Value="{DynamicResource OnSecondaryBrush}" />
+    <Setter Property="Background" Value="{DynamicResource SecondarySurfaceBrush}" />
+    <Setter Property="Padding" Value="8,6" />
+    <Setter Property="Margin" Value="3" />
+    <Setter Property="MinHeight" Value="38" />
+    <Setter Property="CornerRadius" Value="11" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="FocusAdorner" Value="{x:Null}" />
+    <Setter Property="ClipToBounds" Value="False" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <controls:NineSliceFrame Name="ChipBorder"
+                                 Skin="{DynamicResource Look.Frame.Button}"
+                                 Background="{TemplateBinding Background}"
+                                 CornerRadius="{TemplateBinding CornerRadius}"
+                                 Padding="{TemplateBinding Padding}">
+          <ContentPresenter Name="PART_ContentPresenter"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Foreground="{TemplateBinding Foreground}"
+                            HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center" />
+        </controls:NineSliceFrame>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <Style Selector="RadioButton.chip:pointerover /template/ controls|NineSliceFrame#ChipBorder">
+    <Setter Property="State" Value="Hover" />
+  </Style>
+
+  <Style Selector="RadioButton.chip:pressed /template/ controls|NineSliceFrame#ChipBorder">
+    <Setter Property="State" Value="Pressed" />
+  </Style>
+
+  <Style Selector="RadioButton.chip:checked">
+    <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
+    <Setter Property="Background" Value="{DynamicResource PrimaryButtonGradient}" />
+  </Style>
+
+  <Style Selector="RadioButton.chip:checked /template/ controls|NineSliceFrame#ChipBorder">
+    <Setter Property="Skin" Value="{DynamicResource Look.Frame.ButtonPrimary}" />
+  </Style>
+
+  <Style Selector="RadioButton.chip:disabled /template/ controls|NineSliceFrame#ChipBorder">
+    <Setter Property="State" Value="Disabled" />
+  </Style>
+
+  <!-- As for the buttons: Fluent's own hover, pressed and disabled label colors stay off the chip's frame. -->
+  <Style Selector="RadioButton.chip:pointerover /template/ ContentPresenter#PART_ContentPresenter, RadioButton.chip:pressed /template/ ContentPresenter#PART_ContentPresenter, RadioButton.chip:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="Foreground" Value="{Binding $parent[RadioButton].Foreground}" />
+  </Style>
+
+  <Style Selector="RadioButton.chip:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Opacity" Value="0.6" />
+  </Style>
+
+  <Style Selector="RadioButton.chip:focus-visible /template/ controls|NineSliceFrame#ChipBorder">
+    <Setter Property="ShowsFocus" Value="True" />
+  </Style>
+
+  <Style Selector="RadioButton.chip TextBlock.chip-label">
+    <Setter Property="FontSize" Value="{StaticResource ControlTextSize}" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+  </Style>
+
+  <Style Selector="RadioButton.chip TextBlock.chip-detail">
+    <Setter Property="FontSize" Value="{StaticResource BodyTextSize}" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+  </Style>
+
+  <!-- Every screen's backdrop: the look's scene, following the effects preferences. -->
+  <Style Selector="fxa|LivingScene">
+    <Setter Property="b:SceneEffectsBehavior.FollowsEffects" Value="True" />
+  </Style>
+
+  <!-- Plain parchment shapes inside frames: word chips, key entries, group headers and badges. -->
+  <!-- A word list's group header takes the look's own primary color, its text the look's surface color: the pair
+       every look's token check already holds at 4.5:1 the other way round. -->
+  <Style Selector="Border.group-header">
+    <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
+    <Setter Property="CornerRadius" Value="5" />
+    <Setter Property="Padding" Value="8,3" />
+    <Setter Property="Margin" Value="0,4,0,2" />
+  </Style>
+
+  <Style Selector="Border.group-header TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource SurfaceBrush}" />
+  </Style>
+
+  <!-- Scrollbars in the look's kit: a slim brass thumb on a wood track, shown whenever the content overflows. -->
+  <Style Selector="ScrollViewer">
+    <Setter Property="AllowAutoHide" Value="False" />
+  </Style>
+  <!-- Fluent draws the scrollbar from its own theme; the kit's colors come in through Fluent's resources (the thumb and
+       the track, below in the palette), and the arrow buttons go, so the bar is a slim thumb on its track. -->
+  <Style Selector="ScrollBar /template/ RepeatButton#PART_LineUpButton">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="ScrollBar /template/ RepeatButton#PART_LineDownButton">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+
+  <Style Selector="Border.word-chip">
+    <Setter Property="Background" Value="{DynamicResource SurfaceMutedBrush}" />
+    <Setter Property="CornerRadius" Value="5" />
+    <Setter Property="Padding" Value="7,2" />
+    <Setter Property="Margin" Value="2" />
+  </Style>
+
+  <!-- Locked achievements are dimmed through a quieter card and a faded badge, not through card opacity, so their
+       name and description stay legible. -->
+  <Style Selector="Border.achievement-card">
+    <Setter Property="TextElement.Foreground" Value="{DynamicResource TextBodyBrush}" />
+    <Setter Property="Background" Value="{DynamicResource LockedCardBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource OutlineBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="12" />
+    <Setter Property="Padding" Value="14" />
+  </Style>
+
+  <Style Selector="Border.achievement-card.unlocked">
+    <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GoldBrush}" />
+    <Setter Property="BorderThickness" Value="2" />
+    <Setter Property="BoxShadow" Value="{DynamicResource ControlShadow}" />
+  </Style>
+
+  <Style Selector="Border.achievement-card Image.badge">
+    <Setter Property="Opacity" Value="0.6" />
+  </Style>
+
+  <Style Selector="Border.achievement-card.unlocked Image.badge">
+    <Setter Property="Opacity" Value="1" />
+  </Style>
+
+  <Style Selector="Border.achievement-card TextBlock.achievement-name">
+    <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+  </Style>
+
+  <Style Selector="Border.achievement-card.unlocked TextBlock.achievement-name">
+    <Setter Property="Foreground" Value="{DynamicResource TextStrongBrush}" />
+  </Style>
+
+  <Style Selector="controls|NineSliceFrame.card.stat-tile">
+    <Setter Property="Margin" Value="6" />
+    <Setter Property="Padding" Value="16,14" />
+  </Style>
+
+  <!-- A stat tile's label sits centered over its value. -->
+  <Style Selector="controls|NineSliceFrame.stat-tile TextBlock.caption">
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="TextAlignment" Value="Center" />
+  </Style>
+
+  <Style Selector="controls|NineSliceFrame.stat-tile Viewbox.stat-value">
+    <Setter Property="Stretch" Value="Uniform" />
+    <Setter Property="StretchDirection" Value="DownOnly" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="Margin" Value="0,4,0,0" />
+  </Style>
+
+  <Style Selector="Border.ai-disclosure">
+    <Setter Property="Background" Value="{DynamicResource AccentFaintBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="Padding" Value="8,2" />
+  </Style>
+
+  <Style Selector="Border.ai-disclosure TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}" />
+  </Style>
+
+  <!-- Achievement toast. The outer border carries the slide-in; the card inside is the look's parchment frame, with
+       the burst art clipped to it. -->
+  <Style Selector="Border.toast">
+    <Setter Property="Margin" Value="0,8,0,0" />
+    <!-- Fade in when a toast appears. -->
+    <Style.Animations>
+      <Animation Duration="0:0:0.35"
+                 Easing="CubicEaseOut"
+                 FillMode="Forward">
+        <KeyFrame Cue="0%">
+          <Setter Property="Opacity" Value="0" />
+        </KeyFrame>
+        <KeyFrame Cue="100%">
+          <Setter Property="Opacity" Value="1" />
+        </KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+
+  <!-- ...and slide in from the right at the same time, unless the toast is "still" (reduced motion), which keeps only
+       the fade. Avalonia has no animator for RenderTransform itself; TranslateTransform.X is animated through the
+       control's own transform. -->
+  <Style Selector="Border.toast:not(.still)">
+    <Style.Animations>
+      <Animation Duration="0:0:0.35"
+                 Easing="CubicEaseOut"
+                 FillMode="Forward">
+        <KeyFrame Cue="0%">
+          <Setter Property="TranslateTransform.X" Value="80" />
+        </KeyFrame>
+        <KeyFrame Cue="100%">
+          <Setter Property="TranslateTransform.X" Value="0" />
+        </KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+
+  <Style Selector="controls|NineSliceFrame.toast-card">
+    <Setter Property="Skin" Value="{DynamicResource Look.Frame.Card}" />
+    <Setter Property="Background" Value="{DynamicResource ToastBackgroundBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GoldBrush}" />
+    <Setter Property="BorderThickness" Value="2" />
+    <Setter Property="CornerRadius" Value="14" />
+    <Setter Property="ClipToBounds" Value="True" />
+    <Setter Property="Padding" Value="12,14,18,14" />
+    <Setter Property="TextElement.Foreground" Value="{DynamicResource TextBodyBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.toast-overline">
+    <Setter Property="FontSize" Value="{StaticResource BodyTextSize}" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="Foreground" Value="{DynamicResource GoldTextBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.toast-title">
+    <Setter Property="Margin" Value="0,1,0,1" />
+  </Style>
+
+  <Style Selector="TextBlock.toast-description">
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+
+  <Style Selector="Grid.game-content.paused">
+    <Setter Property="Opacity" Value="0.55" />
+    <Setter Property="Effect" Value="blur(20)" />
+  </Style>
+
+  <!-- The timer bar: the look's track with its fill (a warmer fill in the last seconds). -->
+  <Style Selector="ProgressBar.timer">
+    <Setter Property="Height" Value="20" />
+    <Setter Property="MinHeight" Value="20" />
+    <Setter Property="Minimum" Value="0" />
+    <Setter Property="Maximum" Value="1" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <!-- The indicator spans the bar's share of the whole width; the fill sits inside the track's rim. -->
+        <Panel>
+          <controls:NineSliceFrame Name="TimerTrack"
+                                   Skin="{DynamicResource Look.Frame.TimerBar}"
+                                   Background="{DynamicResource SurfaceMutedBrush}"
+                                   CornerRadius="12" />
+          <Border Name="PART_Indicator" HorizontalAlignment="Left">
+            <controls:NineSliceFrame Name="TimerFill"
+                                     Skin="{DynamicResource Look.Frame.TimerFill}"
+                                     Background="{DynamicResource SuccessBrush}"
+                                     CornerRadius="7"
+                                     Margin="3" />
+          </Border>
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <Style Selector="ProgressBar.timer.warning /template/ controls|NineSliceFrame#TimerFill">
+    <Setter Property="Skin" Value="{DynamicResource Look.Frame.TimerFillWarning}" />
+    <Setter Property="Background" Value="{DynamicResource ErrorBrush}" />
+  </Style>
+
+  <!-- A thin meter in the kit's colors: the combo, a boss's health, a visitor's health and the player level. -->
+  <Style Selector="ProgressBar.combo">
+    <Setter Property="Height" Value="10" />
+    <Setter Property="MinHeight" Value="10" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="CornerRadius" Value="5" />
+    <Setter Property="Minimum" Value="0" />
+    <Setter Property="Maximum" Value="1" />
+    <Setter Property="Background" Value="{DynamicResource SurfaceMutedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}" />
+  </Style>
+  <Style Selector="ProgressBar.combo.warm">
+    <Setter Property="Foreground" Value="{DynamicResource GoldBrush}" />
+  </Style>
+  <Style Selector="ProgressBar.combo.hot">
+    <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}" />
+  </Style>
+  <Style Selector="ProgressBar.combo.boss-hp">
+    <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}" />
+  </Style>
+
+  <Style Selector="RepeatButton.slider-track-hit">
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="Transparent" />
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <Style Selector="ProgressBar.slider-track-progress">
+    <Setter Property="Height" Value="8" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid Height="8"
+              ClipToBounds="True">
+          <Border Name="PART_Track"
+                  Background="{DynamicResource OutlineBrush}"
+                  CornerRadius="4" />
+          <Border Name="PART_Indicator"
+                  Background="{DynamicResource PrimaryBrush}"
+                  CornerRadius="4"
+                  HorizontalAlignment="Left" />
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <!-- The slider knob: a brass medallion. -->
+  <Style Selector="Thumb.slider-thumb">
+    <Setter Property="Width" Value="22" />
+    <Setter Property="Height" Value="22" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Ellipse Name="SliderThumbEllipse"
+                 Fill="{DynamicResource GoldBrush}"
+                 Stroke="{DynamicResource PrimaryShadeBrush}"
+                 StrokeThickness="3" />
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <Style Selector="Thumb.slider-thumb:pointerover /template/ Ellipse#SliderThumbEllipse">
+    <Setter Property="Fill" Value="{DynamicResource AccentFaintBrush}" />
+  </Style>
+
+  <Style Selector="Thumb.slider-thumb:pressed /template/ Ellipse#SliderThumbEllipse">
+    <Setter Property="Fill" Value="{DynamicResource AccentSubtleBrush}" />
+  </Style>
+
+  <Style Selector="Slider.themed">
+    <Setter Property="Height" Value="30" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid Height="30">
+          <ProgressBar Classes="slider-track-progress"
+                       Minimum="{TemplateBinding Minimum}"
+                       Maximum="{TemplateBinding Maximum}"
+                       Value="{TemplateBinding Value}"
+                       IsHitTestVisible="False" />
+          <Track Name="PART_Track"
+                 Minimum="{TemplateBinding Minimum}"
+                 Maximum="{TemplateBinding Maximum}"
+                 Value="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                 Orientation="{TemplateBinding Orientation}"
+                 IsDirectionReversed="{TemplateBinding IsDirectionReversed}">
+            <Track.DecreaseButton>
+              <RepeatButton Classes="slider-track-hit" />
+            </Track.DecreaseButton>
+            <Track.Thumb>
+              <Thumb Classes="slider-thumb" />
+            </Track.Thumb>
+            <Track.IncreaseButton>
+              <RepeatButton Classes="slider-track-hit" />
+            </Track.IncreaseButton>
+          </Track>
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <Style Selector="Slider.themed:disabled">
+    <Setter Property="Opacity" Value="0.5" />
+  </Style>
+
+  <!-- The checkbox: a parchment square with a walnut edge; ticked, it turns felt green with a cream tick. -->
+  <Style Selector="CheckBox.themed">
+    <Setter Property="FontFamily" Value="{StaticResource BodyFontFamily}" />
+    <Setter Property="FontSize" Value="{StaticResource BodyTextSize}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource TextBodyBrush}" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="FocusAdorner" Value="{x:Null}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <!-- A grid, not a horizontal stack, so a long label wraps inside the width it is given. -->
+        <Grid ColumnDefinitions="Auto,*" VerticalAlignment="Center">
+          <Border Name="CheckBoxBox"
+                  Grid.Column="0"
+                  Width="22"
+                  Height="22"
+                  CornerRadius="5"
+                  Background="{DynamicResource SurfaceHoverBrush}"
+                  BorderBrush="{DynamicResource CardBorderBrush}"
+                  BorderThickness="2"
+                  VerticalAlignment="Top"
+                  Margin="0,1,0,0">
+            <Path Name="CheckBoxCheck"
+                  Data="M3,7 L7,11 L13,3"
+                  Stroke="{DynamicResource SurfaceBrush}"
+                  StrokeThickness="2.4"
+                  Stretch="Uniform"
+                  Margin="3"
+                  IsVisible="False" />
+          </Border>
+          <ContentPresenter Grid.Column="1"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Foreground="{TemplateBinding Foreground}"
+                            Margin="8,0,0,0"
+                            VerticalAlignment="Center" />
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <Style Selector="CheckBox.themed:pointerover:not(:checked) /template/ Border#CheckBoxBox">
+    <Setter Property="Background" Value="{DynamicResource AccentFaintBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+  </Style>
+
+  <Style Selector="CheckBox.themed:checked /template/ Border#CheckBoxBox">
+    <Setter Property="Background" Value="{DynamicResource SuccessBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SuccessBrush}" />
+  </Style>
+
+  <Style Selector="CheckBox.themed:checked /template/ Path#CheckBoxCheck">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+
+  <Style Selector="CheckBox.themed:checked:pointerover /template/ Border#CheckBoxBox">
+    <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+  </Style>
+
+  <!-- Keyboard focus on a checkbox: the box gets the two-tone ring's colors. -->
+  <Style Selector="CheckBox.themed:focus-visible /template/ Border#CheckBoxBox">
+    <Setter Property="BorderBrush" Value="{DynamicResource FocusRingInnerBrush}" />
+    <Setter Property="BorderThickness" Value="3" />
+  </Style>
+</Styles>

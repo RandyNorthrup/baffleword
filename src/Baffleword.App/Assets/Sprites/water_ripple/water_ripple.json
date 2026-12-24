@@ -1,0 +1,188 @@
+{
+  "name": "water_ripple",
+  "frame_width": 208,
+  "frame_height": 168,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 16,
+  "loop": false,
+  "anchor": {
+    "x": 104.0,
+    "y": 84.0,
+    "kind": "ripple_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Flood / Rain: expanding ripple rings on the water surface (glint, two then three rings expanding and fading, decelerating like real ripples; frame 16 is empty). Same steep 3/4 view as rain_splash (ellipses about 0.66 as tall as wide). The anchor is the ripple centre; spawn on the water surface where drops land or under submerged tiles. At its widest the outer ring spans 0.95 tile. The water surface and caustics stay in the shader. v1 was rejected (rings clipped by the AI cell edges); v2 is registered on the ring bbox centre.",
+  "tile_rect": [
+    8,
+    -12,
+    192,
+    192
+  ],
+  "suggested_duration_ms": 1000,
+  "source": "raw/water_ripple_v2.png (v1 rejected)",
+  "max_ring_width_px": 182.4,
+  "scale_from_source": 0.64,
+  "atlas": {
+    "pages": [
+      {
+        "file": "water_ripple_p0.webp",
+        "width": 580,
+        "height": 712
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        643,
+        68,
+        62,
+        70,
+        51
+      ],
+      [
+        0,
+        436,
+        536,
+        99,
+        80,
+        54,
+        43
+      ],
+      [
+        0,
+        305,
+        536,
+        127,
+        94,
+        40,
+        36
+      ],
+      [
+        0,
+        156,
+        536,
+        145,
+        99,
+        31,
+        33
+      ],
+      [
+        0,
+        4,
+        536,
+        148,
+        103,
+        29,
+        30
+      ],
+      [
+        0,
+        367,
+        413,
+        164,
+        110,
+        21,
+        27
+      ],
+      [
+        0,
+        189,
+        413,
+        174,
+        116,
+        16,
+        25
+      ],
+      [
+        0,
+        4,
+        413,
+        181,
+        119,
+        14,
+        23
+      ],
+      [
+        0,
+        393,
+        277,
+        181,
+        124,
+        14,
+        20
+      ],
+      [
+        0,
+        202,
+        277,
+        187,
+        129,
+        10,
+        18
+      ],
+      [
+        0,
+        200,
+        4,
+        192,
+        132,
+        8,
+        18
+      ],
+      [
+        0,
+        4,
+        141,
+        193,
+        132,
+        6,
+        18
+      ],
+      [
+        0,
+        4,
+        4,
+        192,
+        133,
+        8,
+        16
+      ],
+      [
+        0,
+        201,
+        141,
+        196,
+        132,
+        6,
+        16
+      ],
+      [
+        0,
+        4,
+        277,
+        194,
+        132,
+        7,
+        16
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "bcc757f93c624e8f7c37150cb630bf2a337c805b5649e1744576111fcbfa6486",
+    "json": "07fcc8aaacfbbf73d3984b23d4ce5f2ce07e9624307d3a83ad81489447c4bba3"
+  },
+  "pack": "storm"
+}

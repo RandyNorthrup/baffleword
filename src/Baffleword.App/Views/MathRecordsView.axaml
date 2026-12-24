@@ -1,0 +1,84 @@
+<!-- SPDX-FileCopyrightText: 2025-2026 Randy Northrup -->
+<!-- SPDX-License-Identifier: MIT -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Baffleword.App.ViewModels"
+             xmlns:m="using:Baffleword.Data.Models"
+             xmlns:c="using:Baffleword.App.Controls"
+             xmlns:conv="using:Baffleword.App.Converters"
+             xmlns:b="using:Baffleword.App.Behaviors"
+             xmlns:fx="using:Baffleword.Fx.Avalonia"
+             x:Class="Baffleword.App.Views.MathRecordsView"
+             x:DataType="vm:MathRecordsViewModel">
+  <Grid RowDefinitions="Auto,Auto,*,Auto">
+    <fx:LivingScene Grid.RowSpan="4" Scene="{DynamicResource Look.Scene.HighScores}" />
+    <c:NineSliceFrame Classes="plaque room-title">
+      <c:HeadingText Text="Math Records" Classes="h1" />
+    </c:NineSliceFrame>
+    <c:NineSliceFrame Grid.Row="1" Classes="card room-content" Padding="20,12" Margin="24,0,24,12">
+      <StackPanel Spacing="3">
+        <ItemsControl ItemsSource="{Binding Modes}" HorizontalAlignment="Center">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <WrapPanel HorizontalAlignment="Center" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:StatisticsFilterViewModel">
+              <Button Content="{Binding Label}"
+                      Command="{Binding SelectCommand}"
+                      Classes="secondary"
+                      Classes.mode-selected="{Binding IsSelected}"
+                      Padding="12,6"
+                      Margin="3" />
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <ItemsControl ItemsSource="{Binding Sizes}" HorizontalAlignment="Center">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <WrapPanel HorizontalAlignment="Center" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:StatisticsFilterViewModel">
+              <Button Content="{Binding Label}"
+                      Command="{Binding SelectCommand}"
+                      Classes="secondary"
+                      Classes.mode-selected="{Binding IsSelected}"
+                      Padding="12,6"
+                      Margin="3" />
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <TextBlock Classes="body" Text="{Binding Summary}" TextWrapping="Wrap" TextAlignment="Center" Margin="0,8,0,3" />
+      </StackPanel>
+    </c:NineSliceFrame>
+    <c:NineSliceFrame Grid.Row="2" Classes="panel room-content" Margin="24,0" Padding="22,18">
+      <Grid RowDefinitions="Auto,Auto,*">
+        <c:HeadingText Text="Tournament Standings" Classes="h2" />
+        <TextBlock Grid.Row="1" Text="{Binding Empty}" Classes="panel-body" TextWrapping="Wrap" Margin="0,8" />
+        <ScrollViewer Grid.Row="2" HorizontalScrollBarVisibility="Disabled">
+          <ItemsControl ItemsSource="{Binding Scores}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="m:MathScore">
+                <c:NineSliceFrame Classes="card" Padding="14,8" Margin="0,3">
+                  <Grid ColumnDefinitions="50,*,*,*,Auto">
+                    <TextBlock Text="{Binding Rank, StringFormat='{}#{0}'}" Classes="strong" />
+                    <TextBlock Grid.Column="1" Text="{Binding Score, Converter={x:Static conv:PointsTextConverter.Instance}}" Classes="strong" />
+                    <TextBlock Grid.Column="2" Text="{Binding Goals, StringFormat='{}{0} found'}" />
+                    <TextBlock Grid.Column="3" Text="{Binding Longest, StringFormat='{}{0} tiles'}" />
+                    <TextBlock Grid.Column="4" Text="{Binding Day, StringFormat='{}{0:MMM d, yyyy}'}" />
+                  </Grid>
+                </c:NineSliceFrame>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+      </Grid>
+    </c:NineSliceFrame>
+    <Grid Grid.Row="3" Classes="room-footer">
+      <Button Classes="secondary" Content="Back" Command="{Binding BackCommand}" b:InitialFocus.IsPrimary="True" />
+    </Grid>
+  </Grid>
+</UserControl>

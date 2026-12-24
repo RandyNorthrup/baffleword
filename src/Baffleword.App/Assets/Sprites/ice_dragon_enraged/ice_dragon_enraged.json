@@ -1,0 +1,322 @@
+{
+  "name": "ice_dragon_enraged",
+  "frame_width": 784,
+  "frame_height": 672,
+  "frame_count": 21,
+  "columns": 5,
+  "rows": 5,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 412.0,
+    "y": 590.0,
+    "kind": "ground_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Ice Dragon enraged (phase 2, below half health), one sheet in two segments: play the transition (frames 1-9) once, then loop frames 10-21 as its idle for the rest of the fight. Transition: a jolt of fury, crouching as frost gathers at its feet, then it rears up in a roar with a burst of icy light (frame 6: add a camera shake and a roar) and comes down into its enraged stance, wings spread wide and every crystal blazing. Loop: the AI enraged stance animated procedurally with no redrawn frames: heavy breathing, a tremble, the pulsing icy blue-white aura and frost crystals swirling up around it. Frame 1 is the idle pose (pixel-identical, pivot-aligned, to ice_dragon_idle_loop frame 1). From the loop, telegraph, hurt, attack and defeat cut in on their frame 2 (a pose change); draw the enraged_aura glow from the JSON over them while they play in phase 2. Use frame_durations_ms.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 412.0,
+    "y": 590.0,
+    "kind": "ground_center"
+  },
+  "suggested_duration_ms": 1770,
+  "frame_durations_ms": [
+    100,
+    70,
+    110,
+    90,
+    70,
+    70,
+    90,
+    100,
+    110,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80
+  ],
+  "source": "anim/raw/ice-dragon-enraged-v2.png + picked model sheet",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI key poses registered on the near hind foot; procedural jolt, shake, power-up flash, icy aura, breathing, tremble and swirling frost crystals",
+    "ai_originals": [
+      {
+        "file": "raw/ice-dragon-enraged-v2.png",
+        "sha256": "9c01abd1c315effec5492cb6492b91e1f49fabe5198ee98940fb3491b28706fd",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/ice-dragon-model.png",
+        "sha256": "387a951d0383f51cffcb810b70b74ef9b2309623de991489ca5b5b5ef0fba6a4",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.5,
+  "joins": "every Ice Dragon sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "ice_dragon_idle_loop",
+    "ice_dragon_telegraph",
+    "ice_dragon_attack",
+    "ice_dragon_hurt",
+    "ice_dragon_enraged",
+    "ice_dragon_defeat"
+  ],
+  "placement": "the boss stands in the scene above the board, facing left; put the pivot (ground_center: the ground line under its idle pose's centre) on the boss's ground line and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 499,
+  "boss_width_px": 528,
+  "enraged_aura": {
+    "color": "#7FDBFF",
+    "rgb": [
+      127,
+      219,
+      255
+    ],
+    "strength": 0.47,
+    "strength_min": 0.34,
+    "strength_max": 0.6,
+    "pulse_period_ms": 900,
+    "spread_px": 10,
+    "blur_px": 15,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "ice_dragon_enraged frames 6-end"
+    ],
+    "why": "icy blue-white, as the coordinator suggested: a cold, slow pulse that matches its glowing crystal spikes; a little more saturated than white so it still reads on the snowy Glacier Peaks scene"
+  },
+  "segments": {
+    "transition": [
+      1,
+      9
+    ],
+    "loop": [
+      10,
+      21
+    ]
+  },
+  "loop_segment": [
+    10,
+    21
+  ],
+  "rage_tell": "the AI's blazing cyan-white crystal spikes and wing blades and white eyes, a pulsing icy blue-white aura, and frost crystals swirling up around it",
+  "atlas": {
+    "pages": [
+      {
+        "file": "ice_dragon_enraged_p0.webp",
+        "width": 2980,
+        "height": 3040
+      }
+    ],
+    "frames": [
+      [
+        0,
+        1838,
+        2517,
+        539,
+        509,
+        140,
+        106
+      ],
+      [
+        0,
+        4,
+        2517,
+        582,
+        518,
+        94,
+        82
+      ],
+      [
+        0,
+        2381,
+        2517,
+        594,
+        498,
+        86,
+        110
+      ],
+      [
+        0,
+        590,
+        2517,
+        620,
+        514,
+        19,
+        110
+      ],
+      [
+        0,
+        1214,
+        2517,
+        620,
+        514,
+        22,
+        110
+      ],
+      [
+        0,
+        1283,
+        4,
+        653,
+        634,
+        117,
+        19
+      ],
+      [
+        0,
+        4,
+        4,
+        636,
+        646,
+        124,
+        7
+      ],
+      [
+        0,
+        644,
+        4,
+        635,
+        645,
+        130,
+        8
+      ],
+      [
+        0,
+        2042,
+        1900,
+        668,
+        602,
+        27,
+        63
+      ],
+      [
+        0,
+        4,
+        1900,
+        677,
+        613,
+        15,
+        49
+      ],
+      [
+        0,
+        685,
+        654,
+        679,
+        619,
+        14,
+        44
+      ],
+      [
+        0,
+        1940,
+        4,
+        678,
+        622,
+        15,
+        41
+      ],
+      [
+        0,
+        1368,
+        654,
+        680,
+        619,
+        13,
+        44
+      ],
+      [
+        0,
+        682,
+        1278,
+        679,
+        616,
+        14,
+        47
+      ],
+      [
+        0,
+        2052,
+        654,
+        678,
+        619,
+        15,
+        44
+      ],
+      [
+        0,
+        4,
+        654,
+        677,
+        620,
+        15,
+        42
+      ],
+      [
+        0,
+        1365,
+        1278,
+        676,
+        616,
+        16,
+        46
+      ],
+      [
+        0,
+        1364,
+        1900,
+        674,
+        610,
+        17,
+        51
+      ],
+      [
+        0,
+        685,
+        1900,
+        675,
+        613,
+        16,
+        48
+      ],
+      [
+        0,
+        4,
+        1278,
+        674,
+        618,
+        17,
+        43
+      ],
+      [
+        0,
+        2045,
+        1278,
+        677,
+        615,
+        15,
+        47
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "dcc5a8b506cfb5ec5196ac1998d8007964d550095e167566bbe3b9c54258ef07",
+    "json": "29ea97fb2289f02c804085b09ba66dbc2ea52af24fc7e05742211454f6cbdd84"
+  },
+  "pack": "boss-ice-dragon"
+}

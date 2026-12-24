@@ -1,0 +1,134 @@
+<!-- SPDX-FileCopyrightText: 2025-2026 Randy Northrup -->
+<!-- SPDX-License-Identifier: MIT -->
+<UserControl x:Class="Baffleword.App.Views.ScapePickerView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Baffleword.App.ViewModels"
+             xmlns:controls="using:Baffleword.App.Controls"
+             x:DataType="vm:ScapePickerViewModel">
+  <!-- Escape (a controller's B through Steam Input) closes the picker without choosing. -->
+  <UserControl.KeyBindings>
+    <KeyBinding Gesture="Escape" Command="{Binding CloseCommand}" />
+  </UserControl.KeyBindings>
+
+  <UserControl.Styles>
+    <!-- A scape card is one large button: its thumbnail, its name and its marks. Anywhere on it picks the scape, by
+         pointer or by Enter/Space; it draws the look's card, with the focus ring when focused from the keyboard. -->
+    <Style Selector="Button.scape-card">
+      <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextBodyBrush}" />
+      <Setter Property="CornerRadius" Value="13" />
+      <Setter Property="Padding" Value="12" />
+      <Setter Property="Margin" Value="6" />
+      <Setter Property="Width" Value="196" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="VerticalContentAlignment" Value="Top" />
+      <Setter Property="VerticalAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="Button.scape-card /template/ controls|NineSliceFrame#ButtonBorder">
+      <Setter Property="Skin" Value="{DynamicResource Look.Frame.Card}" />
+    </Style>
+    <Style Selector="Border.scape-thumbnail">
+      <Setter Property="CornerRadius" Value="7" />
+      <Setter Property="ClipToBounds" Value="True" />
+      <Setter Property="Background" Value="{DynamicResource SurfaceMutedBrush}" />
+      <Setter Property="Height" Value="112" />
+    </Style>
+    <Style Selector="TextBlock.scape-name">
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="TextAlignment" Value="Center" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="Margin" Value="0,8,0,0" />
+    </Style>
+    <Style Selector="Border.scape-mark">
+      <Setter Property="Background" Value="{DynamicResource SurfaceMutedBrush}" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Padding" Value="8,1" />
+      <Setter Property="Margin" Value="3,6,3,0" />
+    </Style>
+    <Style Selector="Border.scape-mark TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource TextBodyBrush}" />
+    </Style>
+    <!-- The scape the play style shows now carries "Chosen", as a setup card carries "Last played". -->
+    <Style Selector="Border.scape-chosen">
+      <Setter Property="Background" Value="{DynamicResource AccentFaintBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Padding" Value="8,1" />
+      <Setter Property="Margin" Value="3,6,3,0" />
+    </Style>
+    <Style Selector="Border.scape-chosen TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}" />
+    </Style>
+  </UserControl.Styles>
+
+  <!-- Tab cycles inside the dialog; the hub behind it takes no input while it is open. -->
+  <controls:NineSliceFrame x:Name="Dialog"
+                           Classes="card dialog"
+                           MaxWidth="900"
+                           Margin="20"
+                           Padding="20,16,20,16"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           KeyboardNavigation.TabNavigation="Cycle">
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
+      <controls:HeadingText Grid.Row="0"
+                            Text="{Binding Heading}"
+                            x:Name="PickerTitle"
+                            Classes="h1"
+                            HorizontalAlignment="Center" />
+      <TextBlock Grid.Row="1"
+                 Text="{Binding Caption}"
+                 Classes="body"
+                 TextWrapping="Wrap"
+                 TextAlignment="Center"
+                 Margin="0,2,0,8" />
+      <ScrollViewer Grid.Row="2"
+                    x:Name="CardScroller"
+                    HorizontalScrollBarVisibility="Disabled"
+                    VerticalScrollBarVisibility="Auto">
+        <!-- The arrow keys (a controller's D-pad) move between the cards by where they are. -->
+        <ItemsControl x:Name="ScapeCards"
+                      ItemsSource="{Binding Cards}"
+                      XYFocus.NavigationModes="Enabled">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <WrapPanel HorizontalAlignment="Center" ItemsAlignment="Center" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:ScapeCardViewModel">
+              <Button Classes="scape-card"
+                      Classes.chosen="{Binding IsChosen}"
+                      Command="{Binding PickCommand}"
+                      AutomationProperties.Name="{Binding AutomationName}">
+                <StackPanel>
+                  <Border Classes="scape-thumbnail">
+                    <Image Source="{Binding Thumbnail}" Stretch="UniformToFill" />
+                  </Border>
+                  <TextBlock Text="{Binding Name}" Classes="title scape-name" />
+                  <WrapPanel HorizontalAlignment="Center">
+                    <Border Classes="scape-mark" IsVisible="{Binding HasMark}">
+                      <TextBlock Text="{Binding Mark}" Classes="detail" />
+                    </Border>
+                    <Border Classes="scape-chosen" IsVisible="{Binding IsChosen}">
+                      <TextBlock Text="Chosen" Classes="detail" />
+                    </Border>
+                  </WrapPanel>
+                </StackPanel>
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+      <Button Grid.Row="3"
+              x:Name="CloseButton"
+              Content="Close"
+              Command="{Binding CloseCommand}"
+              Classes="secondary"
+              HorizontalAlignment="Center"
+              Margin="0,10,0,0" />
+    </Grid>
+  </controls:NineSliceFrame>
+</UserControl>

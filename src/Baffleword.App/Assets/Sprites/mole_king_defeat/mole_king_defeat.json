@@ -1,0 +1,965 @@
+{
+  "name": "mole_king_defeat",
+  "frame_width": 720,
+  "frame_height": 656,
+  "frame_count": 43,
+  "columns": 7,
+  "rows": 7,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 296.0,
+    "y": 616.0,
+    "kind": "ground_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Mole King defeat: the exit (about 3.5 s). The final word knocks him off his feet (frame 2: white hit flash; add a hit-stop, a big camera shake and the KO sound), he flies back in an arc, lands on his bottom with a bump and sits dizzy with stars circling (a rocking hold), then a dirt hole opens under him and he sinks into it smoothly (his pose is moved down and clipped at the hole's near edge): down to his chin, a dizzy bob with only his eyes and crown above the rim, then a quick plop out of sight while his stars fade; his sceptre tumbles in after him. The ground spits out a few clods (the dirt burst, reused at half size) and the hole closes, so the scene is clean: the last frame is empty. Frame 1 is the idle pose (pixel-identical, pivot-aligned, to mole_king_idle_loop frame 1). Drop the boss loot and start the victory on the last frames. Use frame_durations_ms.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 296.0,
+    "y": 616.0,
+    "kind": "ground_center"
+  },
+  "suggested_duration_ms": 3500,
+  "frame_durations_ms": [
+    90,
+    60,
+    70,
+    70,
+    60,
+    110,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    90,
+    90,
+    90,
+    90,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    200
+  ],
+  "source": "anim/raw/mole-king-defeat-v1.png + picked/mole-king-model.png pose 1 + mole_king_dirt_burst",
+  "impact_frame": 2,
+  "segments": {
+    "knockout": [
+      1,
+      6
+    ],
+    "dizzy": [
+      7,
+      12
+    ],
+    "sink": [
+      13,
+      28
+    ],
+    "sceptre_follows": [
+      29,
+      34
+    ],
+    "hole_closes": [
+      35,
+      43
+    ]
+  },
+  "exit": "the last frame is empty: the boss has left the scene",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI key poses placed on the ground point where he lands; procedural knock-back arc, hit flash, landing squash, dizzy rocking, the smooth sink (translate and clip at the hole's near edge), the hole opening and closing, and the dirt burst reused at half size",
+    "ai_originals": [
+      {
+        "file": "raw/mole-king-defeat-v1.png",
+        "sha256": "15309d0078caddbdb3bb61be2c8de2eeb6695c4d14856992f495d935069845f1",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/mole-king-model.png",
+        "sha256": "9ab6b13ccd4f97d715a379c5a6ddab74ea56703e9d2765cccab021057eaecafb",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "raw/mole-king-dirt_burst-v2.png",
+        "sha256": "1914318c22acaa3899dfa1651d7521c66077c49e09ebb03744123460326d4d92",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.25,
+  "joins": "every Mole King sheet is built on one shared canvas and then trimmed; align them on the pivot (ground_center: the point on the ground line between his feet in the idle pose) and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "mole_king_idle_loop",
+    "mole_king_telegraph",
+    "mole_king_attack",
+    "mole_king_hurt",
+    "mole_king_enraged",
+    "mole_king_defeat"
+  ],
+  "placement": "the boss stands in the scene above the board; put the pivot on the boss's ground line. Scale by (on-screen tile / tile_size_px) to keep the Fire Dragon's size relation, or by your boss area's height / boss_height_px",
+  "boss_height_px": 522,
+  "enraged_aura": {
+    "color": "#FF4824",
+    "rgb": [
+      255,
+      72,
+      36
+    ],
+    "strength": 0.43,
+    "strength_min": 0.32,
+    "strength_max": 0.54,
+    "pulse_period_ms": 510,
+    "spread_px": 10,
+    "blur_px": 14,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "mole_king_enraged frames 6-21"
+    ],
+    "why": "red-orange: the default rage colour, and it reads against the green meadow and on both themes"
+  },
+  "atlas": {
+    "pages": [
+      {
+        "file": "mole_king_defeat_p0.webp",
+        "width": 3136,
+        "height": 3540
+      }
+    ],
+    "frames": [
+      [
+        0,
+        1182,
+        4,
+        540,
+        531,
+        37,
+        90
+      ],
+      [
+        0,
+        578,
+        4,
+        600,
+        532,
+        9,
+        49
+      ],
+      [
+        0,
+        1726,
+        4,
+        583,
+        529,
+        56,
+        9
+      ],
+      [
+        0,
+        4,
+        4,
+        570,
+        551,
+        99,
+        35
+      ],
+      [
+        0,
+        649,
+        1574,
+        646,
+        402,
+        64,
+        223
+      ],
+      [
+        0,
+        1896,
+        1070,
+        609,
+        446,
+        82,
+        179
+      ],
+      [
+        0,
+        2313,
+        4,
+        621,
+        507,
+        54,
+        121
+      ],
+      [
+        0,
+        4,
+        559,
+        622,
+        507,
+        54,
+        121
+      ],
+      [
+        0,
+        630,
+        559,
+        622,
+        507,
+        54,
+        121
+      ],
+      [
+        0,
+        1256,
+        559,
+        621,
+        507,
+        54,
+        121
+      ],
+      [
+        0,
+        1881,
+        559,
+        622,
+        507,
+        53,
+        121
+      ],
+      [
+        0,
+        2507,
+        559,
+        622,
+        507,
+        53,
+        121
+      ],
+      [
+        0,
+        4,
+        1070,
+        620,
+        500,
+        54,
+        127
+      ],
+      [
+        0,
+        628,
+        1070,
+        619,
+        497,
+        54,
+        139
+      ],
+      [
+        0,
+        1251,
+        1070,
+        641,
+        490,
+        54,
+        157
+      ],
+      [
+        0,
+        4,
+        1574,
+        641,
+        430,
+        54,
+        217
+      ],
+      [
+        0,
+        1299,
+        1574,
+        641,
+        382,
+        54,
+        265
+      ],
+      [
+        0,
+        1944,
+        1574,
+        641,
+        349,
+        54,
+        298
+      ],
+      [
+        0,
+        4,
+        2008,
+        641,
+        329,
+        54,
+        318
+      ],
+      [
+        0,
+        1939,
+        2008,
+        641,
+        322,
+        54,
+        325
+      ],
+      [
+        0,
+        649,
+        2008,
+        641,
+        328,
+        54,
+        319
+      ],
+      [
+        0,
+        4,
+        2666,
+        641,
+        320,
+        54,
+        327
+      ],
+      [
+        0,
+        1294,
+        2008,
+        641,
+        327,
+        54,
+        320
+      ],
+      [
+        0,
+        4,
+        2341,
+        641,
+        321,
+        54,
+        326
+      ],
+      [
+        0,
+        649,
+        2341,
+        641,
+        321,
+        54,
+        326
+      ],
+      [
+        0,
+        1294,
+        2341,
+        641,
+        321,
+        54,
+        326
+      ],
+      [
+        0,
+        1939,
+        2341,
+        641,
+        321,
+        54,
+        326
+      ],
+      [
+        0,
+        632,
+        2990,
+        641,
+        222,
+        54,
+        425
+      ],
+      [
+        0,
+        1277,
+        2990,
+        624,
+        222,
+        71,
+        425
+      ],
+      [
+        0,
+        1277,
+        2666,
+        624,
+        280,
+        71,
+        367
+      ],
+      [
+        0,
+        649,
+        2666,
+        624,
+        289,
+        71,
+        358
+      ],
+      [
+        0,
+        1905,
+        2666,
+        624,
+        239,
+        71,
+        408
+      ],
+      [
+        0,
+        1905,
+        2990,
+        624,
+        222,
+        71,
+        425
+      ],
+      [
+        0,
+        4,
+        3217,
+        624,
+        222,
+        71,
+        425
+      ],
+      [
+        0,
+        632,
+        3217,
+        624,
+        222,
+        71,
+        425
+      ],
+      [
+        0,
+        4,
+        2990,
+        624,
+        223,
+        71,
+        424
+      ],
+      [
+        0,
+        1260,
+        3217,
+        574,
+        203,
+        97,
+        435
+      ],
+      [
+        0,
+        1838,
+        3217,
+        486,
+        174,
+        141,
+        449
+      ],
+      [
+        0,
+        2328,
+        3217,
+        376,
+        139,
+        196,
+        464
+      ],
+      [
+        0,
+        2708,
+        3217,
+        264,
+        106,
+        252,
+        478
+      ],
+      [
+        0,
+        4,
+        3443,
+        190,
+        91,
+        289,
+        480
+      ],
+      [
+        0,
+        198,
+        3443,
+        128,
+        78,
+        320,
+        482
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "54c9cbb8f1a96f31b8abb9470571b7b77c40607b38e9c1e918eb80b6b509a6c6",
+    "json": "0dfbc93973590086b3fcd61108fe7002fbb45a6384d3c253d2318cef907fac8a"
+  },
+  "pack": "boss-mole-king",
+  "aura": {
+    "color": "#FF4824",
+    "strength_min": 0.32,
+    "strength_max": 0.54,
+    "pulse_period_ms": 510,
+    "spread_px": 10,
+    "blur_px": 14,
+    "pad_px": 52,
+    "scale": 2,
+    "frame_width": 412,
+    "frame_height": 380,
+    "atlas": {
+      "pages": [
+        {
+          "file": "mole_king_defeat_aura_p0.webp",
+          "width": 1856,
+          "height": 1896
+        }
+      ],
+      "frames": [
+        [
+          0,
+          685,
+          4,
+          315,
+          309,
+          22,
+          49
+        ],
+        [
+          0,
+          337,
+          4,
+          344,
+          310,
+          8,
+          29
+        ],
+        [
+          0,
+          1004,
+          4,
+          335,
+          308,
+          32,
+          9
+        ],
+        [
+          0,
+          4,
+          4,
+          329,
+          319,
+          53,
+          22
+        ],
+        [
+          0,
+          4,
+          918,
+          366,
+          244,
+          37,
+          116
+        ],
+        [
+          0,
+          1091,
+          624,
+          349,
+          267,
+          45,
+          94
+        ],
+        [
+          0,
+          1343,
+          4,
+          356,
+          293,
+          30,
+          68
+        ],
+        [
+          0,
+          4,
+          327,
+          356,
+          293,
+          30,
+          68
+        ],
+        [
+          0,
+          364,
+          327,
+          356,
+          293,
+          30,
+          68
+        ],
+        [
+          0,
+          724,
+          327,
+          356,
+          293,
+          30,
+          68
+        ],
+        [
+          0,
+          1084,
+          327,
+          355,
+          293,
+          30,
+          68
+        ],
+        [
+          0,
+          1443,
+          327,
+          355,
+          293,
+          30,
+          68
+        ],
+        [
+          0,
+          4,
+          624,
+          355,
+          290,
+          30,
+          71
+        ],
+        [
+          0,
+          363,
+          624,
+          354,
+          289,
+          30,
+          77
+        ],
+        [
+          0,
+          721,
+          624,
+          366,
+          285,
+          30,
+          86
+        ],
+        [
+          0,
+          1444,
+          624,
+          366,
+          255,
+          30,
+          116
+        ],
+        [
+          0,
+          374,
+          918,
+          366,
+          231,
+          30,
+          140
+        ],
+        [
+          0,
+          744,
+          918,
+          366,
+          215,
+          30,
+          156
+        ],
+        [
+          0,
+          1114,
+          918,
+          366,
+          205,
+          30,
+          166
+        ],
+        [
+          0,
+          374,
+          1166,
+          366,
+          201,
+          30,
+          170
+        ],
+        [
+          0,
+          1484,
+          918,
+          366,
+          204,
+          30,
+          167
+        ],
+        [
+          0,
+          1484,
+          1166,
+          366,
+          200,
+          30,
+          171
+        ],
+        [
+          0,
+          4,
+          1166,
+          366,
+          204,
+          30,
+          167
+        ],
+        [
+          0,
+          744,
+          1166,
+          366,
+          201,
+          30,
+          170
+        ],
+        [
+          0,
+          1114,
+          1166,
+          366,
+          201,
+          30,
+          170
+        ],
+        [
+          0,
+          4,
+          1374,
+          366,
+          200,
+          30,
+          171
+        ],
+        [
+          0,
+          374,
+          1374,
+          366,
+          197,
+          30,
+          174
+        ],
+        [
+          0,
+          364,
+          1578,
+          366,
+          154,
+          30,
+          217
+        ],
+        [
+          0,
+          734,
+          1578,
+          356,
+          154,
+          40,
+          217
+        ],
+        [
+          0,
+          1104,
+          1374,
+          356,
+          183,
+          40,
+          188
+        ],
+        [
+          0,
+          744,
+          1374,
+          356,
+          188,
+          40,
+          183
+        ],
+        [
+          0,
+          1464,
+          1374,
+          356,
+          162,
+          40,
+          209
+        ],
+        [
+          0,
+          1094,
+          1578,
+          356,
+          154,
+          40,
+          217
+        ],
+        [
+          0,
+          1454,
+          1578,
+          356,
+          154,
+          40,
+          217
+        ],
+        [
+          0,
+          4,
+          1737,
+          356,
+          154,
+          40,
+          217
+        ],
+        [
+          0,
+          4,
+          1578,
+          356,
+          155,
+          40,
+          216
+        ],
+        [
+          0,
+          364,
+          1737,
+          331,
+          146,
+          52,
+          221
+        ],
+        [
+          0,
+          699,
+          1737,
+          288,
+          130,
+          74,
+          229
+        ],
+        [
+          0,
+          991,
+          1737,
+          232,
+          112,
+          102,
+          237
+        ],
+        [
+          0,
+          1227,
+          1737,
+          176,
+          94,
+          130,
+          245
+        ],
+        [
+          0,
+          1407,
+          1737,
+          136,
+          86,
+          150,
+          246
+        ],
+        [
+          0,
+          1547,
+          1737,
+          102,
+          75,
+          167,
+          249
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  }
+}

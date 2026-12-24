@@ -1,0 +1,226 @@
+<!-- SPDX-FileCopyrightText: 2025-2026 Randy Northrup -->
+<!-- SPDX-License-Identifier: MIT -->
+<UserControl x:Class="Baffleword.App.Views.CustomSetupView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Baffleword.App.ViewModels"
+             xmlns:b="using:Baffleword.App.Behaviors"
+             xmlns:controls="using:Baffleword.App.Controls"
+             xmlns:fxa="using:Baffleword.Fx.Avalonia"
+             x:DataType="vm:CustomSetupViewModel">
+  <UserControl.Styles>
+    <!-- Every option is a chip (see the app styles): a radio button in its group, picked by pointer, or by Tab and the
+         arrow keys. -->
+    <Style Selector="RadioButton.chip">
+      <Setter Property="Padding" Value="8,4" />
+      <Setter Property="MinHeight" Value="36" />
+    </Style>
+    <Style Selector="RadioButton.board-chip">
+      <Setter Property="Padding" Value="10,4" />
+    </Style>
+
+    <Style Selector="TextBlock.section-label">
+      <Setter Property="Margin" Value="3,0,3,1" />
+    </Style>
+    <Style Selector="TextBlock.section-note">
+      <Setter Property="Margin" Value="6,0,3,1" />
+      <Setter Property="VerticalAlignment" Value="Bottom" />
+    </Style>
+    <Style Selector="Border.summary">
+      <Setter Property="Background" Value="{DynamicResource AccentFaintBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource OutlineBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Padding" Value="12,5" />
+      <Setter Property="Margin" Value="3,8,3,0" />
+    </Style>
+    <Style Selector="Border.summary TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource TextStrongBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="TextBlock.validation">
+      <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="Margin" Value="3,4,3,0" />
+    </Style>
+  </UserControl.Styles>
+
+  <Grid RowDefinitions="Auto,*,Auto">
+    <fxa:LivingScene Grid.RowSpan="3" x:Name="Scene" Scene="{DynamicResource Look.Scene.Custom}" />
+
+    <controls:NineSliceFrame Grid.Row="0" Classes="plaque room-title">
+      <StackPanel>
+        <controls:HeadingText Text="Custom"
+                              Classes="h1"
+                              HorizontalAlignment="Center" />
+        <TextBlock Text="Your board, your rules. Custom rounds are unranked."
+                   HorizontalAlignment="Center" />
+      </StackPanel>
+    </controls:NineSliceFrame>
+
+    <ScrollViewer Grid.Row="1"
+                  Classes="room-content"
+                  HorizontalScrollBarVisibility="Disabled"
+                  VerticalScrollBarVisibility="Auto">
+      <controls:NineSliceFrame Classes="card room-card"
+                               x:Name="RulesCard"
+                               VerticalAlignment="Top">
+        <StackPanel>
+          <TextBlock Text="Board" Classes="label section-label" />
+          <ItemsControl ItemsSource="{Binding Boards}" x:Name="BoardChoices">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <UniformGrid Columns="3" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:SetupChoiceViewModel">
+                <RadioButton Classes="chip board-chip"
+                             GroupName="CustomBoard"
+                             IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                             IsEnabled="{Binding IsEnabled}"
+                             AutomationProperties.Name="{Binding AutomationName}">
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="{Binding Label}" Classes="chip-label" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding Detail}" Classes="chip-detail" IsVisible="{Binding HasDetail}" VerticalAlignment="Center" />
+                  </StackPanel>
+                </RadioButton>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+
+          <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+            <TextBlock Text="Timer" Classes="label section-label" />
+            <TextBlock Text="minutes, or off for an untimed round" Classes="caption section-note" />
+          </StackPanel>
+          <ItemsControl ItemsSource="{Binding Timers}" x:Name="TimerChoices">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <UniformGrid Columns="11" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:SetupChoiceViewModel">
+                <RadioButton Classes="chip"
+                             GroupName="CustomTimer"
+                             Padding="2,4"
+                             IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                             IsEnabled="{Binding IsEnabled}"
+                             AutomationProperties.Name="{Binding AutomationName}">
+                  <TextBlock Text="{Binding Label}" Classes="chip-label" />
+                </RadioButton>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+
+          <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+            <TextBlock Text="Shortest Word" Classes="label section-label" />
+            <TextBlock Text="letters a word needs to count" Classes="caption section-note" />
+          </StackPanel>
+          <ItemsControl ItemsSource="{Binding Lengths}" x:Name="LengthChoices">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <UniformGrid Columns="3" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:SetupChoiceViewModel">
+                <RadioButton Classes="chip"
+                             GroupName="CustomLength"
+                             IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                             IsEnabled="{Binding IsEnabled}"
+                             AutomationProperties.Name="{Binding AutomationName}">
+                  <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{Binding Label}" Classes="chip-label" />
+                    <TextBlock Text="{Binding Detail}"
+                               Classes="chip-detail"
+                               VerticalAlignment="Center"
+                               Margin="6,0,0,0"
+                               IsVisible="{Binding HasDetail}" />
+                  </StackPanel>
+                </RadioButton>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+
+          <CheckBox Classes="themed"
+                    x:Name="HintsToggle"
+                    b:ButtonSoundBehavior.EnableSounds="True"
+                    IsChecked="{Binding HintsEnabled, Mode=TwoWay}"
+                    Margin="3,8,3,0"
+                    AutomationProperties.Name="Allow Hints">
+            <StackPanel>
+              <TextBlock Text="Allow Hints" />
+              <TextBlock Text="The Hint button shows a word's start tile, then its length and opening, then its whole path."
+                         Classes="caption"
+                         TextWrapping="Wrap" />
+            </StackPanel>
+          </CheckBox>
+
+          <!-- Numbers and Cipher change how the letters show. They are toggles: turning both on is refused with its
+               reason right under them, and Start waits until one is off. -->
+          <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+            <TextBlock Text="Variant" Classes="label section-label" />
+            <TextBlock Text="how the letters show; pick one at most" Classes="caption section-note" />
+          </StackPanel>
+          <!-- Both toggles align to the top, however their captions wrap (n2). -->
+          <Grid ColumnDefinitions="*,*" x:Name="VariantToggles">
+            <CheckBox Grid.Column="0"
+                      Classes="themed"
+                      x:Name="NumbersToggle"
+                      VerticalAlignment="Top"
+                      VerticalContentAlignment="Top"
+                      b:ButtonSoundBehavior.EnableSounds="True"
+                      IsChecked="{Binding NumbersEnabled, Mode=TwoWay}"
+                      Margin="3,2,8,0"
+                      AutomationProperties.Name="Numbers: show letters as numbers">
+              <StackPanel>
+                <TextBlock Text="Numbers" />
+                <TextBlock Text="Letters show as A = 1 to Z = 26."
+                           Classes="caption"
+                           TextWrapping="Wrap" />
+              </StackPanel>
+            </CheckBox>
+            <CheckBox Grid.Column="1"
+                      Classes="themed"
+                      x:Name="CipherToggle"
+                      VerticalAlignment="Top"
+                      VerticalContentAlignment="Top"
+                      b:ButtonSoundBehavior.EnableSounds="True"
+                      IsChecked="{Binding CipherEnabled, Mode=TwoWay}"
+                      Margin="3,2,3,0"
+                      AutomationProperties.Name="Cipher: show letters as symbols">
+              <StackPanel>
+                <TextBlock Text="Cipher" />
+                <TextBlock Text="Letters show as symbols, revealed as you find words."
+                           Classes="caption"
+                           TextWrapping="Wrap" />
+              </StackPanel>
+            </CheckBox>
+          </Grid>
+          <TextBlock Classes="validation"
+                     x:Name="ValidationLine"
+                     Text="{Binding ValidationText}"
+                     IsVisible="{Binding !IsValid}" />
+
+          <Border Classes="summary">
+            <TextBlock x:Name="SummaryLine" Text="{Binding SummaryText}" />
+          </Border>
+        </StackPanel>
+      </controls:NineSliceFrame>
+    </ScrollViewer>
+
+    <Grid Grid.Row="2" Classes="room-footer" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+      <Button Content="Back to Play"
+              x:Name="BackButton"
+              Command="{Binding BackCommand}"
+              Classes="secondary" />
+      <Button Grid.Column="1"
+              Content="Start Custom Round"
+              x:Name="StartButton"
+              Command="{Binding StartCommand}"
+              b:InitialFocus.IsPrimary="True"
+              Classes="primary" />
+    </Grid>
+  </Grid>
+</UserControl>

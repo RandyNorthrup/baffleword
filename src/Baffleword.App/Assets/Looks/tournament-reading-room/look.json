@@ -1,0 +1,424 @@
+{
+  "schema": 1,
+  "id": "tournament-reading-room",
+  "name": "Grand Reading Room",
+  "kind": "scape",
+  "placeholder": false,
+  "styles": [
+    "Tournament"
+  ],
+  "defaultFor": [],
+  "variants": [
+    "light"
+  ],
+  "particles": {
+    "image": {
+      "light": "particles/particles-light.png"
+    },
+    "columns": 4,
+    "rows": 2,
+    "emitters": [
+      {
+        "frames": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "motion": "drift",
+        "rate": 0.6,
+        "size": [
+          0.012,
+          0.025
+        ]
+      },
+      {
+        "frames": [
+          3,
+          7
+        ],
+        "motion": "twinkle",
+        "rate": 0.25,
+        "size": [
+          0.015,
+          0.025
+        ]
+      },
+      {
+        "frames": [
+          [
+            5,
+            6
+          ]
+        ],
+        "motion": "fall",
+        "rate": 0.08,
+        "size": [
+          0.018,
+          0.03
+        ]
+      }
+    ]
+  },
+  "scene": {
+    "image": {
+      "light": "scene/scene-light.jpg"
+    },
+    "depth": {
+      "light": "scene/depth-light.png"
+    },
+    "rooms": {
+      "trophy": {
+        "image": {
+          "light": "scene/trophy-light.jpg"
+        },
+        "depth": {
+          "light": "scene/trophy-depth-light.png"
+        }
+      }
+    },
+    "thumbnail": {
+      "light": "scene/thumb-light.jpg"
+    },
+    "safeArea": [
+      0.0625,
+      0.0859,
+      0.875,
+      0.8281
+    ],
+    "contentArea": [
+      0.74,
+      0.86
+    ],
+    "parallax": 0.004,
+    "depthOfField": 0.65,
+    "vignette": 0.2
+  },
+  "frames": {
+    "panel": {
+      "image": {
+        "light": "frames/panel-light.png"
+      },
+      "insets": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "padding": [
+        40,
+        20,
+        40,
+        20
+      ],
+      "narrowPadding": [
+        19,
+        40,
+        19,
+        40
+      ],
+      "scale": 2
+    },
+    "card": {
+      "image": {
+        "light": "frames/card-light.png"
+      },
+      "insets": [
+        34,
+        38,
+        34,
+        38
+      ],
+      "padding": [
+        34,
+        22,
+        34,
+        22
+      ],
+      "narrowPadding": [
+        21,
+        38,
+        21,
+        38
+      ],
+      "scale": 2
+    },
+    "listPanel": {
+      "image": {
+        "light": "frames/listPanel-light.png"
+      },
+      "insets": [
+        40,
+        102,
+        40,
+        103
+      ],
+      "padding": [
+        40,
+        23,
+        40,
+        23
+      ],
+      "narrowPadding": [
+        40,
+        23,
+        40,
+        23
+      ],
+      "scale": 2,
+      "edges": "tile",
+      "center": "tile"
+    },
+    "plaque": {
+      "image": {
+        "light": "frames/plaque-light.png"
+      },
+      "insets": [
+        44,
+        36,
+        44,
+        36
+      ],
+      "padding": [
+        28,
+        16,
+        28,
+        17
+      ],
+      "narrowPadding": [
+        16,
+        28,
+        16,
+        29
+      ],
+      "scale": 2
+    },
+    "button": {
+      "image": {
+        "light": "frames/button-light.png"
+      },
+      "insets": [
+        28,
+        28,
+        28,
+        28
+      ],
+      "padding": [
+        28,
+        16,
+        28,
+        17
+      ],
+      "narrowPadding": [
+        15,
+        28,
+        15,
+        28
+      ],
+      "scale": 2
+    },
+    "buttonPrimary": {
+      "image": {
+        "light": "frames/buttonPrimary-light.png"
+      },
+      "insets": [
+        28,
+        32,
+        28,
+        32
+      ],
+      "padding": [
+        28,
+        15,
+        28,
+        17
+      ],
+      "narrowPadding": [
+        14,
+        31,
+        14,
+        32
+      ],
+      "scale": 2,
+      "states": {
+        "pressed": {
+          "light": "frames/buttonPrimary-pressed-light.png"
+        },
+        "focus": {
+          "light": "frames/buttonPrimary-focus-light.png"
+        }
+      }
+    },
+    "buttonDanger": {
+      "image": {
+        "light": "frames/buttonDanger-light.png"
+      },
+      "insets": [
+        28,
+        32,
+        28,
+        32
+      ],
+      "padding": [
+        20,
+        32,
+        20,
+        20
+      ],
+      "narrowPadding": [
+        13,
+        32,
+        13,
+        30
+      ],
+      "scale": 2
+    },
+    "iconButton": {
+      "image": {
+        "light": "frames/iconButton-light.png"
+      },
+      "insets": [
+        54,
+        54,
+        54,
+        54
+      ],
+      "scale": 2
+    },
+    "timerBar": {
+      "image": {
+        "light": "frames/timerBar-light.png"
+      },
+      "insets": [
+        24,
+        22,
+        24,
+        22
+      ],
+      "scale": 2
+    },
+    "timerFill": {
+      "image": {
+        "light": "frames/timerFill-light.png"
+      },
+      "insets": [
+        16,
+        14,
+        16,
+        14
+      ],
+      "scale": 2
+    },
+    "timerFillWarning": {
+      "image": {
+        "light": "frames/timerFillWarning-light.png"
+      },
+      "insets": [
+        16,
+        14,
+        16,
+        14
+      ],
+      "scale": 2
+    },
+    "tray": {
+      "image": {
+        "light": "frames/tray-light.png"
+      },
+      "insets": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "scale": 2
+    },
+    "trayInner": {
+      "image": {
+        "light": "frames/trayInner-light.png"
+      },
+      "insets": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "scale": 2
+    },
+    "tileNormal": {
+      "image": {
+        "light": "frames/tileNormal-light.png"
+      },
+      "insets": [
+        26,
+        26,
+        26,
+        26
+      ],
+      "scale": 2
+    },
+    "tileLit": {
+      "image": {
+        "light": "frames/tileLit-light.png"
+      },
+      "insets": [
+        26,
+        26,
+        26,
+        26
+      ],
+      "scale": 2
+    },
+    "tileSelected": {
+      "image": {
+        "light": "frames/tileSelected-light.png"
+      },
+      "insets": [
+        26,
+        26,
+        26,
+        26
+      ],
+      "scale": 2
+    }
+  },
+  "colors": {
+    "light": {
+      "TextStrong": "#0E251A",
+      "TextBody": "#18392A",
+      "TextMuted": "#2A5641",
+      "Primary": "#604B11",
+      "Success": "#165A2D",
+      "Error": "#9E271A",
+      "GoldText": "#76490A",
+      "Surface": "#FAF1E0",
+      "SurfaceMuted": "#E9DDC5",
+      "AccentFaint": "#EDDEBA",
+      "Outline": "#888174",
+      "OnPrimary": "#2B1A0C",
+      "OnSecondary": "#0E251A",
+      "OnDanger": "#FFF2EC",
+      "OnPanel": "#F0FAF5",
+      "OnPanelMuted": "#CDEADC",
+      "TileText": "#2B1D12",
+      "TileTextHalo": "#FBF5EC",
+      "SelectedTileText": "#0E2A47",
+      "SelectedTileTextHalo": "#D9F1FD",
+      "HeadingFillTop": "#FFF0B8",
+      "HeadingFillBottom": "#E9A93A",
+      "HeadingOutline": "#0A1F15",
+      "HeadingShadow": "#80000000",
+      "FocusRing": "#FFF1C2",
+      "FocusRingInner": "#0A1F15",
+      "TrailOutline": "#990F2E1F",
+      "TrailGlow": "#73FFE08A",
+      "TrailBody": "#BFE8FC",
+      "TrailCore": "#FFFFFF",
+      "Scrim": "#8C0A1F15"
+    }
+  },
+  "celebration": {
+    "colourway": "crimson",
+    "glow": 0.7
+  }
+}

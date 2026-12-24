@@ -1,0 +1,544 @@
+{
+  "name": "mole_king_idle_loop",
+  "frame_width": 576,
+  "frame_height": 576,
+  "frame_count": 24,
+  "columns": 5,
+  "rows": 5,
+  "order": "row-major",
+  "fps": 8,
+  "loop": true,
+  "anchor": {
+    "x": 277.0,
+    "y": 557.0,
+    "kind": "ground_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Mole King idle loop (3 s at 8 fps) while he stands in the scene above the board. Procedural animation of the model sheet's idle pose (pose 1): two breaths (a vertical stretch anchored at the feet and a slight widening of the belly), a slow weight shift, the daisy sceptre swaying in his paw, the cape flaps swaying in a breeze, a double sniff, one blink (frames 17-18) and a twinkle on the crown (frames 11-14). No redrawn frames, so nothing boils. Frame 1 is the exact model pose and is pixel-identical (pivot-aligned) to frame 1 of mole_king_telegraph, mole_king_hurt, mole_king_enraged and mole_king_defeat and to the last frame of mole_king_attack, so any of them can cut in on frame 1.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 277.0,
+    "y": 557.0,
+    "kind": "ground_center"
+  },
+  "suggested_duration_ms": 3000,
+  "source": "picked/mole-king-model.png pose 1 + procedural",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "the model sheet's idle pose (pose 1), animated procedurally (displacement warps, painted eyelids and a twinkle)",
+    "ai_originals": [
+      {
+        "file": "../picked/mole-king-model.png",
+        "sha256": "9ab6b13ccd4f97d715a379c5a6ddab74ea56703e9d2765cccab021057eaecafb",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.25,
+  "joins": "every Mole King sheet is built on one shared canvas and then trimmed; align them on the pivot (ground_center: the point on the ground line between his feet in the idle pose) and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "mole_king_idle_loop",
+    "mole_king_telegraph",
+    "mole_king_attack",
+    "mole_king_hurt",
+    "mole_king_enraged",
+    "mole_king_defeat"
+  ],
+  "placement": "the boss stands in the scene above the board; put the pivot on the boss's ground line. Scale by (on-screen tile / tile_size_px) to keep the Fire Dragon's size relation, or by your boss area's height / boss_height_px",
+  "boss_height_px": 522,
+  "enraged_aura": {
+    "color": "#FF4824",
+    "rgb": [
+      255,
+      72,
+      36
+    ],
+    "strength": 0.43,
+    "strength_min": 0.32,
+    "strength_max": 0.54,
+    "pulse_period_ms": 510,
+    "spread_px": 10,
+    "blur_px": 14,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "mole_king_enraged frames 6-21"
+    ],
+    "why": "red-orange: the default rage colour, and it reads against the green meadow and on both themes"
+  },
+  "atlas": {
+    "pages": [
+      {
+        "file": "mole_king_idle_loop_p0.webp",
+        "width": 2728,
+        "height": 2716
+      }
+    ],
+    "frames": [
+      [
+        0,
+        1628,
+        2177,
+        540,
+        531,
+        18,
+        31
+      ],
+      [
+        0,
+        4,
+        2177,
+        532,
+        532,
+        25,
+        30
+      ],
+      [
+        0,
+        1095,
+        1638,
+        532,
+        533,
+        26,
+        29
+      ],
+      [
+        0,
+        1096,
+        1098,
+        533,
+        535,
+        27,
+        27
+      ],
+      [
+        0,
+        1639,
+        557,
+        533,
+        536,
+        28,
+        26
+      ],
+      [
+        0,
+        2189,
+        4,
+        534,
+        537,
+        27,
+        25
+      ],
+      [
+        0,
+        1102,
+        4,
+        536,
+        538,
+        26,
+        24
+      ],
+      [
+        0,
+        4,
+        557,
+        539,
+        537,
+        24,
+        25
+      ],
+      [
+        0,
+        2176,
+        557,
+        541,
+        536,
+        22,
+        26
+      ],
+      [
+        0,
+        1633,
+        1098,
+        542,
+        535,
+        20,
+        27
+      ],
+      [
+        0,
+        2179,
+        1098,
+        545,
+        535,
+        17,
+        27
+      ],
+      [
+        0,
+        4,
+        4,
+        545,
+        549,
+        16,
+        13
+      ],
+      [
+        0,
+        553,
+        4,
+        545,
+        541,
+        15,
+        21
+      ],
+      [
+        0,
+        540,
+        2177,
+        545,
+        532,
+        14,
+        30
+      ],
+      [
+        0,
+        1631,
+        1638,
+        545,
+        533,
+        13,
+        29
+      ],
+      [
+        0,
+        4,
+        1638,
+        544,
+        535,
+        13,
+        27
+      ],
+      [
+        0,
+        4,
+        1098,
+        544,
+        536,
+        12,
+        26
+      ],
+      [
+        0,
+        547,
+        557,
+        543,
+        537,
+        12,
+        25
+      ],
+      [
+        0,
+        1642,
+        4,
+        543,
+        538,
+        12,
+        24
+      ],
+      [
+        0,
+        1094,
+        557,
+        541,
+        537,
+        13,
+        25
+      ],
+      [
+        0,
+        552,
+        1098,
+        540,
+        536,
+        14,
+        26
+      ],
+      [
+        0,
+        552,
+        1638,
+        539,
+        535,
+        15,
+        27
+      ],
+      [
+        0,
+        2180,
+        1638,
+        538,
+        533,
+        17,
+        29
+      ],
+      [
+        0,
+        1089,
+        2177,
+        535,
+        532,
+        20,
+        30
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "3ea9c623c64d4fb8e2625d4c629c97ce2aa11300746f31ad557450f5061818a0",
+    "json": "1e2a4feca74d2225e15b0409f7af30a8e04b436b19165cd9232eece63aec929d"
+  },
+  "pack": "boss-mole-king",
+  "aura": {
+    "color": "#FF4824",
+    "strength_min": 0.32,
+    "strength_max": 0.54,
+    "pulse_period_ms": 510,
+    "spread_px": 10,
+    "blur_px": 14,
+    "pad_px": 52,
+    "scale": 2,
+    "frame_width": 340,
+    "frame_height": 340,
+    "atlas": {
+      "pages": [
+        {
+          "file": "mole_king_idle_loop_aura_p0.webp",
+          "width": 1604,
+          "height": 1580
+        }
+      ],
+      "frames": [
+        [
+          0,
+          4,
+          1267,
+          315,
+          309,
+          12,
+          20
+        ],
+        [
+          0,
+          323,
+          1267,
+          311,
+          309,
+          16,
+          20
+        ],
+        [
+          0,
+          4,
+          953,
+          310,
+          310,
+          17,
+          19
+        ],
+        [
+          0,
+          323,
+          637,
+          310,
+          311,
+          18,
+          18
+        ],
+        [
+          0,
+          325,
+          4,
+          311,
+          312,
+          18,
+          17
+        ],
+        [
+          0,
+          640,
+          4,
+          312,
+          312,
+          17,
+          17
+        ],
+        [
+          0,
+          956,
+          4,
+          312,
+          312,
+          17,
+          17
+        ],
+        [
+          0,
+          1272,
+          4,
+          313,
+          312,
+          16,
+          17
+        ],
+        [
+          0,
+          4,
+          321,
+          315,
+          312,
+          15,
+          17
+        ],
+        [
+          0,
+          637,
+          637,
+          315,
+          311,
+          14,
+          18
+        ],
+        [
+          0,
+          318,
+          953,
+          317,
+          310,
+          12,
+          19
+        ],
+        [
+          0,
+          4,
+          4,
+          317,
+          313,
+          12,
+          16
+        ],
+        [
+          0,
+          639,
+          953,
+          317,
+          310,
+          11,
+          19
+        ],
+        [
+          0,
+          638,
+          1267,
+          318,
+          309,
+          10,
+          20
+        ],
+        [
+          0,
+          960,
+          953,
+          317,
+          310,
+          10,
+          19
+        ],
+        [
+          0,
+          956,
+          637,
+          317,
+          311,
+          10,
+          18
+        ],
+        [
+          0,
+          323,
+          321,
+          317,
+          312,
+          9,
+          17
+        ],
+        [
+          0,
+          644,
+          321,
+          316,
+          312,
+          10,
+          17
+        ],
+        [
+          0,
+          964,
+          321,
+          316,
+          312,
+          10,
+          17
+        ],
+        [
+          0,
+          1284,
+          321,
+          315,
+          312,
+          10,
+          17
+        ],
+        [
+          0,
+          4,
+          637,
+          315,
+          312,
+          10,
+          17
+        ],
+        [
+          0,
+          1277,
+          637,
+          314,
+          311,
+          11,
+          18
+        ],
+        [
+          0,
+          1281,
+          953,
+          313,
+          310,
+          13,
+          19
+        ],
+        [
+          0,
+          960,
+          1267,
+          312,
+          309,
+          14,
+          20
+        ]
+      ]
+    }
+  }
+}

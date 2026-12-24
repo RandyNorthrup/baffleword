@@ -1,0 +1,512 @@
+{
+  "comment": "Inputs for tools/audio/build_audio_assets.py. Source paths are relative to --sfx-sources or --music-sources and pinned by SHA-256. Every work is CC0 or CC-BY, except the ElevenLabs sound effects, generated on the owner's paid plan under its commercial licence; credits are written to src/Baffleword.App/Assets/Credits/audio.json.",
+  "works": {
+    "elevenlabs-music-boss-mole-king": {"aiGenerated": true, "category": "Music", "title": "Mole King Mayhem", "author": "ElevenLabs Music (AI-generated for Baffleword)", "source": "https://elevenlabs.io/music", "license": "ElevenLabs Music commercial licence (paid Pro plan, Indie Game use)", "licenseUrl": "https://elevenlabs.io/music-terms", "attribution": "\"Mole King Mayhem\" generated with Eleven Music by ElevenLabs (https://elevenlabs.io).", "provenance": "Music v2.5 web app generation 2026-11-15T00:53:30Z, WAV download; loops cut as in manifest.json"},
+    "elevenlabs-music-boss-ice-dragon": {"aiGenerated": true, "category": "Music", "title": "Frozen Dominion", "author": "ElevenLabs Music (AI-generated for Baffleword)", "source": "https://elevenlabs.io/music", "license": "ElevenLabs Music commercial licence (paid Pro plan, Indie Game use)", "licenseUrl": "https://elevenlabs.io/music-terms", "attribution": "\"Frozen Dominion\" generated with Eleven Music by ElevenLabs (https://elevenlabs.io).", "provenance": "Music v2.5 web app generation 2026-11-15T00:48:33Z, WAV download; loops cut as in manifest.json"},
+    "elevenlabs-music-boss-fire-dragon": {"aiGenerated": true, "category": "Music", "title": "Ember Tyrant", "author": "ElevenLabs Music (AI-generated for Baffleword)", "source": "https://elevenlabs.io/music", "license": "ElevenLabs Music commercial licence (paid Pro plan, Indie Game use)", "licenseUrl": "https://elevenlabs.io/music-terms", "attribution": "\"Ember Tyrant\" generated with Eleven Music by ElevenLabs (https://elevenlabs.io).", "provenance": "Music v2.5 web app generation 2026-11-15T01:10:55Z, WAV download; loops cut as in manifest.json"},
+    "elevenlabs-music-boss-thunderbird": {"aiGenerated": true, "category": "Music", "title": "Thunderbird Wrath", "author": "ElevenLabs Music (AI-generated for Baffleword)", "source": "https://elevenlabs.io/music", "license": "ElevenLabs Music commercial licence (paid Pro plan, Indie Game use)", "licenseUrl": "https://elevenlabs.io/music-terms", "attribution": "\"Thunderbird Wrath\" generated with Eleven Music by ElevenLabs (https://elevenlabs.io).", "provenance": "Music v2.5 web app generation 2026-11-15T00:50:51Z, WAV download; loops cut as in manifest.json"},
+    "kenney-interface-sounds": {
+      "category": "Sound",
+      "title": "Interface Sounds (1.0)",
+      "author": "Kenney (www.kenney.nl)",
+      "source": "https://kenney.nl/assets/interface-sounds",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Interface Sounds by Kenney (www.kenney.nl), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Credit is optional.",
+      "provenance": "kenney_interface-sounds.zip, SHA-256 f2193d072726d6758a5f7871b2dcc54dcce0d5c35c6f0a62f92549b327c81232, downloaded 2026-10-19"
+    },
+    "kenney-ui-audio": {
+      "category": "Sound",
+      "title": "UI Audio (UI SFX Set)",
+      "author": "Kenney (www.kenney.nl)",
+      "source": "https://kenney.nl/assets/ui-audio",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "UI Audio by Kenney (www.kenney.nl), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Credit is optional.",
+      "provenance": "kenney_ui-audio.zip, SHA-256 946fc23a63d535d693eb31b2eabb80c8c28d6351e2186b344ceb71b2cb1d5eb6, downloaded 2026-10-19"
+    },
+    "kenney-music-jingles": {
+      "category": "Sound",
+      "title": "Music Jingles",
+      "author": "Kenney (www.kenney.nl)",
+      "source": "https://kenney.nl/assets/music-jingles",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Music Jingles by Kenney (www.kenney.nl), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Credit is optional.",
+      "provenance": "kenney_music-jingles.zip, SHA-256 b729ba57959bd58793d2c5cafa348aaf2655d354f3da35ec4729e03ec77197b8, downloaded 2026-10-19"
+    },
+    "freesound-397355": {
+      "category": "Sound",
+      "title": "Tada Fanfare A",
+      "author": "plasterbrain",
+      "source": "https://freesound.org/s/397355/",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Tada Fanfare A by plasterbrain -- https://freesound.org/s/397355/ -- License: Creative Commons 0",
+      "provenance": "Freesound original (FLAC 44.1 kHz 16-bit stereo), license verified on the sound page 2026-10-19"
+    },
+    "freesound-60013": {
+      "category": "Sound",
+      "title": "Whoosh",
+      "author": "qubodup",
+      "source": "https://freesound.org/s/60013/",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Whoosh by qubodup -- https://freesound.org/s/60013/ -- License: Creative Commons 0",
+      "provenance": "Freesound original (FLAC 44.1 kHz 24-bit stereo), license verified on the sound page 2026-10-19"
+    },
+    "freesound-351408": {
+      "category": "Sound",
+      "title": "GLEAM-GLOW-SFX-CHIME.wav",
+      "author": "newagesoup",
+      "source": "https://freesound.org/s/351408/",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "GLEAM-GLOW-SFX-CHIME.wav by newagesoup -- https://freesound.org/s/351408/ -- License: Creative Commons 0",
+      "provenance": "Freesound original (WAV 48 kHz 24-bit stereo), license verified on the sound page 2026-10-19"
+    },
+    "mintodog-cozy-puzzle-title": {
+      "category": "Music",
+      "title": "Cozy Puzzle Title",
+      "author": "MintoDog",
+      "source": "https://opengameart.org/content/cozy-puzzle-title",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Cozy Puzzle Title\" by MintoDog (https://opengameart.org/content/cozy-puzzle-title), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Credit is optional.",
+      "provenance": "cozy_puzzle_title_bpm95_0.ogg from the OpenGameArt page, downloaded 2026-10-19"
+    },
+    "pablo-pleasant-creek": {
+      "category": "Music",
+      "title": "Pleasant Creek (Loop)",
+      "author": "Matthew Pablo",
+      "source": "https://opengameart.org/content/pleasant-creek",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "attribution": "\"Pleasant Creek (Loop)\" by Matthew Pablo (https://opengameart.org/content/pleasant-creek), licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Music by Matthew Pablo, www.matthewpablo.com. Changes: resampled from 44.1 kHz to 48 kHz, loudness-normalized to -20 LUFS, converted to Ogg Vorbis.",
+      "provenance": "Pleasant Creek Loop.wav from Pleasant Creek Pack.zip on the OpenGameArt page, downloaded 2026-10-19"
+    },
+    "mintodog-cozy-puzzle-in-game-1": {
+      "category": "Music",
+      "title": "Cozy Puzzle In-Game 1",
+      "author": "MintoDog",
+      "source": "https://opengameart.org/content/cozy-puzzle-in-game-1",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Cozy Puzzle In-Game 1\" by MintoDog (https://opengameart.org/content/cozy-puzzle-in-game-1), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Credit is optional.",
+      "provenance": "cozy_puzzle_in-game_1_bpm118_0.ogg from the OpenGameArt page, downloaded 2026-10-19"
+    },
+    "mintodog-cozy-puzzle-in-game-2": {
+      "category": "Music",
+      "title": "Cozy Puzzle In-Game 2",
+      "author": "MintoDog",
+      "source": "https://opengameart.org/content/cozy-puzzle-in-game-2",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Cozy Puzzle In-Game 2\" by MintoDog (https://opengameart.org/content/cozy-puzzle-in-game-2), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Credit is optional.",
+      "provenance": "cozy_puzzle_in-game_2_bpm90_0.ogg from the OpenGameArt page, downloaded 2026-10-19"
+    },
+    "mintodog-cozy-puzzle-clear": {
+      "category": "Music",
+      "title": "Cozy Puzzle Clear (Jingle)",
+      "author": "MintoDog",
+      "source": "https://opengameart.org/content/cozy-puzzle-jingle-result",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Cozy Puzzle Clear (Jingle)\" from \"Cozy Puzzle Jingle & Result\" by MintoDog (https://opengameart.org/content/cozy-puzzle-jingle-result), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Credit is optional.",
+      "provenance": "Cozy Puzzle Clear (Jingle).ogg from ogg_cozy_puzzle_jingle_result.zip on the OpenGameArt page, downloaded 2026-10-19"
+    },
+    "pablo-lively-meadow-fanfare": {
+      "category": "Music",
+      "title": "Lively Meadow (Victory Fanfare)",
+      "author": "Matthew Pablo",
+      "source": "https://opengameart.org/content/lively-meadow-victory-fanfare-and-song",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "attribution": "\"Lively Meadow (Victory Fanfare)\" by Matthew Pablo (https://opengameart.org/content/lively-meadow-victory-fanfare-and-song), licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Music by Matthew Pablo, www.matthewpablo.com. Changes: resampled from 44.1 kHz to 48 kHz, trailing silence trimmed, loudness-normalized to -18 LUFS, converted to Ogg Vorbis.",
+      "provenance": "Lively Meadow Victory Fanfare.wav from Lively Meadow Collection_0.zip on the OpenGameArt page, downloaded 2026-10-19"
+    },
+    "freesound-373395": {
+      "category": "Sound",
+      "title": "Percussion - C#6 (BellTree_Stroke3_v1_Sum.wav)",
+      "author": "sgossner (Versilian Studios Chamber Orchestra 2: Community Edition)",
+      "source": "https://freesound.org/s/373395/",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Percussion - C#6 (BellTree_Stroke3_v1_Sum.wav) by sgossner -- https://freesound.org/s/373395/ -- License: Creative Commons 0",
+      "provenance": "Freesound original (WAV 44.1 kHz 16-bit stereo, Versilian Studios CO2 Community Edition one-shot), license verified on the sound page 2026-10-20"
+    },
+    "freesound-546121": {
+      "category": "Sound",
+      "title": "Board Start.mp3",
+      "author": "el_boss",
+      "source": "https://freesound.org/s/546121/",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Board Start.mp3 by el_boss -- https://freesound.org/s/546121/ -- License: Creative Commons 0",
+      "provenance": "Freesound original (MP3 48 kHz mono, 130 kbps; wooden chess pieces scattered on a wooden board, recorded by the uploader for Chess Puzzle Blitz), license verified on the sound page 2026-10-20"
+    },
+    "freesound-486952": {
+      "category": "Sound",
+      "title": "harp flourish",
+      "author": "nathanmanaker",
+      "source": "https://freesound.org/s/486952/",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "harp flourish by nathanmanaker -- https://freesound.org/s/486952/ -- License: Creative Commons 0",
+      "provenance": "Freesound original (MP3 44.1 kHz stereo, 173 kbps), license verified on the sound page 2026-10-20"
+    },
+    "freesound-373586": {
+      "category": "Sound",
+      "title": "Marimba - F#5 (Marimba_hit_Outrigger_G4_loud_01.wav)",
+      "author": "sgossner (Versilian Studios Chamber Orchestra 2: Community Edition)",
+      "source": "https://freesound.org/s/373586/",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Marimba - F#5 (Marimba_hit_Outrigger_G4_loud_01.wav) by sgossner -- https://freesound.org/s/373586/ -- License: Creative Commons 0",
+      "provenance": "Freesound original (WAV 44.1 kHz 24-bit stereo, Versilian Studios CO2 Community Edition one-shot), license verified on the sound page 2026-10-20"
+    },
+    "freesound-270404": {
+      "category": "Sound",
+      "title": "Jingle_Achievement_00.wav",
+      "author": "LittleRobotSoundFactory",
+      "source": "https://freesound.org/s/270404/",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "\"Jingle_Achievement_00.wav\" by LittleRobotSoundFactory (https://freesound.org/s/270404/), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: shortened to 2.8 s with a fade-out, loudness-normalized and peak-limited, converted to Ogg Vorbis.",
+      "provenance": "Freesound original (WAV 48 kHz 24-bit stereo), license verified on the sound page 2026-10-20"
+    },
+    "elevenlabs-sfx": {
+      "category": "Sound",
+      "title": "Sound effects made with ElevenLabs Sound Effects",
+      "author": "ElevenLabs Sound Effects (AI-generated for Baffleword)",
+      "source": "https://elevenlabs.io/sound-effects",
+      "license": "ElevenLabs commercial licence (paid plan)",
+      "licenseUrl": "https://elevenlabs.io/sound-effects-terms",
+      "attribution": "Sound effects generated with ElevenLabs (https://elevenlabs.io). Credit is optional on paid plans.",
+      "provenance": "Generated 2026-11-14 through the ElevenLabs API (eleven_text_to_sound_v3, wav_48000) on the owner's Pro plan; prompts per file in manifest.json",
+      "aiGenerated": true
+    }
+  },
+  "sfx": [
+    {
+      "output": "tile_click_01.ogg", "event": "TileClick (tile select, alternate 1)", "tier": "ui", "stereo": false,
+      "layers": [{"work": "kenney-interface-sounds", "source": "kenney_interface-sounds/files/Audio/select_001.ogg", "sha256": "aec0c31ea934a35936ae0d2ab8fac8123c93aa5647f935853a58dbaf90278b7a"}]
+    },
+    {
+      "output": "tile_click_02.ogg", "event": "TileClick (tile select, alternate 2)", "tier": "ui", "stereo": false,
+      "layers": [{"work": "kenney-interface-sounds", "source": "kenney_interface-sounds/files/Audio/select_002.ogg", "sha256": "4cc6ac5341b9b2c86fef80c347de028e9ab9f2e037586ac7d9fa59a403a1c012"}]
+    },
+    {
+      "output": "word_valid.ogg", "event": "WordValid (3-4 letters)", "tier": "feedback", "stereo": false,
+      "layers": [{"work": "kenney-interface-sounds", "source": "kenney_interface-sounds/files/Audio/confirmation_001.ogg", "sha256": "063564703b6094d70718a3e787a55cc9141611e4ecd6b6637f8828f79b4a8c3a"}]
+    },
+    {
+      "output": "word_valid_long.ogg", "event": "WordValidLong (5-6 letters)", "tier": "feedback", "trim_db": 1.0, "stereo": false,
+      "layers": [{"work": "kenney-interface-sounds", "source": "kenney_interface-sounds/files/Audio/confirmation_002.ogg", "sha256": "33b17a9a9a2397c62b285c52c33a907fdffb476909c99e42dde603f6a7a8b12c"}]
+    },
+    {
+      "output": "word_valid_epic.ogg", "event": "WordValidEpic (7+ letters)", "tier": "stinger", "stereo": true,
+      "layers": [
+        {"work": "kenney-interface-sounds", "source": "kenney_interface-sounds/files/Audio/confirmation_001.ogg", "sha256": "063564703b6094d70718a3e787a55cc9141611e4ecd6b6637f8828f79b4a8c3a", "offset_ms": 0, "gain_db": 0},
+        {"work": "kenney-interface-sounds", "source": "kenney_interface-sounds/files/Audio/confirmation_002.ogg", "sha256": "33b17a9a9a2397c62b285c52c33a907fdffb476909c99e42dde603f6a7a8b12c", "offset_ms": 130, "gain_db": -1.0},
+        {"work": "freesound-351408", "source": "freesound/golden_word__351408__gleam-glow-sfx-chime.wav", "sha256": "2d633dc00a7d13db32f82c5c8e0668072758c092162bdf43a4a12965ff771dbe", "offset_ms": 60, "gain_db": -3.0, "end_ms": 1100, "fade_out_ms": 400}
+      ]
+    },
+    {
+      "output": "word_invalid.ogg", "event": "WordInvalid", "tier": "feedback", "trim_db": -1.0, "stereo": false,
+      "layers": [{"work": "kenney-interface-sounds", "source": "kenney_interface-sounds/files/Audio/error_006.ogg", "sha256": "a97513d7fd2b12b1210c423be943b4c1ab0e899b11db95855e9b74836e646ae0"}]
+    },
+    {
+      "output": "timer_tick.ogg", "event": "TimerTick (last 10 s)", "tier": "subtle", "stereo": false,
+      "layers": [{"work": "kenney-interface-sounds", "source": "kenney_interface-sounds/files/Audio/tick_002.ogg", "sha256": "869442f54214be902ec7437f79e400dc91c1bfd90d18a6dd2d5b7e41ffbf457b"}]
+    },
+    {
+      "output": "timer_warning.ogg", "event": "TimerWarning (last 5 s)", "tier": "feedback", "stereo": false,
+      "layers": [{"work": "kenney-interface-sounds", "source": "kenney_interface-sounds/files/Audio/tick_004.ogg", "sha256": "0253d5f7d8d2afbbc370eac2a4539bb844239f0c98343e516d376b137c06d27c"}]
+    },
+    {
+      "output": "round_start.ogg", "event": "RoundStart", "tier": "stinger", "stereo": true,
+      "layers": [{"work": "kenney-music-jingles", "source": "kenney_music-jingles/files/Audio/Pizzicato jingles/jingles_PIZZI10.ogg", "sha256": "baf50beffc4cc2dbb92c9d596a22732a8b5249c7648b681c0df6d0af6c561478"}]
+    },
+    {
+      "output": "round_end.ogg", "event": "RoundEnd", "tier": "stinger", "stereo": true,
+      "layers": [{"work": "kenney-music-jingles", "source": "kenney_music-jingles/files/Audio/Pizzicato jingles/jingles_PIZZI11.ogg", "sha256": "072fe661c6ce8c7672afaf0af51e27533d6effe99d35584b01d864bde800ecc1"}]
+    },
+    {
+      "output": "achievement_unlock.ogg", "event": "AchievementUnlock", "tier": "stinger", "stereo": true,
+      "layers": [{"work": "kenney-music-jingles", "source": "kenney_music-jingles/files/Audio/Steel jingles/jingles_STEEL10.ogg", "sha256": "88a6645658b15dc327a2377ca7354e364625f081cd6ff9fda0b46dc54f664b71"}]
+    },
+    {
+      "output": "button_hover.ogg", "event": "ButtonHover", "tier": "subtle", "stereo": false,
+      "layers": [{"work": "kenney-ui-audio", "source": "kenney_ui-audio/files/Audio/rollover2.ogg", "sha256": "d0bc0fcba496d73df1da8c145e5330df75f87ab5a4f33a9b71461b006b5c338e"}]
+    },
+    {
+      "output": "button_click.ogg", "event": "ButtonClick", "tier": "ui", "stereo": false,
+      "layers": [{"work": "kenney-ui-audio", "source": "kenney_ui-audio/files/Audio/click2.ogg", "sha256": "c394b46bc6737f7f7edfbfa3031ce621b7a43d498d456d6198364eee9cd3e306"}]
+    },
+    {
+      "output": "pause.ogg", "event": "Pause", "tier": "feedback", "trim_db": -2.0, "stereo": false,
+      "layers": [{"work": "kenney-interface-sounds", "source": "kenney_interface-sounds/files/Audio/minimize_008.ogg", "sha256": "bc14c17875436dcaaf809c25db5e61454dbc35612880f329ff37a95ef9b6a865"}]
+    },
+    {
+      "output": "resume.ogg", "event": "Resume", "tier": "feedback", "trim_db": -2.0, "stereo": false,
+      "layers": [{"work": "kenney-interface-sounds", "source": "kenney_interface-sounds/files/Audio/maximize_008.ogg", "sha256": "57c074e600e193a303ce781c04c0ccc191c6030f9f106594fd94a65e55435c17"}]
+    },
+    {
+      "output": "new_high_score.ogg", "event": "NewHighScore (banner)", "tier": "stinger", "stereo": true,
+      "layers": [{"work": "freesound-397355", "source": "freesound/fanfare__397355__tada-fanfare-a.flac", "sha256": "d3470ddcd8a24b7df8a8caa5ab43cba26c05632fe833391b116a6940cec3b56d"}]
+    },
+    {
+      "output": "toast_whoosh.ogg", "event": "ToastWhoosh (toast slide-in)", "tier": "ui", "stereo": true,
+      "layers": [{"work": "freesound-60013", "source": "freesound/combo_whoosh__60013__whoosh.flac", "sha256": "7159ba26b74840da53965989c1472807891298528f94d720119777c251b3109e"}]
+    },
+    {
+      "output": "hint_chime.ogg", "event": "HintChime (hint reveal)", "tier": "feedback", "trim_db": -1.0, "stereo": false,
+      "layers": [{"work": "freesound-373395", "source": "freesound/373395__sgossner__percussion-c6-belltree_stroke3_v1_sum.wav", "sha256": "2414c9adfdb93e87fc3cb77907667b1b9b291a7ca08579761fb311e7b3612541", "gain_db": 24.0, "end_ms": 820, "fade_out_ms": 420}]
+    },
+    {
+      "output": "board_turn.ogg", "event": "BoardTurn (board rotates a quarter turn)", "tier": "ui", "trim_db": 1.0, "stereo": false,
+      "layers": [{"work": "freesound-546121", "source": "freesound/546121__el_boss__board-start.mp3", "sha256": "a87cee07f7c858a2304e75fa06300b4755a15a5426f9ef80457b1d75e5556ce4"}]
+    },
+    {
+      "output": "finish_sting.ogg", "event": "FinishSting (untimed round finished)", "tier": "stinger", "trim_db": -2.0, "stereo": true,
+      "layers": [{"work": "freesound-486952", "source": "freesound/486952__nathanmanaker__harp-flourish.mp3", "sha256": "66cae7b0e4d3aa802680ca5379653f4a9ed8372aa5192ae133f5a28967d06233", "end_ms": 1600, "fade_out_ms": 600}]
+    },
+    {
+      "output": "length_tick.ogg", "event": "LengthComplete (all words of one length found)", "tier": "subtle", "trim_db": 3.0, "stereo": false,
+      "layers": [{"work": "freesound-373586", "source": "freesound/373586__sgossner__marimba-f5-marimba_hit_outrigger_g4_loud_01.wav", "sha256": "36f39f9f24789001add2b4c440defb7641178b0e8449c5cb7f1960bccaf0aaaf", "gain_db": 14.0, "end_ms": 270, "fade_out_ms": 190}]
+    },
+    {
+      "output": "board_cleared_fanfare.ogg", "event": "BoardCleared (every word found)", "tier": "stinger", "trim_db": -1.0, "stereo": true,
+      "layers": [{"work": "freesound-270404", "source": "freesound/270404__littlerobotsoundfactory__jingle_achievement_00.wav", "sha256": "8938c62e9343987da0747b6baefd67d61a76af08c18bdf4037667100c0474587", "end_ms": 2900, "fade_out_ms": 1000}]
+    },
+    {
+      "output": "slowmo_use.ogg", "event": "SlowMoUsed (Arcade: Slow-mo used)", "tier": "feedback", "stereo": false,
+      "layers": [{"work": "elevenlabs-sfx", "source": "MUI4-01_slowmo_use.wav", "sha256": "fc48148931dd62153514ffd8f6e218e4db140abf2d1f1e622a044aff6bdd55ef"}]
+    },
+    {
+      "output": "clock_freeze_use.ogg", "event": "ClockFreezeUsed (Arcade: Clock Freeze used)", "tier": "feedback", "stereo": false,
+      "layers": [{"work": "elevenlabs-sfx", "source": "MUI4-02_clock_freeze_use.wav", "sha256": "42ff87869e820d3ce2f914559ff50dc3253d02cce62502f1030d01ed5feccc84"}]
+    },
+    {
+      "output": "plus15_use.ogg", "event": "AddTimeUsed (Arcade: +15 s used)", "tier": "feedback", "stereo": false,
+      "layers": [{"work": "elevenlabs-sfx", "source": "MUI4-03_plus15_use.wav", "sha256": "e96b20a8f9d57127a69e469fe33c7ace28b3a894877b762a73f22cd31166099d", "end_ms": 660.0, "fade_out_ms": 30.0}]
+    },
+    {
+      "output": "shake_use.ogg", "event": "ShakeUsed (Arcade: Shake used)", "tier": "feedback", "stereo": false,
+      "layers": [{"work": "elevenlabs-sfx", "source": "MUI4-04_shake_use.wav", "sha256": "4aeb56a9a2d3c0841572e8815eec910b78b4e567f30f36952c542e76777afde1"}]
+    },
+    {
+      "output": "purchase_coin.ogg", "event": "Purchase (Arcade shop: an offer bought)", "tier": "ui", "stereo": false,
+      "layers": [{"work": "elevenlabs-sfx", "source": "MUI4-05_purchase_coin.wav", "sha256": "9b9c4356ec09b179e15fa2dc8677a75a52321068d930ec47668c0b792832b52d", "end_ms": 810.0, "fade_out_ms": 30.0}]
+    },
+    {
+      "output": "cascade_tumble.ogg", "event": "Cascade (Arcade: the tiles fall and new ones drop in after a word)", "tier": "subtle", "stereo": false,
+      "layers": [{"work": "elevenlabs-sfx", "source": "MUI4-06_cascade_tumble.wav", "sha256": "af5b5c45b3fc007280c93a2612b30a152a3088734a16582e738da459f5977c6a", "end_ms": 660.0, "fade_out_ms": 30.0}]
+    },
+    {
+      "output": "level_failed.ogg", "event": "LevelFailed (Arcade: a level's target missed)", "tier": "feedback", "stereo": false,
+      "layers": [{"work": "elevenlabs-sfx", "source": "MUI4-07_level_failed.wav", "sha256": "630a8c0ff28fe508b94f42c594a7614198dca04252c0cdf6786467697a3e92c2", "end_ms": 1140.0, "fade_out_ms": 30.0}]
+    },
+    {
+      "output": "daily_complete.ogg", "event": "DailyComplete (a Daily completed)", "tier": "feedback", "stereo": true,
+      "layers": [{"work": "elevenlabs-sfx", "source": "MUI4-08_daily_complete.wav", "sha256": "876900cbf2460eafb5e7f1ebe2950c5dd08ee3e77a439652946b33ddedd1b5df", "end_ms": 1550.0, "fade_out_ms": 30.0}]
+    },
+    {
+      "output": "share_confirm.ogg", "event": "ShareConfirm (a result or board code copied)", "tier": "ui", "stereo": false,
+      "layers": [{"work": "elevenlabs-sfx", "source": "MUI4-09_share_confirm.wav", "sha256": "869663d888cb9f8d07939e9b4b23c91169de8016013535290fecfc99a6fd0a2a", "end_ms": 190.0, "fade_out_ms": 30.0}]
+    },
+    {
+      "output": "cipher_reveal.ogg", "event": "CipherReveal (a Cipher letter revealed)", "tier": "ui", "stereo": false,
+      "layers": [{"work": "elevenlabs-sfx", "source": "MUI4-10_cipher_reveal.wav", "sha256": "ac15ecdf934eac297a2a14b7d5699b274d157d1c685f6e7c2426b768e5b4e37e", "end_ms": 390.0, "fade_out_ms": 30.0}]
+    },
+    {
+      "output": "cipher_solved.ogg", "event": "CipherSolved (a Cipher solved)", "tier": "feedback", "stereo": false,
+      "layers": [{"work": "elevenlabs-sfx", "source": "MUI4-11_cipher_solved.wav", "sha256": "35951fe55a6b7414a461e2fdd3b0deaccefd5d94ca9d834f82a7d60939612a3f", "end_ms": 1270.0, "fade_out_ms": 30.0}]
+    },
+    {
+      "output": "torch_use.ogg", "event": "TorchUsed (Arcade: Torch used)", "tier": "feedback", "stereo": true,
+      "layers": [{"work": "elevenlabs-sfx", "source": "S-1.13_torch_use.wav", "sha256": "a16fe32b1eca2174453fefdfc94ad8bfe58d03b26d852ff3f11800051d99ebdc"}]
+    },
+    {
+      "output": "shears_use.ogg", "event": "ShearsUsed (Arcade: Shears used)", "tier": "feedback", "stereo": true,
+      "layers": [{"work": "elevenlabs-sfx", "source": "S-1.14_shears_use.wav", "sha256": "4536c2c6f7561a7f8134a39e5e3a2343de0dc3dcc41b8b8767cb894560455884"}]
+    },
+    {
+      "output": "defuse_use.ogg", "event": "DefuseUsed (Arcade: Defuse used)", "tier": "feedback", "stereo": false,
+      "layers": [{"work": "elevenlabs-sfx", "source": "S-1.52_defuse_use.wav", "sha256": "7259333b0f0aabcb937b66e9e363e095f5f7e3ab52acdbc039bb2992fd9a8cc9", "end_ms": 860.0, "fade_out_ms": 30.0}]
+    },
+    {
+      "output": "pump_use.ogg", "event": "PumpUsed (Arcade: Pump used)", "tier": "feedback", "stereo": true,
+      "layers": [{"work": "elevenlabs-sfx", "source": "S-1.53_pump_use.wav", "sha256": "62d0fc4ef0c94b53e36ba5af00a9c1973ee8ccc1628c55fe05feaba556df8a62", "end_ms": 1300.0, "fade_out_ms": 30.0}]
+    },
+    {
+      "output": "anchor_use.ogg", "event": "AnchorUsed (Arcade: Anchor used)", "tier": "feedback", "stereo": false,
+      "layers": [{"work": "elevenlabs-sfx", "source": "S-1.59_anchor_use.wav", "sha256": "e6a21cd7e83c6f407eccf6eadb709cf837fd0a74ea8631e66a9f3b68e817885e", "end_ms": 840.0, "fade_out_ms": 30.0}]
+    },
+    {
+      "output": "wild_use.ogg", "event": "WildUsed (Arcade: Wild used)", "tier": "feedback", "stereo": false,
+      "layers": [{"work": "elevenlabs-sfx", "source": "S-1.61_wild_use.wav", "sha256": "94f43ada13ac16bd721b262fb96aab41062ae0e1d2075c73c8425b8b73480db9"}]
+    },
+    {
+      "output": "swap_use.ogg", "event": "SwapUsed (Arcade: Swap used)", "tier": "feedback", "stereo": false,
+      "layers": [{"work": "elevenlabs-sfx", "source": "S-1.62_swap_use.wav", "sha256": "6ba7b00cb8a31b63b1a64cb703a83770579d087bd8326054262f3b04f2001901", "end_ms": 590.0, "fade_out_ms": 30.0}]
+    },
+    {
+      "output": "hammer_use.ogg", "event": "HammerUsed (Arcade: Hammer used)", "tier": "feedback", "stereo": false,
+      "layers": [{"work": "elevenlabs-sfx", "source": "S-1.63_hammer_use.wav", "sha256": "2ef8a2c60aced99c0e483fffd5e04908e6b9e68b6f7ec12f088bbf44778ea568", "end_ms": 630.0, "fade_out_ms": 30.0}]
+    },
+    {
+      "output": "lightning_rod_use.ogg", "event": "LightningRodUsed (Arcade: Lightning Rod used)", "tier": "feedback", "stereo": false,
+      "layers": [{"work": "elevenlabs-sfx", "source": "S-1.64_lightning_rod_use.wav", "sha256": "bd9ed7413b4eb66f435025121b4678d0a7bb88269a6832dacee4854093847f86", "end_ms": 1080.0, "fade_out_ms": 30.0}]
+    },
+    {"output": "clock_tile.ogg", "event": "S-1.01 clock_tile", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.01_clock_tile.wav", "sha256": "829c717027fa35810766d26e310ceb5bc93f4a7fc9a53ebdd707f1f349f685c5", "end_ms": 600.0, "fade_out_ms": 30.0}]},
+    {"output": "coin_tile.ogg", "event": "S-1.02 coin_tile", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.02_coin_tile.wav", "sha256": "4c5024da1335f49b2ca3733d558f6633e747396af7908c3cc873aec2df6cfc54", "end_ms": 410.0, "fade_out_ms": 30.0}]},
+    {"output": "coin_land_01.ogg", "event": "S-1.03 coin_land (variant 01)", "tier": "ui", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.03_coin_land_01.wav", "sha256": "b147a1a69d60cb9d945325c995abad607807614d38107f967daf912a9d0d9fa3", "end_ms": 280.0, "fade_out_ms": 30.0}]},
+    {"output": "coin_land_02.ogg", "event": "S-1.03 coin_land (variant 02)", "tier": "ui", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.03_coin_land_02.wav", "sha256": "8f2c974120a118b5c725a5afd682fc262b05c699d7df1544f3df20e402195a54", "end_ms": 380.0, "fade_out_ms": 30.0}]},
+    {"output": "coin_land_03.ogg", "event": "S-1.03 coin_land (variant 03)", "tier": "ui", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.03_coin_land_03.wav", "sha256": "5fa6330ccbbe21fe11d5468cd74f850b2fea043b451418b719fb944828ed4ee9", "end_ms": 420.0, "fade_out_ms": 80.0}]},
+    {"output": "gem_shatter.ogg", "event": "S-1.04 gem_shatter", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.04_gem_shatter.wav", "sha256": "25d62a69976c60ef8880f0e97c85b426b86c83a345f354a724fd04074e97bd48", "end_ms": 580.0, "fade_out_ms": 30.0}]},
+    {"output": "gem_charge.ogg", "event": "S-1.05 gem_charge", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.05_gem_charge.wav", "sha256": "65b1d4489e22378ddd75a7d8bf1309ea8e58cb57fdae1c6825c2a4ee147a6aa5", "end_ms": 550.0, "fade_out_ms": 30.0}]},
+    {"output": "frost_form.ogg", "event": "S-1.06 frost_form", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.06_frost_form.wav", "sha256": "ccb0f981f13cbda9f2b8ec017d94b2452eafb3faa191253dc367eb30d6916345"}]},
+    {"output": "ice_crack_01.ogg", "event": "S-1.07 ice_crack (variant 01)", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.07_ice_crack_01.wav", "sha256": "d98efc99e77614399f76048821391331e6f161bf170d64d8afdc90a2b20a889f"}]},
+    {"output": "ice_crack_02.ogg", "event": "S-1.07 ice_crack (variant 02)", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.07_ice_crack_02.wav", "sha256": "dcf24df5841c9ed376452ea987725e91695e6d1172c78354f9801191a934c309", "end_ms": 420.0, "fade_out_ms": 30.0}]},
+    {"output": "ice_crack_03.ogg", "event": "S-1.07 ice_crack (variant 03)", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.07_ice_crack_03.wav", "sha256": "27279cfedc90f8fc5b1c669d1a2bd66afc27e1847cf9308d24445fb944ddce29"}]},
+    {"output": "ice_shatter.ogg", "compressor": "acompressor=threshold=0.035:ratio=5:attack=0.2:release=40:detection=peak:link=maximum", "event": "S-1.08 ice_shatter", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.08_ice_shatter.wav", "sha256": "e551e8d3070e7531d40becba5a1d880b74b17e0cc170ab2de1eba49291bef372", "end_ms": 700.0, "fade_out_ms": 30.0}]},
+    {"output": "ice_avalanche.ogg", "compressor": "acompressor=threshold=0.035:ratio=5:attack=0.2:release=40:detection=peak:link=maximum", "event": "S-1.09 ice_avalanche", "tier": "stinger", "stereo": true, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.09_ice_avalanche.wav", "sha256": "569bf2be2d0460891e49ea2f35d50af98882243786b782ed2f3566f6de8482bb", "end_ms": 1020.0, "fade_out_ms": 30.0}]},
+    {"output": "ice_melt.ogg", "event": "S-1.10 ice_melt", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.10_ice_melt.wav", "sha256": "0ebb4ef51294e2cb9cbe5fcd383ee0e10031b183c1a4b691f410d50a101be35f"}]},
+    {"output": "vine_grow.ogg", "event": "S-1.11 vine_grow", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.11_vine_grow.wav", "sha256": "4019bc2893924f62cfb9ede5bb35fce61f08d0f09facd7055d3206d04a59702f"}]},
+    {"output": "vine_cut_01.ogg", "compressor": "acompressor=threshold=0.035:ratio=5:attack=0.2:release=40:detection=peak:link=maximum", "event": "S-1.12 vine_cut (variant 01)", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.12_vine_cut_01.wav", "sha256": "12b0dfedf3c6986cb971f39fe207af138faccde7456fa0426b67acf1d0dc07f4", "end_ms": 510.0, "fade_out_ms": 30.0}]},
+    {"output": "vine_cut_02.ogg", "compressor": "acompressor=threshold=0.035:ratio=5:attack=0.2:release=40:detection=peak:link=maximum", "event": "S-1.12 vine_cut (variant 02)", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.12_vine_cut_02.wav", "sha256": "f94060fb0a212ca50e8dd7573b20040d719294913ce6dad33561abe37dc34809"}]},
+    {"output": "intro_card_open.ogg", "event": "S-1.15 intro_card_open", "tier": "ui", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.15_intro_card_open.wav", "sha256": "b7f4cfea86b7cc4b45672a2423a7be8e54e142f09892a36e142e09c4a6639949", "end_ms": 450.0, "fade_out_ms": 30.0}]},
+    {"output": "intro_card_close.ogg", "event": "S-1.16 intro_card_close", "tier": "ui", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.16_intro_card_close.wav", "sha256": "e6b0dae5eb974f7e85a4f85247522e3bd9fc3095de354475129e633c4991a057", "end_ms": 420.0, "fade_out_ms": 30.0}]},
+    {"output": "bomb_fuse_warning.ogg", "event": "S-1.18 bomb_fuse_warning", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.18_bomb_fuse_warning.wav", "sha256": "440f5644d496b6c23f5c027d1b25790b7756007279d0ce1289c89f367a0161be", "end_ms": 2790.0, "fade_out_ms": 30.0}]},
+    {"output": "bomb_defuse.ogg", "compressor": "acompressor=threshold=0.035:ratio=5:attack=0.2:release=40:detection=peak:link=maximum", "event": "S-1.19 bomb_defuse", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.19_bomb_defuse.wav", "sha256": "8aad968baaeef60d424ddd0667edd8c4ca0934bef5e9d5d2becc767126baec92", "offset_ms": 0.0, "gain_db": 0.0, "end_ms": 160.0, "fade_out_ms": 30.0}, {"work": "elevenlabs-sfx", "source": "S-1.19_bomb_defuse_layer2.wav", "sha256": "667ac0c40bfbbf6821bc8c83535d206e414c6575b6193dc1e7e3ecae433ccd97", "offset_ms": 60.0, "gain_db": -3.0}]},
+    {"output": "bomb_explode_01.ogg", "event": "S-1.20 bomb_explode (variant 01)", "tier": "feedback", "stereo": true, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.20_bomb_explode_01.wav", "sha256": "45d4c86f29e8c675f2d4d39b98d6c41bcdc928bc94d78de1b94575e71477dbeb", "end_ms": 1310.0, "fade_out_ms": 30.0}]},
+    {"output": "bomb_explode_02.ogg", "event": "S-1.20 bomb_explode (variant 02)", "tier": "feedback", "stereo": true, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.20_bomb_explode_02.wav", "sha256": "600dd7d688c5684d4ce4f5dcaac0ee74ab83cb1a80b9d7789ae0d6dd2a5718cd", "end_ms": 1200.0, "fade_out_ms": 30.0}]},
+    {"output": "bomb_chain.ogg", "compressor": "acompressor=threshold=0.035:ratio=5:attack=0.2:release=40:detection=peak:link=maximum", "event": "S-1.21 bomb_chain", "tier": "stinger", "stereo": true, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.21_bomb_chain.wav", "sha256": "58fa86f15e616f7d6dbd8aa6d35d37e0b7f7178b6ce44291211bf3b59470e648", "end_ms": 1780.0, "fade_out_ms": 30.0}]},
+    {"output": "lava_ignite.ogg", "event": "S-1.23 lava_ignite", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.23_lava_ignite.wav", "sha256": "85a8f372ba13d97c361ed6ed3154d11acf37c119cf003388981ae5a504300a78", "end_ms": 700.0, "fade_out_ms": 30.0}]},
+    {"output": "ash_settle.ogg", "event": "S-1.25 ash_settle", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.25_ash_settle.wav", "sha256": "b4839276374b1b03769139f90f292ff0cb64452546414671a2df936d0b26c348"}]},
+    {"output": "lava_cool.ogg", "compressor": "acompressor=threshold=0.035:ratio=5:attack=0.2:release=40:detection=peak:link=maximum", "event": "S-1.26 lava_cool", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.26_lava_cool.wav", "sha256": "d98e9eaee9ae42293d100cc8d538a8d0132e413a9bf82feb6bf86364191ca27d"}]},
+    {"output": "ash_crumble.ogg", "event": "S-1.27 ash_crumble", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.27_ash_crumble.wav", "sha256": "d9cddbc7cf42d387a8eace662d6640df258b21e2040c7126cdccdb879cd47f8f"}]},
+    {"output": "opal_use.ogg", "event": "S-1.28 opal_use", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.28_opal_use.wav", "sha256": "5bb176cfb448629c79de2155847da199022af644d91cf4a75069a1c87739fd06", "end_ms": 800.0, "fade_out_ms": 30.0}]},
+    {"output": "pearl_use.ogg", "event": "S-1.29 pearl_use", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.29_pearl_use.wav", "sha256": "a0510a11d28ef682b63f3a8d98daa7ae11a5e313074d2d825a336f7fd1144b3e"}]},
+    {"output": "lightning_chain.ogg", "event": "S-1.31 lightning_chain", "tier": "feedback", "stereo": true, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.31_lightning_chain.wav", "sha256": "6c1510dcb8dd1943a2db484440502073a87aa692e3daf49324acd599120b76fa", "end_ms": 900.0, "fade_out_ms": 30.0}]},
+    {"output": "lightning_discharge.ogg", "event": "S-1.32 lightning_discharge", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.32_lightning_discharge.wav", "sha256": "8ede70a92acb58823ea9ef0605e7598cf5a95352bae8e3c867b6ff657eed8adb", "end_ms": 710.0, "fade_out_ms": 30.0}]},
+    {"output": "flood_rise.ogg", "event": "S-1.33 flood_rise", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.33_flood_rise.wav", "sha256": "a78282a7a2440f7aa3fa5897edec0b3bc558fe269977b42db7461272aa098a96"}]},
+    {"output": "flood_drain.ogg", "event": "S-1.34 flood_drain", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.34_flood_drain.wav", "sha256": "1aa0d748ecf83e1576b63c680a20d1aa51ee65bb48af119d961c314377f20192", "end_ms": 900.0, "fade_out_ms": 30.0}]},
+    {"output": "wind_gust_warning.ogg", "event": "S-1.36 wind_gust_warning", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.36_wind_gust_warning.wav", "sha256": "354b329e92c7a641320548047bf05c600bc35a9300c8c9cda71049585bdec0b9", "end_ms": 2100.0, "fade_out_ms": 30.0}]},
+    {"output": "wind_gust.ogg", "event": "S-1.37 wind_gust", "tier": "feedback", "stereo": true, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.37_wind_gust.wav", "sha256": "d0fa414f20cdcc7c43dd6a6a72945efd459f0143e03a28e2d6a8747f2d63db6e"}]},
+    {"output": "tile_flip_01.ogg", "event": "S-1.38 tile_flip (variant 01)", "tier": "ui", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.38_tile_flip_01.wav", "sha256": "29afb13f2d626e6566d9c8d007c3ed2918f01abd074f2e1d923b0ab5297eca1c", "end_ms": 210.0, "fade_out_ms": 30.0}]},
+    {"output": "tile_flip_02.ogg", "event": "S-1.38 tile_flip (variant 02)", "tier": "ui", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.38_tile_flip_02.wav", "sha256": "f408697ce1b92b96e57ec298f7f8c23d4752a1e4bf90aec59b0eccbdf82f6894", "end_ms": 190.0, "fade_out_ms": 30.0}]},
+    {"output": "tile_flip_03.ogg", "event": "S-1.38 tile_flip (variant 03)", "tier": "ui", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.38_tile_flip_03.wav", "sha256": "b994380dc32e1a97fca010a8f097679e8c5cd6ddc56c92e25d9cfa9bf9fb1058", "end_ms": 240.0, "fade_out_ms": 30.0}]},
+    {"output": "weather_warning.ogg", "event": "S-1.39 weather_warning", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.39_weather_warning.wav", "sha256": "f4b66450e7d7a4837e37f2b41a0b8b62f2c4e2150aa91f380f8caaa203606858", "end_ms": 1080.0, "fade_out_ms": 30.0}]},
+    {"output": "weather_warning_good.ogg", "event": "S-1.40 weather_warning_good", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.40_weather_warning_good.wav", "sha256": "c68ee4351ba98c183b5003c752ce7efb449017805d154d8839be21669acff8ce", "end_ms": 980.0, "fade_out_ms": 30.0}]},
+    {"output": "golden_hour.ogg", "event": "S-1.41 golden_hour", "tier": "stinger", "stereo": true, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.41_golden_hour.wav", "sha256": "a2ba0a1d8c17e311416154239eb753780a64a495bc07099952fbb89b57dfb755", "end_ms": 1740.0, "fade_out_ms": 30.0}]},
+    {"output": "blizzard_start.ogg", "event": "S-1.43 blizzard_start", "tier": "feedback", "stereo": true, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.43_blizzard_start.wav", "sha256": "0a7cbd73b3f2b0928cfc6af3f759f99820f020a577f7be46f983ccc5dabfc80f"}]},
+    {"output": "eruption_start.ogg", "event": "S-1.45 eruption_start", "tier": "feedback", "stereo": true, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.45_eruption_start.wav", "sha256": "705602ef4b55562c254c310bca55f280e7e7905e0414c833b5d29f231bd1fd50", "end_ms": 2580.0, "fade_out_ms": 30.0}]},
+    {"output": "lava_bomb_fall.ogg", "event": "S-1.46 lava_bomb_fall", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.46_lava_bomb_fall.wav", "sha256": "fc3b88cbe3a5c7b18c7a4d60c889ffaf0a613937519df3b6420dfca0f61f6d2d", "end_ms": 870.0, "fade_out_ms": 30.0}]},
+    {"output": "lava_bomb_impact.ogg", "event": "S-1.47 lava_bomb_impact", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.47_lava_bomb_impact.wav", "sha256": "030b1a643b8b88e98141d027f4386810691e70dd31567754cc34643da337a37f"}]},
+    {"output": "thunder_roll.ogg", "event": "S-1.48 thunder_roll", "tier": "feedback", "stereo": true, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.48_thunder_roll.wav", "sha256": "9b7a20c2b293c044b3fcef71403cecbd057681e931cf6df6a1370ef26eecdc23", "end_ms": 3060.0, "fade_out_ms": 30.0}]},
+    {"output": "thunder_strike_01.ogg", "event": "S-1.49 thunder_strike (variant 01)", "tier": "feedback", "stereo": true, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.49_thunder_strike_01.wav", "sha256": "d842ecf1a690570732741ffe560fc7f2988c2d1d1c5bf2dd773c9200fa3d881c"}]},
+    {"output": "thunder_strike_02.ogg", "event": "S-1.49 thunder_strike (variant 02)", "tier": "feedback", "stereo": true, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.49_thunder_strike_02.wav", "sha256": "add57bfa4f6e21cbcd3a1210cace9259f8739070618402a5fb1364d2e6d00f8f", "end_ms": 860.0, "fade_out_ms": 30.0}]},
+    {"output": "weather_end.ogg", "event": "S-1.51 weather_end", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.51_weather_end.wav", "sha256": "d74ee117d8ebc85e65033d047c84df478561ca0dc8abb9a8e9e058a87afb6753", "end_ms": 890.0, "fade_out_ms": 30.0}]},
+    {"output": "spinner_flip.ogg", "event": "S-1.54 spinner_flip", "tier": "ui", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.54_spinner_flip.wav", "sha256": "037aab6e2328258ebd871e8a503b6df621ce0e9134e0e3c97d76cc497faacba0", "end_ms": 460.0, "fade_out_ms": 30.0}]},
+    {"output": "fade_out.ogg", "event": "S-1.55 fade_out", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.55_fade_out.wav", "sha256": "31a663399f8bb2d758f95ab750a733ed0be9efff4f708474f3c1794020c53ead", "end_ms": 710.0, "fade_out_ms": 30.0}]},
+    {"output": "chain_rattle.ogg", "event": "S-1.56 chain_rattle", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.56_chain_rattle.wav", "sha256": "99e5e1cf25b5720d6c7eb901783705edcf2aeb36cf54cc186f433080a5f76324", "end_ms": 510.0, "fade_out_ms": 30.0}]},
+    {"output": "chain_break.ogg", "event": "S-1.57 chain_break", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.57_chain_break.wav", "sha256": "8b758b59e0633cc42f172afef792452e288a5e18a36717ba558d98d0ffeecbed", "end_ms": 580.0, "fade_out_ms": 30.0}]},
+    {"output": "board_turn_warning.ogg", "event": "S-1.58 board_turn_warning", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.58_board_turn_warning.wav", "sha256": "e5760e26e289547d181be72066a43641c5e3b186bde5622b60773e19960c7046", "end_ms": 3090.0, "fade_out_ms": 30.0}]},
+    {"output": "anchor_hold.ogg", "event": "S-1.60 anchor_hold", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.60_anchor_hold.wav", "sha256": "00f6fbfe3459ccbef8d33e31e6bd38a73f83185f2766c6ae2ba5df38f7e0db8a", "end_ms": 510.0, "fade_out_ms": 30.0}]},
+    {"output": "target_mode.ogg", "event": "S-1.65 target_mode", "tier": "ui", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.65_target_mode.wav", "sha256": "f41c3dfefc3a3c156e1806a2282ec22725e93487c0f65d4aae2458047d031bfa", "end_ms": 300.0, "fade_out_ms": 30.0}]},
+    {"output": "target_pick.ogg", "event": "S-1.66 target_pick", "tier": "ui", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.66_target_pick.wav", "sha256": "0c8cf0546fdac9039494d524e7db067194ca3a85b7f77adc9e18506c42d88d31", "end_ms": 140.0, "fade_out_ms": 30.0}]},
+    {"output": "target_cancel.ogg", "event": "S-1.67 target_cancel", "tier": "ui", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.67_target_cancel.wav", "sha256": "eda3fa50933fa9228f0e04d343245b4e3d85c5b6d8562b3a8591526459836781", "end_ms": 430.0, "fade_out_ms": 30.0}]},
+    {"output": "revive.ogg", "event": "S-1.68 revive", "tier": "stinger", "stereo": true, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.68_revive.wav", "sha256": "fe62a4b1dd1638578700580ea36bfdbc9043704db7595ef186982d9aef701935", "end_ms": 1770.0, "fade_out_ms": 30.0}]},
+    {"output": "boss_damage_01.ogg", "event": "S-1.69 boss_damage (variant 01)", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.69_boss_damage_01.wav", "sha256": "1062ced403309b3b4c40521f9b2eb8ecb5477d66881dfb5377081f2ee7bcf1dd", "end_ms": 230.0, "fade_out_ms": 30.0}]},
+    {"output": "boss_damage_02.ogg", "event": "S-1.69 boss_damage (variant 02)", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.69_boss_damage_02.wav", "sha256": "26c1d895a96617de739871a50271b198b2c5838daf753658375329d96026bfe6", "end_ms": 260.0, "fade_out_ms": 30.0}]},
+    {"output": "boss_damage_03.ogg", "event": "S-1.69 boss_damage (variant 03)", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.69_boss_damage_03.wav", "sha256": "e3adc1bc01b2fada510d1fcde1d2abf72aabc7a3c5f499841a33e8a9f3961c50", "end_ms": 190.0, "fade_out_ms": 30.0}]},
+    {"output": "boss_phase_two.ogg", "event": "S-1.70 boss_phase_two", "tier": "stinger", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.70_boss_phase_two.wav", "sha256": "37efdeff46f85539da8f8c76ba51ca72dd6a7bbf571f9884b73e522da2781a73", "end_ms": 1610.0, "fade_out_ms": 30.0}]},
+    {"output": "boss_countdown_tick.ogg", "event": "S-1.71 boss_countdown_tick", "tier": "ui", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.71_boss_countdown_tick.wav", "sha256": "2e263d95f413592cb7eb6a91eaeaa585ca6bd894a9e449e79aa8144e491048e4", "end_ms": 210.0, "fade_out_ms": 30.0}]},
+    {"output": "boss_defeated.ogg", "event": "S-1.72 boss_defeated", "tier": "stinger", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.72_boss_defeated.wav", "sha256": "40be39aae50f681b797b7c2e4cc5cc818a20e4c1a344141762aacb4171b2471b", "end_ms": 1670.0, "fade_out_ms": 30.0}]},
+    {"output": "mole_king_intro.ogg", "event": "S-1.73 mole_king_intro", "tier": "stinger", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.73_mole_king_intro.wav", "sha256": "ea1e6c4c32b9ee1aa3d6d55401b92f20c778d6d80775bd8e82c3d0bd170fee5d", "end_ms": 1860.0, "fade_out_ms": 30.0}]},
+    {"output": "mole_king_telegraph.ogg", "event": "S-1.74 mole_king_telegraph", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.74_mole_king_telegraph.wav", "sha256": "2da39625300452ae91ae80fe29b18a648542ea42bec41ac38e8edf8b686508df", "end_ms": 1140.0, "fade_out_ms": 30.0}]},
+    {"output": "mole_king_steal.ogg", "event": "S-1.75 mole_king_steal", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.75_mole_king_steal.wav", "sha256": "d5786d07f9b784eea841ef4c4838715e972e0d527dddd87766880d49066f0c99"}]},
+    {"output": "mole_king_hurt_01.ogg", "event": "S-1.76 mole_king_hurt (variant 01)", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.76_mole_king_hurt_01.wav", "sha256": "8b428fd553fed948d5332b090fc56b6f14d9b1c5a4e9d7e15043799235cec20a", "end_ms": 480.0, "fade_out_ms": 30.0}]},
+    {"output": "mole_king_hurt_02.ogg", "event": "S-1.76 mole_king_hurt (variant 02)", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.76_mole_king_hurt_02.wav", "sha256": "cc37ba522393ba47b5fff73011e58e12e0f2dec4628c02fa988407c967a04ee3", "end_ms": 500.0, "fade_out_ms": 30.0}]},
+    {"output": "mole_king_hurt_03.ogg", "event": "S-1.76 mole_king_hurt (variant 03)", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.76_mole_king_hurt_03.wav", "sha256": "84b131fcff47491bfebbdfb4cb0c07435eab8254aafe56f69f9723b60438c497", "end_ms": 430.0, "fade_out_ms": 30.0}]},
+    {"output": "mole_king_bonk.ogg", "event": "S-1.77 mole_king_bonk", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.77_mole_king_bonk.wav", "sha256": "9056d7c68a76eaba96e761166ef038c80caef15bf78aad7b2049901932c8d75e", "end_ms": 410.0, "fade_out_ms": 30.0}]},
+    {"output": "letter_return.ogg", "event": "S-1.78 letter_return", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.78_letter_return.wav", "sha256": "687e956dc9183b5c613c8697df261307c1d0cbd755a1e41897e416f129522a48", "offset_ms": 0.0, "gain_db": 0.0, "end_ms": 290.0, "fade_out_ms": 30.0}, {"work": "elevenlabs-sfx", "source": "S-1.78_letter_return_layer2.wav", "sha256": "1f3a7a0420d5be4759c9aa2b70eeb19cf1e6d7b8c49c65907d1679402978ae5f", "offset_ms": 50.0, "gain_db": -4.0}]},
+    {"output": "mole_king_enraged.ogg", "compressor": "acompressor=threshold=0.035:ratio=5:attack=0.2:release=40:detection=peak:link=maximum", "event": "S-1.79 mole_king_enraged", "tier": "stinger", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.79_mole_king_enraged.wav", "sha256": "363b5f7eb0e6a3d0abec7ed4a426b47cb8220353eed654c1041ea81b5a5b0475", "end_ms": 1000.0, "fade_out_ms": 30.0}]},
+    {"output": "mole_king_defeat.ogg", "compressor": "acompressor=threshold=0.035:ratio=5:attack=0.2:release=40:detection=peak:link=maximum", "event": "S-1.80 mole_king_defeat", "tier": "stinger", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.80_mole_king_defeat.wav", "sha256": "1875072f2b0fddc383ffbe33475c85b5518c398363225257f6536c9e72ef73ec", "end_ms": 2610.0, "fade_out_ms": 30.0}]},
+    {"output": "ice_dragon_intro.ogg", "event": "S-1.81 ice_dragon_intro", "tier": "stinger", "stereo": true, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.81_ice_dragon_intro.wav", "sha256": "32c0ed30db2f5e15b5966d11ef5428e708e45369f51a772e9928d4f466ecf9f2", "end_ms": 1850.0, "fade_out_ms": 30.0}]},
+    {"output": "ice_dragon_telegraph.ogg", "event": "S-1.82 ice_dragon_telegraph", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.82_ice_dragon_telegraph.wav", "sha256": "24b76c2bc52dce53290bfa8a9cc6cf124631ae0f05487f670d5e945c13de36ff"}]},
+    {"output": "ice_dragon_breath.ogg", "event": "S-1.83 ice_dragon_breath", "tier": "feedback", "stereo": true, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.83_ice_dragon_breath.wav", "sha256": "33e696156618ab94c46179466c7271eaf6305c5871fe77385bf7d0c026d7463a"}]},
+    {"output": "ice_dragon_hurt_01.ogg", "event": "S-1.84 ice_dragon_hurt (variant 01)", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.84_ice_dragon_hurt_01.wav", "sha256": "c8d56deedb3029b903b8426daadd21e40d95a807069f43bb53a31d676aba8903"}]},
+    {"output": "ice_dragon_hurt_02.ogg", "event": "S-1.84 ice_dragon_hurt (variant 02)", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.84_ice_dragon_hurt_02.wav", "sha256": "df9f16014524688aee41845a6353649aa11ad4e10b89104c8e8ff28dc9890ae2"}]},
+    {"output": "ice_dragon_hurt_03.ogg", "event": "S-1.84 ice_dragon_hurt (variant 03)", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.84_ice_dragon_hurt_03.wav", "sha256": "0521bc473750045263de720d7428930300c7ccf7c1880009d5cc60c531b0bbbe"}]},
+    {"output": "ice_dragon_enraged.ogg", "event": "S-1.85 ice_dragon_enraged", "tier": "stinger", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.85_ice_dragon_enraged.wav", "sha256": "124d5b4e073a7b859b4fd54d4b3e2df96f181ce7f897bff495f42e5a176b99b6", "end_ms": 1580.0, "fade_out_ms": 30.0}]},
+    {"output": "ice_dragon_defeat.ogg", "event": "S-1.86 ice_dragon_defeat", "tier": "stinger", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.86_ice_dragon_defeat.wav", "sha256": "84839391e425bca067496650ed8bf19436b9ed1d1af33590f5fe7d88561c4f22"}]},
+    {"output": "fire_dragon_arrival.ogg", "event": "S-1.87 fire_dragon_arrival", "tier": "stinger", "stereo": true, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.87_fire_dragon_arrival.wav", "sha256": "a3e365516fe2a7e01c2bcacd9209e005a11d5537853908f79e1d6c5b679f8a7f", "end_ms": 2230.0, "fade_out_ms": 30.0}]},
+    {"output": "fire_dragon_inhale.ogg", "event": "S-1.88 fire_dragon_inhale", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.88_fire_dragon_inhale.wav", "sha256": "55889e24076e86156a0312f2969088a18a66bb2cee8342783cfb741e534c7b40", "end_ms": 2690.0, "fade_out_ms": 30.0}]},
+    {"output": "fire_dragon_breath.ogg", "event": "S-1.89 fire_dragon_breath", "tier": "feedback", "stereo": true, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.89_fire_dragon_breath.wav", "sha256": "84ccf8734299992125a8e5e6fc0239a0e2bc52aadd774d7649e288c9387a72a6", "end_ms": 2020.0, "fade_out_ms": 30.0}]},
+    {"output": "fire_dragon_interrupted.ogg", "event": "S-1.90 fire_dragon_interrupted", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.90_fire_dragon_interrupted.wav", "sha256": "0a4e1449824b0c83d9587cd80e32aa269edb29b563b3d79d197c1fb472338d0d", "end_ms": 1030.0, "fade_out_ms": 30.0}]},
+    {"output": "fire_dragon_hurt_01.ogg", "event": "S-1.91 fire_dragon_hurt (variant 01)", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.91_fire_dragon_hurt_01.wav", "sha256": "0b4e0a305fd859d4ea717f25e3b6128a372f879925a7b38abdd6dfb3069b0153"}]},
+    {"output": "fire_dragon_hurt_02.ogg", "event": "S-1.91 fire_dragon_hurt (variant 02)", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.91_fire_dragon_hurt_02.wav", "sha256": "54fc7230e9142d451cf99a98fb07555a00e9fdf22de612c33e13c4f02d77dc4e"}]},
+    {"output": "fire_dragon_hurt_03.ogg", "event": "S-1.91 fire_dragon_hurt (variant 03)", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.91_fire_dragon_hurt_03.wav", "sha256": "9e973b59d20189796cb0cc5e0d48347558227c34feb6f880a0dc77d3037deaa5"}]},
+    {"output": "fire_dragon_enraged.ogg", "event": "S-1.92 fire_dragon_enraged", "tier": "stinger", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.92_fire_dragon_enraged.wav", "sha256": "e0705eeab7ecdca559743a61e63f43bf6c52c5a4fae5fa8997844d0ed971ba12", "end_ms": 1530.0, "fade_out_ms": 30.0}]},
+    {"output": "fire_dragon_flee.ogg", "event": "S-1.93 fire_dragon_flee", "tier": "stinger", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.93_fire_dragon_flee.wav", "sha256": "37fccbc6322d69a70ce73f631162d4b734883e50e75c1dd2849eb0c3457e5135", "end_ms": 2060.0, "fade_out_ms": 30.0}]},
+    {"output": "thunderbird_intro.ogg", "event": "S-1.94 thunderbird_intro", "tier": "stinger", "stereo": true, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.94_thunderbird_intro.wav", "sha256": "b4c7d444a72ed96af4654c4488761d45fa4609e3a6cb0269d491be6933a701e0", "end_ms": 2060.0, "fade_out_ms": 30.0}]},
+    {"output": "thunderbird_telegraph.ogg", "event": "S-1.96 thunderbird_telegraph", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.96_thunderbird_telegraph.wav", "sha256": "ca3c9251a08a59f6be72673f1d605e05133c5591f749dc73190142c2b8592a6c", "end_ms": 1280.0, "fade_out_ms": 30.0}]},
+    {"output": "thunderbird_gust.ogg", "event": "S-1.97 thunderbird_gust", "tier": "feedback", "stereo": true, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.97_thunderbird_gust.wav", "sha256": "1e3cdc45eeadf4696a5b2e06ec63d513d442b2cb400d2cce49d311deaad76a46", "end_ms": 770.0, "fade_out_ms": 30.0}]},
+    {"output": "thunderbird_hurt_01.ogg", "event": "S-1.98 thunderbird_hurt (variant 01)", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.98_thunderbird_hurt_01.wav", "sha256": "fc9922dc2bfafe906e47c180bd348a62cd7b0ea653dd83bbf447c11f515cda1e"}]},
+    {"output": "thunderbird_hurt_02.ogg", "event": "S-1.98 thunderbird_hurt (variant 02)", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.98_thunderbird_hurt_02.wav", "sha256": "82d04216b2fadbd5fc8246cba98e3db3784662c738531cb76ce238f68c67905d"}]},
+    {"output": "thunderbird_hurt_03.ogg", "event": "S-1.98 thunderbird_hurt (variant 03)", "tier": "feedback", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.98_thunderbird_hurt_03.wav", "sha256": "890542ab5f5e1027965906013eb21635abcae84399af9d4882f5a093f4cee03e"}]},
+    {"output": "thunderbird_enraged.ogg", "event": "S-1.99 thunderbird_enraged", "tier": "stinger", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.99_thunderbird_enraged.wav", "sha256": "df2785cc9a2ccc9470c4f94d2cfbc4e1c910ae73fb876c7335e79477aea59e02", "end_ms": 1510.0, "fade_out_ms": 30.0}]},
+    {"output": "thunderbird_defeat.ogg", "event": "S-1.100 thunderbird_defeat", "tier": "stinger", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.100_thunderbird_defeat.wav", "sha256": "00dce28cc65c99fa04a062edfe73d1ce826e45c5b2ccc7a49775acd89532efd1", "end_ms": 1840.0, "fade_out_ms": 30.0}]},
+    {"output": "bomb_fuse_loop.ogg", "event": "S-1.17 bomb_fuse_loop", "tier": "subtle", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.17_bomb_fuse_loop.wav", "sha256": "df6545957125c3d6231c20470a4486b72ba547b52188d0562ef2e941abad0e0e"}], "loop": true},
+    {"output": "lava_loop.ogg", "event": "S-1.22 lava_loop", "tier": "subtle", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.22_lava_loop.wav", "sha256": "03cbe744fa7d5a705141d2b145b06eaedfa19d1da0d87049852374cba9ab7277"}], "loop": true},
+    {"output": "burning_loop.ogg", "event": "S-1.24 burning_loop", "tier": "subtle", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.24_burning_loop.wav", "sha256": "c6c70ef3a75e40c038dee3ee1c34d3e64186e21b72f4d7d7a323516149a91084"}], "loop": true},
+    {"output": "lightning_charged_loop.ogg", "event": "S-1.30 lightning_charged_loop", "tier": "subtle", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.30_lightning_charged_loop.wav", "sha256": "5ff3d125715160230c63f032da821ef7d4eb00989f947f05b3020cd35ff62c43"}], "loop": true},
+    {"output": "water_loop.ogg", "event": "S-1.35 water_loop", "tier": "subtle", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.35_water_loop.wav", "sha256": "ff4fb599dabc85ca0efc9cf73acc9be8c39b57dd9823ecd8587a1c5a4681d36e"}], "loop": true},
+    {"output": "golden_hour_loop.ogg", "event": "S-1.42 golden_hour_loop", "tier": "subtle", "stereo": true, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.42_golden_hour_loop.wav", "sha256": "f1ae1d42b959f1a0bf074c7d18508cf58265084b7610a4dab7164861f0d98497"}], "loop": true},
+    {"output": "blizzard_loop.ogg", "event": "S-1.44 blizzard_loop", "tier": "subtle", "stereo": true, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.44_blizzard_loop.wav", "sha256": "1588c0bd9437bdeb76512eeb10e40919d8eb5990e29207c59a16cfa3b83390d8"}], "loop": true},
+    {"output": "rain_loop.ogg", "event": "S-1.50 rain_loop", "tier": "subtle", "stereo": true, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.50_rain_loop.wav", "sha256": "fca9ea51c585862b58724f08f132659b8dbfffaa019d472e608b833c5f207db2"}], "loop": true},
+    {"output": "thunderbird_hover_loop.ogg", "event": "S-1.95 thunderbird_hover_loop", "tier": "subtle", "stereo": false, "layers": [{"work": "elevenlabs-sfx", "source": "S-1.95_thunderbird_hover_loop.wav", "sha256": "005fba6623c17c07a1cd488d6dfa3eb9edcfb3a2f17be6b38bb210bfde4d6a89"}], "loop": true}
+  ],
+  "music": [
+    {
+      "output": "menu.ogg", "event": "MusicTrack.Menu", "kind": "loop", "target_lufs": -20.0, "work": "mintodog-cozy-puzzle-title",
+      "source": "opengameart/cozy-puzzle-title/cozy_puzzle_title_bpm95_0.ogg", "sha256": "7876ee29cc5ddbe2442683e989e10e8f6d1526ddd45f5a58d02b8670df3949ec",
+      "loop": "whole file (24 bars at 95 BPM)"
+    },
+    {
+      "output": "focus_1.ogg", "event": "MusicTrack.Focus1", "kind": "loop", "target_lufs": -20.0, "work": "pablo-pleasant-creek",
+      "source": "opengameart/pleasant-creek/x_Pleasant Creek Pack/Pleasant Creek Pack/Pleasant Creek Loop.wav", "sha256": "e7600640c79dcc67d1b9038ea238e76b4f4fa95ffb6c234c3c44dc3647b9f13d",
+      "loop": "whole file (designed loop WAV)"
+    },
+    {
+      "output": "focus_2.ogg", "event": "MusicTrack.Focus2", "kind": "loop", "target_lufs": -20.0, "work": "mintodog-cozy-puzzle-in-game-1",
+      "source": "opengameart/cozy-puzzle-in-game-1/cozy_puzzle_in-game_1_bpm118_0.ogg", "sha256": "afa440cb8814907b215b285a0503d39b125b6c83d9fca3f686c969107f04c7f7",
+      "loop": "whole file (64 bars at 118 BPM)"
+    },
+    {
+      "output": "focus_3.ogg", "event": "MusicTrack.Focus3", "kind": "loop", "target_lufs": -20.0, "work": "mintodog-cozy-puzzle-in-game-2",
+      "source": "opengameart/cozy-puzzle-in-game-2/cozy_puzzle_in-game_2_bpm90_0.ogg", "sha256": "364165e65a7103a17d54ff3b1c0e33149dcee6db33eae082e8d63b658804fcc7",
+      "loop": "whole file (48 bars at 90 BPM)"
+    },
+    {
+      "output": "results_clear.ogg", "event": "MusicTrack.ResultsClear", "kind": "stinger", "target_lufs": -18.0, "work": "mintodog-cozy-puzzle-clear",
+      "source": "opengameart/cozy-puzzle-jingle-result/x_ogg_cozy_puzzle_jingle_result/ogg_Cozy Puzzle Jingle & Result/Cozy Puzzle Clear (Jingle).ogg", "sha256": "681d73bf4a57f96aafa7da125a5f2229949dd8e25ac3fdcfb439b335dc3ddc68"
+    },
+    {
+      "output": "new_high_score.ogg", "event": "MusicTrack.NewHighScore", "kind": "stinger", "target_lufs": -18.0, "work": "pablo-lively-meadow-fanfare",
+      "source": "opengameart/lively-meadow-victory-fanfare-and-song/x_Lively Meadow Collection_0/Lively Meadow Collection/Lively Meadow Victory Fanfare.wav", "sha256": "feba10aa8b015c6965002372914b71000940112b76463e7564496ec3e1c8007d"
+    },
+    {"output": "boss_mole_king.ogg", "event": "MusicTrack.BossMoleKing", "kind": "loop", "target_lufs": -20.0, "work": "elevenlabs-music-boss-mole-king", "source": "S-2.1_boss_mole_king.flac", "sha256": "de3be04551ce81d492fd099501de0cca70a14340cd7c10036a50688aa021ca6c", "loop": "whole file (44 bars at 112 BPM, one-beat wrap cross-fade)"},
+    {"output": "boss_mole_king_phase2.ogg", "event": "MusicTrack.BossMoleKingPhase2", "kind": "loop", "target_lufs": -18.37, "work": "elevenlabs-music-boss-mole-king", "source": "S-2.1_boss_mole_king_phase2.flac", "sha256": "3a0e99e689e107255da406a0764f6c9fcebce0da474456138c4e7e9eda9a9da2", "loop": "whole file (44 bars at 112 BPM, one-beat wrap cross-fade)"},
+    {"output": "boss_ice_dragon.ogg", "event": "MusicTrack.BossIceDragon", "kind": "loop", "target_lufs": -20.0, "work": "elevenlabs-music-boss-ice-dragon", "source": "S-2.2_boss_ice_dragon.flac", "sha256": "6bd1247f299bae72d8a07bbdb804f15ec4837249bf4019ac7ba014b66e4c9267", "loop": "whole file (40 bars at 100 BPM, one-beat wrap cross-fade)"},
+    {"output": "boss_ice_dragon_phase2.ogg", "event": "MusicTrack.BossIceDragonPhase2", "kind": "loop", "target_lufs": -19.49, "work": "elevenlabs-music-boss-ice-dragon", "source": "S-2.2_boss_ice_dragon_phase2.flac", "sha256": "2fa8ce0018a6fd1d2984ae3167cb20140a248845f86cd18ffe45b9506ad92491", "loop": "whole file (40 bars at 100 BPM, one-beat wrap cross-fade)"},
+    {"output": "boss_fire_dragon.ogg", "event": "MusicTrack.BossFireDragon", "kind": "loop", "target_lufs": -20.0, "work": "elevenlabs-music-boss-fire-dragon", "source": "S-2.3_boss_fire_dragon.flac", "sha256": "70f9b5fbad3b20a7c7c7a5fd8cedbc069d7cd35d10dd5969a5a9ff14a4a28929", "loop": "whole file (48 bars at 120 BPM, one-beat wrap cross-fade)"},
+    {"output": "boss_fire_dragon_phase2.ogg", "event": "MusicTrack.BossFireDragonPhase2", "kind": "loop", "target_lufs": -18.02, "work": "elevenlabs-music-boss-fire-dragon", "source": "S-2.3_boss_fire_dragon_phase2.flac", "sha256": "dafcb2d1859e462745287377241cd2b5343e30cc2e12bc64c3c2225673d7622d", "loop": "whole file (48 bars at 120 BPM, one-beat wrap cross-fade)"},
+    {"output": "boss_thunderbird.ogg", "event": "MusicTrack.BossThunderbird", "kind": "loop", "target_lufs": -20.0, "work": "elevenlabs-music-boss-thunderbird", "source": "S-2.4_boss_thunderbird.flac", "sha256": "cfdbb67d561a7ffc764948f4a360688f1c5cd09987da72e0c86a9056174cb4ad", "loop": "whole file (56 bars at 140 BPM, one-beat wrap cross-fade)"},
+    {"output": "boss_thunderbird_phase2.ogg", "event": "MusicTrack.BossThunderbirdPhase2", "kind": "loop", "target_lufs": -18.74, "work": "elevenlabs-music-boss-thunderbird", "source": "S-2.4_boss_thunderbird_phase2.flac", "sha256": "e6cff1a0f7abb0d893c0fc6277ddcd3522df4fe2e8c7b789c799d1f304e0089c", "loop": "whole file (56 bars at 140 BPM, one-beat wrap cross-fade)"}
+  ]
+}

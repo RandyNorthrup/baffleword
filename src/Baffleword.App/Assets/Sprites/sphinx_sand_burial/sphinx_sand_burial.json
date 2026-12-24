@@ -1,0 +1,219 @@
+{
+  "name": "sphinx_sand_burial",
+  "frame_width": 320,
+  "frame_height": 320,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 160.0,
+    "y": 164.0,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Sphinx sand burial: the Sand hazard tile overlay (a buried letter, half visible). 16 frames at 12 fps: sand pours onto the tile and piles up over its lower two thirds (frames 1-11), then settles; the last frame (buried_frame) is the buried state: hold it as a static overlay while the tile is buried. To dig it out (the player traces over it twice), play the sheet backwards: the heap sinks and the grains fly up. The pivot is the tile centre; scale by on-screen tile / tile_size_px. The top third of the tile stays clear, so the top half of the letter reads.",
+  "tile_rect": [
+    64,
+    68,
+    192,
+    192
+  ],
+  "footprint": {
+    "tiles": [
+      1,
+      1
+    ],
+    "rect": [
+      64,
+      68,
+      192,
+      192
+    ],
+    "grid_gap_px": 12
+  },
+  "pivot": {
+    "x": 160.0,
+    "y": 164.0,
+    "kind": "tile_center"
+  },
+  "suggested_duration_ms": 1333,
+  "source": "anim/raw/sphinx-sand_burial-v2.png",
+  "buried_frame": 16,
+  "reversible": true,
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "one AI image (the buried state) revealed procedurally from the bottom up, with procedural falling grains and dust",
+    "ai_originals": [
+      {
+        "file": "raw/sphinx-sand_burial-v2.png",
+        "sha256": "b0e6b0d51b3e3242a8f8b7a02365d432bb44fc0273260cd5a9114e7874a581eb",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "atlas": {
+    "pages": [
+      {
+        "file": "sphinx_sand_burial_p0.webp",
+        "width": 780,
+        "height": 1344
+      }
+    ],
+    "frames": [
+      [
+        0,
+        520,
+        1079,
+        236,
+        117,
+        45,
+        203
+      ],
+      [
+        0,
+        262,
+        4,
+        254,
+        300,
+        33,
+        14
+      ],
+      [
+        0,
+        4,
+        4,
+        254,
+        313,
+        33,
+        3
+      ],
+      [
+        0,
+        4,
+        321,
+        254,
+        276,
+        33,
+        3
+      ],
+      [
+        0,
+        520,
+        4,
+        254,
+        279,
+        33,
+        3
+      ],
+      [
+        0,
+        520,
+        321,
+        254,
+        265,
+        33,
+        13
+      ],
+      [
+        0,
+        4,
+        601,
+        254,
+        260,
+        33,
+        18
+      ],
+      [
+        0,
+        520,
+        601,
+        254,
+        251,
+        33,
+        27
+      ],
+      [
+        0,
+        262,
+        601,
+        254,
+        257,
+        33,
+        21
+      ],
+      [
+        0,
+        262,
+        321,
+        254,
+        267,
+        33,
+        11
+      ],
+      [
+        0,
+        4,
+        865,
+        254,
+        210,
+        33,
+        68
+      ],
+      [
+        0,
+        262,
+        1079,
+        254,
+        153,
+        33,
+        125
+      ],
+      [
+        0,
+        4,
+        1079,
+        254,
+        155,
+        33,
+        123
+      ],
+      [
+        0,
+        262,
+        865,
+        254,
+        175,
+        33,
+        103
+      ],
+      [
+        0,
+        520,
+        865,
+        254,
+        162,
+        33,
+        116
+      ],
+      [
+        0,
+        4,
+        1238,
+        254,
+        99,
+        33,
+        179
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "6eb5855d0a0002e55dbf8839142081aef21cf0e51cf5b656af59ed0d56b3d47a",
+    "json": "e453eeb95cb4126338978c12f6b784860219ab9db67cde3426728042fb353a4d"
+  },
+  "pack": "boss-sphinx"
+}

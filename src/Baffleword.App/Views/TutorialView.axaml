@@ -1,0 +1,114 @@
+<!-- SPDX-FileCopyrightText: 2025-2026 Randy Northrup -->
+<!-- SPDX-License-Identifier: MIT -->
+<UserControl x:Class="Baffleword.App.Views.TutorialView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:b="using:Baffleword.App.Behaviors"
+             xmlns:vm="using:Baffleword.App.ViewModels"
+             xmlns:controls="using:Baffleword.App.Controls"
+             xmlns:fxa="using:Baffleword.Fx.Avalonia"
+             x:DataType="vm:TutorialViewModel">
+  <UserControl.Styles>
+    <Style Selector="Border.tutorial-cell:focus-visible controls|NineSliceFrame.tile">
+      <Setter Property="ShowsFocus" Value="True" />
+    </Style>
+  </UserControl.Styles>
+  <!-- The tracing tutorial: a small untimed board in the game's own tray and tiles, with a coach mark above it that
+       says what to do, and the button it points at turned to the primary look. -->
+  <Grid RowDefinitions="Auto,Auto,*,Auto">
+    <fxa:LivingScene Grid.RowSpan="4" x:Name="Scene" Scene="{DynamicResource Look.Scene.Game}" />
+
+    <controls:NineSliceFrame Grid.Row="0" Classes="plaque" Margin="0,14,0,8" HorizontalAlignment="Center">
+      <controls:HeadingText Text="How to Trace" Classes="h1" HorizontalAlignment="Center" />
+    </controls:NineSliceFrame>
+
+    <controls:NineSliceFrame Grid.Row="1"
+                             x:Name="CoachMark"
+                             Classes="card"
+                             MaxWidth="660"
+                             Margin="24,0,24,10"
+                             Padding="22,14">
+      <StackPanel Spacing="6">
+        <TextBlock x:Name="CoachText"
+                   Text="{Binding CoachText}"
+                   Classes="reading"
+                   TextWrapping="Wrap"
+                   TextAlignment="Center" />
+        <TextBlock Text="Use arrows to move, Space to select, and Enter to submit." Classes="caption" TextAlignment="Center" TextWrapping="Wrap" />
+        <TextBlock x:Name="FeedbackText"
+                   Text="{Binding FeedbackText}"
+                   Classes="reading"
+                   TextWrapping="Wrap"
+                   TextAlignment="Center"
+                   IsVisible="{Binding FeedbackText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+      </StackPanel>
+    </controls:NineSliceFrame>
+
+    <!-- In a small window a longer coach mark leaves the board less height: the whole board shrinks, so its tiles stay
+         square and apart. -->
+    <Viewbox Grid.Row="2" StretchDirection="DownOnly" HorizontalAlignment="Center" VerticalAlignment="Center">
+      <controls:NineSliceFrame Classes="tray" Padding="11">
+        <controls:NineSliceFrame Classes="tray-inner" Padding="8">
+          <ItemsControl x:Name="Board" KeyDown="OnBoardKey" KeyboardNavigation.TabNavigation="Once"
+                        ItemsSource="{Binding Tiles}"
+                        Background="Transparent"
+                        PointerPressed="OnBoardPressed"
+                        PointerMoved="OnBoardMoved"
+                        PointerReleased="OnBoardReleased"
+                        PointerCaptureLost="OnBoardCaptureLost">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <UniformGrid Columns="3" Rows="3" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:TutorialTileViewModel">
+                <Border Classes="tutorial-cell" Focusable="True" FocusAdorner="{x:Null}" AutomationProperties.Name="{Binding SpokenName}" Background="Transparent" Padding="5" Tag="{Binding}">
+                  <controls:NineSliceFrame Classes="tile"
+                                           Classes.selected="{Binding IsSelected}"
+                                           Classes.lit="{Binding IsLit}"
+                                           Width="96"
+                                           Height="96"
+                                           IsHitTestVisible="False">
+                    <controls:TileGlyph Classes="tile-letter"
+                                        Classes.selected="{Binding IsSelected}"
+                                        Text="{Binding Letter}"
+                                        FontSize="48"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center" />
+                  </controls:NineSliceFrame>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </controls:NineSliceFrame>
+      </controls:NineSliceFrame>
+    </Viewbox>
+
+    <StackPanel Grid.Row="3"
+                Orientation="Horizontal"
+                HorizontalAlignment="Center"
+                Spacing="12"
+                Margin="0,12,0,16">
+      <Button x:Name="RotateButton"
+              Content="Rotate"
+              Command="{Binding RotateCommand}"
+              Classes.primary="{Binding IsRotateTarget}"
+              Classes.secondary="{Binding !IsRotateTarget}"
+              MinWidth="120" />
+      <Button x:Name="PauseButton"
+              Content="Pause"
+              Command="{Binding PauseCommand}"
+              Classes.primary="{Binding IsPauseTarget}"
+              Classes.secondary="{Binding !IsPauseTarget}"
+              MinWidth="120" />
+      <Button x:Name="FinishButton"
+              Content="{Binding FinishText}"
+              Command="{Binding FinishCommand}"
+              b:InitialFocus.IsPrimary="True"
+              Classes.primary="{Binding IsDone}"
+              Classes.secondary="{Binding !IsDone}"
+              MinWidth="120" />
+    </StackPanel>
+  </Grid>
+</UserControl>

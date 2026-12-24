@@ -1,0 +1,60 @@
+[
+  {
+    "id": "jungle",
+    "rows": [
+      "monkey",
+      null,
+      null,
+      "ants"
+    ],
+    "prompt": "Production illustration atlas for Baffleword, a richly painted family fantasy tabletop puzzle game. Transparent full PNG background. Precisely four horizontal rows by three equal columns, twelve separate isolated full-body illustrated figures, one centered sprite per evenly spaced cell. Each row depicts the SAME individual in three distinct poses left to right. Face generally left toward the player; front three-quarter perspective. Polished chunky silhouettes, expressive eyes, tangible hand-painted material, soft directional warm rim lighting and a crisp edge readable at 100px. Consistent anatomy, scale and colors across each row. Allocate a generous, fully transparent gap between every cell, including wing tips and effects. Absolutely no ground, no environment, no panels, no lines, no text, no numbers, no labels, no logos, no borders, no contact shadow below a sprite. The first and last columns must be entirely inside the frame. Make characters large enough to render as standalone sprites. Landscape canvas where possible. Rows from top to bottom: An impish golden capuchin monkey, long prehensile tail curled into a hook, carrying a small mahogany letter die (blank, no marks). Poses: hanging by tail, grasping die, leaping away.\n\nFriendly emerald toucan, oversized orange-and-teal curved bill and deep black wing feathers. Poses: banking flight, tipping a tiny fruit from bill, upbeat wing lift.\n\nA jade-and-gold jungle snake, readable broad coils with one continuous anatomical body, tiny copper leaves at tail. Poses: gliding S, coiling tighter, uncoiling forward.\n\nA small squad of three russet leafcutter ants with clearly segmented insect bodies and green leaf fragments. Poses: marching together, cutting leaf, pivoting as a column.",
+    "file": "jungle.png",
+    "sha256": "72d345e4bb5285222de07b963103a3a95d166bb48aaa7793efef644592076a21"
+  },
+  {
+    "id": "jungle-birds",
+    "rows": [
+      "toucan",
+      "snake"
+    ],
+    "prompt": "A two-row, three-column transparent sprite atlas for a premium, richly hand-painted fantasy tabletop word game. Large landscape canvas, SIX isolated full-body characters total, each wholly inside its own cell with a VERY generous completely transparent buffer around every wingtip and tail. Allocate the middle 15 percent of the canvas height to uninterrupted EMPTY TRANSPARENT SPACE. Row one is a friendly emerald-green and charcoal toucan with a vibrant orange beak, rendered as the same bird in three successive action poses, left to right: an overhead banking glide, hovering while letting a tiny ruby fruit fall from its beak, a graceful departing wingstroke. Row two is the same jade-and-gold jungle snake in three poses: gliding in an S shape, tightening its broad coils, uncoiling forward. Only one animal per cell. Keep each within 75 percent of its cell width and 65 percent of its cell height. Expressive faces, polished well-defined outlines and appealing anatomy, cozy amber rim lighting, no text, panels, guide lines, labels, floor, shadows under feet, scenery, frames, or wing/tail crossing cell boundaries. All six characters must read clearly as separate small in-game sprites.",
+    "file": "jungle-birds.png",
+    "sha256": "2b2dc3727baeb73eb4390a42eb13162c65bbd4015f7bc8ec8c644c6e045dd453"
+  },
+  {
+    "id": "mountain",
+    "rows": [
+      "raccoon",
+      "yeti",
+      "sandworm",
+      "golem"
+    ],
+    "prompt": "Production illustration atlas for Baffleword, a richly painted family fantasy tabletop puzzle game. Transparent full PNG background. Precisely four horizontal rows by three equal columns, twelve separate isolated full-body illustrated figures, one centered sprite per evenly spaced cell. Each row depicts the SAME individual in three distinct poses left to right. Face generally left toward the player; front three-quarter perspective. Polished chunky silhouettes, expressive eyes, tangible hand-painted material, soft directional warm rim lighting and a crisp edge readable at 100px. Consistent anatomy, scale and colors across each row. Allocate a generous, fully transparent gap between every cell, including wing tips and effects. Absolutely no ground, no environment, no panels, no lines, no text, no numbers, no labels, no logos, no borders, no contact shadow below a sprite. The first and last columns must be entirely inside the frame. Make characters large enough to render as standalone sprites. Landscape canvas where possible. Rows from top to bottom: A masked woodland raccoon thief in a short russet scarf with a small loose pouch of gold coins. Poses: a wary prowl, reaching for a coin, tripping with coins tumbling near its hands.\n\nAn amiable shaggy ice-blue yeti with a serious brow, broad shoulders and stubby curved horns. Poses: collecting snow, raising a snowball, mid-toss.\n\nAn ochre armored sandworm with scalloped jade plates, a circular mouth, no limbs; show the whole coiled creature with its tapering tail. Poses: low coil, rising in an S, diving in an arc.\n\nA stocky clockwork stone golem with thick clay and slate plates, a brass gear in the chest and moss seams. Poses: bracing, raising one foot, stomping low.",
+    "file": "mountain.png",
+    "sha256": "a00cd53cfda5b1d4658e0984fe1ca7d2ad0a25c11e11a956effa52466e611236"
+  },
+  {
+    "id": "sky",
+    "rows": [
+      "bats",
+      "phoenix",
+      "fairy",
+      "owl"
+    ],
+    "prompt": "Production illustration atlas for Baffleword, a richly painted family fantasy tabletop puzzle game. Transparent full PNG background. Precisely four horizontal rows by three equal columns, twelve separate isolated full-body illustrated figures, one centered sprite per evenly spaced cell. Each row depicts the SAME individual in three distinct poses left to right. Face generally left toward the player; front three-quarter perspective. Polished chunky silhouettes, expressive eyes, tangible hand-painted material, soft directional warm rim lighting and a crisp edge readable at 100px. Consistent anatomy, scale and colors across each row. Allocate a generous, fully transparent gap between every cell, including wing tips and effects. Absolutely no ground, no environment, no panels, no lines, no text, no numbers, no labels, no logos, no borders, no contact shadow below a sprite. The first and last columns must be entirely inside the frame. Make characters large enough to render as standalone sprites. Landscape canvas where possible. Rows from top to bottom: A small flock of five plum-purple bats in a shallow crescent formation, a mix of readable wing angles. Poses: gliding low, wings extended, wheeling apart while staying inside the cell.\n\nA graceful ruby and amber phoenix with a long branching tail, golden-tipped flame feathers. Poses: flying horizontally, circling with wings lifted, sweeping up in a rebirth flare.\n\nA friendly woodland wish fairy with luminous pale green moth wings, golden circlet and a stitched blue dress. Poses: hovering, reaching with a star-shaped seed, laughing and turning to go.\n\nA russet great horned owl with almond-gold eyes and a broad face. Poses: gliding, spreading wings to hoot, turning gently away.",
+    "file": "sky.png",
+    "sha256": "ed394e38e2668077bf0c66cca392d26f8dce8646a2e7783c5b2e9e463741652f"
+  },
+  {
+    "id": "wyrms",
+    "rows": [
+      "storm-drake",
+      "bone-wyrm",
+      "void-dragon",
+      "frost-dragon"
+    ],
+    "prompt": "Production illustration atlas for Baffleword, a richly painted family fantasy tabletop puzzle game. Transparent full PNG background. Precisely four horizontal rows by three equal columns, twelve separate isolated full-body illustrated figures, one centered sprite per evenly spaced cell. Each row depicts the SAME individual in three distinct poses left to right. Face generally left toward the player; front three-quarter perspective. Polished chunky silhouettes, expressive eyes, tangible hand-painted material, soft directional warm rim lighting and a crisp edge readable at 100px. Consistent anatomy, scale and colors across each row. Allocate a generous, fully transparent gap between every cell, including wing tips and effects. Absolutely no ground, no environment, no panels, no lines, no text, no numbers, no labels, no logos, no borders, no contact shadow below a sprite. The first and last columns must be entirely inside the frame. Make characters large enough to render as standalone sprites. Landscape canvas where possible. Rows from top to bottom: A Storm Drake with smooth midnight feathered wings and forked lightning-shaped antlers, copper chest armor, lean birdlike silhouette. Poses: gliding, drawing breath, a short fork of blue lightning.\n\nA Bone Wyrm with distinct ivory ribs, batlike tattered dark-violet wings, ragged jaw, no flesh or blood, emerald spectral eyes. Poses: gliding, drawing breath, a wisp of green curse mist.\n\nA Void Dragon with flowing manta-like wings with sparse star specks, swept-back obsidian crown and ring-shaped tail tip. Poses: gliding, drawing breath, a little crescent of violet starlight.\n\nA Frost Dragon with stocky shoulders, branching translucent ice crests and broad snow-fringed wings. Poses: gliding, drawing breath, a small crystalline frost plume.",
+    "file": "wyrms.png",
+    "sha256": "2b1e47dd8b424320df509348982ef4ed2fc854fa88e009b70bbc49f24841a67a"
+  }
+]

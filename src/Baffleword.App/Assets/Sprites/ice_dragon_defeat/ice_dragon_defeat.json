@@ -1,0 +1,599 @@
+{
+  "name": "ice_dragon_defeat",
+  "frame_width": 1136,
+  "frame_height": 960,
+  "frame_count": 24,
+  "columns": 5,
+  "rows": 5,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 756.0,
+    "y": 835.0,
+    "kind": "ground_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Ice Dragon defeat: the exit (about 2.4 s). The final word knocks it out (frame 2: white hit flash; add a hit-stop, a big camera shake and the KO sound); it slumps onto its belly, dazed, with a sheepish sigh of frost, then rises, crouches and takes off: it flies away toward the upper left with its ice-blade wings flapping, smoothly accelerating, getting smaller as it flies off and fading out (frames 12-23). The last frame is empty, so the scene is clean for the victory and the loot. Frame 1 is the idle pose (pixel-identical, pivot-aligned, to ice_dragon_idle_loop frame 1). Use frame_durations_ms.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 756.0,
+    "y": 835.0,
+    "kind": "ground_center"
+  },
+  "suggested_duration_ms": 1900,
+  "frame_durations_ms": [
+    90,
+    60,
+    70,
+    60,
+    110,
+    100,
+    100,
+    100,
+    100,
+    110,
+    70,
+    70,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    200
+  ],
+  "source": "anim/raw/ice-dragon-defeat-v1.png + picked model sheet",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI key poses: the KO and the slump registered on the ground, the flight poses on the eye; procedural knock-back, hit flash, landing squash, a dazed sway, and the fly-off: a flap cycle moved along an ease-in path up-left, shrinking to 68% and fading out",
+    "ai_originals": [
+      {
+        "file": "raw/ice-dragon-defeat-v1.png",
+        "sha256": "8d82e75549a3460fd8423fa8fac6366b39c6bcee473e5702d922d19a2b4be010",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/ice-dragon-model.png",
+        "sha256": "387a951d0383f51cffcb810b70b74ef9b2309623de991489ca5b5b5ef0fba6a4",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.5,
+  "joins": "every Ice Dragon sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "ice_dragon_idle_loop",
+    "ice_dragon_telegraph",
+    "ice_dragon_attack",
+    "ice_dragon_hurt",
+    "ice_dragon_enraged",
+    "ice_dragon_defeat"
+  ],
+  "placement": "the boss stands in the scene above the board, facing left; put the pivot (ground_center: the ground line under its idle pose's centre) on the boss's ground line and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 499,
+  "boss_width_px": 528,
+  "enraged_aura": {
+    "color": "#7FDBFF",
+    "rgb": [
+      127,
+      219,
+      255
+    ],
+    "strength": 0.47,
+    "strength_min": 0.34,
+    "strength_max": 0.6,
+    "pulse_period_ms": 900,
+    "spread_px": 10,
+    "blur_px": 15,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "ice_dragon_enraged frames 6-end"
+    ],
+    "why": "icy blue-white, as the coordinator suggested: a cold, slow pulse that matches its glowing crystal spikes; a little more saturated than white so it still reads on the snowy Glacier Peaks scene"
+  },
+  "segments": {
+    "knockout": [
+      1,
+      5
+    ],
+    "dazed": [
+      6,
+      9
+    ],
+    "take_off": [
+      10,
+      11
+    ],
+    "fly_off": [
+      12,
+      23
+    ],
+    "empty": [
+      24,
+      24
+    ]
+  },
+  "exit": "the last frame is empty: the boss has left the scene",
+  "atlas": {
+    "pages": [
+      {
+        "file": "ice_dragon_defeat_p0.webp",
+        "width": 2452,
+        "height": 2688
+      }
+    ],
+    "frames": [
+      [
+        0,
+        492,
+        582,
+        539,
+        509,
+        484,
+        351
+      ],
+      [
+        0,
+        4,
+        4,
+        612,
+        574,
+        432,
+        277
+      ],
+      [
+        0,
+        620,
+        4,
+        612,
+        574,
+        442,
+        273
+      ],
+      [
+        0,
+        619,
+        2349,
+        641,
+        305,
+        486,
+        564
+      ],
+      [
+        0,
+        1233,
+        2011,
+        611,
+        332,
+        504,
+        540
+      ],
+      [
+        0,
+        1774,
+        1604,
+        611,
+        334,
+        505,
+        538
+      ],
+      [
+        0,
+        4,
+        2011,
+        610,
+        334,
+        504,
+        538
+      ],
+      [
+        0,
+        618,
+        2011,
+        611,
+        334,
+        502,
+        538
+      ],
+      [
+        0,
+        4,
+        2349,
+        611,
+        332,
+        504,
+        540
+      ],
+      [
+        0,
+        1752,
+        4,
+        600,
+        529,
+        445,
+        330
+      ],
+      [
+        0,
+        1035,
+        582,
+        617,
+        504,
+        433,
+        354
+      ],
+      [
+        0,
+        982,
+        1112,
+        577,
+        451,
+        421,
+        476
+      ],
+      [
+        0,
+        1236,
+        4,
+        512,
+        558,
+        412,
+        342
+      ],
+      [
+        0,
+        4,
+        1112,
+        544,
+        488,
+        405,
+        461
+      ],
+      [
+        0,
+        4,
+        582,
+        484,
+        526,
+        379,
+        319
+      ],
+      [
+        0,
+        4,
+        1604,
+        515,
+        403,
+        354,
+        416
+      ],
+      [
+        0,
+        1656,
+        582,
+        455,
+        494,
+        322,
+        275
+      ],
+      [
+        0,
+        1964,
+        1112,
+        482,
+        432,
+        291,
+        356
+      ],
+      [
+        0,
+        552,
+        1112,
+        426,
+        464,
+        241,
+        208
+      ],
+      [
+        0,
+        1318,
+        1604,
+        452,
+        353,
+        193,
+        269
+      ],
+      [
+        0,
+        1563,
+        1112,
+        397,
+        433,
+        137,
+        120
+      ],
+      [
+        0,
+        895,
+        1604,
+        419,
+        376,
+        80,
+        165
+      ],
+      [
+        0,
+        523,
+        1604,
+        368,
+        400,
+        9,
+        11
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "43f7ba6403afe4ebff3a336d2c328be8268d48beb4e8800baf729fcbeef318c3",
+    "json": "e03eed732c5f1c7f1f7268745be7ab77a8450652e041510474670a13bb2eff59"
+  },
+  "pack": "boss-ice-dragon",
+  "aura": {
+    "color": "#7FDBFF",
+    "strength_min": 0.34,
+    "strength_max": 0.6,
+    "pulse_period_ms": 900,
+    "spread_px": 10,
+    "blur_px": 15,
+    "pad_px": 55,
+    "scale": 2,
+    "frame_width": 623,
+    "frame_height": 535,
+    "atlas": {
+      "pages": [
+        {
+          "file": "ice_dragon_defeat_aura_p0.webp",
+          "width": 1424,
+          "height": 1640
+        }
+      ],
+      "frames": [
+        [
+          0,
+          297,
+          339,
+          315,
+          297,
+          248,
+          182
+        ],
+        [
+          0,
+          4,
+          4,
+          355,
+          331,
+          219,
+          144
+        ],
+        [
+          0,
+          363,
+          4,
+          355,
+          331,
+          224,
+          142
+        ],
+        [
+          0,
+          358,
+          1421,
+          365,
+          200,
+          249,
+          286
+        ],
+        [
+          0,
+          1067,
+          1204,
+          350,
+          212,
+          258,
+          275
+        ],
+        [
+          0,
+          4,
+          1204,
+          350,
+          213,
+          259,
+          274
+        ],
+        [
+          0,
+          358,
+          1204,
+          350,
+          213,
+          258,
+          274
+        ],
+        [
+          0,
+          712,
+          1204,
+          351,
+          213,
+          257,
+          274
+        ],
+        [
+          0,
+          4,
+          1421,
+          350,
+          212,
+          258,
+          275
+        ],
+        [
+          0,
+          1029,
+          4,
+          346,
+          308,
+          227,
+          171
+        ],
+        [
+          0,
+          616,
+          339,
+          355,
+          296,
+          221,
+          183
+        ],
+        [
+          0,
+          591,
+          649,
+          336,
+          270,
+          215,
+          243
+        ],
+        [
+          0,
+          722,
+          4,
+          303,
+          322,
+          211,
+          177
+        ],
+        [
+          0,
+          4,
+          649,
+          319,
+          289,
+          207,
+          235
+        ],
+        [
+          0,
+          4,
+          339,
+          289,
+          306,
+          194,
+          166
+        ],
+        [
+          0,
+          252,
+          942,
+          305,
+          246,
+          181,
+          213
+        ],
+        [
+          0,
+          975,
+          339,
+          274,
+          291,
+          166,
+          143
+        ],
+        [
+          0,
+          931,
+          649,
+          288,
+          261,
+          149,
+          183
+        ],
+        [
+          0,
+          327,
+          649,
+          260,
+          275,
+          125,
+          110
+        ],
+        [
+          0,
+          1046,
+          942,
+          273,
+          220,
+          101,
+          140
+        ],
+        [
+          0,
+          4,
+          942,
+          244,
+          258,
+          74,
+          67
+        ],
+        [
+          0,
+          789,
+          942,
+          253,
+          229,
+          46,
+          89
+        ],
+        [
+          0,
+          561,
+          942,
+          224,
+          234,
+          12,
+          16
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,167 @@
+[
+  {
+    "category": "Art",
+    "title": "Arcade visitors and animated encounters",
+    "author": "Randy Northrup, generated with OpenAI image generation",
+    "source": "Baffleword original creature art library and OpenAI image generation, November 2026",
+    "license": "Output assigned to the user under the OpenAI Terms of Use",
+    "licenseUrl": "https://openai.com/policies/terms-of-use/",
+    "attribution": "",
+    "aiGenerated": true,
+    "notes": "The original dragon, mole, sloth, spider, panther and UFO sequences accompany sixteen new three-pose visitor illustrations. Source images and frame inventories are preserved in tools/art-pipeline/visitors."
+  },
+  {
+    "category": "Art",
+    "title": "Golden mastery tiles and collection illustrations",
+    "author": "Randy Northrup, generated with OpenAI image generation",
+    "source": "OpenAI image generation, November 2026",
+    "license": "Output assigned to the user under the OpenAI Terms of Use",
+    "licenseUrl": "https://openai.com/policies/terms-of-use/",
+    "attribution": "",
+    "aiGenerated": true,
+    "notes": "Twelve gold die faces, with illustrated tile, weather, journal and equipment icons. The original atlases and their build records are in tools/art-pipeline/collection."
+  },
+  {
+    "category": "Art",
+    "title": "Retro television materials",
+    "author": "Randy Northrup, generated with OpenAI image generation",
+    "source": "Baffleword original Arcade art library",
+    "license": "Output assigned to the user under the OpenAI Terms of Use",
+    "licenseUrl": "https://openai.com/policies/terms-of-use/",
+    "attribution": "",
+    "aiGenerated": true,
+    "notes": "Illustrated wood and plastic cases and antenna detail are adapted from the original Retro TV sprite sheets. The game draws the tuned channel and glass highlights at display size."
+  },
+  {
+    "category": "Art",
+    "title": "Title, menus and rooms: the game-night lodge illustration, Baffleword wordmark, tabletop kit and room scenes",
+    "author": "Randy Northrup, generated with OpenAI image generation",
+    "source": "OpenAI image generation, October 2026",
+    "license": "Output assigned to the user under the OpenAI Terms of Use",
+    "licenseUrl": "https://openai.com/policies/terms-of-use/",
+    "attribution": "",
+    "aiGenerated": true,
+    "notes": "The game-night lodge and its WORD board were illustrated with OpenAI image generation in November 2026. The source art collection also includes the Atlantis pearl, music box and their tin and spool stand-ins. The original menu kit, title and rooms were generated on 2026-10-21, then fitted, graded and laid out for the game. The scenes' depth maps, which give them their gentle parallax, were estimated by an AI depth model (Depth Anything V2 Small, Apache-2.0)."
+  },
+  {
+    "category": "Art",
+    "title": "Arcade worlds and scapes: the twelve world looks and the twelve scapes, each with its frames, tiles, scene, trophy stage and ambient particles",
+    "author": "Randy Northrup, generated with OpenAI image generation",
+    "source": "OpenAI image generation, October 2026",
+    "license": "Output assigned to the user under the OpenAI Terms of Use",
+    "licenseUrl": "https://openai.com/policies/terms-of-use/",
+    "attribution": "",
+    "aiGenerated": true,
+    "notes": "Generated on 2026-10-21 (the worlds) and 2026-10-23 (the scapes), then fitted, cleaned and laid out for the game. The scenes' depth maps, which give them their gentle parallax, were estimated by an AI depth model (Depth Anything V2 Small, Apache-2.0)."
+  },
+  {
+    "category": "Art",
+    "title": "The celebration set: the score medallion and its glow, the ribbons and rosettes, and the confetti",
+    "author": "Randy Northrup, generated with OpenAI image generation",
+    "source": "OpenAI image generation, October 2026",
+    "license": "Output assigned to the user under the OpenAI Terms of Use",
+    "licenseUrl": "https://openai.com/policies/terms-of-use/",
+    "attribution": "",
+    "aiGenerated": true,
+    "notes": "Generated on 2026-10-23 for every look's results and trophy stage, then cleaned, cropped and sized for the game; the ribbons stretch between their end caps and the confetti is cut into its eight frames."
+  },
+  {
+    "category": "Art",
+    "title": "Achievement badges (213 badges, the locked badge and the secret badge)",
+    "author": "Randy Northrup, generated with OpenAI ChatGPT image generation",
+    "source": "OpenAI ChatGPT image generation, October 2026",
+    "license": "Output assigned to the user under the OpenAI Terms of Use",
+    "licenseUrl": "https://openai.com/policies/terms-of-use/",
+    "attribution": "",
+    "aiGenerated": true,
+    "notes": "Generated on 2026-10-19: the original 26 badges and the locked badge, then 165 more for the achievement catalog (Bronze, Silver, Gold and Platinum frames for tiered sets) and the secret \"?\" badge, drawn in the style of the first set. Sliced, cleaned, trimmed and resized to 256 px. Badges 25 and 26 were hue-corrected to match the green set. The November 2026 additions include new world and boss medallions and sixteen owner-approved Math medals. The Math set uses an OpenAI-generated enamel medal sheet, trimmed to the existing 256 px format."
+  },
+  {
+    "category": "Art",
+    "title": "Arcade sprite sheets and icons (Gold, Wildcard, coin, Clock, Gem, ice and vine effects; bombs, lava, burning tiles and Ash, the Fire Opal, the Pearl, lightning and the weather's frost, lava bombs, storm clouds, wind, ripples and leaves; the chains, the Anchor's border and the Torch's, Shears' and Hammer's effects; consumable, slot, coin and weather icons)",
+    "author": "Randy Northrup, generated with OpenAI ChatGPT image generation",
+    "source": "OpenAI ChatGPT image generation, October 2026, and OpenAI image generation in the Codex CLI, November 2026",
+    "license": "Output assigned to the user under the OpenAI Terms of Use",
+    "licenseUrl": "https://openai.com/policies/terms-of-use/",
+    "attribution": "",
+    "aiGenerated": true,
+    "notes": "Generated on 2026-10-20 for the arcade effects (waves 1 to 3), then sliced, registered and composited into sprite sheets with Pillow and numpy; the loops are built from AI layer sheets moved procedurally, so nothing boils. The Pearl's skin and its opening, the Fire Opal's shatter, the Eruption's lava bomb and the six weather icons were generated on 2026-11-14 with the image generation built into OpenAI's Codex CLI, in the same format. Ships the gold shimmer and burst, the wildcard swirl and reveal, the coin spin and collect, the clock tick and bonus, the gem shatter, the ice cracks, shatter and melt, the vines growing and cut back, the bomb's fuse, defuse and explosion, lava, a burning tile and its turn to Ash, the Fire Opal and the Pearl with their one-shots, the charged lightning tile and its strike, the Blizzard's frost, the Eruption's lava bomb, the Thunderstorm's clouds, the Wind Gust's streaks, the Flood's ripples and the leaves a cut vine or a gust scatters, the Locked tile's chains and their break, the Anchor's chain border as it drops and holds, the Torch's wall of flame, the Shears' snip and the Hammer's smash (generated on 2026-11-14 in the same way; the chains ship with a light rim drawn behind them), and eighteen consumable, slot and coin icons and seven weather icons. Every M7 effect is trimmed to its visible pixels and packed into lossless WebP pages, each naming the SHA-256 of the sheet it was built from."
+  },
+  {
+    "category": "Art",
+    "title": "Achievement toast burst",
+    "author": "Randy Northrup, generated with OpenAI ChatGPT image generation",
+    "source": "OpenAI ChatGPT image generation, October 2026",
+    "license": "Output assigned to the user under the OpenAI Terms of Use",
+    "licenseUrl": "https://openai.com/policies/terms-of-use/",
+    "attribution": "",
+    "aiGenerated": true,
+    "notes": "Generated on 2026-10-19, then trimmed and scaled to 768 px wide."
+  },
+  {
+    "category": "Art",
+    "title": "Arcade campaign creatures and tile emblems",
+    "author": "Randy Northrup with OpenAI image generation",
+    "source": "Baffleword art library and the November 2026 campaign sprite sheets",
+    "license": "Output assigned to the user under the OpenAI Terms of Use",
+    "licenseUrl": "https://openai.com/policies/terms-of-use/",
+    "attribution": "",
+    "aiGenerated": true,
+    "notes": "The later campaign bosses use the owner’s painted animation library. Thirty-two new emblems identify each regional tile in play and in the Tileopedia."
+  },
+  {
+    "category": "Font",
+    "title": "Nunito",
+    "author": "The Nunito Project Authors",
+    "source": "https://github.com/google/fonts/tree/main/ofl/nunito",
+    "license": "SIL Open Font License 1.1",
+    "licenseUrl": "https://openfontlicense.org",
+    "attribution": "Copyright 2014 The Nunito Project Authors",
+    "aiGenerated": false,
+    "notes": "Rounded text for instructions, controls and HUD labels. Regular, Medium, SemiBold and Bold are static instances of upstream Git blob 2ec1f4b0676c83ef33049db87b311171699e9192, generated with fontTools 4.67.0."
+  },
+  {
+    "category": "Font",
+    "title": "Inter 3.019",
+    "author": "The Inter Project Authors (Rasmus Andersson)",
+    "source": "https://github.com/rsms/inter",
+    "license": "SIL Open Font License 1.1",
+    "licenseUrl": "https://openfontlicense.org",
+    "attribution": "Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)",
+    "aiGenerated": false,
+    "notes": "The body face of every label and paragraph; the license ships in THIRD-PARTY-NOTICES.md."
+  },
+  {
+    "category": "Font",
+    "title": "Inter Display ExtraBold 4.1",
+    "author": "The Inter Project Authors (Rasmus Andersson)",
+    "source": "https://github.com/rsms/inter",
+    "license": "SIL Open Font License 1.1",
+    "licenseUrl": "https://openfontlicense.org",
+    "attribution": "Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)",
+    "aiGenerated": false,
+    "notes": "The face of score pops and effect text; the license ships as Inter-OFL.txt."
+  },
+  {
+    "category": "Font",
+    "title": "Lilita One 1.002",
+    "author": "Juan Montoreano",
+    "source": "https://github.com/google/fonts/tree/main/ofl/lilitaone",
+    "license": "SIL Open Font License 1.1",
+    "licenseUrl": "https://openfontlicense.org",
+    "attribution": "Copyright (c) 2011 Juan Montoreano (juan@remolacha.biz), with Reserved Font Name Lilita",
+    "aiGenerated": false,
+    "notes": "The display face of the headings and plaques. LilitaOne-Regular.ttf from the google/fonts repository (git blob fdec368cbd478e437f0476a538c3868723aed296), downloaded 2026-10-20; the license ships as LilitaOne-OFL.txt."
+  },
+  {
+    "category": "Font",
+    "title": "Fira Mono Medium 3.206",
+    "author": "Carrois Apostrophe for The Mozilla Foundation and Telefonica S.A.",
+    "source": "https://github.com/google/fonts/tree/main/ofl/firamono",
+    "license": "SIL Open Font License 1.1",
+    "licenseUrl": "https://openfontlicense.org",
+    "attribution": "Copyright (c) 2012-2013, The Mozilla Corporation and Telefonica S.A.",
+    "aiGenerated": false,
+    "notes": "The monospace face of board codes and the license texts. FiraMono-Medium.ttf from the google/fonts repository (git blob 034b63756c7579e3dbe22f358633e906a2cb6a1b), downloaded 2026-10-20; the license ships as FiraMono-OFL.txt."
+  }
+]

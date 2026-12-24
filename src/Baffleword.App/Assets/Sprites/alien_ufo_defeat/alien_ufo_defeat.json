@@ -1,0 +1,542 @@
+{
+  "name": "alien_ufo_defeat",
+  "frame_width": 1216,
+  "frame_height": 736,
+  "frame_count": 21,
+  "columns": 5,
+  "rows": 5,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 809.0,
+    "y": 535.0,
+    "kind": "body_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Alien UFO defeat: the exit (about 1.9 s). The final word knocks it sideways (frame 2: white hit flash; add a hit-stop, a camera shake and the KO sound) with sparks and smoke; it tips on its side, its rim lights dead and the pilot dizzy with swirl eyes, sputtering smoke, rights itself, the pilot grabs the controls in a panic, and it zooms away to the upper left, wobbling, a trail of smoke behind it, shrinking into the distance (a smooth eased path). The last frame is empty. Frame 1 is the idle pose (pixel-identical, pivot-aligned, to alien_ufo_idle_loop frame 1). Use frame_durations_ms.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 809.0,
+    "y": 535.0,
+    "kind": "body_center"
+  },
+  "suggested_duration_ms": 1870,
+  "frame_durations_ms": [
+    90,
+    60,
+    80,
+    120,
+    120,
+    120,
+    120,
+    150,
+    150,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    200
+  ],
+  "source": "anim/raw/alien-ufo-defeat-v1.png + picked model sheet",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI key poses registered on the saucer's band; procedural hit flash, knock-back, sputtering smoke puffs and a smooth fly-off (AI pose 5 moved along an eased path to the upper left, shrinking and fading)",
+    "ai_originals": [
+      {
+        "file": "raw/alien-ufo-defeat-v1.png",
+        "sha256": "2b34644b2c5b9f94a4a0e694ec87a9ceca178067e440500268793bb8e43daf56",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/alien-ufo-model.png",
+        "sha256": "91c1aff7c846b3ccd91a8884b417a6132b6ffae326fa24e1e8a86c27668e115d",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.3,
+  "joins": "every Alien UFO sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "alien_ufo_idle_loop",
+    "alien_ufo_telegraph",
+    "alien_ufo_attack",
+    "alien_ufo_hurt",
+    "alien_ufo_enraged",
+    "alien_ufo_defeat"
+  ],
+  "placement": "the boss hovers in the scene above the board, facing left; put the pivot (body_center: the middle of its saucer's violet band, the same point in every hovering frame) where the boss should hover, and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 435,
+  "boss_width_px": 561,
+  "enraged_aura": {
+    "color": "#FF4FD8",
+    "rgb": [
+      255,
+      79,
+      216
+    ],
+    "strength": 0.47,
+    "strength_min": 0.32,
+    "strength_max": 0.62,
+    "pulse_period_ms": 450,
+    "spread_px": 11,
+    "blur_px": 16,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "alien_ufo_enraged frames 6-end"
+    ],
+    "why": "hot magenta-pink, the colour its saucer glows when enraged in the model sheet, with a quick pulse; it pops against the deep violet void"
+  },
+  "segments": {
+    "knockout": [
+      1,
+      3
+    ],
+    "sputtering": [
+      4,
+      7
+    ],
+    "recovers": [
+      8,
+      9
+    ],
+    "fly_off": [
+      10,
+      20
+    ],
+    "empty": [
+      21,
+      21
+    ]
+  },
+  "exit": "the last frame is empty: the boss has left the scene",
+  "atlas": {
+    "pages": [
+      {
+        "file": "alien_ufo_defeat_p0.webp",
+        "width": 2056,
+        "height": 2448
+      }
+    ],
+    "frames": [
+      [
+        0,
+        624,
+        1047,
+        569,
+        442,
+        494,
+        205
+      ],
+      [
+        0,
+        1500,
+        4,
+        549,
+        505,
+        501,
+        141
+      ],
+      [
+        0,
+        4,
+        538,
+        549,
+        505,
+        511,
+        137
+      ],
+      [
+        0,
+        557,
+        538,
+        492,
+        504,
+        508,
+        213
+      ],
+      [
+        0,
+        508,
+        4,
+        492,
+        526,
+        508,
+        194
+      ],
+      [
+        0,
+        1004,
+        4,
+        492,
+        506,
+        508,
+        210
+      ],
+      [
+        0,
+        4,
+        4,
+        500,
+        530,
+        508,
+        184
+      ],
+      [
+        0,
+        1197,
+        1047,
+        566,
+        430,
+        529,
+        232
+      ],
+      [
+        0,
+        1053,
+        538,
+        524,
+        470,
+        526,
+        200
+      ],
+      [
+        0,
+        4,
+        1047,
+        616,
+        452,
+        587,
+        278
+      ],
+      [
+        0,
+        4,
+        1503,
+        575,
+        422,
+        579,
+        282
+      ],
+      [
+        0,
+        583,
+        1503,
+        534,
+        391,
+        558,
+        278
+      ],
+      [
+        0,
+        1121,
+        1503,
+        492,
+        360,
+        523,
+        265
+      ],
+      [
+        0,
+        4,
+        1929,
+        451,
+        330,
+        473,
+        243
+      ],
+      [
+        0,
+        459,
+        1929,
+        408,
+        300,
+        410,
+        213
+      ],
+      [
+        0,
+        871,
+        1929,
+        367,
+        269,
+        332,
+        174
+      ],
+      [
+        0,
+        1242,
+        1929,
+        325,
+        239,
+        240,
+        127
+      ],
+      [
+        0,
+        1571,
+        1929,
+        283,
+        208,
+        134,
+        71
+      ],
+      [
+        0,
+        4,
+        2263,
+        242,
+        178,
+        13,
+        6
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "fda6a687bcfefa76a034d24313990f3da2eaf39480a905e6fc8ac1c76c93232f",
+    "json": "3da828dee8a98631712fe6154c4d7698a5e018d71e32bb4b1d70f15677323d4a"
+  },
+  "pack": "boss-alien-ufo",
+  "aura": {
+    "color": "#FF4FD8",
+    "strength_min": 0.32,
+    "strength_max": 0.62,
+    "pulse_period_ms": 450,
+    "spread_px": 11,
+    "blur_px": 16,
+    "pad_px": 59,
+    "scale": 2,
+    "frame_width": 667,
+    "frame_height": 427,
+    "atlas": {
+      "pages": [
+        {
+          "file": "alien_ufo_defeat_aura_p0.webp",
+          "width": 1260,
+          "height": 1368
+        }
+      ],
+      "frames": [
+        [
+          0,
+          4,
+          626,
+          336,
+          274,
+          251,
+          106
+        ],
+        [
+          0,
+          606,
+          4,
+          323,
+          303,
+          257,
+          76
+        ],
+        [
+          0,
+          933,
+          4,
+          323,
+          303,
+          262,
+          74
+        ],
+        [
+          0,
+          304,
+          320,
+          296,
+          295,
+          258,
+          119
+        ],
+        [
+          0,
+          306,
+          4,
+          296,
+          304,
+          258,
+          112
+        ],
+        [
+          0,
+          4,
+          320,
+          296,
+          302,
+          258,
+          112
+        ],
+        [
+          0,
+          4,
+          4,
+          298,
+          312,
+          258,
+          101
+        ],
+        [
+          0,
+          706,
+          626,
+          333,
+          264,
+          268,
+          120
+        ],
+        [
+          0,
+          604,
+          320,
+          314,
+          284,
+          266,
+          107
+        ],
+        [
+          0,
+          344,
+          626,
+          358,
+          271,
+          296,
+          147
+        ],
+        [
+          0,
+          4,
+          904,
+          337,
+          257,
+          293,
+          148
+        ],
+        [
+          0,
+          345,
+          904,
+          317,
+          242,
+          282,
+          146
+        ],
+        [
+          0,
+          666,
+          904,
+          296,
+          228,
+          265,
+          139
+        ],
+        [
+          0,
+          966,
+          904,
+          275,
+          213,
+          240,
+          128
+        ],
+        [
+          0,
+          4,
+          1165,
+          255,
+          197,
+          208,
+          113
+        ],
+        [
+          0,
+          263,
+          1165,
+          234,
+          183,
+          169,
+          93
+        ],
+        [
+          0,
+          501,
+          1165,
+          213,
+          168,
+          123,
+          69
+        ],
+        [
+          0,
+          718,
+          1165,
+          192,
+          152,
+          70,
+          41
+        ],
+        [
+          0,
+          914,
+          1165,
+          168,
+          134,
+          11,
+          10
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  }
+}

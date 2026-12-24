@@ -1,0 +1,82 @@
+<!-- SPDX-FileCopyrightText: 2025-2026 Randy Northrup -->
+<!-- SPDX-License-Identifier: MIT -->
+<Application x:Class="Baffleword.App.App"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Baffleword.App.ViewModels"
+             xmlns:views="using:Baffleword.App.Views"
+             RequestedThemeVariant="Default">
+  <Application.Styles>
+    <!-- Brass, not the system's accent, wherever a Fluent part (selected text, for example) shows through the kit. -->
+    <FluentTheme>
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Light" Accent="#8A5216" />
+        <ColorPaletteResources x:Key="Dark" Accent="#A8691F" />
+      </FluentTheme.Palettes>
+    </FluentTheme>
+    <StyleInclude Source="avares://Baffleword/Themes/AppStyles.axaml" />
+  </Application.Styles>
+
+  <Application.DataTemplates>
+    <DataTemplate DataType="{x:Type vm:MainMenuViewModel}">
+      <views:MainMenuView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:MathRecordsViewModel}">
+      <views:MathRecordsView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:MathGameViewModel}">
+      <views:MathGameView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:PlayViewModel}">
+      <views:PlayView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:CustomSetupViewModel}">
+      <views:CustomSetupView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:StartupErrorViewModel}">
+      <views:StartupErrorView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:GameViewModel}">
+      <views:GameView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:RoundResultsViewModel}">
+      <views:RoundResultsView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:HighScoresViewModel}">
+      <views:HighScoresView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:AchievementsViewModel}">
+      <views:AchievementsView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:StatisticsViewModel}">
+      <views:StatisticsView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+      <views:SettingsView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:HowToPlayViewModel}">
+      <views:HowToPlayView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:TutorialViewModel}">
+      <views:TutorialView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:AboutViewModel}">
+      <views:AboutView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:LoadoutViewModel}"><views:LoadoutView /></DataTemplate>
+    <DataTemplate DataType="{x:Type vm:PlayerJournalViewModel}"><views:PlayerJournalView /></DataTemplate>
+    <DataTemplate DataType="{x:Type vm:OnlineLobbyViewModel}"><views:OnlineLobbyView /></DataTemplate>
+    <DataTemplate DataType="{x:Type vm:BoardStylesViewModel}">
+      <views:BoardStylesView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:TileopediaViewModel}">
+      <views:TileopediaView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:ArcadeHubViewModel}">
+      <views:ArcadeHubView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:ArcadeGameViewModel}">
+      <views:ArcadeGameView />
+    </DataTemplate>
+  </Application.DataTemplates>
+</Application>

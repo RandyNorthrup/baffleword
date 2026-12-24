@@ -1,0 +1,57 @@
+<!-- SPDX-FileCopyrightText: 2025-2026 Randy Northrup -->
+<!-- SPDX-License-Identifier: MIT -->
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Baffleword.App.ViewModels" xmlns:c="using:Baffleword.App.Controls"
+             xmlns:b="using:Baffleword.App.Behaviors" xmlns:conv="using:Baffleword.App.Converters" xmlns:fx="using:Baffleword.Fx.Avalonia"
+             x:Class="Baffleword.App.Views.PlayerJournalView" x:DataType="vm:PlayerJournalViewModel">
+  <UserControl.Resources><conv:ArcadeIconConverter x:Key="QuestIcon" /></UserControl.Resources>
+  <Grid RowDefinitions="Auto,*,Auto">
+    <fx:LivingScene Grid.RowSpan="3" Scene="{DynamicResource Look.Scene.HighScores}" />
+    <c:NineSliceFrame Classes="plaque room-title"><c:HeadingText Text="Player Progress" Classes="h1" HorizontalAlignment="Center" /></c:NineSliceFrame>
+    <ScrollViewer Grid.Row="1" Classes="room-content" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Spacing="12">
+        <c:NineSliceFrame Classes="panel" Padding="22,16">
+          <Grid ColumnDefinitions="64,16,*">
+            <Image Source="{Binding Source=extra_experience, Converter={StaticResource QuestIcon}}" Width="56" Height="56" />
+            <StackPanel Grid.Column="2" Spacing="4">
+              <c:HeadingText Text="{Binding Level}" Classes="h2" />
+              <TextBlock Text="{Binding Experience}" Classes="panel-body" TextWrapping="Wrap" />
+              <ProgressBar Classes="combo" Value="{Binding Share}" Minimum="0" Maximum="1" AutomationProperties.Name="Experience to the next player level" />
+            </StackPanel>
+          </Grid>
+        </c:NineSliceFrame>
+        <c:NineSliceFrame Classes="card" Padding="22,16">
+          <StackPanel Spacing="8">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Image Width="30" Height="30" Source="{Binding Source=extra_quest_stamp, Converter={StaticResource QuestIcon}}" />
+              <c:HeadingText Text="Daily Quests" Classes="h2" />
+            </StackPanel>
+            <TextBlock Text="{Binding Date}" Classes="caption" />
+            <ItemsControl ItemsSource="{Binding Quests}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:QuestCardViewModel">
+                  <Grid ColumnDefinitions="*,14,Auto" RowDefinitions="Auto,Auto" Margin="0,7">
+                    <TextBlock Text="{Binding Standing.Quest.Title}" Classes="title" TextWrapping="Wrap" />
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="12">
+                      <TextBlock Text="{Binding Progress}" Classes="caption" />
+                      <TextBlock Text="{Binding Reward}" Classes="caption strong" />
+                    </StackPanel>
+                    <TextBlock Grid.Column="2" Grid.RowSpan="2" Text="Claimed" Classes="caption strong"
+                               VerticalAlignment="Center" IsVisible="{Binding Standing.Claimed}" />
+                    <Button Grid.Column="2" Grid.RowSpan="2" IsVisible="{Binding Standing.Ready}" Content="Claim Reward" Classes="secondary" Classes.mode-selected="{Binding Standing.Ready}"
+                            Command="{Binding Claim}" AutomationProperties.Name="{Binding Standing.Quest.Title, StringFormat='Claim reward for {0}'}" />
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Text="{Binding Feedback}" Classes="body" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"
+                       IsVisible="{Binding Feedback, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+          </StackPanel>
+        </c:NineSliceFrame>
+      </StackPanel>
+    </ScrollViewer>
+    <Grid Grid.Row="2" Classes="room-footer">
+      <Button Classes="secondary" Content="Back" Command="{Binding BackCommand}" b:InitialFocus.IsPrimary="True" />
+    </Grid>
+  </Grid>
+</UserControl>

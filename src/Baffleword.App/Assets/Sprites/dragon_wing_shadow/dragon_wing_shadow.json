@@ -1,0 +1,56 @@
+{
+  "name": "dragon_wing_shadow",
+  "frame_width": 1182,
+  "frame_height": 454,
+  "frame_count": 1,
+  "columns": 1,
+  "rows": 1,
+  "order": "row-major",
+  "fps": 1,
+  "loop": false,
+  "anchor": {
+    "x": 591.0,
+    "y": 227.0,
+    "kind": "shadow_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Dragon wing shadow for the telegraph (design 5b step 1): one soft silhouette (the flight frame with the widest wingspan, flattened to 62 % height, scaled x1.6 and blurred). Sweep it across the board in about 2 s from right to left while the sky tints orange (the preview animates that sweep procedurally); optionally pulse its scale 0.95-1.05 with the flight-loop beat.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 591.0,
+    "y": 227.0,
+    "kind": "shadow_center"
+  },
+  "suggested_duration_ms": 1000,
+  "source": "dragon_flight_loop frame 2 (procedural)",
+  "sweep": {
+    "duration_ms": 2000,
+    "direction": "right_to_left"
+  },
+  "atlas": {
+    "pages": [
+      {
+        "file": "dragon_wing_shadow_p0.webp",
+        "width": 1164,
+        "height": 436
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        4,
+        1154,
+        426,
+        14,
+        14
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "88713b5d2a4a884684fbdb9a3f9742d72fc8123a54df4c6148c3a1c1227c0db5",
+    "json": "845fa7b015f98dab85a37f5fed49cbec43ee16aa3a1c6c8ea37f63581852e529"
+  },
+  "pack": "visitor-dragon"
+}

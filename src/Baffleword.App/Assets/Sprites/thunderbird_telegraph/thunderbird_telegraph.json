@@ -1,0 +1,391 @@
+{
+  "name": "thunderbird_telegraph",
+  "frame_width": 688,
+  "frame_height": 624,
+  "frame_count": 13,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 297.0,
+    "y": 373.0,
+    "kind": "body_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Thunderbird attack telegraph: the wind-up before it calls the storm onto the board, built so players read it at a glance. Frame 1 is the idle pose (pixel-identical, pivot-aligned, to thunderbird_idle_loop frame 1). Frames 1-6 wind up (AI key poses: a big downbeat, the wings sweeping up with the first sparks, the full wind-up with lightning gathering between its raised wings, the screeching peak). Frames 7-12 are a loopable hold: the peak pose trembles and fresh lightning arcs crackle around its wings in every frame; loop them until the attack countdown ends. Frame 13 is the clean peak pose and is pixel-identical to thunderbird_attack frame 1. Use frame_durations_ms (fps is a fallback).",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 297.0,
+    "y": 373.0,
+    "kind": "body_center"
+  },
+  "suggested_duration_ms": 1260,
+  "frame_durations_ms": [
+    120,
+    110,
+    110,
+    110,
+    110,
+    120,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    100
+  ],
+  "source": "anim/raw/thunderbird-telegraph-v2.png, anim/raw/thunderbird-idle-v2.png + picked model sheet",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI key poses registered on its white bib and normalised to the model sheet's scale; procedural tremble, pulsing glow and procedural lightning arcs crackling around its wings",
+    "ai_originals": [
+      {
+        "file": "raw/thunderbird-telegraph-v2.png",
+        "sha256": "dfb8437f5d32da56cde6ff0ff75a8a364da92cd1532075bbf7d62dafa55588bb",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "raw/thunderbird-idle-v2.png",
+        "sha256": "936bff67776c72f32c9630802ab325375898a3b3c55ba6d050ab013bd05c41b2",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/thunderbird-model.png",
+        "sha256": "062ac726121bb339f496bd7fdfec8c5b6489c9cb8918b0977a68dc290e8f585a",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.5,
+  "joins": "every Thunderbird sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "thunderbird_idle_loop",
+    "thunderbird_telegraph",
+    "thunderbird_attack",
+    "thunderbird_hurt",
+    "thunderbird_enraged",
+    "thunderbird_defeat"
+  ],
+  "placement": "the boss hovers in the scene above the board, facing left; put the pivot (body_center: the bottom of its white bib, the same point in every hovering frame) where the boss should hover, and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 551,
+  "boss_width_px": 612,
+  "enraged_aura": {
+    "color": "#59D8FF",
+    "rgb": [
+      89,
+      216,
+      255
+    ],
+    "strength": 0.48,
+    "strength_min": 0.3,
+    "strength_max": 0.66,
+    "pulse_period_ms": 320,
+    "spread_px": 12,
+    "blur_px": 16,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "thunderbird_enraged frames 6-end"
+    ],
+    "why": "electric cyan, the colour of its lightning, with a fast flicker (320 ms) like crackling electricity, unlike the Ice Dragon's slow icy pulse; it reads strongly against the dark Storm Coast"
+  },
+  "segments": {
+    "windup": [
+      1,
+      6
+    ],
+    "hold_loop": [
+      7,
+      12
+    ],
+    "release": [
+      13,
+      13
+    ]
+  },
+  "tell_point_px": [
+    297.0,
+    253.0
+  ],
+  "tell_point_note": "between its raised, crackling wings (frames 4-13): anchor an extra warning glow or sound here",
+  "atlas": {
+    "pages": [
+      {
+        "file": "thunderbird_telegraph_p0.webp",
+        "width": 1872,
+        "height": 2732
+      }
+    ],
+    "frames": [
+      [
+        0,
+        1215,
+        1753,
+        620,
+        560,
+        44,
+        41
+      ],
+      [
+        0,
+        4,
+        2329,
+        538,
+        399,
+        79,
+        195
+      ],
+      [
+        0,
+        4,
+        1753,
+        602,
+        572,
+        80,
+        10
+      ],
+      [
+        0,
+        4,
+        595,
+        610,
+        576,
+        52,
+        38
+      ],
+      [
+        0,
+        610,
+        1753,
+        601,
+        571,
+        47,
+        25
+      ],
+      [
+        0,
+        1228,
+        595,
+        606,
+        574,
+        43,
+        27
+      ],
+      [
+        0,
+        1260,
+        4,
+        606,
+        577,
+        44,
+        24
+      ],
+      [
+        0,
+        4,
+        1175,
+        607,
+        574,
+        43,
+        28
+      ],
+      [
+        0,
+        615,
+        1175,
+        607,
+        574,
+        43,
+        28
+      ],
+      [
+        0,
+        650,
+        4,
+        606,
+        586,
+        44,
+        16
+      ],
+      [
+        0,
+        4,
+        4,
+        642,
+        587,
+        6,
+        14
+      ],
+      [
+        0,
+        618,
+        595,
+        606,
+        575,
+        43,
+        26
+      ],
+      [
+        0,
+        1226,
+        1175,
+        606,
+        574,
+        43,
+        27
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "f78bf561c05b3ca7c64bd23e52b66ee2e715fdfb9e5470439e27593de960a796",
+    "json": "2aacac39645ab003ceb90f87bf5c7a9737eaf28d509d77432a447bc9a8275933"
+  },
+  "pack": "boss-thunderbird",
+  "aura": {
+    "color": "#59D8FF",
+    "strength_min": 0.3,
+    "strength_max": 0.66,
+    "pulse_period_ms": 320,
+    "spread_px": 12,
+    "blur_px": 16,
+    "pad_px": 60,
+    "scale": 2,
+    "frame_width": 404,
+    "frame_height": 372,
+    "atlas": {
+      "pages": [
+        {
+          "file": "thunderbird_telegraph_aura_p0.webp",
+          "width": 1092,
+          "height": 1624
+        }
+      ],
+      "frames": [
+        [
+          0,
+          716,
+          1031,
+          361,
+          329,
+          27,
+          27
+        ],
+        [
+          0,
+          4,
+          1370,
+          318,
+          249,
+          45,
+          103
+        ],
+        [
+          0,
+          4,
+          1031,
+          353,
+          335,
+          44,
+          11
+        ],
+        [
+          0,
+          731,
+          4,
+          356,
+          337,
+          30,
+          25
+        ],
+        [
+          0,
+          361,
+          1031,
+          351,
+          335,
+          28,
+          19
+        ],
+        [
+          0,
+          4,
+          349,
+          353,
+          337,
+          26,
+          19
+        ],
+        [
+          0,
+          361,
+          349,
+          352,
+          337,
+          27,
+          19
+        ],
+        [
+          0,
+          718,
+          690,
+          353,
+          336,
+          26,
+          20
+        ],
+        [
+          0,
+          717,
+          349,
+          352,
+          337,
+          27,
+          20
+        ],
+        [
+          0,
+          4,
+          4,
+          352,
+          341,
+          27,
+          16
+        ],
+        [
+          0,
+          360,
+          4,
+          367,
+          340,
+          11,
+          16
+        ],
+        [
+          0,
+          4,
+          690,
+          353,
+          337,
+          26,
+          19
+        ],
+        [
+          0,
+          361,
+          690,
+          353,
+          337,
+          26,
+          19
+        ]
+      ]
+    }
+  }
+}

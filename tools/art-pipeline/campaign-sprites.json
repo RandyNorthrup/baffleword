@@ -1,0 +1,1088 @@
+{
+  "schema": 1,
+  "description": "Campaign boss animations and tile effects for worlds 5 through 12. Source hashes refer to the owner art library.",
+  "sheets": [
+    {
+      "name": "sphinx_attack",
+      "source": "bosses/sphinx/anim/sphinx_attack",
+      "png": {
+        "sha256": "584b2df141387852e2061f16579c392c96540e7a136d227e9050350fa33ba2a2"
+      },
+      "json": {
+        "sha256": "e224ff1aef9ee5f79e67a32feb6e661eaf570db75467c4d0f78d5228b04ef650"
+      },
+      "scale": 1,
+      "pack": "boss-sphinx",
+      "layer": null,
+      "aura": {
+        "color": "#33E0CC",
+        "strength_min": 0.32,
+        "strength_max": 0.6,
+        "pulse_period_ms": 1100,
+        "spread_px": 10,
+        "blur_px": 15
+      }
+    },
+    {
+      "name": "sphinx_defeat",
+      "source": "bosses/sphinx/anim/sphinx_defeat",
+      "png": {
+        "sha256": "dc68f73745644dc091876a6d8d4c0d105e5681f44c327eede74709f48b8c63f5"
+      },
+      "json": {
+        "sha256": "391c095c09e2fed15cfc8f3ca9ba806eccb18268ff7790dab0ffe8b53e9a6e63"
+      },
+      "scale": 1,
+      "pack": "boss-sphinx",
+      "layer": null,
+      "aura": {
+        "color": "#33E0CC",
+        "strength_min": 0.32,
+        "strength_max": 0.6,
+        "pulse_period_ms": 1100,
+        "spread_px": 10,
+        "blur_px": 15
+      }
+    },
+    {
+      "name": "sphinx_enraged",
+      "source": "bosses/sphinx/anim/sphinx_enraged",
+      "png": {
+        "sha256": "c69d4e15a13876c24f54049bac3a08eb45bff9518e51fda1f44dceb0b8c98709"
+      },
+      "json": {
+        "sha256": "20c421b99066fec13aaa28468f8ea2b757fee69396b8ba99ab10b4cca74755ea"
+      },
+      "scale": 1,
+      "pack": "boss-sphinx",
+      "layer": null
+    },
+    {
+      "name": "sphinx_hurt",
+      "source": "bosses/sphinx/anim/sphinx_hurt",
+      "png": {
+        "sha256": "0e16d8ff19bb6ee68ca9309efffe1af6d0de9490de46ae6e5fefff91b00f298a"
+      },
+      "json": {
+        "sha256": "73355ba151bae6da642679e68d67663e703d99ca1729ff373a7c2bb1837eaa3c"
+      },
+      "scale": 1,
+      "pack": "boss-sphinx",
+      "layer": null,
+      "aura": {
+        "color": "#33E0CC",
+        "strength_min": 0.32,
+        "strength_max": 0.6,
+        "pulse_period_ms": 1100,
+        "spread_px": 10,
+        "blur_px": 15
+      }
+    },
+    {
+      "name": "sphinx_idle_loop",
+      "source": "bosses/sphinx/anim/sphinx_idle_loop",
+      "png": {
+        "sha256": "75f038b6fd0dad6119b2dadec1f176150ae9a0bd9d401059ee705ec3507a8db5"
+      },
+      "json": {
+        "sha256": "72111d857579ffc94c7a4395897718c89a3606b6af823d847dd6040db3d9fee8"
+      },
+      "scale": 1,
+      "pack": "boss-sphinx",
+      "layer": null,
+      "aura": {
+        "color": "#33E0CC",
+        "strength_min": 0.32,
+        "strength_max": 0.6,
+        "pulse_period_ms": 1100,
+        "spread_px": 10,
+        "blur_px": 15
+      }
+    },
+    {
+      "name": "sphinx_sand_blast",
+      "source": "bosses/sphinx/anim/sphinx_sand_blast",
+      "png": {
+        "sha256": "d03fd9cc5b55a00b0955267346e0b3b99f6c51874bc7890b9eb9bfe1482c91d7"
+      },
+      "json": {
+        "sha256": "f96936b3c51505880113c65775bd418606c9edf715e7c0f98cb16b465d4f8f9f"
+      },
+      "scale": 1,
+      "pack": "boss-sphinx",
+      "layer": null
+    },
+    {
+      "name": "sphinx_sand_burial",
+      "source": "bosses/sphinx/anim/sphinx_sand_burial",
+      "png": {
+        "sha256": "6eb5855d0a0002e55dbf8839142081aef21cf0e51cf5b656af59ed0d56b3d47a"
+      },
+      "json": {
+        "sha256": "e453eeb95cb4126338978c12f6b784860219ab9db67cde3426728042fb353a4d"
+      },
+      "scale": 1,
+      "pack": "boss-sphinx",
+      "layer": null
+    },
+    {
+      "name": "sphinx_telegraph",
+      "source": "bosses/sphinx/anim/sphinx_telegraph",
+      "png": {
+        "sha256": "67d34585c4565a4553f45409d2e3aa9062d3382e52e25f125e2f79d6cdfd1e76"
+      },
+      "json": {
+        "sha256": "982de1bbff021e712e562a994b6bd2b3cb2f91f10e08e137c7e346a4090839bc"
+      },
+      "scale": 1,
+      "pack": "boss-sphinx",
+      "layer": null,
+      "aura": {
+        "color": "#33E0CC",
+        "strength_min": 0.32,
+        "strength_max": 0.6,
+        "pulse_period_ms": 1100,
+        "spread_px": 10,
+        "blur_px": 15
+      }
+    },
+    {
+      "name": "steampunk_robot_attack",
+      "source": "bosses/steampunk-robot/anim/steampunk_robot_attack",
+      "png": {
+        "sha256": "cb061b1b35d50d4833867d539f0f816328aa82759074bf06e31beac7498c4dec"
+      },
+      "json": {
+        "sha256": "4cacaf01837b0fdee4a862323fa86acd1a4a503fbc44ebea06906f15fd5ec8b2"
+      },
+      "scale": 1,
+      "pack": "boss-steampunk-robot",
+      "layer": null,
+      "aura": {
+        "color": "#FF7A2E",
+        "strength_min": 0.32,
+        "strength_max": 0.6,
+        "pulse_period_ms": 600,
+        "spread_px": 10,
+        "blur_px": 15
+      }
+    },
+    {
+      "name": "steampunk_robot_defeat",
+      "source": "bosses/steampunk-robot/anim/steampunk_robot_defeat",
+      "png": {
+        "sha256": "c94125b63b7c61e42d51d0e14d4ff86020203f1f86b11141e42addc981801c79"
+      },
+      "json": {
+        "sha256": "115d4c84ed87932f73d6b6d6c68754a7f9f1275e6a53bdf21fe19f38c2efe053"
+      },
+      "scale": 1,
+      "pack": "boss-steampunk-robot",
+      "layer": null,
+      "aura": {
+        "color": "#FF7A2E",
+        "strength_min": 0.32,
+        "strength_max": 0.6,
+        "pulse_period_ms": 600,
+        "spread_px": 10,
+        "blur_px": 15
+      }
+    },
+    {
+      "name": "steampunk_robot_enraged",
+      "source": "bosses/steampunk-robot/anim/steampunk_robot_enraged",
+      "png": {
+        "sha256": "3ecc70d5a5e02a4d7881a012390774fae65e73aa9152ff930f6be88450aeae73"
+      },
+      "json": {
+        "sha256": "a70997f21ada16626ebec159adca902f500a872b2e892ce10d7139e19f9a8144"
+      },
+      "scale": 1,
+      "pack": "boss-steampunk-robot",
+      "layer": null
+    },
+    {
+      "name": "steampunk_robot_gear",
+      "source": "bosses/steampunk-robot/anim/steampunk_robot_gear",
+      "png": {
+        "sha256": "4aaf8238d269c2c8393b22bb91f4b265e1f8fd46eb668518baa98cf3c78a210a"
+      },
+      "json": {
+        "sha256": "d13090a4db4177e3e1d3f6634f67271e6689f490386737de68ddd9e315863fcb"
+      },
+      "scale": 1,
+      "pack": "boss-steampunk-robot",
+      "layer": null
+    },
+    {
+      "name": "steampunk_robot_hurt",
+      "source": "bosses/steampunk-robot/anim/steampunk_robot_hurt",
+      "png": {
+        "sha256": "a27d13e933b16398fcda78162fae85d61952c6b27c76c81f40a9a781846b46c0"
+      },
+      "json": {
+        "sha256": "1f385f8caf993a6c72875c0d9a3d99a401f7307ff52a2ef3eb1bee38b393a7b1"
+      },
+      "scale": 1,
+      "pack": "boss-steampunk-robot",
+      "layer": null,
+      "aura": {
+        "color": "#FF7A2E",
+        "strength_min": 0.32,
+        "strength_max": 0.6,
+        "pulse_period_ms": 600,
+        "spread_px": 10,
+        "blur_px": 15
+      }
+    },
+    {
+      "name": "steampunk_robot_idle_loop",
+      "source": "bosses/steampunk-robot/anim/steampunk_robot_idle_loop",
+      "png": {
+        "sha256": "93ca5dda8888ef420ef39bf35be52408ef53edc6b6841ca1f3cf7655ebc7c990"
+      },
+      "json": {
+        "sha256": "7b96df0b972b22b88444bfbd1a200d75b34360fa1dccdebfc7288d0122e4cbf2"
+      },
+      "scale": 1,
+      "pack": "boss-steampunk-robot",
+      "layer": null,
+      "aura": {
+        "color": "#FF7A2E",
+        "strength_min": 0.32,
+        "strength_max": 0.6,
+        "pulse_period_ms": 600,
+        "spread_px": 10,
+        "blur_px": 15
+      }
+    },
+    {
+      "name": "steampunk_robot_steam_burst",
+      "source": "bosses/steampunk-robot/anim/steampunk_robot_steam_burst",
+      "png": {
+        "sha256": "c2aecb3b529da05acbfdb956a31eb69ff7eff9d205c345bb75f7334c8dd07095"
+      },
+      "json": {
+        "sha256": "9033cc1ac382a35d611520c5937e546a23bf1ff7c32e3a9637a1b8f65f6073aa"
+      },
+      "scale": 1,
+      "pack": "boss-steampunk-robot",
+      "layer": null
+    },
+    {
+      "name": "steampunk_robot_telegraph",
+      "source": "bosses/steampunk-robot/anim/steampunk_robot_telegraph",
+      "png": {
+        "sha256": "b9dc727e8477755cca99799910c1e61ece678fbf2d49c4027267ef9b8743fa82"
+      },
+      "json": {
+        "sha256": "547771d2bbdfe3337df06ae3a2ca71004b09f9b32ca3e1c02d638d92bb955ab0"
+      },
+      "scale": 1,
+      "pack": "boss-steampunk-robot",
+      "layer": null,
+      "aura": {
+        "color": "#FF7A2E",
+        "strength_min": 0.32,
+        "strength_max": 0.6,
+        "pulse_period_ms": 600,
+        "spread_px": 10,
+        "blur_px": 15
+      }
+    },
+    {
+      "name": "wizard_attack",
+      "source": "bosses/wizard/anim/wizard_attack",
+      "png": {
+        "sha256": "5734f35bd08b862c9e2344675a0b2d97a24bd7c253b67f3c12160bcf21635e44"
+      },
+      "json": {
+        "sha256": "c09fa133d7d67998a0e1a76ce8efc8a35039dc97e31971c4ce4401696906bfe8"
+      },
+      "scale": 1,
+      "pack": "boss-wizard",
+      "layer": null,
+      "aura": {
+        "color": "#4FFFE0",
+        "strength_min": 0.34,
+        "strength_max": 0.62,
+        "pulse_period_ms": 700,
+        "spread_px": 11,
+        "blur_px": 16
+      }
+    },
+    {
+      "name": "wizard_curse_mark",
+      "source": "bosses/wizard/anim/wizard_curse_mark",
+      "png": {
+        "sha256": "742890bfc12063c5c5e186f139411b4c89e3e3d998f1b3421dec3a9371d7732a"
+      },
+      "json": {
+        "sha256": "bf0a28ced5312afc355410fc87bff626668f6906d2a88aca59fe905e90c26110"
+      },
+      "scale": 1,
+      "pack": "boss-wizard",
+      "layer": null
+    },
+    {
+      "name": "wizard_defeat",
+      "source": "bosses/wizard/anim/wizard_defeat",
+      "png": {
+        "sha256": "d51ff3191d1a0dd7df999e071394d91e80495e3635891219a372dfbf2298a6c4"
+      },
+      "json": {
+        "sha256": "9aa80b982fafd39e16d2ffc5aea5836b8ccb5477d776cb7163b55f33d501a304"
+      },
+      "scale": 1,
+      "pack": "boss-wizard",
+      "layer": null,
+      "aura": {
+        "color": "#4FFFE0",
+        "strength_min": 0.34,
+        "strength_max": 0.62,
+        "pulse_period_ms": 700,
+        "spread_px": 11,
+        "blur_px": 16
+      }
+    },
+    {
+      "name": "wizard_enraged",
+      "source": "bosses/wizard/anim/wizard_enraged",
+      "png": {
+        "sha256": "be742eb2bd8fa4f126a832cc49bfa3e32404f683cbd5784e55f00d7bd64143b8"
+      },
+      "json": {
+        "sha256": "1b0613d4e47e2d004e5377db79a18e701365f5bd0ef103852486eaa3da347eb5"
+      },
+      "scale": 1,
+      "pack": "boss-wizard",
+      "layer": null
+    },
+    {
+      "name": "wizard_hurt",
+      "source": "bosses/wizard/anim/wizard_hurt",
+      "png": {
+        "sha256": "405918267b9c8ea500a8d65bb806e1288a3d234f0ee16072ea24dac3ae930801"
+      },
+      "json": {
+        "sha256": "5f1bb8153fdb1f78080f8b91c7b5372e6cbde93fbec067ea5d01b1ffae0302e4"
+      },
+      "scale": 1,
+      "pack": "boss-wizard",
+      "layer": null,
+      "aura": {
+        "color": "#4FFFE0",
+        "strength_min": 0.34,
+        "strength_max": 0.62,
+        "pulse_period_ms": 700,
+        "spread_px": 11,
+        "blur_px": 16
+      }
+    },
+    {
+      "name": "wizard_idle_loop",
+      "source": "bosses/wizard/anim/wizard_idle_loop",
+      "png": {
+        "sha256": "a492ab8a53510b38b64d842f3168e44e43a40d0123cd35159f4a3a49b13392d1"
+      },
+      "json": {
+        "sha256": "8cdf7bb7cf2a7a41093852d9f8e3ff1a36416f7a0957acb4aead89fc90985d60"
+      },
+      "scale": 1,
+      "pack": "boss-wizard",
+      "layer": null,
+      "aura": {
+        "color": "#4FFFE0",
+        "strength_min": 0.34,
+        "strength_max": 0.62,
+        "pulse_period_ms": 700,
+        "spread_px": 11,
+        "blur_px": 16
+      }
+    },
+    {
+      "name": "wizard_spell_bolt",
+      "source": "bosses/wizard/anim/wizard_spell_bolt",
+      "png": {
+        "sha256": "f534057d42248a0f8ac8ad7fff85b8c2492c80385451261fbf21c39aff3357f9"
+      },
+      "json": {
+        "sha256": "d83406c2da6be2de9e2cb03350da8c3792b63ace0fec2ca0530fdc957141de8a"
+      },
+      "scale": 1,
+      "pack": "boss-wizard",
+      "layer": null
+    },
+    {
+      "name": "wizard_telegraph",
+      "source": "bosses/wizard/anim/wizard_telegraph",
+      "png": {
+        "sha256": "67af32717b430403e9257615fb20996f5b9907c5cc2818201ec0c7e82da45fc8"
+      },
+      "json": {
+        "sha256": "f1669e232800d62521a175a6b3b939c9ffe27b4e0f9ba071889322fb48d7e331"
+      },
+      "scale": 1,
+      "pack": "boss-wizard",
+      "layer": null,
+      "aura": {
+        "color": "#4FFFE0",
+        "strength_min": 0.34,
+        "strength_max": 0.62,
+        "pulse_period_ms": 700,
+        "spread_px": 11,
+        "blur_px": 16
+      }
+    },
+    {
+      "name": "alien_ufo_attack",
+      "source": "bosses/alien-ufo/anim/alien_ufo_attack",
+      "png": {
+        "sha256": "84b57a02ec84da6481defc2e4794ab59619f9db250ec021d33a179ef5a2962b8"
+      },
+      "json": {
+        "sha256": "2d63a68020477b52b562f7456bf11fabd7b2e6739f76e4a8ff1aa708806f4649"
+      },
+      "scale": 1,
+      "pack": "boss-alien-ufo",
+      "layer": null,
+      "aura": {
+        "color": "#FF4FD8",
+        "strength_min": 0.32,
+        "strength_max": 0.62,
+        "pulse_period_ms": 450,
+        "spread_px": 11,
+        "blur_px": 16
+      }
+    },
+    {
+      "name": "alien_ufo_defeat",
+      "source": "bosses/alien-ufo/anim/alien_ufo_defeat",
+      "png": {
+        "sha256": "fda6a687bcfefa76a034d24313990f3da2eaf39480a905e6fc8ac1c76c93232f"
+      },
+      "json": {
+        "sha256": "3da828dee8a98631712fe6154c4d7698a5e018d71e32bb4b1d70f15677323d4a"
+      },
+      "scale": 1,
+      "pack": "boss-alien-ufo",
+      "layer": null,
+      "aura": {
+        "color": "#FF4FD8",
+        "strength_min": 0.32,
+        "strength_max": 0.62,
+        "pulse_period_ms": 450,
+        "spread_px": 11,
+        "blur_px": 16
+      }
+    },
+    {
+      "name": "alien_ufo_drop_sparkle",
+      "source": "bosses/alien-ufo/anim/alien_ufo_drop_sparkle",
+      "png": {
+        "sha256": "abc92f9f73e87a5ee43f7091b5b61588908d874d9803be9f34fecdbce16712b9"
+      },
+      "json": {
+        "sha256": "4fd5671503d99454829f6399b1bbf2cb14c99ed256ac629a8e01cfa68caef7c1"
+      },
+      "scale": 1,
+      "pack": "boss-alien-ufo",
+      "layer": null
+    },
+    {
+      "name": "alien_ufo_enraged",
+      "source": "bosses/alien-ufo/anim/alien_ufo_enraged",
+      "png": {
+        "sha256": "cf56340422e22876130f93faa00450e0178690f8f7a0332105b17ba5d51be971"
+      },
+      "json": {
+        "sha256": "58f2163de71fbcd68b1f7519aa9c39becbda3fd6c0c446bc9bf77faeca29e67e"
+      },
+      "scale": 1,
+      "pack": "boss-alien-ufo",
+      "layer": null
+    },
+    {
+      "name": "alien_ufo_hurt",
+      "source": "bosses/alien-ufo/anim/alien_ufo_hurt",
+      "png": {
+        "sha256": "192a5b25f9182333142c17c93fbbe1b51f3f8e9fe71acf1a28a3e098fef70dea"
+      },
+      "json": {
+        "sha256": "13c19f22ce9c79ad9aa8ace8bb801e63c024e47801e82dabad11b77988d7fb17"
+      },
+      "scale": 1,
+      "pack": "boss-alien-ufo",
+      "layer": null,
+      "aura": {
+        "color": "#FF4FD8",
+        "strength_min": 0.32,
+        "strength_max": 0.62,
+        "pulse_period_ms": 450,
+        "spread_px": 11,
+        "blur_px": 16
+      }
+    },
+    {
+      "name": "alien_ufo_idle_loop",
+      "source": "bosses/alien-ufo/anim/alien_ufo_idle_loop",
+      "png": {
+        "sha256": "18a5b1daa26dbd76b414f4f32355b94fd6a2916eed682959337d1c4699429451"
+      },
+      "json": {
+        "sha256": "7ade3195aef5bb362c57ad0cfb822549290918c5182d6613a50d0aa1152bffc5"
+      },
+      "scale": 1,
+      "pack": "boss-alien-ufo",
+      "layer": null,
+      "aura": {
+        "color": "#FF4FD8",
+        "strength_min": 0.32,
+        "strength_max": 0.62,
+        "pulse_period_ms": 450,
+        "spread_px": 11,
+        "blur_px": 16
+      }
+    },
+    {
+      "name": "alien_ufo_telegraph",
+      "source": "bosses/alien-ufo/anim/alien_ufo_telegraph",
+      "png": {
+        "sha256": "8fd2b4bf71c2f86f481d77528572139fd337cfbd76140733b2f01789a46194e3"
+      },
+      "json": {
+        "sha256": "b23b464e3b0ad76c56abd386b83fdcd6b24e5b77441d57f9551ff607afca3c9c"
+      },
+      "scale": 1,
+      "pack": "boss-alien-ufo",
+      "layer": null,
+      "aura": {
+        "color": "#FF4FD8",
+        "strength_min": 0.32,
+        "strength_max": 0.62,
+        "pulse_period_ms": 450,
+        "spread_px": 11,
+        "blur_px": 16
+      }
+    },
+    {
+      "name": "alien_ufo_tractor_beam",
+      "source": "bosses/alien-ufo/anim/alien_ufo_tractor_beam",
+      "png": {
+        "sha256": "8e90a57d25c1ca6e231164f9b3375a159dd1992c25d57ee7cb10df30161a07d8"
+      },
+      "json": {
+        "sha256": "1b2434c12893ebd598a8d258ce4ff43e01a8e05bceb31e8e30e9e8c082dd6368"
+      },
+      "scale": 1,
+      "pack": "boss-alien-ufo",
+      "layer": null
+    },
+    {
+      "name": "glitch_virus_attack",
+      "source": "bosses/glitch-virus/anim/glitch_virus_attack",
+      "png": {
+        "sha256": "03a0f6fc991ded253d1dbbe921ddd7f37351d3714b16d78d8fa4d453f17cabdf"
+      },
+      "json": {
+        "sha256": "8392787358b91ba8ab2b02d1f96e0119c18bb56341bc1be5f6187781035fac20"
+      },
+      "scale": 1,
+      "pack": "boss-glitch-virus",
+      "layer": null,
+      "aura": {
+        "color": "#FF2E9A",
+        "strength_min": 0.3,
+        "strength_max": 0.66,
+        "pulse_period_ms": 260,
+        "spread_px": 10,
+        "blur_px": 14
+      }
+    },
+    {
+      "name": "glitch_virus_defeat",
+      "source": "bosses/glitch-virus/anim/glitch_virus_defeat",
+      "png": {
+        "sha256": "cf3cd73677dbc2468c9c3c9b2aefc82158594b137ec4cb21697f6328eb6e06af"
+      },
+      "json": {
+        "sha256": "630a29277859614ee71663dd441d38af309eeac1e281db5c58adf7ffb8981197"
+      },
+      "scale": 1,
+      "pack": "boss-glitch-virus",
+      "layer": null,
+      "aura": {
+        "color": "#FF2E9A",
+        "strength_min": 0.3,
+        "strength_max": 0.66,
+        "pulse_period_ms": 260,
+        "spread_px": 10,
+        "blur_px": 14
+      }
+    },
+    {
+      "name": "glitch_virus_enraged",
+      "source": "bosses/glitch-virus/anim/glitch_virus_enraged",
+      "png": {
+        "sha256": "cf1056aa10309cdd740c524320ef5c384528c997d2f1df356de1876439677d7e"
+      },
+      "json": {
+        "sha256": "6bfa44cd96bfa6c92ac66654562bc7397e74f0cbe561a536e16892abcdde9f46"
+      },
+      "scale": 1,
+      "pack": "boss-glitch-virus",
+      "layer": null
+    },
+    {
+      "name": "glitch_virus_glitch_burst",
+      "source": "bosses/glitch-virus/anim/glitch_virus_glitch_burst",
+      "png": {
+        "sha256": "9bc436b31f8317424b5af8597083947d584f511b760a3ba2c9a4f3af6983477b"
+      },
+      "json": {
+        "sha256": "c13f293c6b9f30760759f1ba54dc8db66f96548dbb258330cd4da2d36b9329f3"
+      },
+      "scale": 1,
+      "pack": "boss-glitch-virus",
+      "layer": null
+    },
+    {
+      "name": "glitch_virus_hurt",
+      "source": "bosses/glitch-virus/anim/glitch_virus_hurt",
+      "png": {
+        "sha256": "c557835d18b0b27bea745f0c7ef929c10298a8ce0c811bc7d22cde015cef1b59"
+      },
+      "json": {
+        "sha256": "e7eb3ae567d061b2f617199b292143f6f7f8625b2f77a02a66819b08e7700420"
+      },
+      "scale": 1,
+      "pack": "boss-glitch-virus",
+      "layer": null,
+      "aura": {
+        "color": "#FF2E9A",
+        "strength_min": 0.3,
+        "strength_max": 0.66,
+        "pulse_period_ms": 260,
+        "spread_px": 10,
+        "blur_px": 14
+      }
+    },
+    {
+      "name": "glitch_virus_idle_loop",
+      "source": "bosses/glitch-virus/anim/glitch_virus_idle_loop",
+      "png": {
+        "sha256": "0ec0c65880782cc56f81278849e48c7f749d06e1297b2bff2ec8472907476f76"
+      },
+      "json": {
+        "sha256": "2e0b40a4512780f1fbea6fc724e5b73df2f4c3149b450a67b1a6c44f29e59385"
+      },
+      "scale": 1,
+      "pack": "boss-glitch-virus",
+      "layer": null,
+      "aura": {
+        "color": "#FF2E9A",
+        "strength_min": 0.3,
+        "strength_max": 0.66,
+        "pulse_period_ms": 260,
+        "spread_px": 10,
+        "blur_px": 14
+      }
+    },
+    {
+      "name": "glitch_virus_telegraph",
+      "source": "bosses/glitch-virus/anim/glitch_virus_telegraph",
+      "png": {
+        "sha256": "d4ac74b122de02a9bba7ae4353093ac16910a41ba86f72e0d47a04906a25bda4"
+      },
+      "json": {
+        "sha256": "5db7dc5ad74bf6ad4e5439ad1e1a4400c20f0f8cc714ec82b54df61cdd478276"
+      },
+      "scale": 1,
+      "pack": "boss-glitch-virus",
+      "layer": null,
+      "aura": {
+        "color": "#FF2E9A",
+        "strength_min": 0.3,
+        "strength_max": 0.66,
+        "pulse_period_ms": 260,
+        "spread_px": 10,
+        "blur_px": 14
+      }
+    },
+    {
+      "name": "giant_octopus_attack",
+      "source": "bosses/giant-octopus/anim/giant_octopus_attack",
+      "png": {
+        "sha256": "fca04f2d1a539d002fbd7561f4413e9188945f09fb4faa4e1623cbd05b9fb0c0"
+      },
+      "json": {
+        "sha256": "88ae8b91f3b16675b737c60cb3afe44b06ead269ec8533845a9c80830aae1305"
+      },
+      "scale": 1,
+      "pack": "boss-giant-octopus",
+      "layer": null,
+      "aura": {
+        "color": "#FF4A3D",
+        "strength_min": 0.32,
+        "strength_max": 0.6,
+        "pulse_period_ms": 800,
+        "spread_px": 11,
+        "blur_px": 16
+      }
+    },
+    {
+      "name": "giant_octopus_defeat",
+      "source": "bosses/giant-octopus/anim/giant_octopus_defeat",
+      "png": {
+        "sha256": "b784557fbe816d121099d0a97b5991c7aa764a7a86c5c36e34aca9d15a9f07cd"
+      },
+      "json": {
+        "sha256": "44fb307e77c80dda3aad22030c03167b6570b1f0843edca852fd197f4a14b8a2"
+      },
+      "scale": 1,
+      "pack": "boss-giant-octopus",
+      "layer": null,
+      "aura": {
+        "color": "#FF4A3D",
+        "strength_min": 0.32,
+        "strength_max": 0.6,
+        "pulse_period_ms": 800,
+        "spread_px": 11,
+        "blur_px": 16
+      }
+    },
+    {
+      "name": "giant_octopus_enraged",
+      "source": "bosses/giant-octopus/anim/giant_octopus_enraged",
+      "png": {
+        "sha256": "0aa1ac636f0ded7ec0ec6bfd3d2517848a4f248b33458f643cd6943cf65646ed"
+      },
+      "json": {
+        "sha256": "952e20faca15de752bf387ab5c7a09fb4d6e79a73657d4efb927df37a0f4bbbc"
+      },
+      "scale": 1,
+      "pack": "boss-giant-octopus",
+      "layer": null
+    },
+    {
+      "name": "giant_octopus_hurt",
+      "source": "bosses/giant-octopus/anim/giant_octopus_hurt",
+      "png": {
+        "sha256": "306cf94801c86f59ac005434e56b6bbfb215f2c69c69a02e81c6c5e5d9efc859"
+      },
+      "json": {
+        "sha256": "ef4eb111c93f55395e4e4009a84190285aa80cf5b4df5e4eddaf5fe6d3269f7d"
+      },
+      "scale": 1,
+      "pack": "boss-giant-octopus",
+      "layer": null,
+      "aura": {
+        "color": "#FF4A3D",
+        "strength_min": 0.32,
+        "strength_max": 0.6,
+        "pulse_period_ms": 800,
+        "spread_px": 11,
+        "blur_px": 16
+      }
+    },
+    {
+      "name": "giant_octopus_idle_loop",
+      "source": "bosses/giant-octopus/anim/giant_octopus_idle_loop",
+      "png": {
+        "sha256": "bfedae87b26d6d3c294e864af0cbf43c4f46042375cdd8c5e6a776b51a4ad88b"
+      },
+      "json": {
+        "sha256": "dda0790c9df14114e746bd71d856af0bc193a5953cf2f009e505612c7fa4bb50"
+      },
+      "scale": 1,
+      "pack": "boss-giant-octopus",
+      "layer": null,
+      "aura": {
+        "color": "#FF4A3D",
+        "strength_min": 0.32,
+        "strength_max": 0.6,
+        "pulse_period_ms": 800,
+        "spread_px": 11,
+        "blur_px": 16
+      }
+    },
+    {
+      "name": "giant_octopus_ink_splat",
+      "source": "bosses/giant-octopus/anim/giant_octopus_ink_splat",
+      "png": {
+        "sha256": "36988d3ea17e4108b57be99440330f116fabdef92650a1f3d0e3670af1f3ed27"
+      },
+      "json": {
+        "sha256": "e05bbd63cc9d3aeca5a4214f288ce9f480bb7cd210753aa7fc06fe55e3a16401"
+      },
+      "scale": 1,
+      "pack": "boss-giant-octopus",
+      "layer": null
+    },
+    {
+      "name": "giant_octopus_telegraph",
+      "source": "bosses/giant-octopus/anim/giant_octopus_telegraph",
+      "png": {
+        "sha256": "e2205a7a5564dbdcbb71a4c837525588984a009c65cb9934407eafe360c31e83"
+      },
+      "json": {
+        "sha256": "c2c75b8e40456f238f7690b82fd0d4c22b50cb5b53adcc91daa253f78fdb44b8"
+      },
+      "scale": 1,
+      "pack": "boss-giant-octopus",
+      "layer": null,
+      "aura": {
+        "color": "#FF4A3D",
+        "strength_min": 0.32,
+        "strength_max": 0.6,
+        "pulse_period_ms": 800,
+        "spread_px": 11,
+        "blur_px": 16
+      }
+    },
+    {
+      "name": "giant_octopus_tentacle_grab",
+      "source": "bosses/giant-octopus/anim/giant_octopus_tentacle_grab",
+      "png": {
+        "sha256": "982f6b2efe8c4cd10914916732023c6794bef214bae479ff939e38f0d193273b"
+      },
+      "json": {
+        "sha256": "db2983fa3d561b5f0ea03d571fe44c3f375dd585c16d3f4f13a86ab209647c12"
+      },
+      "scale": 1,
+      "pack": "boss-giant-octopus",
+      "layer": null
+    },
+    {
+      "name": "jester_in_the_box_attack",
+      "source": "bosses/jester-in-the-box/anim/jester_in_the_box_attack",
+      "png": {
+        "sha256": "a0212056f07901ff4765ff3c719b3b7bc990862ea5a845e277d32e5df912e79e"
+      },
+      "json": {
+        "sha256": "73989ed471302a445172fdd7188969e3a24407949d0bb81686491a5d4ee4cd76"
+      },
+      "scale": 1,
+      "pack": "boss-jester-in-the-box",
+      "layer": null,
+      "aura": {
+        "color": "#FFC23D",
+        "strength_min": 0.32,
+        "strength_max": 0.62,
+        "pulse_period_ms": 400,
+        "spread_px": 11,
+        "blur_px": 16
+      }
+    },
+    {
+      "name": "jester_in_the_box_confetti_pop",
+      "source": "bosses/jester-in-the-box/anim/jester_in_the_box_confetti_pop",
+      "png": {
+        "sha256": "4e7de993728d1b9a03db09ff181d035e7ef39ae4b92c1c8f0932b4a27b3a803a"
+      },
+      "json": {
+        "sha256": "296733ed5b546fbd51ec6bdfc9674c80299e3245c4ad7dccbe2d013ddf15b649"
+      },
+      "scale": 1,
+      "pack": "boss-jester-in-the-box",
+      "layer": null
+    },
+    {
+      "name": "jester_in_the_box_defeat",
+      "source": "bosses/jester-in-the-box/anim/jester_in_the_box_defeat",
+      "png": {
+        "sha256": "411df531fdda08312194f9cb22af4b84eb7e3c1e4200601105cc2c6eab70af01"
+      },
+      "json": {
+        "sha256": "32a56ecb9113c154a6b9315747ce5511af090aa58bf15eb847c234365b1a5998"
+      },
+      "scale": 1,
+      "pack": "boss-jester-in-the-box",
+      "layer": null,
+      "aura": {
+        "color": "#FFC23D",
+        "strength_min": 0.32,
+        "strength_max": 0.62,
+        "pulse_period_ms": 400,
+        "spread_px": 11,
+        "blur_px": 16
+      }
+    },
+    {
+      "name": "jester_in_the_box_enraged",
+      "source": "bosses/jester-in-the-box/anim/jester_in_the_box_enraged",
+      "png": {
+        "sha256": "ca2fd2f53814734b3dbc118364c5714b3dfbeb6c4c68142d453bb66b2dc1ff4a"
+      },
+      "json": {
+        "sha256": "b90f19b9d4af9cbd654ef4626cc0b0bb2db12c0588e6ed7f46af95f625cbdbba"
+      },
+      "scale": 1,
+      "pack": "boss-jester-in-the-box",
+      "layer": null
+    },
+    {
+      "name": "jester_in_the_box_hurt",
+      "source": "bosses/jester-in-the-box/anim/jester_in_the_box_hurt",
+      "png": {
+        "sha256": "8dd4aa4006e625a409af40341441006ce2df07292d7ba4142f6d4db2be1c72ba"
+      },
+      "json": {
+        "sha256": "032c854b9f3b7d5896a5c7817d0c12a64e24849a1082a3f179d935d8678edd71"
+      },
+      "scale": 1,
+      "pack": "boss-jester-in-the-box",
+      "layer": null,
+      "aura": {
+        "color": "#FFC23D",
+        "strength_min": 0.32,
+        "strength_max": 0.62,
+        "pulse_period_ms": 400,
+        "spread_px": 11,
+        "blur_px": 16
+      }
+    },
+    {
+      "name": "jester_in_the_box_idle_loop",
+      "source": "bosses/jester-in-the-box/anim/jester_in_the_box_idle_loop",
+      "png": {
+        "sha256": "3a9394fe72f4ed53e55b20c55a05ac90aff8b424a19c12f03e86a8b8fe6f9fb4"
+      },
+      "json": {
+        "sha256": "510190cf4c7bfbf3a75759ecb23723ec6222977c9975089c2beeab2902c0e69e"
+      },
+      "scale": 1,
+      "pack": "boss-jester-in-the-box",
+      "layer": null,
+      "aura": {
+        "color": "#FFC23D",
+        "strength_min": 0.32,
+        "strength_max": 0.62,
+        "pulse_period_ms": 400,
+        "spread_px": 11,
+        "blur_px": 16
+      }
+    },
+    {
+      "name": "jester_in_the_box_pie_splat",
+      "source": "bosses/jester-in-the-box/anim/jester_in_the_box_pie_splat",
+      "png": {
+        "sha256": "3ad68f5e1d313025058b5bae3a18875b43858c92836ebd0228ce43c625f586b4"
+      },
+      "json": {
+        "sha256": "64b009e857e03c3cb7d04f7f4f9c6441b6fa01a7fdc3e67a400893359c5f80c6"
+      },
+      "scale": 1,
+      "pack": "boss-jester-in-the-box",
+      "layer": null
+    },
+    {
+      "name": "jester_in_the_box_telegraph",
+      "source": "bosses/jester-in-the-box/anim/jester_in_the_box_telegraph",
+      "png": {
+        "sha256": "ad9912aa94ef03b87710a94cdf5eac4539f9b1dd886edb16cf8a73a72a5fd4c1"
+      },
+      "json": {
+        "sha256": "c3cb133f05e9485685b931e1359c449dd8f9c27f8334d430b464a9d8dcba0b46"
+      },
+      "scale": 1,
+      "pack": "boss-jester-in-the-box",
+      "layer": null,
+      "aura": {
+        "color": "#FFC23D",
+        "strength_min": 0.32,
+        "strength_max": 0.62,
+        "pulse_period_ms": 400,
+        "spread_px": 11,
+        "blur_px": 16
+      }
+    },
+    {
+      "name": "panther_eyes_loop",
+      "source": "fx/wave2/panther_eyes_loop",
+      "png": {
+        "sha256": "f68da623d6bbe03b2ee9cda06df2863f3290ad5f1f69e9a84dba9fe75d742e71"
+      },
+      "json": {
+        "sha256": "8a284f709908b78fbfd1604322b9823c4d2b51cd156563f0da725af8f16bf93b"
+      },
+      "scale": 1,
+      "pack": "boss-black-panther",
+      "segments": {
+        "windup": [
+          1,
+          3
+        ],
+        "hold_loop": [
+          4,
+          8
+        ],
+        "transition": [
+          1,
+          3
+        ],
+        "loop": [
+          4,
+          8
+        ]
+      },
+      "layer": null
+    },
+    {
+      "name": "panther_pounce",
+      "source": "fx/wave2/panther_pounce",
+      "png": {
+        "sha256": "6ac192825962592936a2b2bc18904320abe1a340004d7874db4525c296d18c56"
+      },
+      "json": {
+        "sha256": "e0c38a515e61852b848354347546c2340d130e3c145552a20214234f85c58c11"
+      },
+      "scale": 1,
+      "pack": "boss-black-panther",
+      "segments": {},
+      "layer": null
+    },
+    {
+      "name": "panther_hiss_retreat",
+      "source": "fx/wave2/panther_hiss_retreat",
+      "png": {
+        "sha256": "dc066abeb25be3048efb1d1e04d7c91efe59d8da02eae297295623d2c2793f93"
+      },
+      "json": {
+        "sha256": "b87ec9972382551f342774df457a7d2b6ce59ad2180c375b1ceadbd0a4707fc1"
+      },
+      "scale": 1,
+      "pack": "boss-black-panther",
+      "segments": {},
+      "layer": null
+    },
+    {
+      "name": "panther_claw_slash",
+      "source": "fx/wave2/panther_claw_slash",
+      "png": {
+        "sha256": "02ade1641f18a810677e5fea25fa364dc3f9ad8e643d39d7617801dacf72647c"
+      },
+      "json": {
+        "sha256": "2ad972883c71a2e1c806fca2d54ec1112488f30afaf28ba220b5d1c3498229af"
+      },
+      "scale": 1,
+      "pack": "boss-black-panther",
+      "segments": {},
+      "layer": null
+    },
+    {
+      "name": "panther_shredded_tile",
+      "source": "fx/wave2/panther_shredded_tile",
+      "png": {
+        "sha256": "1861f72901af55d5997b64c44e02992ab5231412659af796dfbd3d72c384c141"
+      },
+      "json": {
+        "sha256": "84684d48c025e8a2865aa1eb7c1fa61f4b4ea2e74e28a217efd7485d758176c7"
+      },
+      "scale": 1,
+      "pack": "boss-black-panther",
+      "segments": {},
+      "layer": null
+    }
+  ]
+}

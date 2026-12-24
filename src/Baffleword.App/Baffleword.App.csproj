@@ -1,0 +1,94 @@
+<!-- SPDX-FileCopyrightText: 2025-2026 Randy Northrup -->
+<!-- SPDX-License-Identifier: MIT -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <RootNamespace>Baffleword.App</RootNamespace>
+    <AssemblyName>Baffleword</AssemblyName>
+    <AssemblyTitle>Baffleword</AssemblyTitle>
+    <Product>Baffleword</Product>
+    <ApplicationIcon>Assets\Icons\app_icon.ico</ApplicationIcon>
+    <!-- The published game ships compiled ahead of time: its window opens sooner, and the first screens don't wait on the compiler. -->
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <!-- CA1515: XAML requires public types for views and view models. -->
+    <NoWarn>$(NoWarn);CA1515</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" Version="12.0.3" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.0.3" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.0.3" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.8" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.8" />
+    <PackageReference Include="Serilog" Version="4.3.1" />
+    <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
+    <PackageReference Include="Serilog.Sinks.Debug" Version="3.0.0" />
+    <PackageReference Include="Serilog.Extensions.Logging" Version="10.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Baffleword.App.Tests" />
+    <InternalsVisibleTo Include="Baffleword.App.RenderTests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Baffleword.Core\Baffleword.Core.csproj" />
+    <ProjectReference Include="..\Baffleword.Data\Baffleword.Data.csproj" />
+    <ProjectReference Include="..\Baffleword.Audio\Baffleword.Audio.csproj" />
+    <ProjectReference Include="..\Baffleword.Fx\Baffleword.Fx.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\Fonts\*.ttf" />
+    <AvaloniaResource Include="Assets\Icons\*.ico" />
+    <AvaloniaResource Include="Assets\Icons\*.png" />
+    <AvaloniaResource Include="Assets\Achievements\*.png" />
+    <AvaloniaResource Include="Assets\Images\*.png" />
+    <AvaloniaResource Include="Assets\Credits\*.json" />
+    <!-- Packed audio: every sound effect, every music track and the cue manifest go inside the game's assembly, never
+         next to it as loose files. A new cue is an .ogg dropped into Assets\Sounds or Assets\Music and a row in
+         Assets\audio-cues.json (AudioBank opens them by cue). Audio made with ElevenLabs may not be passed on as
+         isolated files, so the source holds it in one pack as well (tools/audio/pack_audio.py). -->
+    <EmbeddedResource Include="Assets\Audio\generated.pack" LogicalName="Audio/generated.pack" Condition="Exists('Assets\Audio\generated.pack')" />
+    <EmbeddedResource Include="Assets\Sounds\*.ogg" LogicalName="Audio/Sounds/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Assets\Music\*.ogg" LogicalName="Audio/Music/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Assets\audio-cues.json" LogicalName="Audio/audio-cues.json" />
+    <!-- The looks: one folder per look (look.json, scenes, depth maps, frames and title sprites). Shipped as files next
+         to the game, so an art wave replaces them without a code change and scenes are read only when shown. Scene
+         paintings may be JPEG; everything else is PNG. -->
+    <Content Include="Assets\Looks\**\*.json;Assets\Looks\**\*.png;Assets\Looks\**\*.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <!-- The celebration set every look's results and trophy stage share (tools/art-pipeline/build_celebration.py). -->
+    <Content Include="Assets\Celebration\*.json;Assets\Celebration\*.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <!-- The arcade's sprite sheets: one folder per sheet. Some are grid PNGs; most are trimmed WebP pages
+         (tools/art-pipeline/build_sprites.py). A sheet in a pack is decoded only while a level holds its pack. -->
+    <Content Include="Assets\Sprites\**\*.json;Assets\Sprites\**\*.png;Assets\Sprites\**\*.webp">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <!-- The arcade's consumable, slot and coin icons, drawn by the HUD. -->
+    <AvaloniaResource Include="Assets\Arcade\Icons\*.png" />
+    <AvaloniaResource Include="Assets\Arcade\Particles\*.png" />
+    <!-- The bundled fonts' licences (SIL OFL 1.1) ship next to the game. -->
+    <None Include="Assets\Fonts\*-OFL.txt" Link="Licenses\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Assets\WordLists\*.txt" />
+    <!-- Ship the third-party notices next to the executable. -->
+    <Content Include="..\..\THIRD-PARTY-NOTICES.md" Link="THIRD-PARTY-NOTICES.md">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <!-- SkiaSharp and HarfBuzzSharp ship their native debug symbols (about 100 MB) as native runtime assets, which
+       DebugType=None does not cover. Players never need them, so a publish leaves every .pdb out. -->
+  <Target Name="ExcludeDebugSymbolsFromPublish" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Extension)' == '.pdb'" />
+    </ItemGroup>
+  </Target>
+
+</Project>

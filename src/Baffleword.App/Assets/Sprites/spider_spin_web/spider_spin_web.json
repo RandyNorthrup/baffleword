@@ -1,0 +1,284 @@
+{
+  "name": "spider_spin_web",
+  "frame_width": 752,
+  "frame_height": 752,
+  "frame_count": 24,
+  "columns": 5,
+  "rows": 5,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 376.0,
+    "y": 376.0,
+    "kind": "block_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Giant Spider spinning its web over a 3x3 block (2 s): the AI weaving loop of the spider (front legs working, silk strand) plays at the hub while the web builds procedurally from the AI web: the radial threads grow out from the hub first, then the capture spiral is laid from the outside in. The last frame shows the complete spider_web_3x3 with the spider on it; then cut to spider_idle_loop on the centre tile (or keep looping the spider frames 1-16 of this sheet at the hub).",
+  "tile_rect": [
+    280,
+    280,
+    192,
+    192
+  ],
+  "footprint": {
+    "tiles": [
+      3,
+      3
+    ],
+    "rect": [
+      76,
+      76,
+      600,
+      600
+    ],
+    "grid_gap_px": 12,
+    "note": "rect = the covered tile block in frame px for a board pitch of tile_size_px + grid_gap_px; place the pivot on the centre of the covered block"
+  },
+  "pivot": {
+    "x": 376.0,
+    "y": 376.0,
+    "kind": "block_center"
+  },
+  "suggested_duration_ms": 2000,
+  "tile_rect_note": "tile_rect = one tile centred on the pivot (for tools that expect a single tile)",
+  "source": "raw/spider_web_v1.png + raw/spider_spin_v1.png (procedural reveal)",
+  "spider_offset_from_pivot_px": [
+    0,
+    -28
+  ],
+  "scale_from_source": 1.0345,
+  "leg_span_px": 300.0,
+  "atlas": {
+    "pages": [
+      {
+        "file": "spider_spin_web_p0.webp",
+        "width": 3140,
+        "height": 3912
+      }
+    ],
+    "frames": [
+      [
+        0,
+        352,
+        3564,
+        307,
+        315,
+        207,
+        226
+      ],
+      [
+        0,
+        663,
+        3564,
+        302,
+        298,
+        209,
+        229
+      ],
+      [
+        0,
+        4,
+        3564,
+        344,
+        342,
+        206,
+        207
+      ],
+      [
+        0,
+        2689,
+        2852,
+        447,
+        463,
+        145,
+        145
+      ],
+      [
+        0,
+        2113,
+        2852,
+        572,
+        557,
+        93,
+        98
+      ],
+      [
+        0,
+        1448,
+        2852,
+        661,
+        680,
+        38,
+        36
+      ],
+      [
+        0,
+        4,
+        4,
+        718,
+        708,
+        21,
+        25
+      ],
+      [
+        0,
+        726,
+        4,
+        718,
+        708,
+        21,
+        25
+      ],
+      [
+        0,
+        1448,
+        4,
+        718,
+        708,
+        21,
+        25
+      ],
+      [
+        0,
+        2170,
+        4,
+        718,
+        708,
+        21,
+        25
+      ],
+      [
+        0,
+        4,
+        716,
+        718,
+        708,
+        21,
+        25
+      ],
+      [
+        0,
+        726,
+        716,
+        718,
+        708,
+        21,
+        25
+      ],
+      [
+        0,
+        1448,
+        716,
+        718,
+        708,
+        21,
+        25
+      ],
+      [
+        0,
+        2170,
+        716,
+        718,
+        708,
+        21,
+        25
+      ],
+      [
+        0,
+        4,
+        1428,
+        718,
+        708,
+        21,
+        25
+      ],
+      [
+        0,
+        726,
+        1428,
+        718,
+        708,
+        21,
+        25
+      ],
+      [
+        0,
+        1448,
+        1428,
+        718,
+        708,
+        21,
+        25
+      ],
+      [
+        0,
+        2170,
+        1428,
+        718,
+        708,
+        21,
+        25
+      ],
+      [
+        0,
+        4,
+        2140,
+        718,
+        708,
+        21,
+        25
+      ],
+      [
+        0,
+        726,
+        2140,
+        718,
+        708,
+        21,
+        25
+      ],
+      [
+        0,
+        1448,
+        2140,
+        718,
+        708,
+        21,
+        25
+      ],
+      [
+        0,
+        2170,
+        2140,
+        718,
+        708,
+        21,
+        25
+      ],
+      [
+        0,
+        4,
+        2852,
+        718,
+        708,
+        21,
+        25
+      ],
+      [
+        0,
+        726,
+        2852,
+        718,
+        708,
+        21,
+        25
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "b560626b8fbbf25fee1798e67f2ca3acdd333f9d855735326afe3d070bd6685d",
+    "json": "fcd8ac293035d8bc1a0316b67fc7dd5c82ee6e0843732433df40f575f5795f2f"
+  },
+  "pack": "visitor-spider"
+}

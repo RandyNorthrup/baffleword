@@ -1,0 +1,132 @@
+{
+  "name": "wizard_spell_bolt",
+  "frame_width": 752,
+  "frame_height": 352,
+  "frame_count": 8,
+  "columns": 3,
+  "rows": 3,
+  "order": "row-major",
+  "fps": 16,
+  "loop": true,
+  "anchor": {
+    "x": 740.0,
+    "y": 176.0,
+    "kind": "jet_origin"
+  },
+  "tile_size_px": 192,
+  "notes": "Wizard spell bolt jet overlay, 8-frame loop at 16 fps: a spiralling ribbon of crackling cyan magic with sparkles, ending in a burst of sparkles. It points LEFT from its origin (the pivot, at the right end). Attach the pivot to wizard_attack's wand_px from its impact_frame (3), rotate it about the pivot to aim at the targeted tiles (natural aim: aim_deg below horizontal-left), scale it along its length to reach them, and loop it for the cast's duration, drawn in front of the wizard; a tile it curses gets wizard_curse_mark. The previews show the bolt along a row of tiles.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 740.0,
+    "y": 176.0,
+    "kind": "jet_origin"
+  },
+  "suggested_duration_ms": 500,
+  "source": "anim/raw/wizard-spell_bolt-v1.png",
+  "scale_from_source": 1.0,
+  "direction": "left",
+  "length_px": 740,
+  "aim_deg": 20,
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI 2 x 4 jet sheet, split by components, mirrored to point left and registered on its narrow origin",
+    "ai_originals": [
+      {
+        "file": "raw/wizard-spell_bolt-v1.png",
+        "sha256": "b74fea32047d6565c3536f19025e9fd3c2e3400396d7d3170f517ee15fc26083",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "atlas": {
+    "pages": [
+      {
+        "file": "wizard_spell_bolt_p0.webp",
+        "width": 708,
+        "height": 1528
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        4,
+        697,
+        198,
+        55,
+        76
+      ],
+      [
+        0,
+        4,
+        588,
+        690,
+        185,
+        62,
+        76
+      ],
+      [
+        0,
+        4,
+        777,
+        694,
+        184,
+        58,
+        77
+      ],
+      [
+        0,
+        4,
+        206,
+        689,
+        188,
+        63,
+        77
+      ],
+      [
+        0,
+        4,
+        965,
+        695,
+        184,
+        57,
+        82
+      ],
+      [
+        0,
+        4,
+        398,
+        696,
+        186,
+        56,
+        78
+      ],
+      [
+        0,
+        4,
+        1153,
+        694,
+        184,
+        58,
+        75
+      ],
+      [
+        0,
+        4,
+        1341,
+        690,
+        183,
+        62,
+        79
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "f534057d42248a0f8ac8ad7fff85b8c2492c80385451261fbf21c39aff3357f9",
+    "json": "d83406c2da6be2de9e2cb03350da8c3792b63ace0fec2ca0530fdc957141de8a"
+  },
+  "pack": "boss-wizard"
+}

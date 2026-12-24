@@ -1,0 +1,204 @@
+{
+  "name": "mole_bonked",
+  "frame_width": 288,
+  "frame_height": 400,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 144.0,
+    "y": 264.0,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Mole bonked (a word through a neighbouring tile): BONK impact star, dizzy swirl eyes and circling stars, the mole sways and sinks back into its hole. Ends on mole_hole_tile (frame 16 is pixel-identical, frame 15 cross-fades into it); then play mole_letter_return. Starts like mole_pop_up_steal frame 4 (popped up). AI 4x4 sheet (v2) registered on the soil rim.",
+  "tile_rect": [
+    48,
+    168,
+    192,
+    192
+  ],
+  "suggested_duration_ms": 1333,
+  "footprint": {
+    "tiles": [
+      1,
+      1
+    ],
+    "rect": [
+      48,
+      168,
+      192,
+      192
+    ]
+  },
+  "pivot": {
+    "x": 144.0,
+    "y": 264.0,
+    "kind": "tile_center"
+  },
+  "source": "raw/mole_bonked_v2.png",
+  "rim_outer_px": 204.0,
+  "atlas": {
+    "pages": [
+      {
+        "file": "mole_bonked_p0.webp",
+        "width": 736,
+        "height": 1188
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        494,
+        232,
+        204,
+        26,
+        132
+      ],
+      [
+        0,
+        240,
+        494,
+        230,
+        203,
+        28,
+        133
+      ],
+      [
+        0,
+        4,
+        4,
+        237,
+        247,
+        26,
+        93
+      ],
+      [
+        0,
+        244,
+        255,
+        235,
+        220,
+        27,
+        115
+      ],
+      [
+        0,
+        487,
+        4,
+        242,
+        239,
+        21,
+        96
+      ],
+      [
+        0,
+        245,
+        4,
+        238,
+        244,
+        25,
+        90
+      ],
+      [
+        0,
+        4,
+        255,
+        236,
+        235,
+        24,
+        104
+      ],
+      [
+        0,
+        483,
+        255,
+        235,
+        220,
+        27,
+        117
+      ],
+      [
+        0,
+        4,
+        702,
+        241,
+        183,
+        24,
+        153
+      ],
+      [
+        0,
+        487,
+        702,
+        237,
+        173,
+        22,
+        162
+      ],
+      [
+        0,
+        4,
+        889,
+        227,
+        159,
+        29,
+        177
+      ],
+      [
+        0,
+        474,
+        494,
+        230,
+        186,
+        29,
+        149
+      ],
+      [
+        0,
+        249,
+        702,
+        234,
+        175,
+        27,
+        163
+      ],
+      [
+        0,
+        474,
+        889,
+        233,
+        142,
+        22,
+        194
+      ],
+      [
+        0,
+        235,
+        889,
+        235,
+        144,
+        22,
+        194
+      ],
+      [
+        0,
+        4,
+        1052,
+        234,
+        130,
+        23,
+        208
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "912f7929bd31820b0e398b4bffb03871ba562047381de4e680c55a211d2197fa",
+    "json": "5d595ed6eac946b1d2c350be3f57a8b0fc0cff795ad41d1b3f4acc3f554486fa"
+  },
+  "pack": "boss-mole-king"
+}

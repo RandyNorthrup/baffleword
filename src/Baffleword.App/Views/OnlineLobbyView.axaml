@@ -1,0 +1,197 @@
+<!-- SPDX-FileCopyrightText: 2025-2026 Randy Northrup -->
+<!-- SPDX-License-Identifier: MIT -->
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:Baffleword.App.Controls" xmlns:b="using:Baffleword.App.Behaviors"
+             xmlns:vm="using:Baffleword.App.ViewModels" xmlns:net="using:Baffleword.App.Services.Online"
+             xmlns:fx="using:Baffleword.Fx.Avalonia" x:Class="Baffleword.App.Views.OnlineLobbyView" x:DataType="vm:OnlineLobbyViewModel">
+  <Grid RowDefinitions="Auto,*,Auto">
+    <fx:LivingScene Grid.RowSpan="3" Scene="{DynamicResource Look.Scene.HighScores}" />
+    <c:NineSliceFrame Classes="plaque room-title"><c:HeadingText Text="Online Play" Classes="h1" HorizontalAlignment="Center" /></c:NineSliceFrame>
+    <ScrollViewer Grid.Row="1" Classes="room-content" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel MaxWidth="900" Margin="12,0" Spacing="12" IsEnabled="{Binding !Busy}">
+        <c:NineSliceFrame Classes="card" Padding="20,14">
+          <StackPanel Spacing="10">
+            <Grid ColumnDefinitions="Auto,10,*">
+              <TextBlock Text="Player" Classes="caption" VerticalAlignment="Center" />
+              <TextBlock Grid.Column="2" Text="{Binding Identity}" Classes="body strong" TextWrapping="Wrap" VerticalAlignment="Center" />
+            </Grid>
+            <ItemsControl x:Name="SectionTabs" ItemsSource="{Binding Sections}" AutomationProperties.Name="Online play sections">
+              <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate><DataTemplate x:DataType="vm:SetupChoiceViewModel">
+                <RadioButton Classes="chip" GroupName="OnlineSection" IsChecked="{Binding IsSelected, Mode=TwoWay}" AutomationProperties.Name="{Binding AutomationName}">
+                  <TextBlock Text="{Binding Label}" Classes="chip-label" />
+                </RadioButton>
+              </DataTemplate></ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </c:NineSliceFrame>
+        <c:NineSliceFrame Classes="card" Padding="20,16" IsVisible="{Binding !SignedIn}">
+          <StackPanel Spacing="8">
+            <c:HeadingText Text="Join Online Play" Classes="h2" />
+            <TextBlock Text="Your public handle and verified scores appear in standings. The service stores your device account and submitted word paths. You can export or delete your online data in Account." Classes="body" TextWrapping="Wrap" />
+            <TextBlock Text="Public Handle" Classes="label" />
+            <TextBox Classes="game-entry" Text="{Binding Handle}" MaxLength="32" AutomationProperties.Name="Public handle" b:InitialFocus.IsPrimary="True" />
+            <StackPanel Spacing="6" IsVisible="{Binding RecoveryOpen}">
+              <TextBlock Text="Device Recovery Key" Classes="label" />
+              <TextBox Classes="game-entry" Text="{Binding Recovery}" PasswordChar="●" MaxLength="43" AutomationProperties.Name="Device recovery key" />
+              <StackPanel Spacing="6" IsVisible="{Binding EmailAvailable}">
+                <TextBlock Text="Recovery Email" Classes="label" />
+                <Grid ColumnDefinitions="*,8,Auto"><TextBox Classes="game-entry" Text="{Binding Email}" MaxLength="254" AutomationProperties.Name="Recovery email address" />
+                  <Button Grid.Column="2" Classes="secondary" Content="Send Code" Command="{Binding AccountAction}" CommandParameter="email" /></Grid>
+                <Grid ColumnDefinitions="*,8,Auto"><TextBox Classes="game-entry" Text="{Binding EmailCode}" PasswordChar="●" MaxLength="43" AutomationProperties.Name="One-time email code" />
+                  <Button Grid.Column="2" Classes="secondary" Content="Confirm Code" Command="{Binding AccountAction}" CommandParameter="verify-email" /></Grid>
+              </StackPanel>
+            </StackPanel>
+            <CheckBox Classes="themed" IsChecked="{Binding Consent}"><TextBlock Text="I agree to use online play and share these game records." Classes="body" Foreground="{DynamicResource TextStrongBrush}" TextWrapping="Wrap" /></CheckBox>
+            <WrapPanel><Button Content="Connect Device" Command="{Binding Join}" Classes="primary" Margin="0,0,8,5" />
+              <Button Content="Recovery Options" Command="{Binding AccountAction}" CommandParameter="recovery" Classes="secondary" Margin="0,0,0,5" /></WrapPanel>
+          </StackPanel>
+        </c:NineSliceFrame>
+        <c:NineSliceFrame Classes="card" Padding="20,16" IsVisible="{Binding IsBoards}">
+          <StackPanel Spacing="10">
+            <c:HeadingText Text="Ranked Boards" Classes="h2" />
+            <TextBlock Text="{Binding BoardInstructions}" Classes="body" TextWrapping="Wrap" />
+            <Grid ColumnDefinitions="*,12,*">
+              <StackPanel Spacing="4"><TextBlock Text="Game" Classes="label" /><ComboBox Classes="game-picker" HorizontalAlignment="Stretch" ItemsSource="{x:Static vm:OnlineLobbyViewModel.Styles}" SelectedIndex="{Binding Style, Mode=TwoWay}" AutomationProperties.Name="Ranked game" /></StackPanel>
+              <StackPanel Grid.Column="2" Spacing="4" IsVisible="{Binding UsesWidth}"><TextBlock Text="Board" Classes="label" /><ComboBox Classes="game-picker" HorizontalAlignment="Stretch" ItemsSource="{x:Static vm:OnlineLobbyViewModel.Sizes}" SelectedIndex="{Binding SizeIndex, Mode=TwoWay}" AutomationProperties.Name="Board size" /></StackPanel>
+            </Grid>
+            <TextBox IsVisible="{Binding UsesCode}" Classes="game-entry" Text="{Binding Code}" PlaceholderText="Enter a shared board code" AutomationProperties.Name="Shared board code" />
+            <Button Content="Start Ranked Board" Command="{Binding Play}" IsVisible="{Binding SignedIn}" Classes="primary" HorizontalAlignment="Left" />
+            <Grid ColumnDefinitions="*,12,*,12,Auto" RowDefinitions="Auto,Auto" RowSpacing="4">
+              <TextBlock Text="Standings" Classes="label" />
+              <TextBlock Grid.Column="2" Text="Period" Classes="label" />
+              <ComboBox Grid.Row="1" Classes="game-picker" HorizontalAlignment="Stretch" ItemsSource="{x:Static vm:OnlineLobbyViewModel.Scopes}" SelectedIndex="{Binding Scope, Mode=TwoWay}" AutomationProperties.Name="Standings audience" />
+              <ComboBox Grid.Row="1" Grid.Column="2" Classes="game-picker" HorizontalAlignment="Stretch" ItemsSource="{x:Static vm:OnlineLobbyViewModel.Periods}" SelectedIndex="{Binding Period, Mode=TwoWay}" AutomationProperties.Name="Standings period" />
+              <Button Grid.Row="1" Grid.Column="4" Content="Show Scores" Command="{Binding Refresh}" Classes="secondary" />
+            </Grid>
+            <Button Content="Daily Streaks" Command="{Binding AccountAction}" CommandParameter="streaks" Classes="secondary" HorizontalAlignment="Left" />
+            <ItemsControl ItemsSource="{Binding Entries}"><ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="net:RankedEntry"><Grid ColumnDefinitions="58,*,Auto" ColumnSpacing="10" Margin="4,6">
+                <TextBlock Text="{Binding Rank, StringFormat='#{0}'}" Classes="caption" /><TextBlock Grid.Column="1" Text="{Binding Handle}" Classes="body strong" TextWrapping="Wrap" />
+                <TextBlock Grid.Column="2" Text="{Binding ValueLabel}" Classes="body" />
+              </Grid></DataTemplate>
+            </ItemsControl.ItemTemplate></ItemsControl>
+          </StackPanel>
+        </c:NineSliceFrame>
+        <c:NineSliceFrame Classes="card" Padding="20,16" IsVisible="{Binding IsFriends}">
+          <StackPanel Spacing="9" IsEnabled="{Binding SignedIn}">
+            <c:HeadingText Text="Friends" Classes="h2" />
+            <Grid ColumnDefinitions="*,12,Auto" RowDefinitions="Auto,Auto" RowSpacing="4">
+              <TextBlock Text="Add a Friend by Public Handle" Classes="label" />
+              <TextBox Grid.Row="1" Text="{Binding Person}" Classes="game-entry" AutomationProperties.Name="Friend’s public handle" />
+              <Button Grid.Row="1" Grid.Column="2" Content="Send Request" Command="{Binding FriendAction}" CommandParameter="request" Classes="primary" />
+            </Grid>
+            <Button Content="Refresh Friends" Command="{Binding Refresh}" Classes="secondary" HorizontalAlignment="Left" />
+            <ListBox Classes="game-list" ItemsSource="{Binding Contacts}" SelectedItem="{Binding SelectedContact, Mode=TwoWay}" MaxHeight="168"
+                     IsVisible="{Binding HasContacts}" AutomationProperties.Name="Friends and requests">
+              <ListBox.ItemTemplate><DataTemplate x:DataType="vm:OnlineContactChoice"><Grid ColumnDefinitions="*,12,Auto">
+                <TextBlock Text="{Binding Handle}" Classes="body strong" /><TextBlock Grid.Column="2" Text="{Binding Status}" Classes="caption" />
+              </Grid></DataTemplate></ListBox.ItemTemplate>
+            </ListBox>
+            <WrapPanel IsVisible="{Binding HasContact}">
+              <Button Content="Accept Request" IsVisible="{Binding Incoming}" Command="{Binding FriendAction}" CommandParameter="accept" Classes="primary" Margin="0,0,6,6" />
+              <Button Content="Remove" IsVisible="{Binding CanManage}" Command="{Binding FriendAction}" CommandParameter="remove" Classes="secondary" Margin="0,0,6,6" />
+              <Button Content="Block" IsVisible="{Binding CanManage}" Command="{Binding FriendAction}" CommandParameter="block" Classes="secondary" Margin="0,0,6,6" />
+              <Button Content="Unblock" IsVisible="{Binding Blocked}" Command="{Binding FriendAction}" CommandParameter="unblock" Classes="secondary" Margin="0,0,6,6" />
+              <Button Content="Report Player" Command="{Binding FriendAction}" CommandParameter="report" Classes="secondary" Margin="0,0,6,6" />
+            </WrapPanel>
+            <StackPanel IsVisible="{Binding CanChat}" Spacing="8">
+              <TextBlock Text="{Binding ConversationTitle}" Classes="title" />
+              <Button Content="Read Conversation" Command="{Binding CompetitionAction}" CommandParameter="read" Classes="secondary" HorizontalAlignment="Left" />
+              <ItemsControl ItemsSource="{Binding Conversation}"><ItemsControl.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" Classes="body" TextWrapping="Wrap" /></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+              <Grid ColumnDefinitions="*,8,Auto">
+                <ComboBox Classes="game-picker" ItemsSource="{x:Static vm:OnlineLobbyViewModel.QuickMessages}" SelectedItem="{Binding Phrase}" HorizontalAlignment="Stretch" AutomationProperties.Name="Quick message" />
+                <Button Grid.Column="2" Classes="secondary" Content="Send Phrase" Command="{Binding CompetitionAction}" CommandParameter="phrase" />
+              </Grid>
+              <Grid ColumnDefinitions="*,8,Auto" IsVisible="{Binding AllowText}">
+                <TextBox Classes="game-entry" Text="{Binding Message}" MaxLength="240" PlaceholderText="Friends-only message" AutomationProperties.Name="Private message" />
+                <Button Grid.Column="2" Classes="secondary" Content="Send Text" Command="{Binding CompetitionAction}" CommandParameter="text" />
+              </Grid>
+              <Button Content="Report Latest Received Message" Command="{Binding FriendAction}" CommandParameter="report-chat" Classes="secondary" HorizontalAlignment="Left" IsVisible="{Binding CanReportChat}" />
+            </StackPanel>
+          </StackPanel>
+        </c:NineSliceFrame>
+        <c:NineSliceFrame Classes="card" Padding="20,16" IsVisible="{Binding Matches}">
+          <StackPanel Spacing="10">
+            <c:HeadingText Text="Head-to-Head" Classes="h2" />
+            <TextBlock Text="Race scores your own finds. In Claim, the first player to trace a word owns it. Both players see the same board after the countdown." Classes="body" TextWrapping="Wrap" />
+            <Grid ColumnDefinitions="*,12,*" RowDefinitions="Auto,Auto" RowSpacing="4">
+              <TextBlock Text="Format" Classes="label" /><TextBlock Grid.Column="2" Text="Board" Classes="label" />
+              <ComboBox Grid.Row="1" Classes="game-picker" HorizontalAlignment="Stretch" SelectedIndex="{Binding Format, Mode=TwoWay}" ItemsSource="{x:Static vm:OnlineLobbyViewModel.Formats}" AutomationProperties.Name="Match format" />
+              <ComboBox Grid.Row="1" Grid.Column="2" Classes="game-picker" HorizontalAlignment="Stretch" SelectedIndex="{Binding SizeIndex, Mode=TwoWay}" ItemsSource="{x:Static vm:OnlineLobbyViewModel.Sizes}" AutomationProperties.Name="Match board size" />
+            </Grid>
+            <WrapPanel>
+              <Button Content="Find Opponent" IsVisible="{Binding !Searching}" Command="{Binding CompetitionAction}" CommandParameter="queue" Classes="primary" Margin="0,0,8,6" />
+              <Button Content="Check Match" Command="{Binding CompetitionAction}" CommandParameter="match" Classes="secondary" Margin="0,0,8,6" />
+              <Button Content="Leave Queue" IsVisible="{Binding Searching}" Command="{Binding CompetitionAction}" CommandParameter="leave" Classes="secondary" Margin="0,0,8,6" />
+            </WrapPanel>
+            <TextBlock Text="{Binding MatchStatus}" Classes="body strong" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+          </StackPanel>
+        </c:NineSliceFrame>
+        <c:NineSliceFrame Classes="card" Padding="20,16" IsVisible="{Binding Events}">
+          <StackPanel Spacing="10">
+            <c:HeadingText Text="Weekly Word Cup" Classes="h2" />
+            <TextBlock Text="Play three fixed boards. Your verified scores add together for the cup standings." Classes="body" TextWrapping="Wrap" />
+            <Button Content="Show Current Cup" Command="{Binding CompetitionAction}" CommandParameter="cup" Classes="secondary" HorizontalAlignment="Left" />
+            <TextBlock Text="{Binding Cup}" IsVisible="{Binding CurrentCup}" Classes="body" TextWrapping="Wrap" />
+            <StackPanel Spacing="6" IsVisible="{Binding HasCup}">
+              <TextBlock Text="Event Week" Classes="label" />
+              <Grid ColumnDefinitions="*,8,Auto">
+                <ComboBox Classes="game-picker" ItemsSource="{Binding CupHistory}" SelectedItem="{Binding CupWeek, Mode=TwoWay}" HorizontalAlignment="Stretch" AutomationProperties.Name="Event week" />
+                <Button Content="Show Standings" Grid.Column="2" Command="{Binding CompetitionAction}" CommandParameter="history" Classes="secondary" />
+              </Grid>
+              <ItemsControl IsVisible="{Binding CurrentCup}" ItemsSource="{Binding CupResults}"><ItemsControl.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" Classes="body" /></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+              <TextBlock Text="Cup Board" Classes="label" IsVisible="{Binding CanEnterCup}" />
+              <StackPanel Orientation="Horizontal" Spacing="12" IsVisible="{Binding CanEnterCup}">
+                <ComboBox Classes="game-picker" MinWidth="84" ItemsSource="{Binding CupBoards}" SelectedItem="{Binding CupStage}" AutomationProperties.Name="Cup board number" />
+                <Button Classes="primary" Content="Start Cup Board" Command="{Binding CompetitionAction}" CommandParameter="enter" />
+              </StackPanel>
+              <ItemsControl ItemsSource="{Binding Entries}"><ItemsControl.ItemTemplate><DataTemplate x:DataType="net:RankedEntry">
+                <Grid ColumnDefinitions="50,*,Auto" ColumnSpacing="8" Margin="0,4"><TextBlock Text="{Binding Rank}" Classes="caption" />
+                  <TextBlock Grid.Column="1" Text="{Binding Handle}" Classes="body" /><TextBlock Grid.Column="2" Text="{Binding ValueLabel}" Classes="body" /></Grid>
+              </DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+            </StackPanel>
+          </StackPanel>
+        </c:NineSliceFrame>
+        <c:NineSliceFrame Classes="card" Padding="20,16" IsVisible="{Binding IsAccount}">
+          <StackPanel Spacing="9" IsEnabled="{Binding SignedIn}">
+            <c:HeadingText Text="Device Account" Classes="h2" />
+            <UniformGrid Columns="2">
+              <Button Content="Back Up Recovery Key" IsVisible="{Binding HasDeviceRecovery}" Command="{Binding AccountAction}" CommandParameter="backup" Classes="secondary" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="3" />
+              <Button Content="Replace Recovery Key" IsVisible="{Binding HasDeviceRecovery}" Command="{Binding AccountAction}" CommandParameter="replace-key" Classes="secondary" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="3" />
+              <Button Content="Copy Web Sign-in Code" Command="{Binding AccountAction}" CommandParameter="web-code" Classes="secondary" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="3" />
+              <Button Content="Export My Online Data" Click="OnExport" Classes="secondary" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="3" />
+              <Button Content="Sign Out" Command="{Binding AccountAction}" CommandParameter="signout" Classes="secondary" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="3" />
+            </UniformGrid>
+            <Grid ColumnDefinitions="*,8,Auto">
+              <TextBox Classes="game-entry" Text="{Binding Handle}" MaxLength="32" PlaceholderText="New public handle" AutomationProperties.Name="New public handle" />
+              <Button Grid.Column="2" Classes="secondary" Content="Change Handle" Command="{Binding AccountAction}" CommandParameter="rename" />
+            </Grid>
+            <StackPanel Spacing="6" IsVisible="{Binding TextAvailable}">
+            <CheckBox Classes="themed" IsChecked="{Binding AllowText}"><TextBlock Text="Enable filtered text from mutual friends" Classes="body" Foreground="{DynamicResource TextStrongBrush}" TextWrapping="Wrap" /></CheckBox>
+            <CheckBox Classes="themed" IsChecked="{Binding ConfirmAge}"><TextBlock Text="I am at least 13 years old" Classes="body" Foreground="{DynamicResource TextStrongBrush}" TextWrapping="Wrap" /></CheckBox>
+            <Button Content="Save Chat Preferences" Command="{Binding CompetitionAction}" CommandParameter="preferences" Classes="secondary" HorizontalAlignment="Left" />
+            </StackPanel>
+              <StackPanel Spacing="6" IsVisible="{Binding EmailAvailable}">
+                <TextBlock Text="Recovery Email" Classes="label" />
+                <Grid ColumnDefinitions="*,8,Auto"><TextBox Classes="game-entry" Text="{Binding Email}" MaxLength="254" AutomationProperties.Name="Recovery email address" />
+                  <Button Grid.Column="2" Classes="secondary" Content="Send Code" Command="{Binding AccountAction}" CommandParameter="email" /></Grid>
+                <Grid ColumnDefinitions="*,8,Auto"><TextBox Classes="game-entry" Text="{Binding EmailCode}" PasswordChar="●" MaxLength="43" AutomationProperties.Name="One-time email code" />
+                  <Button Grid.Column="2" Classes="secondary" Content="Confirm Code" Command="{Binding AccountAction}" CommandParameter="verify-email" /></Grid>
+              </StackPanel>
+            <TextBlock Text="Enter your current handle to delete your online account and its scores." Classes="body" TextWrapping="Wrap" />
+            <TextBox Text="{Binding DeleteConfirmation}" Classes="game-entry" AutomationProperties.Name="Confirm public handle for deletion" />
+            <Button Content="Delete Online Account" IsEnabled="{Binding CanDelete}" Command="{Binding AccountAction}" CommandParameter="delete" Classes="danger" HorizontalAlignment="Left" />
+          </StackPanel>
+        </c:NineSliceFrame>
+      </StackPanel>
+    </ScrollViewer>
+    <Grid Grid.Row="2" Classes="room-footer" ColumnDefinitions="Auto,*,Auto">
+      <Button Content="Back" Command="{Binding Back}" Classes="secondary" b:InitialFocus.IsPrimary="True" />
+      <Border Grid.Column="1" IsVisible="{Binding Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Background="{DynamicResource SurfaceHoverBrush}"
+              BorderBrush="{DynamicResource OutlineBrush}" BorderThickness="1" CornerRadius="8" Margin="10,0,0,0" Padding="12,7" MaxWidth="490">
+        <TextBlock Text="{Binding Status}" Classes="body" TextWrapping="Wrap" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
+      </Border>
+    </Grid>
+  </Grid>
+</UserControl>

@@ -1,0 +1,322 @@
+{
+  "name": "alien_ufo_enraged",
+  "frame_width": 752,
+  "frame_height": 640,
+  "frame_count": 21,
+  "columns": 5,
+  "rows": 5,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 387.0,
+    "y": 420.0,
+    "kind": "body_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Alien UFO enraged (phase 2, below half health), one sheet in two segments: play the transition (frames 1-9) once, then loop frames 10-21 as its idle for the rest of the fight. Transition: a jolt, the pilot's eyes narrowing and glowing, the rim lights turning hot pink, the saucer glowing magenta-violet, then a burst of power with crackling energy all round the disc (frame 6: add a camera shake and a power-up whine) into its enraged hover. Loop: the AI enraged hover animated procedurally with no redrawn frames: a hovering bob, a tremble, fresh crackling arcs of magenta energy round the disc every frame and the pulsing magenta aura. Frame 1 is the idle pose (pixel-identical, pivot-aligned, to alien_ufo_idle_loop frame 1). From the loop, telegraph, hurt, attack and defeat cut in on their frame 2 (a pose change); draw the enraged_aura glow from the JSON over them while they play in phase 2. Use frame_durations_ms.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 387.0,
+    "y": 420.0,
+    "kind": "body_center"
+  },
+  "suggested_duration_ms": 1830,
+  "frame_durations_ms": [
+    100,
+    70,
+    110,
+    90,
+    70,
+    70,
+    90,
+    100,
+    110,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85
+  ],
+  "source": "anim/raw/alien-ufo-enraged-v1.png + picked model sheet",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI key poses registered on the saucer's band; procedural jolt, shake, power-up flash, magenta aura, a hovering bob, tremble and fresh crackling arcs every frame",
+    "ai_originals": [
+      {
+        "file": "raw/alien-ufo-enraged-v1.png",
+        "sha256": "b0bc030b62e2f52c544840822faa6e25e93587202cd6c5adabc6488eea9da792",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/alien-ufo-model.png",
+        "sha256": "91c1aff7c846b3ccd91a8884b417a6132b6ffae326fa24e1e8a86c27668e115d",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.3,
+  "joins": "every Alien UFO sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "alien_ufo_idle_loop",
+    "alien_ufo_telegraph",
+    "alien_ufo_attack",
+    "alien_ufo_hurt",
+    "alien_ufo_enraged",
+    "alien_ufo_defeat"
+  ],
+  "placement": "the boss hovers in the scene above the board, facing left; put the pivot (body_center: the middle of its saucer's violet band, the same point in every hovering frame) where the boss should hover, and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 435,
+  "boss_width_px": 561,
+  "enraged_aura": {
+    "color": "#FF4FD8",
+    "rgb": [
+      255,
+      79,
+      216
+    ],
+    "strength": 0.47,
+    "strength_min": 0.32,
+    "strength_max": 0.62,
+    "pulse_period_ms": 450,
+    "spread_px": 11,
+    "blur_px": 16,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "alien_ufo_enraged frames 6-end"
+    ],
+    "why": "hot magenta-pink, the colour its saucer glows when enraged in the model sheet, with a quick pulse; it pops against the deep violet void"
+  },
+  "segments": {
+    "transition": [
+      1,
+      9
+    ],
+    "loop": [
+      10,
+      21
+    ]
+  },
+  "loop_segment": [
+    10,
+    21
+  ],
+  "rage_tell": "the AI's hot magenta-violet glow on the saucer, all the rim lights blazing hot pink, crackling energy around the disc, the pilot's glowing eyes and the pulsing magenta aura",
+  "atlas": {
+    "pages": [
+      {
+        "file": "alien_ufo_enraged_p0.webp",
+        "width": 2964,
+        "height": 2916
+      }
+    ],
+    "frames": [
+      [
+        0,
+        2390,
+        2396,
+        569,
+        442,
+        72,
+        90
+      ],
+      [
+        0,
+        4,
+        2396,
+        568,
+        514,
+        105,
+        55
+      ],
+      [
+        0,
+        1808,
+        2396,
+        578,
+        500,
+        100,
+        70
+      ],
+      [
+        0,
+        576,
+        2396,
+        612,
+        511,
+        61,
+        68
+      ],
+      [
+        0,
+        1192,
+        2396,
+        612,
+        511,
+        64,
+        68
+      ],
+      [
+        0,
+        721,
+        4,
+        734,
+        611,
+        9,
+        17
+      ],
+      [
+        0,
+        4,
+        4,
+        713,
+        625,
+        17,
+        7
+      ],
+      [
+        0,
+        1364,
+        1811,
+        676,
+        580,
+        29,
+        38
+      ],
+      [
+        0,
+        2044,
+        1811,
+        675,
+        579,
+        29,
+        35
+      ],
+      [
+        0,
+        1374,
+        633,
+        679,
+        584,
+        19,
+        29
+      ],
+      [
+        0,
+        2144,
+        4,
+        681,
+        586,
+        18,
+        26
+      ],
+      [
+        0,
+        4,
+        633,
+        681,
+        586,
+        19,
+        24
+      ],
+      [
+        0,
+        2057,
+        633,
+        679,
+        584,
+        19,
+        27
+      ],
+      [
+        0,
+        1370,
+        1223,
+        676,
+        581,
+        21,
+        30
+      ],
+      [
+        0,
+        2050,
+        1223,
+        676,
+        581,
+        21,
+        28
+      ],
+      [
+        0,
+        4,
+        1223,
+        679,
+        584,
+        19,
+        25
+      ],
+      [
+        0,
+        689,
+        633,
+        681,
+        586,
+        18,
+        26
+      ],
+      [
+        0,
+        1459,
+        4,
+        681,
+        587,
+        19,
+        28
+      ],
+      [
+        0,
+        687,
+        1223,
+        679,
+        584,
+        19,
+        27
+      ],
+      [
+        0,
+        4,
+        1811,
+        676,
+        581,
+        21,
+        26
+      ],
+      [
+        0,
+        684,
+        1811,
+        676,
+        581,
+        20,
+        29
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "cf56340422e22876130f93faa00450e0178690f8f7a0332105b17ba5d51be971",
+    "json": "58f2163de71fbcd68b1f7519aa9c39becbda3fd6c0c446bc9bf77faeca29e67e"
+  },
+  "pack": "boss-alien-ufo"
+}

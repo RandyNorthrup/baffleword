@@ -1,0 +1,331 @@
+{
+  "name": "sphinx_hurt",
+  "frame_width": 816,
+  "frame_height": 608,
+  "frame_count": 11,
+  "columns": 4,
+  "rows": 3,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 440.0,
+    "y": 568.0,
+    "kind": "ground_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Sphinx hurt: the short recoil when the player's word lands (about 0.9 s). Frame 2 is the hit (impact_frame): a white flash on a squashed, struck pose; add a 40-60 ms hit-stop, a small camera shake and the damage number there. It recoils with its humanlike face wincing and its headcloth knocked askew, a puff of sand at its paws, steadies itself, straightens its headcloth and settles with a stern, unamused look (AI key poses with a procedural knock-back). Frames 1 and 11 are the idle pose (pixel-identical, pivot-aligned, to sphinx_idle_loop frame 1). If words land faster than it plays, restart it from frame 2. Use frame_durations_ms.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 440.0,
+    "y": 568.0,
+    "kind": "ground_center"
+  },
+  "suggested_duration_ms": 920,
+  "frame_durations_ms": [
+    80,
+    60,
+    70,
+    80,
+    80,
+    80,
+    80,
+    100,
+    100,
+    90,
+    100
+  ],
+  "source": "anim/raw/sphinx-hurt-v1.png + picked model sheet",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI key poses registered on the planted hind paw; procedural hit flash, squash and knock-back",
+    "ai_originals": [
+      {
+        "file": "raw/sphinx-hurt-v1.png",
+        "sha256": "ac859e373ea558c033037f81b6dbfa8aa6c9d9a7c0fc2db94160f0a13b38ec69",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/sphinx-model.png",
+        "sha256": "ec83adc1c463886751eda52781983a07c492197219d9cc0ee6378b38a0e3bb58",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.4,
+  "joins": "every Sphinx sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "sphinx_idle_loop",
+    "sphinx_telegraph",
+    "sphinx_attack",
+    "sphinx_hurt",
+    "sphinx_enraged",
+    "sphinx_defeat"
+  ],
+  "placement": "the boss sits or stands in the scene above the board, facing left; put the pivot (ground_center: the ground line under its idle pose's centre) on the boss's ground line and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 523,
+  "boss_width_px": 504,
+  "enraged_aura": {
+    "color": "#33E0CC",
+    "rgb": [
+      51,
+      224,
+      204
+    ],
+    "strength": 0.46,
+    "strength_min": 0.32,
+    "strength_max": 0.6,
+    "pulse_period_ms": 1100,
+    "spread_px": 10,
+    "blur_px": 15,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "sphinx_enraged frames 6-end"
+    ],
+    "why": "turquoise, the colour of its glowing eyes and lapis stripes when enraged, with a slow, regal pulse; it stands out against the golden desert, where a red-orange would blend into the sand"
+  },
+  "impact_frame": 2,
+  "restart_frame": 2,
+  "atlas": {
+    "pages": [
+      {
+        "file": "sphinx_hurt_p0.webp",
+        "width": 1948,
+        "height": 2184
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        1133,
+        511,
+        531,
+        185,
+        71
+      ],
+      [
+        0,
+        1184,
+        578,
+        600,
+        534,
+        12,
+        39
+      ],
+      [
+        0,
+        1366,
+        4,
+        578,
+        562,
+        33,
+        6
+      ],
+      [
+        0,
+        4,
+        4,
+        677,
+        570,
+        127,
+        19
+      ],
+      [
+        0,
+        685,
+        4,
+        677,
+        570,
+        121,
+        19
+      ],
+      [
+        0,
+        4,
+        1668,
+        592,
+        510,
+        96,
+        87
+      ],
+      [
+        0,
+        600,
+        1668,
+        592,
+        510,
+        92,
+        87
+      ],
+      [
+        0,
+        1034,
+        1133,
+        584,
+        514,
+        119,
+        73
+      ],
+      [
+        0,
+        4,
+        578,
+        586,
+        551,
+        141,
+        46
+      ],
+      [
+        0,
+        594,
+        578,
+        586,
+        551,
+        141,
+        44
+      ],
+      [
+        0,
+        519,
+        1133,
+        511,
+        531,
+        185,
+        71
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "0e16d8ff19bb6ee68ca9309efffe1af6d0de9490de46ae6e5fefff91b00f298a",
+    "json": "73355ba151bae6da642679e68d67663e703d99ca1729ff373a7c2bb1837eaa3c"
+  },
+  "pack": "boss-sphinx",
+  "aura": {
+    "color": "#33E0CC",
+    "strength_min": 0.32,
+    "strength_max": 0.6,
+    "pulse_period_ms": 1100,
+    "spread_px": 10,
+    "blur_px": 15,
+    "pad_px": 55,
+    "scale": 2,
+    "frame_width": 463,
+    "frame_height": 359,
+    "atlas": {
+      "pages": [
+        {
+          "file": "sphinx_hurt_aura_p0.webp",
+          "width": 1124,
+          "height": 1288
+        }
+      ],
+      "frames": [
+        [
+          0,
+          4,
+          667,
+          303,
+          312,
+          96,
+          40
+        ],
+        [
+          0,
+          692,
+          340,
+          348,
+          313,
+          10,
+          24
+        ],
+        [
+          0,
+          782,
+          4,
+          336,
+          327,
+          21,
+          8
+        ],
+        [
+          0,
+          4,
+          4,
+          385,
+          332,
+          68,
+          14
+        ],
+        [
+          0,
+          393,
+          4,
+          385,
+          332,
+          65,
+          14
+        ],
+        [
+          0,
+          4,
+          983,
+          343,
+          301,
+          52,
+          48
+        ],
+        [
+          0,
+          351,
+          983,
+          343,
+          301,
+          50,
+          48
+        ],
+        [
+          0,
+          618,
+          667,
+          340,
+          304,
+          63,
+          40
+        ],
+        [
+          0,
+          4,
+          340,
+          340,
+          323,
+          75,
+          26
+        ],
+        [
+          0,
+          348,
+          340,
+          340,
+          323,
+          75,
+          25
+        ],
+        [
+          0,
+          311,
+          667,
+          303,
+          312,
+          96,
+          40
+        ]
+      ]
+    }
+  }
+}

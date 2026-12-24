@@ -1,0 +1,1027 @@
+<!-- SPDX-FileCopyrightText: 2025-2026 Randy Northrup -->
+<!-- SPDX-License-Identifier: MIT -->
+<UserControl x:Class="Baffleword.App.Views.ArcadeGameView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Baffleword.App.ViewModels"
+             xmlns:views="using:Baffleword.App.Views"
+             xmlns:b="using:Baffleword.App.Behaviors"
+             xmlns:controls="using:Baffleword.App.Controls"
+             xmlns:conv="using:Baffleword.App.Converters"
+             xmlns:fx="using:Baffleword.Fx.Avalonia"
+             x:DataType="vm:ArcadeGameViewModel"
+             Focusable="True"
+             PointerReleased="OnPointerReleased">
+  <UserControl.Resources>
+    <conv:ArcadeIconConverter x:Key="ArcadeIcon" />
+    <DataTemplate x:Key="BossStatusTemplate" x:DataType="vm:BossStageViewModel">
+      <controls:NineSliceFrame Classes="card" x:Name="BossHud" Padding="16,14" IsNarrow="True">
+        <StackPanel Spacing="4">
+          <TextBlock Classes="title" x:Name="BossName" Text="{Binding Name}" TextWrapping="Wrap" />
+          <TextBlock Classes="caption" x:Name="HpFigures" Text="{Binding HpText}" />
+          <ProgressBar Classes="combo boss-hp" x:Name="HpBar" Value="{Binding HpShare}" AutomationProperties.Name="Boss health" />
+          <TextBlock Text="{Binding Challenge}" Classes="caption strong" TextWrapping="Wrap" IsVisible="{Binding Challenge, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+            <TextBlock Classes="caption" Text="Next Attack" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="1" Classes="caption strong" x:Name="Countdown" Text="{Binding CountdownText}" />
+          </Grid>
+          <ProgressBar Classes="combo" x:Name="CountdownBar" Value="{Binding CountdownShare}" AutomationProperties.Name="Attack countdown" />
+        </StackPanel>
+      </controls:NineSliceFrame>
+    </DataTemplate>
+  </UserControl.Resources>
+
+  <!-- Escape pauses. The consumable slots answer to keys 1 to 3 (top row or keypad) in the code-behind, once per press:
+       a held key's repeats don't use the slot again. Words use spatial tracing with the pointer or the arrow keys and Space. -->
+  <UserControl.KeyBindings>
+    <KeyBinding Gesture="Escape" Command="{Binding EscapeCommand}" />
+  </UserControl.KeyBindings>
+
+  <UserControl.Styles>
+    <Style Selector="TextBlock.clock-state">
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="TextBlock.coins">
+      <Setter Property="Foreground" Value="{DynamicResource GoldTextBrush}" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="TextBlock.combo-value.warm">
+      <Setter Property="Foreground" Value="{DynamicResource GoldTextBrush}" />
+    </Style>
+    <Style Selector="TextBlock.combo-value.hot">
+      <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}" />
+    </Style>
+    <Style Selector="controls|NineSliceFrame.fever">
+      <Setter Property="Padding" Value="12,8" />
+    </Style>
+    <Style Selector="TextBlock.fever-text">
+      <Setter Property="Foreground" Value="{DynamicResource GoldTextBrush}" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="TextBlock.feedback">
+      <Setter Property="Foreground" Value="{DynamicResource TextStrongBrush}" />
+      <Setter Property="TextAlignment" Value="Center" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="Grid.feedback-line.tracing">
+      <Setter Property="Opacity" Value="0" />
+    </Style>
+    <Style Selector="TextBlock.feedback.bad">
+      <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}" />
+    </Style>
+    <Style Selector="Button.slot">
+      <Setter Property="MinHeight" Value="44" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="Padding" Value="8,6" />
+      <Setter Property="Margin" Value="0,0,0,8" />
+    </Style>
+    <!-- The rails are narrow: their frames clear the look's corner ornaments above and below, keeping their width for
+         the names. -->
+    <Style Selector="Button.slot /template/ controls|NineSliceFrame#ButtonBorder">
+      <Setter Property="IsNarrow" Value="True" />
+    </Style>
+    <Style Selector="TextBlock.slot-name">
+      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+    <!-- The slot shows one quantity. Its shortcut is in the tooltip and accessible name. -->
+    <Style Selector="Border.slot-count">
+      <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource OutlineBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="Padding" Value="5,0" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.slot-count TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource TextStrongBrush}" />
+    </Style>
+    <!-- The shop's deal, a gold chip on its card: dark ink on the gold, whatever the theme. A class, because an
+         item template's own color would lose to the theme's text styles. -->
+    <Style Selector="Border.deal-chip">
+      <Setter Property="Background" Value="{DynamicResource GoldBrush}" />
+      <Setter Property="CornerRadius" Value="9" />
+      <Setter Property="Padding" Value="8,0" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="TextBlock.deal">
+      <Setter Property="Foreground" Value="#2B1A06" />
+    </Style>
+    <Style Selector="Path.star">
+      <Setter Property="Fill" Value="{DynamicResource SurfaceMutedBrush}" />
+      <Setter Property="Stroke" Value="{DynamicResource OutlineBrush}" />
+      <Setter Property="StrokeThickness" Value="1.5" />
+    </Style>
+    <Style Selector="Path.star.earned">
+      <Setter Property="Fill" Value="{DynamicResource GoldBrush}" />
+      <Setter Property="Stroke" Value="{DynamicResource GoldTextBrush}" />
+    </Style>
+    <!-- A Gold tile's letter takes the shimmer sheet's own ink, so it reads on the gold skin. -->
+    <Style Selector="controls|NineSliceFrame.tile.goal-lit:not(.selected):not(.blocked):not(.hinted)">
+      <Setter Property="Skin" Value="{DynamicResource Look.Frame.TileLit}" />
+    </Style>
+    <Style Selector="controls|TileGlyph.tile-letter.reflecting">
+      <Setter Property="RenderTransform" Value="scale(-1,1)" />
+    </Style>
+    <Style Selector="controls|TileGlyph.tile-letter.television">
+      <Setter Property="Foreground" Value="#FFF4C9" />
+      <Setter Property="Halo" Value="#17252A" />
+      <Setter Property="Margin" Value="2,4,2,7" />
+    </Style>
+    <Style Selector="controls|TileGlyph.tile-letter.regional">
+      <Setter Property="Margin" Value="2,8,6,0" />
+    </Style>
+    <Style Selector="controls|TileGlyph.tile-letter.gold">
+      <Setter Property="Foreground" Value="#3A2306" />
+      <Setter Property="Halo" Value="#F2C14E" />
+    </Style>
+    <!-- The Fire Opal's and the Pearl's faces are opaque skins with their own ink, like Gold's. -->
+    <Style Selector="controls|TileGlyph.tile-letter.opal">
+      <Setter Property="Foreground" Value="#2E0E1E" />
+      <Setter Property="Halo" Value="#FFD9A8" />
+    </Style>
+    <Style Selector="controls|TileGlyph.tile-letter.pearl">
+      <Setter Property="Foreground" Value="#24304A" />
+      <Setter Property="Halo" Value="#F7F1EA" />
+    </Style>
+    <!-- Ash is dark gray cinder over the whole face: its letter is light, haloed in soot. -->
+    <Style Selector="controls|TileGlyph.tile-letter.ash">
+      <Setter Property="Foreground" Value="#F6F1EA" />
+      <Setter Property="Halo" Value="#1A1512" />
+    </Style>
+    <!-- The flood's water over a submerged tile's face and under its letter, which stays readable: a translucent blue
+         body with a lighter surface line along its top. -->
+    <Style Selector="Border.water">
+      <Setter Property="IsHitTestVisible" Value="False" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="BorderThickness" Value="0,3,0,0" />
+      <Setter Property="BorderBrush" Value="#B8DDF6FF" />
+      <Setter Property="Background">
+        <LinearGradientBrush StartPoint="50%,0%" EndPoint="50%,100%">
+          <GradientStop Offset="0" Color="#8C3D8FD1" />
+          <GradientStop Offset="1" Color="#B01E4E8C" />
+        </LinearGradientBrush>
+      </Setter>
+    </Style>
+    <!-- A bomb in its fuse's last seconds: a red ring and a red glow at the tile's edge, clear of the letter in the middle.
+         It holds still (it never pulses), so it is the same under reduced motion; the fuse's sheet carries the motion. -->
+    <Style Selector="Border.fuse-short">
+      <Setter Property="IsHitTestVisible" Value="False" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="BorderThickness" Value="3" />
+      <Setter Property="BorderBrush" Value="#F2E8261B" />
+      <Setter Property="Background">
+        <RadialGradientBrush GradientOrigin="50%,50%" Center="50%,50%" RadiusX="70%" RadiusY="70%">
+          <GradientStop Offset="0.55" Color="#00E8261B" />
+          <GradientStop Offset="1" Color="#99E8261B" />
+        </RadialGradientBrush>
+      </Setter>
+    </Style>
+    <!-- A Spinner's dashed ring round its letter, so the player knows it turns: a warm brown, over 4:1
+         against the cream face, so it shows in every look and theme. -->
+    <Style Selector="Ellipse.spinner-ring">
+      <Setter Property="IsHitTestVisible" Value="False" />
+      <Setter Property="Margin" Value="7" />
+      <Setter Property="Stroke" Value="#8C6239" />
+      <Setter Property="StrokeThickness" Value="2.5" />
+      <Setter Property="StrokeDashArray" Value="2.5,2" />
+    </Style>
+    <!-- A targeted consumable's tiles: a warm gold ring on each it can take, a bright ring and a light wash on each picked. -->
+    <Style Selector="Border.target-lit">
+      <Setter Property="IsHitTestVisible" Value="False" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="BorderThickness" Value="3" />
+      <Setter Property="BorderBrush" Value="#F2F5C542" />
+    </Style>
+    <Style Selector="Border.target-picked">
+      <Setter Property="IsHitTestVisible" Value="False" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="BorderThickness" Value="4" />
+      <Setter Property="BorderBrush" Value="#FF5FD3FF" />
+      <Setter Property="Background" Value="#335FD3FF" />
+    </Style>
+    <!-- A Lightning Rod's pick waiting for the storm: the rod's icon in the tile's bottom-left corner, clear of the letter. -->
+    <Style Selector="Image.rod-mark">
+      <Setter Property="IsHitTestVisible" Value="False" />
+      <Setter Property="HorizontalAlignment" Value="Left" />
+      <Setter Property="VerticalAlignment" Value="Bottom" />
+    </Style>
+    <Style Selector="TextBlock.targeting-prompt">
+      <Setter Property="Foreground" Value="{DynamicResource TextStrongBrush}" />
+    </Style>
+    <Style Selector="TextBlock.targeting-hint">
+      <Setter Property="Foreground" Value="{DynamicResource TextStrongBrush}" />
+    </Style>
+    <!-- A tile on the line a coming wind gust has marked: a pale cyan ring. -->
+    <Style Selector="Border.wind-mark">
+      <Setter Property="IsHitTestVisible" Value="False" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="BorderThickness" Value="3" />
+      <Setter Property="BorderBrush" Value="#E6BFF4FF" />
+    </Style>
+    <Style Selector="controls|NineSliceFrame.weather-banner">
+      <Setter Property="Margin" Value="0,10,0,0" />
+    </Style>
+    <Style Selector="TextBlock.weather-text">
+      <Setter Property="Foreground" Value="{DynamicResource TextStrongBrush}" />
+    </Style>
+    <!-- The weather's sky: a tint over the world's scene, behind the board and the HUD's cards, which keep their
+         contrast. It fades in and out, unless reduced motion holds the screen still. -->
+    <Style Selector="Border.weather-sky">
+      <Setter Property="IsHitTestVisible" Value="False" />
+      <Setter Property="Opacity" Value="0" />
+    </Style>
+    <Style Selector="Grid.arcade-root:not(.still) Border.weather-sky">
+      <Setter Property="Transitions">
+        <Transitions>
+          <DoubleTransition Property="Opacity" Duration="0:0:0.8" />
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="Border.weather-sky.on">
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+    <Style Selector="Border.weather-sky.golden-hour">
+      <Setter Property="Background">
+        <LinearGradientBrush StartPoint="50%,0%" EndPoint="50%,100%">
+          <GradientStop Offset="0" Color="#66FFB347" />
+          <GradientStop Offset="0.6" Color="#26FFD27A" />
+          <GradientStop Offset="1" Color="#00FFD27A" />
+        </LinearGradientBrush>
+      </Setter>
+    </Style>
+    <Style Selector="Border.weather-sky.blizzard">
+      <Setter Property="Background">
+        <RadialGradientBrush GradientOrigin="50%,50%" Center="50%,50%" RadiusX="75%" RadiusY="75%">
+          <GradientStop Offset="0.45" Color="#00F4FAFF" />
+          <GradientStop Offset="1" Color="#59F4FAFF" />
+        </RadialGradientBrush>
+      </Setter>
+    </Style>
+    <Style Selector="Border.weather-sky.eruption">
+      <Setter Property="Background">
+        <LinearGradientBrush StartPoint="50%,0%" EndPoint="50%,100%">
+          <GradientStop Offset="0" Color="#59200A06" />
+          <GradientStop Offset="1" Color="#66E8462A" />
+        </LinearGradientBrush>
+      </Setter>
+    </Style>
+    <Style Selector="Border.weather-sky.storm">
+      <Setter Property="Background">
+        <LinearGradientBrush StartPoint="50%,0%" EndPoint="50%,100%">
+          <GradientStop Offset="0" Color="#8C10182A" />
+          <GradientStop Offset="1" Color="#4D1E2A44" />
+        </LinearGradientBrush>
+      </Setter>
+    </Style>
+    <Style Selector="Border.weather-sky.wind">
+      <Setter Property="Background" Value="#33C8D6E0" />
+    </Style>
+    <Style Selector="Border.weather-sky.flood">
+      <Setter Property="Background">
+        <LinearGradientBrush StartPoint="50%,0%" EndPoint="50%,100%">
+          <GradientStop Offset="0" Color="#4D2A3E58" />
+          <GradientStop Offset="1" Color="#592E7FD0" />
+        </LinearGradientBrush>
+      </Setter>
+    </Style>
+    <Style Selector="controls|NineSliceFrame.tile.hinted">
+      <Setter Property="Skin" Value="{DynamicResource Look.Frame.TileLit}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource GoldBrush}" />
+    </Style>
+    <!-- An offer the player can't buy: the primary button's Disabled art (the look's own, or its normal art grayed but
+         not faded, so a dark card can't show through it), while the button stays enabled and its label keeps the full
+         color. -->
+    <Style Selector="Button.unbuyable /template/ controls|NineSliceFrame#ButtonBorder">
+      <Setter Property="State" Value="Unavailable" />
+    </Style>
+    <!-- The result and shop cards scale in from 94% as they appear, unless reduced motion is on. -->
+    <Style Selector="Grid.arcade-root:not(.still) Grid.overlay[IsVisible=True] controls|NineSliceFrame.dialog">
+      <Style.Animations>
+        <Animation Duration="0:0:0.22" Easing="CubicEaseOut" FillMode="Forward">
+          <KeyFrame Cue="0%">
+            <Setter Property="Opacity" Value="0" />
+            <Setter Property="ScaleTransform.ScaleX" Value="0.94" />
+            <Setter Property="ScaleTransform.ScaleY" Value="0.94" />
+          </KeyFrame>
+          <KeyFrame Cue="100%">
+            <Setter Property="Opacity" Value="1" />
+            <Setter Property="ScaleTransform.ScaleX" Value="1" />
+            <Setter Property="ScaleTransform.ScaleY" Value="1" />
+          </KeyFrame>
+        </Animation>
+      </Style.Animations>
+    </Style>
+  </UserControl.Styles>
+
+  <UserControl.DataTemplates>
+    <!-- The boss stage drawn in the reserved region above the board. -->
+    <DataTemplate DataType="{x:Type vm:BossStageViewModel}">
+      <views:BossStageView />
+    </DataTemplate>
+  </UserControl.DataTemplates>
+
+  <Grid x:Name="Root" Classes="arcade-root">
+    <!-- The level plays inside its world's scene (the menu look until the world looks ship). -->
+    <fx:LivingScene x:Name="Scene" Scene="{DynamicResource Look.Scene.Game}" />
+    <Border x:Name="WeatherSky"
+            Classes="weather-sky"
+            Classes.on="{Binding Weather.HasSky}"
+            Classes.golden-hour="{Binding Weather.IsGoldenHourSky}"
+            Classes.blizzard="{Binding Weather.IsBlizzardSky}"
+            Classes.eruption="{Binding Weather.IsEruptionSky}"
+            Classes.storm="{Binding Weather.IsStormSky}"
+            Classes.wind="{Binding Weather.IsWindSky}"
+            Classes.flood="{Binding Weather.IsFloodSky}" />
+    <controls:WeatherAtmosphere Weather="{Binding Weather.Sky}" IsHitTestVisible="False" />
+    <!-- A Thunderstorm's clouds hang in the sky above the board, behind the HUD and the board's cards, their ends fading
+         out. The panel is the band's own frame: a sheet with no tile drawn at 200 px spans 950 x 421. -->
+    <Panel x:Name="StormSky"
+           Width="950"
+           Height="421"
+           HorizontalAlignment="Center"
+           VerticalAlignment="Top"
+           Margin="0,-90,0,0"
+           IsHitTestVisible="False"
+           IsVisible="{Binding Weather.IsStorming}">
+      <Panel.OpacityMask>
+        <LinearGradientBrush StartPoint="0%,50%" EndPoint="100%,50%">
+          <GradientStop Offset="0" Color="#00000000" />
+          <GradientStop Offset="0.2" Color="#FF000000" />
+          <GradientStop Offset="0.8" Color="#FF000000" />
+          <GradientStop Offset="1" Color="#00000000" />
+        </LinearGradientBrush>
+      </Panel.OpacityMask>
+      <controls:ArcadeSheetView x:Name="StormClouds"
+                                SheetName="storm_cloud_loop"
+                                Playback="{x:Static vm:ArcadeWeatherViewModel.BandClip}"
+                                Height="200"
+                                VerticalAlignment="Center"
+                                IsReducedMotion="{Binding $parent[views:ArcadeGameView].ReducedMotion}" />
+    </Panel>
+
+    <Grid x:Name="ArcadeContent"
+          Classes="game-content"
+          IsHitTestVisible="{Binding !IsOverlayOpen}"
+          Classes.paused="{Binding IsOverlayOpen}">
+      <!-- Status and controls flank the board, with room for a boss in the center. -->
+      <Grid x:Name="PlayArea" Margin="16">
+        <Grid x:Name="RoundGroup" ColumnDefinitions="Auto,Auto,Auto" HorizontalAlignment="Center">
+          <StackPanel Grid.Column="0" x:Name="ComboRail" ZIndex="1" VerticalAlignment="Top" Margin="0,0,14,0" Spacing="10">
+            <controls:NineSliceFrame Classes="card" x:Name="Hud" Padding="16,14" IsNarrow="True">
+              <StackPanel Spacing="10">
+                <StackPanel Spacing="2">
+                  <TextBlock Text="{Binding Title}" Classes="title" TextWrapping="Wrap" />
+                  <TextBlock Text="{Binding LevelText}" Classes="caption" x:Name="LevelLabel" />
+                  <TextBlock Text="{Binding BoardNotice}" Classes="caption strong" TextWrapping="Wrap" IsVisible="{Binding BoardNotice, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                  <TextBlock Text="{Binding Protection}" Classes="caption strong" TextWrapping="Wrap" IsVisible="{Binding Protection, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                </StackPanel>
+                <StackPanel Spacing="4">
+                  <TextBlock x:Name="ClockText"
+                             Text="{Binding TimeText}"
+                             Classes="figure"
+                             Classes.warning="{Binding IsTimeLow}"
+                             HorizontalAlignment="Left" />
+                  <ProgressBar x:Name="ClockBar" Classes="timer" Classes.warning="{Binding IsTimeLow}"
+                               Value="{Binding TimeProgress}" MinWidth="0" HorizontalAlignment="Stretch" />
+                  <TextBlock Text="{Binding ClockStateText}" Classes="label clock-state" x:Name="ClockState"
+                             IsVisible="{Binding ClockStateText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                </StackPanel>
+                <StackPanel Spacing="4">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                    <TextBlock Text="Score" Classes="caption" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="1" Text="{Binding ScoreText}" Classes="score" x:Name="ScoreValue"
+                               TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding ScoreText}" />
+                  </Grid>
+                  <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6" IsVisible="{Binding HasTarget}">
+                    <TextBlock Text="{Binding TargetText}" Classes="caption" TextWrapping="Wrap" x:Name="TargetLabel" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center" x:Name="StarMarks">
+                      <Viewbox Width="16" Height="16">
+                        <Path Classes="star" Classes.earned="{Binding Star1}" Data="M12,2 L14.9,8.6 L22,9.3 L16.6,14 L18.2,21 L12,17.3 L5.8,21 L7.4,14 L2,9.3 L9.1,8.6 Z" />
+                      </Viewbox>
+                      <Viewbox Width="16" Height="16">
+                        <Path Classes="star" Classes.earned="{Binding Star2}" Data="M12,2 L14.9,8.6 L22,9.3 L16.6,14 L18.2,21 L12,17.3 L5.8,21 L7.4,14 L2,9.3 L9.1,8.6 Z" />
+                      </Viewbox>
+                      <Viewbox Width="16" Height="16">
+                        <Path Classes="star" Classes.earned="{Binding Star3}" Data="M12,2 L14.9,8.6 L22,9.3 L16.6,14 L18.2,21 L12,17.3 L5.8,21 L7.4,14 L2,9.3 L9.1,8.6 Z" />
+                      </Viewbox>
+                    </StackPanel>
+                  </Grid>
+                </StackPanel>
+                <Button Content="Finish Level" Command="{Binding FinishStageCommand}" IsVisible="{Binding CanFinishStage}"
+                        Classes="secondary" Padding="8,5" MinHeight="36" HorizontalAlignment="Stretch"
+                        ToolTip.Tip="Bank these stars now, or keep playing to earn more." />
+              </StackPanel>
+            </controls:NineSliceFrame>
+            <ContentControl Content="{Binding BossStatus}" ContentTemplate="{StaticResource BossStatusTemplate}"
+                            IsVisible="{Binding BossStatus, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            <controls:NineSliceFrame x:Name="VisitorRail" Classes="card" IsNarrow="True" Padding="16,14" IsVisible="{Binding Visitor.Active}">
+              <StackPanel Spacing="4">
+                <TextBlock Text="{Binding Visitor.Name}" Classes="title" TextWrapping="Wrap" />
+                <TextBlock Text="{Binding Visitor.Hint}" Classes="caption" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+                <TextBlock Text="{Binding Visitor.Clock}" Classes="caption" TextWrapping="Wrap" />
+                <ProgressBar Value="{Binding Visitor.HealthShare}" Minimum="0" Maximum="1" Height="7" MinHeight="0" Classes="combo"
+                             IsVisible="{Binding Visitor.HasHealth}" AutomationProperties.Name="{Binding Visitor.Name, StringFormat='Health of {0}'}" />
+              </StackPanel>
+            </controls:NineSliceFrame>
+            <controls:NineSliceFrame Classes="card" Padding="16,14" IsNarrow="True">
+              <StackPanel Spacing="4">
+                <TextBlock Text="{Binding ComboHeatText}" Classes="title" x:Name="ComboHeatLabel" />
+                <TextBlock Text="{Binding ComboText}"
+                           Classes="figure combo-value"
+                           Classes.warm="{Binding IsComboWarm}"
+                           Classes.hot="{Binding IsComboHot}"
+                           x:Name="ComboValue" />
+                <ProgressBar Classes="combo"
+                             Classes.warm="{Binding IsComboWarm}"
+                             Classes.hot="{Binding IsComboHot}"
+                             Value="{Binding ComboFill}"
+                             x:Name="ComboMeter" />
+              </StackPanel>
+            </controls:NineSliceFrame>
+            <controls:NineSliceFrame Classes="card fever" IsVisible="{Binding IsFever}" x:Name="FeverBanner">
+              <TextBlock Text="{Binding FeverText}" Classes="title fever-text" />
+            </controls:NineSliceFrame>
+          </StackPanel>
+
+          <!-- The board sits in the look's tray: the faces (with the Gold and wildcard skins under the letters), the
+               board's under-letter effects, the letters, then the board's effects over everything. The tiles are placed
+               by their squares, so a cascade can move each one. The two tile layers are clipped in the code-behind: a
+               little outside the board, so a popping tile's swell isn't cut, and never past the inner tray, so tiles
+               dropping in stay hidden until they come into the tray. -->
+          <Grid Grid.Column="1" x:Name="BoardColumn" RowDefinitions="Auto,Auto,Auto" VerticalAlignment="Center">
+            <!-- The boss stage: collapsed unless the level has a boss, then a fixed
+                 share of the play area's height above the board. A swing, a glow or an exit reaches past it, behind the
+                 rails and the tray, so it isn't clipped. -->
+            <ContentControl Grid.Row="0" x:Name="BossStage" Content="{Binding BossStage}" IsVisible="{Binding HasBossStage}" ClipToBounds="False" Margin="0,0,0,10" />
+            <controls:NineSliceFrame Grid.Row="1" Classes="tray" x:Name="BoardTray" HorizontalAlignment="Center" Padding="11">
+              <controls:NineSliceFrame Classes="tray-inner" x:Name="BoardInnerTray" Padding="8">
+                <!-- The stage is laid out at its designed size and drawn at the board scale. -->
+                <controls:BoardScaler x:Name="BoardScaler">
+                  <Grid x:Name="BoardStage" Width="{Binding BoardSize}" Height="{Binding BoardSize}">
+                    <ItemsControl x:Name="BoardGrid" KeyDown="OnTraceKey" LostFocus="OnTraceFocusLost" PointerCaptureLost="OnTraceCaptureLost" KeyboardNavigation.TabNavigation="Once"
+                                  ItemsSource="{Binding Tiles}"
+                                  ClipToBounds="False"
+                                  Background="Transparent"
+                                  PointerPressed="OnBoardPointerPressed"
+                                  PointerMoved="OnBoardPointerMoved"
+                                  PointerReleased="OnBoardPointerReleased">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                          <Canvas />
+                        </ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                      <ItemsControl.Styles>
+                        <Style Selector="ContentPresenter" x:DataType="vm:ArcadeTileViewModel">
+                          <Setter Property="Canvas.Left" Value="{Binding Left}" />
+                          <Setter Property="Canvas.Top" Value="{Binding Top}" />
+                          <Setter Property="ZIndex" Value="{Binding Row}" />
+                        </Style>
+                      </ItemsControl.Styles>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ArcadeTileViewModel">
+                          <Panel Width="{Binding $parent[ItemsControl].DataContext.TileSize}"
+                                 Height="{Binding $parent[ItemsControl].DataContext.TileSize}"
+                                 RenderTransformOrigin="50%,50%">
+                            <Panel.RenderTransform>
+                              <TransformGroup>
+                                <ScaleTransform />
+                                <TranslateTransform />
+                              </TransformGroup>
+                            </Panel.RenderTransform>
+                            <controls:NineSliceFrame Classes="tile"
+                                                     Classes.selected="{Binding IsSelected}"
+                                                     Classes.hinted="{Binding IsHinted}"
+                                                     Classes.goal-lit="{Binding IsGoalLit}"
+                                                     Classes.blocked="{Binding IsBlocked}"
+                                                     Focusable="{Binding !IsBursting}" FocusAdorner="{x:Null}" Tag="{Binding}"
+                                                     PointerEntered="OnInspectTile" PointerExited="OnInspectTile" GotFocus="OnInspectTile" LostFocus="OnInspectTile"
+                                                     AutomationProperties.Name="{Binding SpokenName}" />
+                            <Border Margin="4" BorderThickness="3" CornerRadius="8" BorderBrush="#FFFAD489"
+                                    Background="#302D9D96" IsVisible="{Binding VisitorMark}" IsHitTestVisible="False" />
+                            <Border Margin="3" BorderThickness="3" CornerRadius="8" BorderBrush="#FFFF802F"
+                                    Background="#54DB540C" IsVisible="{Binding Flame}" IsHitTestVisible="False" />
+                            <Viewbox IsVisible="{Binding Occupied}" Width="25" Height="25" Opacity="0.52" IsHitTestVisible="False">
+                              <Canvas Width="32" Height="32">
+                                <Path Fill="#5B4A31" Data="M6,23 Q7,20 11,17 Q14,12 17,14 Q21,16 25,21 Q29,27 23,28 Q19,27 16,26 Q11,30 7,27 Z M4,12 C1,6 7,4 10,10 C13,16 7,18 4,12 Z M11,7 C10,1 16,0 17,6 C18,12 12,14 11,7 Z M19,7 C21,1 27,3 25,9 C23,15 17,13 19,7 Z M25,14 C29,9 33,12 30,17 C26,22 22,19 25,14 Z" />
+                              </Canvas>
+                            </Viewbox>
+                            <fx:SpriteSheetPlayer IsVisible="{Binding IsGold}"
+                                                  Sheet="{Binding $parent[views:ArcadeGameView].GoldSkin}"
+                                                  IsReducedMotion="{Binding $parent[views:ArcadeGameView].ReducedMotion}" />
+                            <fx:SpriteSheetPlayer IsVisible="{Binding IsWildcard}"
+                                                  Sheet="{Binding $parent[views:ArcadeGameView].WildcardSkin}"
+                                                  IsReducedMotion="{Binding $parent[views:ArcadeGameView].ReducedMotion}" />
+                          </Panel>
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <fx:FxLayer x:Name="UnderlayFx" Margin="-96" />
+
+                    <!-- The tray's rendered bounds are mapped back into board units. Keep that fractional placement
+                         until the board scale is applied. -->
+                    <controls:AnchorChainBorder x:Name="AnchorHold"
+                                                HorizontalAlignment="Left"
+                                                VerticalAlignment="Top"
+                                                UseLayoutRounding="False"
+                                                IsHitTestVisible="False"
+                                                IsVisible="{Binding IsAnchorHolding}" />
+
+                    <!-- A Wind Gust's streaks across the line it marked, over the faces and under the letters; the code-behind
+                         lays the band along the row or turns it down the column. -->
+                    <controls:ArcadeSheetView x:Name="WindBand"
+                                              SheetName="wind_streaks_loop"
+                                              Playback="{x:Static vm:ArcadeWeatherViewModel.BandClip}"
+                                              HorizontalAlignment="Left"
+                                              VerticalAlignment="Top"
+                                              RenderTransformOrigin="50%,50%"
+                                              IsHitTestVisible="False"
+                                              IsVisible="{Binding Weather.IsLineMarked}"
+                                              IsReducedMotion="{Binding $parent[views:ArcadeGameView].ReducedMotion}" />
+
+                    <Canvas x:Name="VisitorLayer" Width="{Binding BoardSize}" Height="{Binding BoardSize}" ClipToBounds="True"
+                            IsHitTestVisible="False">
+                      <Canvas.Styles>
+                        <!-- The game's clock moves a creature 20 times a second; it glides between those steps at the display's rate. -->
+                        <Style Selector="controls|BossSprite.glides">
+                          <Setter Property="Transitions">
+                            <Transitions>
+                              <controls:GlideTransition Property="Canvas.Left" Duration="0:0:0.07" />
+                              <controls:GlideTransition Property="Canvas.Top" Duration="0:0:0.07" />
+                            </Transitions>
+                          </Setter>
+                        </Style>
+                      </Canvas.Styles>
+                      <Line StartPoint="{Binding Visitor.BridgeStart}" EndPoint="{Binding Visitor.BridgeEnd}" Stroke="#FF523B72" StrokeThickness="6" IsVisible="{Binding Visitor.HasBridge}" />
+                      <Line StartPoint="{Binding Visitor.BridgeStart}" EndPoint="{Binding Visitor.BridgeEnd}" Stroke="#FFF1E5FF" StrokeThickness="3" StrokeDashArray="4,2" IsVisible="{Binding Visitor.HasBridge}" />
+                      <controls:BossSprite x:Name="CompanionSprite" IsPortrait="True" Classes.glides="{Binding !ReducedMotion}" Canvas.Left="{Binding Companion.X}" Canvas.Top="{Binding Companion.Y}"
+                                           Width="{Binding Companion.Size}" Height="{Binding Companion.Size}" Act="{Binding Companion.Act}"
+                                           ReferenceSheet="{Binding Companion.SizedBy}" IsReducedMotion="{Binding ReducedMotion}" />
+                      <controls:BossSprite x:Name="RoamingSprite" IsPortrait="True" Classes.glides="{Binding !ReducedMotion}" Canvas.Left="{Binding Visitor.X}" Canvas.Top="{Binding Visitor.Y}"
+                                           Width="{Binding Visitor.Size}" Height="{Binding Visitor.Size}" Act="{Binding Visitor.Act}"
+                                           ReferenceSheet="{Binding Visitor.SizedBy}" IsReducedMotion="{Binding ReducedMotion}" />
+                      <controls:BossSprite Canvas.Left="{Binding Visitor.ImpactBounds.X}" Canvas.Top="{Binding Visitor.ImpactBounds.Y}"
+                                           Width="{Binding Visitor.ImpactBounds.Width}" Height="{Binding Visitor.ImpactBounds.Height}"
+                                           Act="{Binding Visitor.Impact}" IsReducedMotion="{Binding ReducedMotion}" />
+
+                    </Canvas>
+                    <ItemsControl x:Name="LetterGrid"
+                                  ItemsSource="{Binding Tiles}"
+                                  ClipToBounds="False"
+                                  IsHitTestVisible="False"
+                                  Focusable="False">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                          <Canvas />
+                        </ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                      <ItemsControl.Styles>
+                        <Style Selector="ContentPresenter" x:DataType="vm:ArcadeTileViewModel">
+                          <Setter Property="Canvas.Left" Value="{Binding Left}" />
+                          <Setter Property="Canvas.Top" Value="{Binding Top}" />
+                          <Setter Property="ZIndex" Value="{Binding Row}" />
+                        </Style>
+                      </ItemsControl.Styles>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ArcadeTileViewModel">
+                          <Panel Width="{Binding $parent[ItemsControl].DataContext.TileSize}"
+                                 Height="{Binding $parent[ItemsControl].DataContext.TileSize}"
+                                 RenderTransformOrigin="50%,50%">
+                            <Panel.RenderTransform>
+                              <TransformGroup>
+                                <ScaleTransform />
+                                <TranslateTransform />
+                              </TransformGroup>
+                            </Panel.RenderTransform>
+                            <!-- the hazard skins (ice by its layers, vines) over the tile's face and under its letter, which stays
+                                 readable; they move with the letter as the board cascades. -->
+                            <controls:ArcadeSheetView SheetName="{Binding HazardSkin}"
+                                                      Playback="{Binding HazardSkinClip}"
+                                                      IsVisible="{Binding HazardSkin, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                                      IsReducedMotion="{Binding $parent[views:ArcadeGameView].ReducedMotion}" />
+                            <!-- A bomb in its fuse's last seconds: an urgent red ring and glow at its edge, as its fuse burns faster. -->
+                            <Border Classes="fuse-short" IsVisible="{Binding IsFuseShort}" />
+                            <!-- A Spinner's ring; a targeted consumable's lit and picked tiles; a Lightning Rod's pick. -->
+                            <Ellipse Classes="spinner-ring" IsVisible="{Binding IsSpinner}" />
+                            <Border Classes="target-lit" IsVisible="{Binding IsTargetable}" />
+                            <Border Classes="target-picked" IsVisible="{Binding IsPicked}" />
+                            <Image Classes="rod-mark" IsVisible="{Binding IsRodTarget}" Source="{x:Static conv:ArcadeIconConverter.LightningRod}"
+                                   Width="{Binding $parent[ItemsControl].DataContext.RodMarkSize}"
+                                   Height="{Binding $parent[ItemsControl].DataContext.RodMarkSize}" />
+                            <!-- The flood's water over a submerged tile, and the ring of a line a wind gust has marked. -->
+                            <Border Classes="water" IsVisible="{Binding IsSubmerged}" />
+                            <Border Classes="wind-mark" IsVisible="{Binding IsMarked}" />
+                            <Panel ClipToBounds="True" IsHitTestVisible="False" IsVisible="{Binding VisitorSkin, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                              <controls:ArcadeSheetView SheetName="{Binding VisitorSkin}" IsReducedMotion="{Binding $parent[views:ArcadeGameView].ReducedMotion}" />
+                            </Panel>
+                            <controls:ArcadeSheetView SheetName="{Binding Antenna}" IsVisible="{Binding Antenna, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                                      IsReducedMotion="{Binding $parent[views:ArcadeGameView].ReducedMotion}" />
+                            <controls:CrtGlass IsVisible="{Binding IsTelevision}" Channel="{Binding Charges}"
+                                               Off="{Binding IsBursting}" Reduced="{Binding $parent[views:ArcadeGameView].ReducedMotion}"
+                                               IsHitTestVisible="False" />
+                            <Image Classes="campaign-mark" Source="{Binding RegionalIcon, Converter={StaticResource ArcadeIcon}}"
+                                   IsVisible="{Binding RegionalIcon, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                   Width="21" Height="21" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,1,1,0"
+                                   IsHitTestVisible="False" />
+                            <controls:TileGlyph Classes="tile-letter"
+                                                Classes.reflecting="{Binding ShowMirror}" Classes.television="{Binding IsTelevision}"
+                                                Classes.regional="{Binding RegionalIcon, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                                Classes.selected="{Binding IsSelected}"
+                                                Classes.gold="{Binding IsGold}"
+                                                Classes.opal="{Binding IsOpal}"
+                                                Classes.pearl="{Binding IsPearl}"
+                                                Classes.ash="{Binding IsAsh}"
+                                                Text="{Binding Letter}"
+                                                FontSize="{Binding $parent[ItemsControl].DataContext.TileFontSize}"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center" />
+                            <!-- the corner badge (a Clock, a Gem, a Coin), clear of the letter. -->
+                            <TextBlock Text="LIVE" Classes="detail strong" Margin="3" HorizontalAlignment="Left" VerticalAlignment="Bottom" IsVisible="{Binding IsLiveChannel}" />
+                            <controls:ArcadeSheetView SheetName="{Binding Badge}"
+                                                      Playback="{Binding BadgeClip}"
+                                                      Box="{Binding BadgeBox}"
+                                                      IsVisible="{Binding Badge, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                                      IsReducedMotion="{Binding $parent[views:ArcadeGameView].ReducedMotion}" />
+                          </Panel>
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <fx:FxLayer x:Name="OverlayFx" Margin="-96" />
+                  </Grid>
+                </controls:BoardScaler>
+              </controls:NineSliceFrame>
+            </controls:NineSliceFrame>
+
+            <!-- The board fitter reserves this text's full line budget against the current skin's padding. -->
+            <Grid Grid.Row="2" x:Name="FeedbackArea" Margin="0,12,0,0">
+              <controls:NineSliceFrame Classes="card" x:Name="FeedbackCard" Padding="20,12" MinHeight="66"
+                                       HorizontalAlignment="Center" VerticalAlignment="Top">
+                <Panel>
+                  <!-- Out of sight, not out of the layout, while a word is traced: the card keeps its height. -->
+                  <Grid ColumnDefinitions="Auto,*" Classes="feedback-line"
+                        Classes.tracing="{Binding CurrentWord, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                    <Image Width="28" Height="28" Margin="0,0,8,0" Source="{Binding FeedbackIcon, Converter={StaticResource ArcadeIcon}}"
+                           IsVisible="{Binding FeedbackIcon, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                    <TextBlock Grid.Column="1" x:Name="Feedback"
+                             Text="{Binding FeedbackText}"
+                             Classes="reading feedback"
+                             Classes.good="{Binding IsFeedbackGood}"
+                             Classes.bad="{Binding IsFeedbackBad}"
+                             LineHeight="22"
+                             MaxLines="3"
+                             TextTrimming="CharacterEllipsis"
+                             AutomationProperties.LiveSetting="Polite"
+                             ToolTip.Tip="{Binding FeedbackText}"
+                             VerticalAlignment="Center" />
+                  </Grid>
+                  <!-- The word being traced, as the tiles show it. A trace can cross the whole board, so it shrinks to
+                       stay on one line. -->
+                  <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Center" VerticalAlignment="Center" MaxHeight="42"
+                           IsVisible="{Binding CurrentWord, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                    <TextBlock x:Name="CurrentWordLine" Text="{Binding CurrentWord}" Classes="h2 accent" TextWrapping="NoWrap" />
+                  </Viewbox>
+                </Panel>
+              </controls:NineSliceFrame>
+            </Grid>
+          </Grid>
+
+          <!-- Keep pause and the wallet in reach. Immediate weather and the stage goal precede equipment. -->
+          <Grid Grid.Column="2" RowDefinitions="Auto,*" RowSpacing="10" HorizontalAlignment="Left">
+            <controls:NineSliceFrame Classes="card" x:Name="WalletFrame" Padding="16,14" IsNarrow="True" HorizontalAlignment="Left" Margin="14,0,0,0">
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <Grid x:Name="CoinPanel" ColumnDefinitions="Auto,*" ColumnSpacing="6" VerticalAlignment="Center" AutomationProperties.Name="Coins">
+                  <Image x:Name="CoinIcon" Width="22" Height="22" Source="{x:Static conv:ArcadeIconConverter.Coin}" />
+                  <!-- A rich player's count shrinks to fit beside Pause; it is never cut short. -->
+                  <Viewbox Grid.Column="1" StretchDirection="DownOnly" HorizontalAlignment="Left">
+                    <TextBlock Text="{Binding CoinsText}" Classes="score coins" x:Name="CoinsValue" />
+                  </Viewbox>
+                </Grid>
+                <Button Grid.Column="1" x:Name="PauseButton" Content="Pause" Command="{Binding PauseCommand}"
+                        Classes="secondary" MinHeight="40" Padding="12,5"
+                        b:ButtonSoundBehavior.EnableSounds="False" ToolTip.Tip="Pause (Esc)" />
+              </Grid>
+            </controls:NineSliceFrame>
+            <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+              <StackPanel x:Name="SlotColumn" HorizontalAlignment="Left" Spacing="10">
+                <views:ArcadeWeatherBanner DataContext="{Binding Weather}" IsVisible="{Binding IsBannerShowing}" x:Name="WeatherBanner"
+                                           Margin="14,0,0,0" />
+                <controls:NineSliceFrame x:Name="GoalRail" Width="{Binding #WalletFrame.Width}" Classes="card" IsNarrow="True" Padding="16,14"
+                                         IsVisible="{Binding BoardGoal, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" HorizontalAlignment="Left" Margin="14,0,0,0">
+                  <StackPanel Spacing="6">
+                    <TextBlock Text="{Binding BoardGoal}" Classes="title" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding GoalProgress}" Classes="body" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+                  </StackPanel>
+                </controls:NineSliceFrame>
+                <controls:NineSliceFrame x:Name="WeeklyRail" IsVisible="{Binding ShowsWeeklyTargets}" Classes="card" IsNarrow="True" Padding="16,14"
+                                          HorizontalAlignment="Left" Margin="14,0,0,0">
+                    <StackPanel Spacing="6">
+                      <TextBlock Text="Weekly Targets" Classes="title" />
+                      <TextBlock Text="{Binding WeeklyTargets}" Classes="body" TextWrapping="Wrap" />
+                    </StackPanel>
+                  </controls:NineSliceFrame>
+                  <controls:NineSliceFrame IsVisible="{Binding HasLoadout}" Classes="card" x:Name="SlotRail" Padding="16,14" IsNarrow="True" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="14,0,0,0">
+                <StackPanel>
+                    <TextBlock Text="Consumables" Classes="title" Margin="0,0,0,10" />
+                  <TextBlock IsVisible="{Binding !HasEquippedSlots}" Text="Collect a Gem or visit the shop to stock your first tool."
+                             Classes="caption" TextWrapping="Wrap" />
+                  <ItemsControl IsVisible="{Binding HasEquippedSlots}" ItemsSource="{Binding Slots}" x:Name="SlotList">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="vm:ArcadeSlotViewModel">
+                        <Grid>
+                          <Button IsVisible="{Binding HasStock}" Classes="secondary slot"
+                                  Command="{Binding UseCommand}"
+                                  b:ButtonSoundBehavior.EnableSounds="False"
+                                  AutomationProperties.Name="{Binding SpokenName}"
+                                  ToolTip.Tip="{Binding Tooltip}">
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="5">
+                              <Image Grid.Column="0"
+                                     Width="22"
+                                     Height="22"
+                                     Source="{Binding Icon, Converter={StaticResource ArcadeIcon}}" />
+                              <TextBlock Grid.Column="1" Text="{Binding Name}" Classes="item slot-name" TextWrapping="Wrap" VerticalAlignment="Center" />
+                              <Border Grid.Column="2" Classes="slot-count">
+                                <TextBlock Text="{Binding CountText}" Classes="detail strong" />
+                              </Border>
+                            </Grid>
+                          </Button>
+                          <Grid IsVisible="{Binding IsSpent}" ColumnDefinitions="22,6,*" RowDefinitions="Auto,Auto" Margin="6,4,6,8">
+                            <Image Grid.RowSpan="2" Width="22" Height="22" Source="{Binding Icon, Converter={StaticResource ArcadeIcon}}" />
+                            <TextBlock Grid.Column="2" Text="{Binding Name}" Classes="caption strong" TextWrapping="Wrap" />
+                            <TextBlock Grid.Row="1" Grid.Column="2" Text="Used up" Classes="caption" />
+                          </Grid>
+                        </Grid>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+                </controls:NineSliceFrame>
+
+                <controls:NineSliceFrame Classes="card" x:Name="TargetingPrompt" Padding="16,14" Margin="14,0,0,0"
+                                         IsVisible="{Binding Targeting.IsActive}">
+                  <StackPanel Spacing="6">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                      <Image Grid.Column="0" Width="28" Height="28" VerticalAlignment="Top" Source="{Binding Targeting.Icon, Converter={StaticResource ArcadeIcon}}" />
+                      <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Classes="reading targeting-prompt" x:Name="TargetingText" Text="{Binding Targeting.Prompt}" TextWrapping="Wrap"
+                                   AutomationProperties.LiveSetting="Polite" />
+                        <TextBlock Classes="body targeting-hint" Text="{x:Static vm:ArcadeTargetingViewModel.CancelHint}" TextWrapping="Wrap" />
+                      </StackPanel>
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+                      <Button Classes="secondary" Content="Done" Command="{Binding Targeting.ConfirmCommand}" IsVisible="{Binding Targeting.IsMultiple}" />
+                      <Button Classes="secondary" Content="Cancel" Command="{Binding Targeting.CancelCommand}" />
+                    </StackPanel>
+                  </StackPanel>
+                </controls:NineSliceFrame>
+                <Button Content="Spellbook" Command="{Binding SpellbookCommand}" Classes="secondary" Padding="8,5" MinHeight="36"
+                        Width="{Binding #WalletFrame.Width}" HorizontalAlignment="Left" Margin="14,0,0,0"
+                        ToolTip.Tip="Pause and review the spells discovered in this world." />
+              </StackPanel>
+            </ScrollViewer>
+          </Grid>
+        </Grid>
+      </Grid>
+    </Grid>
+
+    <!-- The arcade's own effects (a Gold tile's burst, a wildcard's reveal, coins flying to the counter) above
+         everything, the HUD included. -->
+    <fx:FxLayer x:Name="ArcadeOverlayFx" />
+
+    <Grid Classes="overlay"
+          x:Name="PauseOverlay"
+          IsVisible="{Binding IsPaused}"
+          Background="{DynamicResource ScrimBrush}">
+      <controls:NineSliceFrame Classes="card dialog"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               Width="340"
+                               Padding="30,22,30,28">
+        <StackPanel HorizontalAlignment="Stretch">
+          <controls:HeadingText Text="Paused" Classes="h1" HorizontalAlignment="Center" Margin="0,0,0,18" />
+          <Button Content="Resume"
+                  Command="{Binding ResumeCommand}"
+                  Classes="primary"
+                  b:ButtonSoundBehavior.EnableSounds="False"
+                  b:InitialFocus.IsPrimary="True"
+                  Margin="0,0,0,12"
+                  HorizontalAlignment="Stretch" />
+          <Grid ColumnDefinitions="*,8,*" Margin="0,0,0,12">
+            <Button Content="Settings" Command="{Binding SettingsCommand}" Classes="secondary" Padding="10,6" HorizontalAlignment="Stretch" />
+            <Button Grid.Column="2" Content="Tileopedia" Command="{Binding JournalCommand}" Classes="secondary" Padding="10,6" HorizontalAlignment="Stretch" />
+          </Grid>
+          <!-- Quitting ends and records the run: the note says so before the press. -->
+          <TextBlock x:Name="QuitNote"
+                     Text="{Binding QuitNote}"
+                     Classes="body"
+                     TextWrapping="Wrap"
+                     TextAlignment="Center"
+                     HorizontalAlignment="Center"
+                     Margin="0,0,0,8" />
+          <Button Content="Quit to Arcade"
+                  Command="{Binding QuitCommand}"
+                  Classes="danger"
+                  HorizontalAlignment="Stretch" />
+        </StackPanel>
+      </controls:NineSliceFrame>
+    </Grid>
+
+    <!-- An intro card: a tile the player hasn't met, before the clock runs. -->
+    <Panel x:Name="IntroCardHost" IsVisible="{Binding IsIntroShowing}" KeyboardNavigation.TabNavigation="Cycle">
+      <views:IntroCardView x:Name="IntroCard"
+                           DataContext="{Binding Intro}"
+                           IsReducedMotion="{Binding $parent[views:ArcadeGameView].ReducedMotion}" />
+    </Panel>
+
+    <!-- A level's or a run's result: cleared (then the shop), failed, or Endless over. A big moment (the world cleared,
+         a new Endless best) opens the trophy stage instead. -->
+    <Grid Classes="overlay"
+          x:Name="ResultOverlay"
+          IsVisible="{Binding IsResultCardOpen}"
+          Background="{DynamicResource ScrimBrush}">
+      <controls:NineSliceFrame Classes="card dialog"
+                               x:Name="ResultCard"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               Width="464"
+                               Padding="28,22,28,26">
+        <StackPanel HorizontalAlignment="Stretch" Spacing="8">
+          <controls:HeadingText Text="{Binding ResultTitle}" Classes="h1" HorizontalAlignment="Center" x:Name="ResultTitleText" />
+          <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center" IsVisible="{Binding !IsEndlessOver}" x:Name="ResultStarMarks">
+            <Viewbox Width="40" Height="40">
+              <Path Classes="star" Classes.earned="{Binding ResultStar1}" Data="M12,2 L14.9,8.6 L22,9.3 L16.6,14 L18.2,21 L12,17.3 L5.8,21 L7.4,14 L2,9.3 L9.1,8.6 Z" />
+            </Viewbox>
+            <Viewbox Width="40" Height="40">
+              <Path Classes="star" Classes.earned="{Binding ResultStar2}" Data="M12,2 L14.9,8.6 L22,9.3 L16.6,14 L18.2,21 L12,17.3 L5.8,21 L7.4,14 L2,9.3 L9.1,8.6 Z" />
+            </Viewbox>
+            <Viewbox Width="40" Height="40">
+              <Path Classes="star" Classes.earned="{Binding ResultStar3}" Data="M12,2 L14.9,8.6 L22,9.3 L16.6,14 L18.2,21 L12,17.3 L5.8,21 L7.4,14 L2,9.3 L9.1,8.6 Z" />
+            </Viewbox>
+          </StackPanel>
+          <TextBlock Text="{Binding ResultScoreText}" Classes="h2" HorizontalAlignment="Center" />
+          <TextBlock Text="{Binding ResultDetailText}" Classes="body" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" />
+            <TextBlock Text="{Binding OnlineResult}" IsVisible="{Binding OnlineResult, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Classes="body strong" TextAlignment="Center" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+          <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center" IsVisible="{Binding HasResultCoins}" x:Name="ResultCoinsRow">
+            <Image Width="22" Height="22" Source="{x:Static conv:ArcadeIconConverter.Coin}" />
+            <TextBlock Text="{Binding ResultCoinsText}" Classes="body strong" VerticalAlignment="Center" />
+          </StackPanel>
+          <TextBlock Text="{Binding ResultBestText}" Classes="caption" HorizontalAlignment="Center" Margin="0,0,0,10" />
+
+          <Button x:Name="ShareChallenge" Content="Copy Challenge Result" Command="{Binding ShareChallengeCommand}"
+                  IsVisible="{Binding CanShareChallenge}" Classes="secondary" HorizontalAlignment="Stretch" />
+
+          <!-- The Continue, once a run, while an Extra Life is in the bank. -->
+          <Button Content="Continue · Extra Life"
+                  x:Name="ExtraLifeButton"
+                  Command="{Binding UseExtraLifeCommand}"
+                  IsVisible="{Binding IsContinueOffered}"
+                  Classes="primary"
+                  HorizontalAlignment="Stretch" />
+          <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,4,0,0">
+            <Button Content="Back to the Arcade"
+                    Command="{Binding BackToArcadeCommand}"
+                    Classes="secondary"
+                    HorizontalAlignment="Stretch" />
+            <Button Grid.Column="1"
+                    Content="{Binding ContinueLabel}"
+                    x:Name="ContinueButton"
+                    Command="{Binding ContinueCommand}"
+                    IsVisible="{Binding IsLevelComplete}"
+                    Classes="primary"
+                    b:InitialFocus.IsPrimary="True"
+                    HorizontalAlignment="Stretch" />
+            <Button Grid.Column="1"
+                    Content="{Binding ReplayLabel}"
+                    x:Name="RetryButton"
+                    Command="{Binding RetryCommand}"
+                    IsVisible="{Binding !IsLevelComplete}"
+                    Classes.primary="{Binding !IsContinueOffered}"
+                    Classes.secondary="{Binding IsContinueOffered}"
+                    b:InitialFocus.IsPrimary="True"
+                    HorizontalAlignment="Stretch" />
+          </Grid>
+        </StackPanel>
+      </controls:NineSliceFrame>
+    </Grid>
+
+    <!-- A big moment: the trophy stage over the world's trophy scene, with the result and its buttons below it, and
+         confetti falling over the scene behind them (fewer at Low, none under reduced motion), so a piece never hides a
+         word. The stage shrinks to leave the card room in a short window; from about 690 px tall it shows at full size,
+         the pair centered. -->
+    <Grid x:Name="TrophyOverlay" Classes="overlay" IsVisible="{Binding IsTrophyStage}">
+      <fx:LivingScene x:Name="TrophyScene" Scene="{DynamicResource Look.Scene.Trophy}" />
+      <controls:ConfettiFall x:Name="TrophyConfetti" Frames="{DynamicResource Look.Celebration.Confetti}" />
+      <Grid RowDefinitions="*,Auto" MaxHeight="640" VerticalAlignment="Center" Margin="0,28,0,20">
+        <Viewbox Stretch="Uniform" StretchDirection="DownOnly" ClipToBounds="False" VerticalAlignment="Bottom" Margin="0,0,0,14">
+          <views:TrophyStageView x:Name="TrophyStage" Heading="{Binding TrophyHeading}" ScoreText="{Binding TrophyScoreText}" />
+        </Viewbox>
+        <controls:NineSliceFrame Grid.Row="1"
+                                 Classes="card dialog"
+                                 x:Name="TrophyCard"
+                                 HorizontalAlignment="Center"
+                                 Width="464"
+                                 Padding="28,18,28,22">
+          <StackPanel HorizontalAlignment="Stretch" Spacing="8">
+            <TextBlock Text="{Binding ResultScoreText}" Classes="h2" HorizontalAlignment="Center" />
+            <TextBlock Text="{Binding ResultDetailText}" Classes="body" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" />
+            <TextBlock Text="{Binding OnlineResult}" IsVisible="{Binding OnlineResult, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Classes="body strong" TextAlignment="Center" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+            <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center" IsVisible="{Binding HasResultCoins}" x:Name="TrophyCoinsRow">
+              <Image Width="22" Height="22" Source="{x:Static conv:ArcadeIconConverter.Coin}" />
+              <TextBlock Text="{Binding ResultCoinsText}" Classes="body strong" VerticalAlignment="Center" />
+            </StackPanel>
+            <TextBlock Text="{Binding ResultBestText}" Classes="caption" HorizontalAlignment="Center" Margin="0,0,0,10" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,4,0,0">
+              <Button Content="Back to the Arcade"
+                      Command="{Binding BackToArcadeCommand}"
+                      Classes="secondary"
+                      HorizontalAlignment="Stretch" />
+              <Button Grid.Column="1"
+                      Content="{Binding ReplayLabel}"
+                      x:Name="TrophyRetryButton"
+                      Command="{Binding RetryCommand}"
+                      Classes="primary"
+                      b:InitialFocus.IsPrimary="True"
+                      HorizontalAlignment="Stretch" />
+            </Grid>
+          </StackPanel>
+        </controls:NineSliceFrame>
+      </Grid>
+    </Grid>
+
+    <!-- The shop between levels: three consumables, one of them the deal. -->
+    <Grid Classes="overlay"
+          x:Name="ShopOverlay"
+          IsVisible="{Binding IsShopOpen}"
+          Background="{DynamicResource ScrimBrush}">
+      <controls:NineSliceFrame Classes="card dialog"
+                               x:Name="ShopCard"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               Width="560"
+                               Margin="24,18"
+                               Padding="26,20,26,24">
+        <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="12">
+          <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+            <controls:HeadingText Text="Shop" Classes="h1" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+              <Image Width="26" Height="26" Source="{x:Static conv:ArcadeIconConverter.Coin}" />
+              <TextBlock Text="{Binding CoinsText}" Classes="score coins" x:Name="ShopCoins" />
+            </StackPanel>
+          </Grid>
+          <TextBlock Grid.Row="1" Text="{Binding ShopMessage}" Classes="body" TextWrapping="Wrap" x:Name="ShopMessageText" />
+          <ScrollViewer Grid.Row="2" x:Name="ShopScroller" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+          <ItemsControl ItemsSource="{Binding ShopOffers}" x:Name="ShopList">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:ArcadeShopOfferViewModel">
+                <controls:NineSliceFrame Classes="card offer-card" Padding="12,8,12,18" Margin="0,0,0,8">
+                  <Grid ColumnDefinitions="Auto,*,Auto">
+                    <Image Grid.Column="0" Width="44" Height="44" Source="{Binding Icon, Converter={StaticResource ArcadeIcon}}" VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="1" Margin="10,0" VerticalAlignment="Center">
+                      <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="{Binding Name}" Classes="title" />
+                        <Border Classes="deal-chip" IsVisible="{Binding IsDeal}" x:Name="DealChip">
+                          <TextBlock Text="Deal" Classes="detail strong deal" />
+                        </Border>
+                      </StackPanel>
+                      <TextBlock Text="{Binding Description}" Classes="body" TextWrapping="Wrap" />
+                      <TextBlock Text="{Binding HeldText}" Classes="body" />
+                    </StackPanel>
+                    <!-- An offer the wallet can't pay or the bank can't take draws the look's Disabled button art, with
+                         the reason under it; the button stays enabled and answers with the full reason, so its label
+                         keeps its full color. The column keeps one width, so the prices line up whatever shows under
+                         them. -->
+                    <StackPanel Grid.Column="2" VerticalAlignment="Center" Spacing="2" Width="124">
+                      <Button Content="{Binding PriceText}"
+                              x:Name="BuyButton"
+                              Command="{Binding BuyCommand}"
+                              Classes="primary"
+                              Classes.unbuyable="{Binding !CanBuy}"
+                              AutomationProperties.Name="{Binding SpokenName}"
+                              HorizontalAlignment="Center"
+                              MinWidth="110" />
+                      <TextBlock Text="{Binding FullPriceText}" Classes="body" HorizontalAlignment="Center" IsVisible="{Binding IsDeal}" TextDecorations="Strikethrough" x:Name="FullPriceText" />
+                      <TextBlock Text="{Binding CantBuyReason}"
+                                 x:Name="CantBuyReasonText"
+                                 Classes="body"
+                                 HorizontalAlignment="Center"
+                                 TextAlignment="Center"
+                                 TextWrapping="Wrap"
+                                 IsVisible="{Binding !CanBuy}" />
+                    </StackPanel>
+                  </Grid>
+                </controls:NineSliceFrame>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          </ScrollViewer>
+          <Grid Grid.Row="3" ColumnDefinitions="*,8,Auto,8,*">
+            <Button Grid.Column="0" Content="Back to the Arcade" Command="{Binding BackToArcadeCommand}" Classes="secondary" HorizontalAlignment="Stretch" />
+            <Button Grid.Column="2" x:Name="ShopLoadoutButton" Content="Loadout" Command="{Binding ShopLoadoutCommand}" Classes="secondary" Padding="20,8" />
+            <Button Grid.Column="4" Content="Next Level" x:Name="NextLevelButton" Command="{Binding NextLevelCommand}" Classes="primary" HorizontalAlignment="Stretch" b:InitialFocus.IsPrimary="True" />
+          </Grid>
+        </Grid>
+      </controls:NineSliceFrame>
+    </Grid>
+  </Grid>
+</UserControl>

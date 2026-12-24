@@ -1,0 +1,60 @@
+{
+  "name": "visit_storm_drake",
+  "frame_width": 320,
+  "frame_height": 320,
+  "frame_count": 3,
+  "columns": 3,
+  "rows": 1,
+  "order": "row-major",
+  "fps": 4,
+  "loop": false,
+  "anchor": {
+    "x": 160,
+    "y": 160,
+    "kind": "body_center"
+  },
+  "tile_size_px": 192,
+  "atlas": {
+    "pages": [
+      {
+        "file": "visit_storm_drake_p0.webp",
+        "width": 312,
+        "height": 444
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        304,
+        279,
+        135,
+        20,
+        92
+      ],
+      [
+        0,
+        4,
+        4,
+        236,
+        149,
+        42,
+        85
+      ],
+      [
+        0,
+        4,
+        157,
+        304,
+        143,
+        8,
+        88
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "4318b5cbd02c1512e9aca8e5ceef578a026462bc9460c2d1c5d034facf4ce42c",
+    "json": "a78e40f5c9d9dfe4f343db73b310f76aa0e6b944b8a9bf949adaee8ace6c9f44"
+  },
+  "pack": "visitor-storm-drake"
+}

@@ -1,0 +1,294 @@
+{
+  "name": "pearl_use",
+  "frame_width": 352,
+  "frame_height": 352,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 20,
+  "loop": false,
+  "anchor": {
+    "x": 176.0,
+    "y": 176.0,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Pearl used (+8 s, gap G-1): the clam opens, the pearl glints, then bursts into iridescent bubbles while the skin dissolves into bubbles; the centre is empty from frame 8, so the plain letter tile shows. Frame 1 is pixel-identical to pearl_skin_loop frame 1 (centred in this frame). Pair with the HUD +8 s time pop.",
+  "tile_rect": [
+    80,
+    80,
+    192,
+    192
+  ],
+  "suggested_duration_ms": 800,
+  "source": "raw/pearl_use-v3.png (one AI 4x4 sheet, registered)",
+  "provenance": {
+    "generator": "OpenAI image generation via the Codex CLI",
+    "derived": true,
+    "originals": "raw/ (byte-identical to the Codex originals, C2PA caBX intact)"
+  },
+  "registration": [
+    {
+      "frame": 1,
+      "source_cell": 1,
+      "mode": "body",
+      "edge_touch": false
+    },
+    {
+      "frame": 2,
+      "source_cell": 2,
+      "mode": "body",
+      "edge_touch": false
+    },
+    {
+      "frame": 3,
+      "source_cell": 3,
+      "mode": "body",
+      "edge_touch": false
+    },
+    {
+      "frame": 4,
+      "source_cell": 4,
+      "mode": "body",
+      "edge_touch": false
+    },
+    {
+      "frame": 5,
+      "source_cell": 5,
+      "mode": "body",
+      "edge_touch": false
+    },
+    {
+      "frame": 6,
+      "source_cell": 6,
+      "mode": "even",
+      "edge_touch": false
+    },
+    {
+      "frame": 7,
+      "source_cell": 7,
+      "mode": "even",
+      "edge_touch": false
+    },
+    {
+      "frame": 8,
+      "source_cell": 8,
+      "mode": "even",
+      "edge_touch": false
+    },
+    {
+      "frame": 9,
+      "source_cell": 9,
+      "mode": "even",
+      "edge_touch": false
+    },
+    {
+      "frame": 10,
+      "source_cell": 10,
+      "mode": "even",
+      "edge_touch": false
+    },
+    {
+      "frame": 11,
+      "source_cell": 11,
+      "mode": "even",
+      "edge_touch": false
+    },
+    {
+      "frame": 12,
+      "source_cell": 12,
+      "mode": "even",
+      "edge_touch": false
+    },
+    {
+      "frame": 13,
+      "source_cell": 13,
+      "mode": "even",
+      "edge_touch": false
+    },
+    {
+      "frame": 14,
+      "source_cell": 14,
+      "mode": "even",
+      "edge_touch": false
+    },
+    {
+      "frame": 15,
+      "source_cell": 15,
+      "mode": "even",
+      "edge_touch": false
+    },
+    {
+      "frame": 16,
+      "source_cell": 16,
+      "mode": "even",
+      "edge_touch": false
+    }
+  ],
+  "scale_from_raw": 1.0316,
+  "haze_removed": "alpha floor 12 subtracted and cell edges feathered 6% (the AI left a faint haze over the cells)",
+  "layer": "under_letter",
+  "letter_ink": "#24304A",
+  "first_frame_matches": "pearl_skin_loop frame 1",
+  "atlas": {
+    "pages": [
+      {
+        "file": "pearl_use_p0.webp",
+        "width": 872,
+        "height": 1020
+      }
+    ],
+    "frames": [
+      [
+        0,
+        666,
+        581,
+        201,
+        202,
+        76,
+        75
+      ],
+      [
+        0,
+        443,
+        581,
+        219,
+        220,
+        69,
+        70
+      ],
+      [
+        0,
+        223,
+        581,
+        216,
+        222,
+        68,
+        70
+      ],
+      [
+        0,
+        4,
+        581,
+        215,
+        223,
+        69,
+        70
+      ],
+      [
+        0,
+        281,
+        306,
+        214,
+        238,
+        68,
+        63
+      ],
+      [
+        0,
+        4,
+        306,
+        273,
+        271,
+        37,
+        41
+      ],
+      [
+        0,
+        283,
+        4,
+        277,
+        289,
+        37,
+        25
+      ],
+      [
+        0,
+        4,
+        4,
+        275,
+        298,
+        35,
+        2
+      ],
+      [
+        0,
+        564,
+        4,
+        278,
+        283,
+        37,
+        4
+      ],
+      [
+        0,
+        499,
+        306,
+        268,
+        229,
+        37,
+        3
+      ],
+      [
+        0,
+        4,
+        808,
+        238,
+        173,
+        46,
+        0
+      ],
+      [
+        0,
+        246,
+        808,
+        216,
+        107,
+        59,
+        24
+      ],
+      [
+        0,
+        466,
+        808,
+        209,
+        68,
+        62,
+        32
+      ],
+      [
+        0,
+        679,
+        808,
+        143,
+        51,
+        110,
+        32
+      ],
+      [
+        0,
+        4,
+        985,
+        28,
+        29,
+        161,
+        38
+      ],
+      [
+        0,
+        826,
+        808,
+        35,
+        36,
+        156,
+        36
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "168e79454e7d1c3f83ff5561dddc6b5e074c97e3576e4db1252fa391dd6d4f56",
+    "json": "4ad45583b41352a3d1a175f55aa4e0736f9b7da10aec36df0440289272a07ffe"
+  },
+  "pack": null
+}

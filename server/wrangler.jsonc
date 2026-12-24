@@ -1,0 +1,42 @@
+// SPDX-FileCopyrightText: 2025-2026 Randy Northrup
+// SPDX-License-Identifier: MIT
+{
+    // The hosted game service at api.baffleword.com. Deploy with `npm run deploy`; local play uses wrangler.local.jsonc.
+    "name": "baffleword-online",
+    "main": "src/worker.ts",
+    "compatibility_date": "2026-09-01",
+    "workers_dev": false,
+    "preview_urls": false,
+    "routes": [{ "pattern": "api.baffleword.com", "custom_domain": true }],
+    "d1_databases": [
+        {
+            "binding": "DB",
+            "database_name": "baffleword-online",
+            "database_id": "7a1bd70b-7921-4f20-ab95-be6c6bdd6129",
+            "migrations_dir": "migrations",
+        },
+    ],
+    "r2_buckets": [{ "binding": "REPLAYS", "bucket_name": "baffleword-replays" }],
+    "durable_objects": {
+        "bindings": [
+            { "name": "ROOMS", "class_name": "MatchRoom" },
+            { "name": "QUEUE", "class_name": "MatchmakingQueue" },
+            { "name": "JUDGE", "class_name": "ArcadeJudge" },
+        ],
+    },
+    "migrations": [
+        { "tag": "game-rooms-v1", "new_sqlite_classes": ["MatchRoom", "MatchmakingQueue", "ArcadeJudge"] },
+    ],
+    "containers": [
+        {
+            "class_name": "ArcadeJudge",
+            "image": "./ArcadeJudge/Dockerfile",
+            "instance_type": "basic",
+            "max_instances": 1,
+        },
+    ],
+    "triggers": { "crons": ["17 * * * *"] },
+    "rules": [{ "type": "Text", "globs": ["**/*.txt"], "fallthrough": true }],
+    // Keeps the service's own error messages, without a log line for every player's request.
+    "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } },
+}

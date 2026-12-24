@@ -1,0 +1,322 @@
+{
+  "name": "glitch_virus_enraged",
+  "frame_width": 720,
+  "frame_height": 656,
+  "frame_count": 21,
+  "columns": 5,
+  "rows": 5,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 368.0,
+    "y": 310.0,
+    "kind": "body_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Glitch Virus enraged (phase 2, below half health), one sheet in two segments: play the transition (frames 1-9) once, then loop frames 10-21 as its idle for the rest of the fight. Transition: a jolt with its eyes blazing, it glitches wildly as its colours shift to hot magenta-red, then powers up with a jagged crown of pixel spikes (frame 6: add a camera shake and a distorted roar) into its enraged float. Loop: the AI enraged float animated procedurally with no redrawn frames: breathing, a tremble, square pixel sparks flickering round it, a glitch flicker every third frame and the pulsing magenta aura. Frame 1 is the idle pose (pixel-identical, pivot-aligned, to glitch_virus_idle_loop frame 1). From the loop, telegraph, hurt, attack and defeat cut in on their frame 2 (a pose change); draw the enraged_aura glow from the JSON over them while they play in phase 2. Use frame_durations_ms.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 368.0,
+    "y": 310.0,
+    "kind": "body_center"
+  },
+  "suggested_duration_ms": 1830,
+  "frame_durations_ms": [
+    100,
+    70,
+    110,
+    90,
+    70,
+    70,
+    90,
+    100,
+    110,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85
+  ],
+  "source": "anim/raw/glitch-virus-enraged-v1.png + picked model sheet",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI key poses registered on its round body; procedural jolt, glitch flickers, power-up flash, magenta aura, breathing, tremble, a float bob and flickering pixel sparks",
+    "ai_originals": [
+      {
+        "file": "raw/glitch-virus-enraged-v1.png",
+        "sha256": "920c0aee18ab045ec5a175582861572debbe7be82a3d406c19bf7d57c617a268",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/glitch-virus-model.png",
+        "sha256": "62b557eb2e8a24531444c9d437303169507fc54d644e2c9f5af9d7cd344638b3",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.3,
+  "joins": "every Glitch Virus sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "glitch_virus_idle_loop",
+    "glitch_virus_telegraph",
+    "glitch_virus_attack",
+    "glitch_virus_hurt",
+    "glitch_virus_enraged",
+    "glitch_virus_defeat"
+  ],
+  "placement": "the boss floats in the scene above the board, facing left; put the pivot (body_center: the centre of its dark core, the same point in every floating frame) where it should float, and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 499,
+  "boss_width_px": 576,
+  "enraged_aura": {
+    "color": "#FF2E9A",
+    "rgb": [
+      255,
+      46,
+      154
+    ],
+    "strength": 0.48,
+    "strength_min": 0.3,
+    "strength_max": 0.66,
+    "pulse_period_ms": 260,
+    "spread_px": 10,
+    "blur_px": 14,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "glitch_virus_enraged frames 6-end"
+    ],
+    "why": "hot magenta, as the coordinator suggested and as its enraged pose glows, with a fast, flickery pulse that suits a glitch; it reads on the dark neon arcade and on both themes"
+  },
+  "segments": {
+    "transition": [
+      1,
+      9
+    ],
+    "loop": [
+      10,
+      21
+    ]
+  },
+  "loop_segment": [
+    10,
+    21
+  ],
+  "rage_tell": "the AI's jagged crown of pixel spikes, its hot magenta-red glow and blazing eyes, the flickering pixel sparks and glitches and the pulsing magenta aura",
+  "atlas": {
+    "pages": [
+      {
+        "file": "glitch_virus_enraged_p0.webp",
+        "width": 2904,
+        "height": 3136
+      }
+    ],
+    "frames": [
+      [
+        0,
+        2313,
+        2558,
+        587,
+        508,
+        64,
+        106
+      ],
+      [
+        0,
+        1185,
+        2558,
+        557,
+        542,
+        75,
+        46
+      ],
+      [
+        0,
+        1746,
+        2558,
+        563,
+        526,
+        72,
+        60
+      ],
+      [
+        0,
+        4,
+        2558,
+        592,
+        572,
+        40,
+        49
+      ],
+      [
+        0,
+        600,
+        2558,
+        581,
+        572,
+        51,
+        49
+      ],
+      [
+        0,
+        2025,
+        1923,
+        671,
+        622,
+        24,
+        16
+      ],
+      [
+        0,
+        4,
+        4,
+        653,
+        637,
+        30,
+        9
+      ],
+      [
+        0,
+        680,
+        1923,
+        669,
+        630,
+        22,
+        13
+      ],
+      [
+        0,
+        1353,
+        1923,
+        668,
+        629,
+        23,
+        10
+      ],
+      [
+        0,
+        699,
+        645,
+        675,
+        635,
+        17,
+        12
+      ],
+      [
+        0,
+        661,
+        4,
+        683,
+        637,
+        15,
+        9
+      ],
+      [
+        0,
+        683,
+        1285,
+        673,
+        631,
+        19,
+        10
+      ],
+      [
+        0,
+        1378,
+        645,
+        676,
+        635,
+        16,
+        10
+      ],
+      [
+        0,
+        1348,
+        4,
+        677,
+        637,
+        16,
+        11
+      ],
+      [
+        0,
+        1360,
+        1285,
+        672,
+        631,
+        19,
+        12
+      ],
+      [
+        0,
+        2058,
+        645,
+        675,
+        635,
+        17,
+        8
+      ],
+      [
+        0,
+        2029,
+        4,
+        694,
+        637,
+        16,
+        9
+      ],
+      [
+        0,
+        2036,
+        1285,
+        672,
+        631,
+        19,
+        15
+      ],
+      [
+        0,
+        4,
+        1285,
+        675,
+        634,
+        17,
+        11
+      ],
+      [
+        0,
+        4,
+        645,
+        691,
+        636,
+        9,
+        7
+      ],
+      [
+        0,
+        4,
+        1923,
+        672,
+        631,
+        18,
+        13
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "cf1056aa10309cdd740c524320ef5c384528c997d2f1df356de1876439677d7e",
+    "json": "6bfa44cd96bfa6c92ac66654562bc7397e74f0cbe561a536e16892abcdde9f46"
+  },
+  "pack": "boss-glitch-virus"
+}

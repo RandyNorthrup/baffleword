@@ -1,0 +1,683 @@
+<!-- SPDX-FileCopyrightText: 2025-2026 Randy Northrup -->
+<!-- SPDX-License-Identifier: MIT -->
+<UserControl x:Class="Baffleword.App.Views.PlayView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:b="using:Baffleword.App.Behaviors"
+             xmlns:vm="using:Baffleword.App.ViewModels"
+             xmlns:controls="using:Baffleword.App.Controls"
+             xmlns:fxa="using:Baffleword.Fx.Avalonia"
+             xmlns:views="using:Baffleword.App.Views"
+             x:DataType="vm:PlayViewModel">
+  <UserControl.Styles>
+    <!-- A setup card is one large button: anywhere on the card starts its round, by pointer or by Enter/Space. It
+         draws the look's parchment card, brightened under the pointer, with the focus ring when tabbed to. -->
+    <Style Selector="Button.setup-card">
+      <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextBodyBrush}" />
+      <Setter Property="CornerRadius" Value="13" />
+      <Setter Property="Padding" Value="18,16" />
+      <Setter Property="Margin" Value="6" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="VerticalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="Button.setup-card /template/ controls|NineSliceFrame#ButtonBorder">
+      <Setter Property="Skin" Value="{DynamicResource Look.Frame.Card}" />
+    </Style>
+
+    <Style Selector="TextBlock.card-title">
+      <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+    <!-- Everything on a card you pick a board from is centered over its button: the board's picture, its name, what it
+         is and its rules. -->
+    <Style Selector="TextBlock.card-description">
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="TextAlignment" Value="Center" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="TextBlock.rule-label">
+      <Setter Property="Margin" Value="0,1,10,1" />
+    </Style>
+    <Style Selector="TextBlock.rule-value">
+      <Setter Property="Foreground" Value="{DynamicResource TextStrongBrush}" />
+      <Setter Property="Margin" Value="0,1" />
+    </Style>
+    <Style Selector="Border.preview-cell">
+      <Setter Property="Background" Value="{DynamicResource CardBorderBrush}" />
+      <Setter Property="CornerRadius" Value="2" />
+      <Setter Property="Margin" Value="1.5" />
+    </Style>
+    <!-- A tag on the middle of the card's top rim, over the layout rather than in it, so the card it marks lines up
+         with the others. -->
+    <Style Selector="Border.last-played">
+      <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+      <Setter Property="BorderThickness" Value="1.5" />
+      <Setter Property="CornerRadius" Value="11" />
+      <Setter Property="Padding" Value="10,0" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Top" />
+      <Setter Property="Margin" Value="0,-22,0,0" />
+    </Style>
+    <Style Selector="Border.last-played TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}" />
+    </Style>
+    <!-- The card's call to action looks like the primary button; the whole card is the button. -->
+    <Style Selector="controls|NineSliceFrame.play-pill">
+      <Setter Property="Skin" Value="{DynamicResource Look.Frame.ButtonPrimary}" />
+      <Setter Property="Background" Value="{DynamicResource PrimaryButtonGradient}" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Padding" Value="0,9" />
+    </Style>
+    <Style Selector="controls|NineSliceFrame.play-pill TextBlock">
+      <Setter Property="FontSize" Value="{StaticResource ControlTextSize}" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+
+    <!-- The Daily cards: a played card shows its result and offers Share and Practice. -->
+    <Style Selector="controls|NineSliceFrame.daily-card">
+      <Setter Property="Padding" Value="16,14" />
+      <Setter Property="Margin" Value="6" />
+    </Style>
+    <Style Selector="Border.daily-status">
+      <Setter Property="Background" Value="{DynamicResource SurfaceMutedBrush}" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Padding" Value="7,1" />
+      <Setter Property="VerticalAlignment" Value="Top" />
+    </Style>
+    <!-- A completed Daily's status is a success pill (n3): the look's success color, its text the surface color, the
+         pair the look's token check holds the other way round. -->
+    <Style Selector="controls|NineSliceFrame.daily-card.completed Border.daily-status">
+      <Setter Property="Background" Value="{DynamicResource SuccessBrush}" />
+    </Style>
+    <Style Selector="Border.daily-status TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource TextBodyBrush}" />
+    </Style>
+    <Style Selector="controls|NineSliceFrame.daily-card.completed Border.daily-status TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource SurfaceBrush}" />
+    </Style>
+    <Style Selector="Button.card-action">
+      <Setter Property="Padding" Value="8,8" />
+      <Setter Property="MinHeight" Value="40" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="Border.streak-chip">
+      <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource GoldBrush}" />
+      <Setter Property="BorderThickness" Value="2" />
+      <Setter Property="CornerRadius" Value="16" />
+      <Setter Property="Padding" Value="12,5" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.streak-chip TextBlock.body">
+      <Setter Property="Foreground" Value="{DynamicResource TextStrongBrush}" />
+    </Style>
+    <Style Selector="Border.streak-chip TextBlock.caption">
+      <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+    </Style>
+    <Style Selector="Path.flame">
+      <Setter Property="Fill" Value="{DynamicResource GoldTextBrush}" />
+      <Setter Property="Width" Value="14" />
+      <Setter Property="Height" Value="18" />
+      <Setter Property="Stretch" Value="Uniform" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.clock-note">
+      <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="12,6" />
+    </Style>
+    <Style Selector="Border.clock-note TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource TextBodyBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <!-- The Variants row: a card per variant, with a tile as the variant shows it, board chips and Play. -->
+    <Style Selector="controls|NineSliceFrame.variant-card">
+      <Setter Property="Padding" Value="16,14" />
+      <Setter Property="Margin" Value="6" />
+    </Style>
+    <Style Selector="controls|NineSliceFrame.variant-tile">
+      <Setter Property="Skin" Value="{DynamicResource Look.Frame.TileNormal}" />
+      <Setter Property="Background" Value="{DynamicResource TileBrush}" />
+      <Setter Property="CornerRadius" Value="7" />
+      <Setter Property="Width" Value="44" />
+      <Setter Property="Height" Value="44" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="TextBlock.variant-tile-text">
+      <Setter Property="FontSize" Value="{StaticResource BodyTextSize}" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="Foreground" Value="{DynamicResource TileTextBrush}" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="controls|CipherGlyph.variant-tile-symbol">
+      <Setter Property="Foreground" Value="{DynamicResource TileTextBrush}" />
+      <Setter Property="HaloRatio" Value="0" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style Selector="TextBox.code-entry.error /template/ Border#PART_BorderElement">
+      <Setter Property="BorderBrush" Value="{DynamicResource ErrorBrush}" />
+      <Setter Property="BorderThickness" Value="2" />
+    </Style>
+    <Style Selector="TextBox.code-entry.valid /template/ Border#PART_BorderElement">
+      <Setter Property="BorderBrush" Value="{DynamicResource SuccessBrush}" />
+      <Setter Property="BorderThickness" Value="2" />
+    </Style>
+    <Style Selector="TextBlock.code-status">
+      <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="TextBlock.code-status.error">
+      <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}" />
+    </Style>
+    <Style Selector="TextBlock.code-status.valid">
+      <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
+    </Style>
+
+    <!-- Each section sits on the look's felt panel: its title in the display face, its notes in the panel's light
+         text. -->
+    <Style Selector="controls|NineSliceFrame.hub-section">
+      <Setter Property="Padding" Value="14,12,14,10" />
+      <Setter Property="Margin" Value="0,0,0,12" />
+    </Style>
+
+    <!-- Each section's Scape button names the scape its rounds show and opens the picker. -->
+    <Style Selector="Button.scape-button">
+      <Setter Property="MinHeight" Value="36" />
+      <Setter Property="Padding" Value="14,7" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Margin" Value="10,2,0,2" />
+    </Style>
+
+    <!-- While a scape picker is open, the hub behind it is dimmed and takes no input. -->
+    <Style Selector="Grid.hub-content.covered">
+      <Setter Property="Opacity" Value="0.55" />
+      <Setter Property="Effect" Value="blur(12)" />
+    </Style>
+    <Style Selector="Button.jump">
+      <Setter Property="Padding" Value="12,4" />
+      <Setter Property="MinHeight" Value="32" />
+      <Setter Property="Margin" Value="3" />
+    </Style>
+    <Style Selector="Border.scroll-cue">
+      <Setter Property="Background" Value="{DynamicResource GoldBrush}" />
+      <Setter Property="CornerRadius" Value="12" />
+      <Setter Property="Padding" Value="14,6" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+  </UserControl.Styles>
+
+  <Grid RowDefinitions="Auto,*,Auto">
+    <fxa:LivingScene Grid.RowSpan="3" x:Name="Scene" Scene="{DynamicResource Look.Scene.Play}" />
+
+    <Grid Grid.RowSpan="3"
+          x:Name="HubContent"
+          Classes="hub-content"
+          Classes.covered="{Binding IsPickerOpen}"
+          IsEnabled="{Binding IsHubEnabled}"
+          RowDefinitions="Auto,*,Auto">
+    <StackPanel Grid.Row="0">
+    <controls:NineSliceFrame Classes="plaque room-title">
+      <StackPanel>
+        <controls:HeadingText Text="Play"
+                              Classes="h1"
+                              HorizontalAlignment="Center" />
+        <TextBlock Text="Today's Dailies, every play style and variant, or a board code."
+                   HorizontalAlignment="Center"
+                   TextWrapping="Wrap"
+                   TextAlignment="Center" />
+      </StackPanel>
+    </controls:NineSliceFrame>
+
+    <!-- The jump strip: every section of the hub one press away, the Arcade included. -->
+    <WrapPanel x:Name="JumpStrip" HorizontalAlignment="Center" Margin="24,0,24,12">
+      <Button Content="Daily" Classes="secondary jump" Tag="DailySection" Click="OnJump" />
+      <Button Content="Tournament" Classes="secondary jump" Tag="Tournament" Click="OnJump" />
+      <Button Content="Casual" Classes="secondary jump" Tag="Casual" Click="OnJump" />
+      <Button Content="Custom" Classes="secondary jump" Tag="Custom" Click="OnJump" />
+      <Button Content="Variants" Classes="secondary jump" Tag="VariantsSection" Click="OnJump" />
+      <Button Content="Math" Classes="secondary jump" Tag="MathSection" Click="OnJump" />
+      <Button Content="Arcade" Classes="secondary jump" Tag="ArcadeSection" Click="OnJump" x:Name="JumpToArcade" />
+      <Button Content="Online" Classes="secondary jump" Tag="OnlineSection" Click="OnJump" />
+    </WrapPanel>
+    </StackPanel>
+
+    <ScrollViewer Grid.Row="1"
+                  x:Name="HubScroller"
+                  Classes="room-content"
+                  HorizontalScrollBarVisibility="Disabled"
+                  VerticalScrollBarVisibility="Auto">
+      <StackPanel>
+      <!-- Today's Dailies first: three boards, the streak and the time to the next ones. -->
+      <controls:NineSliceFrame Classes="panel hub-section">
+      <StackPanel x:Name="DailySection">
+        <Grid ColumnDefinitions="*,Auto" Margin="6,0">
+          <StackPanel Grid.Column="0">
+            <controls:HeadingText Text="Daily" Classes="h2" />
+            <StackPanel Orientation="Horizontal" Margin="0,1,0,0">
+              <TextBlock Text="{Binding DailyDateText}" Classes="panel-caption" />
+              <TextBlock Text=" · " Classes="panel-caption" />
+              <TextBlock x:Name="CountdownText" Text="{Binding CountdownText}" Classes="panel-caption" />
+            </StackPanel>
+            <TextBlock Text="{Binding MathStreakText}" Classes="panel-body" IsVisible="{Binding MathStreakText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+          </StackPanel>
+          <Border Grid.Column="1" Classes="streak-chip" x:Name="StreakChip">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <Path Classes="flame"
+                    Data="M7,0 C7.6,3.4 12,5.8 12,10.6 C12,14.2 9.8,16 7,16 C4.2,16 2,14.2 2,11 C2,8.6 3.4,7.2 4.4,6 C4.6,7.8 5.4,8.8 6.4,9 C5.8,6.4 6.6,2.6 7,0 Z" />
+              <TextBlock Text="{Binding StreakText}" Classes="body" VerticalAlignment="Center" />
+              <TextBlock Text="·" Classes="caption" VerticalAlignment="Center" IsVisible="{Binding HasBestStreak}" />
+              <TextBlock Text="{Binding BestStreakText}" Classes="caption" VerticalAlignment="Center" IsVisible="{Binding HasBestStreak}" />
+            </StackPanel>
+          </Border>
+        </Grid>
+        <Grid ColumnDefinitions="*,Auto" Margin="6,2,6,2">
+          <TextBlock Grid.Column="0"
+                     Text="The same three boards for everyone, under Tournament rules. One ranked try each."
+                     Classes="panel-caption"
+                     TextWrapping="Wrap"
+                     VerticalAlignment="Center" />
+          <Button Grid.Column="1"
+                  x:Name="DailyScapeButton"
+                  Classes="secondary scape-button"
+                  Content="{Binding DailyScape.ButtonText}"
+                  Command="{Binding DailyScape.OpenCommand}"
+                  IsVisible="{Binding DailyScape.HasScapes}"
+                  AutomationProperties.Name="{Binding DailyScape.ButtonAutomationName}" />
+        </Grid>
+        <Border Classes="clock-note" IsVisible="{Binding IsClockBehind}" Margin="6,4">
+          <TextBlock Text="{x:Static vm:PlayViewModel.ClockBehindNote}" />
+        </Border>
+        <ItemsControl ItemsSource="{Binding DailyCards}" x:Name="DailyCards">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <UniformGrid Columns="3" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:DailyCardViewModel">
+              <controls:NineSliceFrame Classes="card daily-card"
+                                       Classes.completed="{Binding IsCompleted}"
+                                       AutomationProperties.Name="{Binding AutomationName}">
+                <Grid RowDefinitions="Auto,*,Auto">
+                  <StackPanel Grid.Row="0">
+                    <Panel Height="32">
+                      <ItemsControl Width="{Binding PreviewSize}"
+                                    Height="{Binding PreviewSize}"
+                                    ItemsSource="{Binding PreviewCells}"
+                                    Focusable="False"
+                                    IsHitTestVisible="False"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center">
+                        <ItemsControl.ItemsPanel>
+                          <ItemsPanelTemplate>
+                            <UniformGrid Rows="{Binding GridSize}" Columns="{Binding GridSize}" />
+                          </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                          <DataTemplate>
+                            <Border Classes="preview-cell" Margin="1" />
+                          </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                      </ItemsControl>
+                    </Panel>
+                    <TextBlock Text="{Binding Title}" Classes="title card-title" Margin="0,3,0,0" />
+                    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center" Margin="0,1,0,0">
+                      <TextBlock Text="{Binding GridText}" Classes="caption rule-label" Margin="0" VerticalAlignment="Center" />
+                      <Border Classes="daily-status">
+                        <TextBlock Text="{Binding StatusText}" />
+                      </Border>
+                    </StackPanel>
+                  </StackPanel>
+
+                  <!-- Unplayed: the rules. Played: the result, with the longest word's length but never the word. -->
+                  <StackPanel Grid.Row="1" Margin="0,6,0,0" IsVisible="{Binding IsUnplayed}">
+                    <TextBlock Text="{Binding RulesText}" Classes="body card-description" />
+                    <TextBlock Text="One try: quitting uses it up."
+                               Classes="caption rule-label"
+                               TextWrapping="Wrap"
+                               HorizontalAlignment="Center"
+                               TextAlignment="Center"
+                               Margin="0,3,0,0" />
+                  </StackPanel>
+                  <StackPanel Grid.Row="1" Margin="0,4,0,0" IsVisible="{Binding IsPlayed}">
+                    <TextBlock Text="{Binding ScoreText}" Classes="score" HorizontalAlignment="Center" />
+                    <TextBlock Text="{Binding WordsText}" Classes="body card-description" />
+                    <TextBlock Text="{Binding LongestText}" Classes="caption rule-label" HorizontalAlignment="Center" Margin="0,2,0,0" />
+                  </StackPanel>
+
+                  <Button Grid.Row="2"
+                          Classes="primary card-action"
+                          Content="Play"
+                          Command="{Binding PlayCommand}"
+                          IsVisible="{Binding IsUnplayed}"
+                          b:InitialFocus.IsPrimary="True"
+                          AutomationProperties.Name="{Binding AutomationName}"
+                          Margin="0,10,0,0" />
+                  <Grid Grid.Row="2" ColumnDefinitions="*,8,*" IsVisible="{Binding IsPlayed}" Margin="0,10,0,0">
+                    <Button Grid.Column="0"
+                            Classes="primary card-action"
+                            Content="{Binding ShareLabel}"
+                            Command="{Binding ShareCommand}"
+                            AutomationProperties.Name="Share this Daily: copy a spoiler-free summary" />
+                    <Button Grid.Column="2"
+                            Classes="secondary card-action"
+                            Content="Practice"
+                            Command="{Binding PracticeCommand}"
+                            AutomationProperties.Name="Practice this board, unranked" />
+                  </Grid>
+                </Grid>
+              </controls:NineSliceFrame>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+      </controls:NineSliceFrame>
+
+      <!-- One block per play style: Tournament, then Casual and Custom. The page scrolls; each section lays its cards
+           out three to a row, and Custom's one card fills its row. -->
+      <ItemsControl ItemsSource="{Binding Sections}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:PlaySectionViewModel">
+            <controls:NineSliceFrame Classes="panel hub-section">
+              <StackPanel>
+                <controls:HeadingText Text="{Binding Title}"
+                                      Classes="h2"
+                                      Margin="6,0" />
+                <Grid ColumnDefinitions="*,Auto" Margin="6,1,6,2">
+                  <TextBlock Grid.Column="0"
+                             Text="{Binding Description}"
+                             Classes="panel-caption"
+                             TextWrapping="Wrap"
+                             VerticalAlignment="Center" />
+                  <Button Grid.Column="1"
+                          Classes="secondary scape-button"
+                          Content="{Binding Scape.ButtonText}"
+                          Command="{Binding Scape.OpenCommand}"
+                          IsVisible="{Binding Scape.HasScapes}"
+                          AutomationProperties.Name="{Binding Scape.ButtonAutomationName}" />
+                </Grid>
+                <ItemsControl ItemsSource="{Binding Cards}">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <UniformGrid Columns="{Binding Columns}" />
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:SetupCardViewModel">
+                      <Button Classes="setup-card"
+                              Command="{Binding PlayCommand}"
+                              b:InitialFocus.IsPrimary="True"
+                              AutomationProperties.Name="{Binding AutomationName}">
+                        <Grid RowDefinitions="Auto,Auto,Auto,*,Auto">
+                          <!-- A miniature of the board: its size at a glance. -->
+                          <Panel Grid.Row="0" Height="44" Margin="0,4,0,0">
+                            <ItemsControl Width="{Binding PreviewSize}"
+                                          Height="{Binding PreviewSize}"
+                                          ItemsSource="{Binding PreviewCells}"
+                                          Focusable="False"
+                                          IsHitTestVisible="False"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center">
+                              <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                  <UniformGrid Rows="{Binding GridSize}" Columns="{Binding GridSize}" />
+                                </ItemsPanelTemplate>
+                              </ItemsControl.ItemsPanel>
+                              <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                  <Border Classes="preview-cell" />
+                                </DataTemplate>
+                              </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                          </Panel>
+
+                          <TextBlock Grid.Row="1"
+                                     Text="{Binding Title}"
+                                     Classes="title card-title"
+                                     Margin="0,6,0,0" />
+                          <TextBlock Grid.Row="2"
+                                     Text="{Binding Description}"
+                                     Classes="body card-description"
+                                     Margin="0,3,0,0" />
+
+                          <Grid Grid.Row="3"
+                                ColumnDefinitions="Auto,*"
+                                RowDefinitions="Auto,Auto,Auto,Auto"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Bottom"
+                                Margin="0,8,0,0">
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Board" Classes="caption rule-label" />
+                            <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding GridText}" Classes="body rule-value" />
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Timer" Classes="caption rule-label" />
+                            <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding TimerText}" Classes="body rule-value" />
+                            <TextBlock Grid.Row="2" Grid.Column="0" Text="Words" Classes="caption rule-label" />
+                            <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding MinimumLengthText}" Classes="body rule-value" />
+                            <TextBlock Grid.Row="3" Grid.Column="0" Text="Hints" Classes="caption rule-label" IsVisible="{Binding ShowsHints}" />
+                            <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding HintsText}" Classes="body rule-value" IsVisible="{Binding ShowsHints}" />
+                          </Grid>
+
+                          <controls:NineSliceFrame Grid.Row="4"
+                                                   Classes="play-pill"
+                                                   Margin="0,10,0,0">
+                            <TextBlock Text="{Binding ActionText}" />
+                          </controls:NineSliceFrame>
+
+                          <Border Grid.Row="0" Classes="last-played" IsVisible="{Binding IsLastPlayed}">
+                            <TextBlock Text="Last played" Classes="detail" />
+                          </Border>
+                        </Grid>
+                      </Button>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </controls:NineSliceFrame>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+      <!-- Variants: Numbers and Cipher on the board the player picks, under Tournament rules, ranked apart. -->
+      <controls:NineSliceFrame Classes="panel hub-section">
+      <StackPanel x:Name="VariantsSection">
+        <controls:HeadingText Text="{x:Static vm:PlayViewModel.VariantsTitle}" Classes="h2" Margin="6,0" />
+        <TextBlock Text="{x:Static vm:PlayViewModel.VariantsDescription}"
+                   Classes="panel-caption"
+                   TextWrapping="Wrap"
+                   Margin="6,1,6,2" />
+        <ItemsControl ItemsSource="{Binding VariantCards}" x:Name="VariantCards">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <UniformGrid Columns="2" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:VariantCardViewModel">
+              <controls:NineSliceFrame Classes="card variant-card">
+                <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+                  <StackPanel Grid.Row="0">
+                    <!-- A tile as the variant shows it: A = 1 and Z = 26, or a cipher symbol. -->
+                    <controls:NineSliceFrame Classes="variant-tile" Margin="0,4,0,0">
+                      <Panel>
+                        <TextBlock Text="1·26" Classes="variant-tile-text" IsVisible="{Binding IsNumbers}" />
+                        <controls:CipherGlyph Classes="variant-tile-symbol"
+                                              Symbol="5"
+                                              Size="22"
+                                              IsVisible="{Binding IsCipher}" />
+                      </Panel>
+                    </controls:NineSliceFrame>
+                    <TextBlock Text="{Binding Title}" Classes="title card-title" Margin="0,3,0,0" />
+                  </StackPanel>
+
+                  <TextBlock Grid.Row="1"
+                             Text="{Binding Description}"
+                             Classes="body card-description"
+                             Margin="0,2,0,0" />
+
+                  <ItemsControl Grid.Row="2" ItemsSource="{Binding Boards}" Margin="-3,8,-3,0">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate>
+                        <UniformGrid Columns="3" />
+                      </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="vm:SetupChoiceViewModel">
+                        <RadioButton Classes="chip"
+                                     GroupName="{Binding $parent[ItemsControl].DataContext.Title}"
+                                     IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                     AutomationProperties.Name="{Binding AutomationName}">
+                          <TextBlock Text="{Binding Label}" Classes="chip-label" />
+                        </RadioButton>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+
+                  <TextBlock Grid.Row="3"
+                             Text="{Binding RulesText}"
+                             Classes="body rule-value"
+                             HorizontalAlignment="Center"
+                             Margin="0,6,0,0" />
+
+                  <Button Grid.Row="4"
+                          Classes="primary card-action"
+                          Content="{Binding ActionText}"
+                          Command="{Binding PlayCommand}"
+                          AutomationProperties.Name="{Binding AutomationName}"
+                          Margin="0,8,0,0" />
+
+                  <Border Grid.Row="0" Classes="last-played" IsVisible="{Binding IsLastPlayed}">
+                    <TextBlock Text="Last played" Classes="detail" />
+                  </Border>
+                </Grid>
+              </controls:NineSliceFrame>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+      </controls:NineSliceFrame>
+
+      <controls:NineSliceFrame Classes="panel hub-section">
+        <Grid x:Name="MathSection" ColumnDefinitions="*,Auto" Margin="6,0">
+          <StackPanel Margin="0,0,14,0" VerticalAlignment="Center">
+            <controls:HeadingText Text="Math" Classes="h2" />
+            <TextBlock Text="Trace sums, equations and words. Try today’s target or an untimed learning game." Classes="panel-caption" TextWrapping="Wrap" />
+          </StackPanel>
+          <Button Grid.Column="1" Classes="primary" Content="Play Math" Command="{Binding MathCommand}" VerticalAlignment="Center" />
+        </Grid>
+      </controls:NineSliceFrame>
+
+      <!-- The Arcade: its own hub of worlds, Endless, the coins and the bank. -->
+      <controls:NineSliceFrame Classes="panel hub-section">
+      <Grid x:Name="ArcadeSection" ColumnDefinitions="*,Auto" Margin="6,0">
+        <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,12,0">
+          <controls:HeadingText Text="{x:Static vm:PlayViewModel.ArcadeTitle}" Classes="h2" />
+          <TextBlock Text="{x:Static vm:PlayViewModel.ArcadeDescription}"
+                     Classes="panel-caption"
+                     TextWrapping="Wrap"
+                     Margin="0,1,0,2" />
+        </StackPanel>
+        <Button Grid.Column="1"
+                x:Name="ArcadeButton"
+                Classes="primary"
+                Content="{x:Static vm:PlayViewModel.ArcadeAction}"
+                Command="{Binding ArcadeCommand}"
+                VerticalAlignment="Center" />
+      </Grid>
+      </controls:NineSliceFrame>
+
+      <!-- Play a board code: the exact board a friend shared, under Tournament rules, checked as it is typed. -->
+      <controls:NineSliceFrame Classes="panel hub-section">
+        <Grid x:Name="OnlineSection" ColumnDefinitions="*,12,Auto" Margin="6,0">
+          <StackPanel VerticalAlignment="Center">
+            <controls:HeadingText Text="Online Play" Classes="h2" />
+            <TextBlock Classes="panel-caption" Text="Play a ranked board, check standings or connect with friends." TextWrapping="Wrap" />
+          </StackPanel>
+          <Button Grid.Column="2" Classes="secondary" Content="Open Online Play" Command="{Binding OnlineCommand}" VerticalAlignment="Center" />
+        </Grid>
+      </controls:NineSliceFrame>
+      <controls:NineSliceFrame Classes="panel hub-section">
+      <StackPanel x:Name="BoardCodeSection" DataContext="{Binding BoardCode}" x:DataType="vm:BoardCodeEntryViewModel">
+        <controls:HeadingText Text="Board Code" Classes="h2" Margin="6,0" />
+        <TextBlock Text="Play the exact board from a code someone shared, under Tournament rules (a Numbers or Cipher code keeps its variant). Code rounds have a high-score table of their own."
+                   Classes="panel-caption"
+                   TextWrapping="Wrap"
+                   Margin="6,1,6,4" />
+        <controls:NineSliceFrame Classes="card" Margin="6" Padding="16">
+          <Grid ColumnDefinitions="*,8,Auto,12,Auto" RowDefinitions="Auto,Auto">
+            <TextBox Grid.Column="0"
+                     x:Name="BoardCodeBox"
+                     Classes="game-entry code-entry"
+                     Classes.error="{Binding IsError}"
+                     Classes.valid="{Binding IsValid}"
+                     Text="{Binding Text}"
+                     PlaceholderText="4-XXXX-XXXX-XXXX-XX"
+                     MaxLength="{x:Static vm:BoardCodeEntryViewModel.MaximumLength}"
+                     AutomationProperties.Name="Board code">
+              <TextBox.KeyBindings>
+                <KeyBinding Gesture="Enter" Command="{Binding PlayCommand}" />
+              </TextBox.KeyBindings>
+            </TextBox>
+            <!-- Paste: a code shared to the Steam Deck goes in without the on-screen keyboard. -->
+            <Button Grid.Column="2"
+                    x:Name="PasteCodeButton"
+                    Classes="secondary"
+                    Content="Paste"
+                    Command="{Binding PasteCommand}"
+                    AutomationProperties.Name="Paste a board code" />
+            <Button Grid.Column="4"
+                    x:Name="PlayCodeButton"
+                    Classes="primary"
+                    Content="Play Code"
+                    Command="{Binding PlayCommand}" />
+            <TextBlock Grid.Row="1"
+                       Grid.ColumnSpan="5"
+                       x:Name="BoardCodeStatus"
+                       Classes="code-status"
+                       Classes.error="{Binding IsError}"
+                       Classes.valid="{Binding IsValid}"
+                       Text="{Binding StatusText}"
+                       Margin="2,8,0,0" />
+          </Grid>
+        </controls:NineSliceFrame>
+      </StackPanel>
+      </controls:NineSliceFrame>
+      </StackPanel>
+    </ScrollViewer>
+
+    <!-- The scroll cue: a brass chevron under the hub, clear of its cards, while more of it lies below. -->
+    <Border Grid.Row="2"
+            x:Name="ScrollCue"
+            Classes="scroll-cue"
+            IsVisible="False"
+            IsHitTestVisible="False">
+      <Viewbox Width="18" Height="12">
+        <Path Data="M1,1 L9,9 L17,1" Stroke="#2B1A06" StrokeThickness="3" StrokeLineCap="Round" StrokeJoin="Round" />
+      </Viewbox>
+    </Border>
+
+    <Grid Grid.Row="2" Classes="room-footer">
+      <Button Content="Back to Menu"
+              Command="{Binding BackCommand}"
+              Classes="secondary" />
+    </Grid>
+    </Grid>
+
+    <!-- The open scape picker, over the dimmed hub. -->
+    <Grid Grid.RowSpan="3"
+          Classes="overlay"
+          x:Name="PickerOverlay"
+          IsVisible="{Binding IsPickerOpen}"
+          Background="{DynamicResource ScrimBrush}">
+      <views:ScapePickerView x:Name="Picker" DataContext="{Binding OpenPicker}" />
+    </Grid>
+  </Grid>
+</UserControl>

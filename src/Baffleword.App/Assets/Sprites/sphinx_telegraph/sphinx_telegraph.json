@@ -1,0 +1,386 @@
+{
+  "name": "sphinx_telegraph",
+  "frame_width": 800,
+  "frame_height": 656,
+  "frame_count": 13,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 534.0,
+    "y": 614.0,
+    "kind": "ground_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Sphinx attack telegraph: the wind-up before its sand blast, built so players read it at a glance. Frame 1 is the idle pose (pixel-identical, pivot-aligned, to sphinx_idle_loop frame 1). Frames 1-6 wind up (AI key poses: its turquoise eyes start to glow and sand lifts around its paws, it rises with one front paw raised and its wings opening, a swirl of glowing golden sand gathers around the raised paw). Frames 7-12 are a loopable hold: the peak pose trembles, the sand swirl and the eyes pulse and sand grains orbit the paw; loop them until the attack countdown ends. Frame 13 is the clean peak pose and is pixel-identical to sphinx_attack frame 1. Use frame_durations_ms. tell_point_px is the raised paw.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 534.0,
+    "y": 614.0,
+    "kind": "ground_center"
+  },
+  "suggested_duration_ms": 1270,
+  "frame_durations_ms": [
+    120,
+    120,
+    110,
+    110,
+    110,
+    120,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    100
+  ],
+  "source": "anim/raw/sphinx-telegraph-v1.png + picked model sheet",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI key poses registered on the planted hind paw and normalised to the model sheet's scale; procedural tremble, pulsing glows on the paw and the eyes, and orbiting sand grains",
+    "ai_originals": [
+      {
+        "file": "raw/sphinx-telegraph-v1.png",
+        "sha256": "5e2e59db62c77b7aac4e97d977027fe8834194718ee1fb5c1c37c68cd199f297",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/sphinx-model.png",
+        "sha256": "ec83adc1c463886751eda52781983a07c492197219d9cc0ee6378b38a0e3bb58",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.4,
+  "joins": "every Sphinx sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "sphinx_idle_loop",
+    "sphinx_telegraph",
+    "sphinx_attack",
+    "sphinx_hurt",
+    "sphinx_enraged",
+    "sphinx_defeat"
+  ],
+  "placement": "the boss sits or stands in the scene above the board, facing left; put the pivot (ground_center: the ground line under its idle pose's centre) on the boss's ground line and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 523,
+  "boss_width_px": 504,
+  "enraged_aura": {
+    "color": "#33E0CC",
+    "rgb": [
+      51,
+      224,
+      204
+    ],
+    "strength": 0.46,
+    "strength_min": 0.32,
+    "strength_max": 0.6,
+    "pulse_period_ms": 1100,
+    "spread_px": 10,
+    "blur_px": 15,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "sphinx_enraged frames 6-end"
+    ],
+    "why": "turquoise, the colour of its glowing eyes and lapis stripes when enraged, with a slow, regal pulse; it stands out against the golden desert, where a red-orange would blend into the sand"
+  },
+  "segments": {
+    "windup": [
+      1,
+      6
+    ],
+    "hold_loop": [
+      7,
+      12
+    ],
+    "release": [
+      13,
+      13
+    ]
+  },
+  "tell_point_px": [
+    132.9,
+    275.2
+  ],
+  "tell_point_note": "the raised paw in its swirl of glowing sand (frames 4-13): anchor an extra warning glow or sound here",
+  "atlas": {
+    "pages": [
+      {
+        "file": "sphinx_telegraph_p0.webp",
+        "width": 2048,
+        "height": 3000
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        2463,
+        511,
+        531,
+        279,
+        117
+      ],
+      [
+        0,
+        1341,
+        1849,
+        568,
+        536,
+        220,
+        111
+      ],
+      [
+        0,
+        682,
+        1849,
+        655,
+        595,
+        78,
+        23
+      ],
+      [
+        0,
+        4,
+        4,
+        669,
+        612,
+        58,
+        7
+      ],
+      [
+        0,
+        677,
+        4,
+        688,
+        611,
+        20,
+        7
+      ],
+      [
+        0,
+        683,
+        620,
+        674,
+        610,
+        11,
+        9
+      ],
+      [
+        0,
+        1361,
+        620,
+        675,
+        610,
+        10,
+        9
+      ],
+      [
+        0,
+        1369,
+        4,
+        675,
+        611,
+        11,
+        8
+      ],
+      [
+        0,
+        4,
+        1235,
+        675,
+        610,
+        10,
+        9
+      ],
+      [
+        0,
+        4,
+        620,
+        675,
+        611,
+        10,
+        8
+      ],
+      [
+        0,
+        683,
+        1235,
+        675,
+        610,
+        11,
+        9
+      ],
+      [
+        0,
+        1362,
+        1235,
+        675,
+        610,
+        10,
+        9
+      ],
+      [
+        0,
+        4,
+        1849,
+        674,
+        610,
+        11,
+        9
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "67d34585c4565a4553f45409d2e3aa9062d3382e52e25f125e2f79d6cdfd1e76",
+    "json": "982de1bbff021e712e562a994b6bd2b3cb2f91f10e08e137c7e346a4090839bc"
+  },
+  "pack": "boss-sphinx",
+  "aura": {
+    "color": "#33E0CC",
+    "strength_min": 0.32,
+    "strength_max": 0.6,
+    "pulse_period_ms": 1100,
+    "spread_px": 10,
+    "blur_px": 15,
+    "pad_px": 55,
+    "scale": 2,
+    "frame_width": 455,
+    "frame_height": 383,
+    "atlas": {
+      "pages": [
+        {
+          "file": "sphinx_telegraph_aura_p0.webp",
+          "width": 1160,
+          "height": 1744
+        }
+      ],
+      "frames": [
+        [
+          0,
+          4,
+          1425,
+          303,
+          312,
+          143,
+          63
+        ],
+        [
+          0,
+          760,
+          1070,
+          326,
+          315,
+          119,
+          59
+        ],
+        [
+          0,
+          387,
+          1070,
+          369,
+          344,
+          48,
+          16
+        ],
+        [
+          0,
+          4,
+          4,
+          378,
+          352,
+          37,
+          8
+        ],
+        [
+          0,
+          386,
+          4,
+          387,
+          352,
+          18,
+          8
+        ],
+        [
+          0,
+          777,
+          4,
+          379,
+          351,
+          15,
+          9
+        ],
+        [
+          0,
+          4,
+          360,
+          380,
+          351,
+          14,
+          9
+        ],
+        [
+          0,
+          388,
+          360,
+          379,
+          351,
+          15,
+          9
+        ],
+        [
+          0,
+          771,
+          360,
+          380,
+          351,
+          14,
+          9
+        ],
+        [
+          0,
+          4,
+          715,
+          380,
+          351,
+          14,
+          9
+        ],
+        [
+          0,
+          388,
+          715,
+          379,
+          351,
+          15,
+          9
+        ],
+        [
+          0,
+          771,
+          715,
+          379,
+          351,
+          15,
+          9
+        ],
+        [
+          0,
+          4,
+          1070,
+          379,
+          351,
+          15,
+          9
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,284 @@
+{
+  "name": "sphinx_attack",
+  "frame_width": 896,
+  "frame_height": 704,
+  "frame_count": 8,
+  "columns": 3,
+  "rows": 3,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 630.0,
+    "y": 613.0,
+    "kind": "ground_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Sphinx attack: the sand blast. Frame 1 is pixel-identical to sphinx_telegraph frame 13 (play it straight after the telegraph's hold). Frame 2 swipes; frame 3 (impact_frame) is the end of the swipe with its humanlike face in a commanding cry: start sphinx_sand_blast there, its pivot on paw_px, aimed along the targeted row (natural aim: aim_deg below horizontal-left) and scaled to reach the row's end; the tiles it hits get sphinx_sand_burial. It holds, then settles back to its sitting pose; the last frame is pixel-identical to sphinx_idle_loop frame 1. Use frame_durations_ms. The preview shows the blast attached.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 630.0,
+    "y": 613.0,
+    "kind": "ground_center"
+  },
+  "suggested_duration_ms": 830,
+  "frame_durations_ms": [
+    70,
+    80,
+    100,
+    110,
+    110,
+    120,
+    110,
+    130
+  ],
+  "source": "anim/raw/sphinx-attack-v1.png, anim/raw/sphinx-telegraph-v1.png + picked model sheet",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI key poses registered on the planted hind paw, normalised to the model sheet's scale; frame 1 is the telegraph's release frame",
+    "ai_originals": [
+      {
+        "file": "raw/sphinx-attack-v1.png",
+        "sha256": "e5d3a611ad90a169f3b657fe36e8276375fb4fce231e78d9c80ffc707963c6d8",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "raw/sphinx-telegraph-v1.png",
+        "sha256": "5e2e59db62c77b7aac4e97d977027fe8834194718ee1fb5c1c37c68cd199f297",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/sphinx-model.png",
+        "sha256": "ec83adc1c463886751eda52781983a07c492197219d9cc0ee6378b38a0e3bb58",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.4,
+  "joins": "every Sphinx sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "sphinx_idle_loop",
+    "sphinx_telegraph",
+    "sphinx_attack",
+    "sphinx_hurt",
+    "sphinx_enraged",
+    "sphinx_defeat"
+  ],
+  "placement": "the boss sits or stands in the scene above the board, facing left; put the pivot (ground_center: the ground line under its idle pose's centre) on the boss's ground line and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 523,
+  "boss_width_px": 504,
+  "enraged_aura": {
+    "color": "#33E0CC",
+    "rgb": [
+      51,
+      224,
+      204
+    ],
+    "strength": 0.46,
+    "strength_min": 0.32,
+    "strength_max": 0.6,
+    "pulse_period_ms": 1100,
+    "spread_px": 10,
+    "blur_px": 15,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "sphinx_enraged frames 6-end"
+    ],
+    "why": "turquoise, the colour of its glowing eyes and lapis stripes when enraged, with a slow, regal pulse; it stands out against the golden desert, where a red-orange would blend into the sand"
+  },
+  "impact_frame": 3,
+  "aim_deg": 12,
+  "effect": "sphinx_sand_blast",
+  "paw_px": [
+    141.2,
+    650.8
+  ],
+  "atlas": {
+    "pages": [
+      {
+        "file": "sphinx_attack_p0.webp",
+        "width": 1728,
+        "height": 2328
+      }
+    ],
+    "frames": [
+      [
+        0,
+        637,
+        4,
+        674,
+        610,
+        107,
+        8
+      ],
+      [
+        0,
+        4,
+        4,
+        629,
+        614,
+        71,
+        48
+      ],
+      [
+        0,
+        4,
+        622,
+        674,
+        605,
+        10,
+        90
+      ],
+      [
+        0,
+        682,
+        622,
+        674,
+        605,
+        10,
+        88
+      ],
+      [
+        0,
+        4,
+        1231,
+        627,
+        556,
+        81,
+        81
+      ],
+      [
+        0,
+        1168,
+        1231,
+        555,
+        537,
+        297,
+        103
+      ],
+      [
+        0,
+        635,
+        1231,
+        529,
+        548,
+        340,
+        94
+      ],
+      [
+        0,
+        4,
+        1791,
+        511,
+        531,
+        375,
+        116
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "584b2df141387852e2061f16579c392c96540e7a136d227e9050350fa33ba2a2",
+    "json": "e224ff1aef9ee5f79e67a32feb6e661eaf570db75467c4d0f78d5228b04ef650"
+  },
+  "pack": "boss-sphinx",
+  "aura": {
+    "color": "#33E0CC",
+    "strength_min": 0.32,
+    "strength_max": 0.6,
+    "pulse_period_ms": 1100,
+    "spread_px": 10,
+    "blur_px": 15,
+    "pad_px": 55,
+    "scale": 2,
+    "frame_width": 503,
+    "frame_height": 407,
+    "atlas": {
+      "pages": [
+        {
+          "file": "sphinx_attack_aura_p0.webp",
+          "width": 1012,
+          "height": 1356
+        }
+      ],
+      "frames": [
+        [
+          0,
+          4,
+          4,
+          379,
+          352,
+          63,
+          8
+        ],
+        [
+          0,
+          387,
+          4,
+          356,
+          352,
+          44,
+          28
+        ],
+        [
+          0,
+          4,
+          360,
+          384,
+          348,
+          9,
+          48
+        ],
+        [
+          0,
+          392,
+          360,
+          384,
+          348,
+          9,
+          47
+        ],
+        [
+          0,
+          4,
+          712,
+          360,
+          323,
+          45,
+          46
+        ],
+        [
+          0,
+          684,
+          712,
+          324,
+          315,
+          152,
+          56
+        ],
+        [
+          0,
+          368,
+          712,
+          312,
+          321,
+          174,
+          51
+        ],
+        [
+          0,
+          4,
+          1039,
+          303,
+          313,
+          191,
+          62
+        ]
+      ]
+    }
+  }
+}

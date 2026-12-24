@@ -1,0 +1,197 @@
+{
+  "name": "hammer_smash",
+  "frame_width": 368,
+  "frame_height": 368,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 27,
+  "loop": false,
+  "anchor": {
+    "x": 184.0,
+    "y": 184.0,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Hammer used on one tile (gap G-6): the hammer swings in from the upper right, strikes the tile centre with a flash, stone cracks spread over the tile, chips and a dust puff burst out, the hammer lifts away and the dust fades (about 0.6 s). Draw it OVER the target tile; crumble the tile itself with burn_to_ash reversed (or the Ash crumble) from frame 6. Registered on the AI grid and centred on the cracks and dust (frames 8-10), so expect a few px of drift on the dust.",
+  "tile_rect": [
+    88,
+    88,
+    192,
+    192
+  ],
+  "suggested_duration_ms": 593,
+  "source": "raw/hammer_smash-v5.png (one AI 4x4 sheet, grid-registered, centred on the impact; see the README for the rejected attempts)",
+  "provenance": {
+    "generator": "OpenAI image generation via the Codex CLI",
+    "derived": true,
+    "originals": "raw/ (byte-identical to the Codex originals, C2PA caBX intact)"
+  },
+  "scale_from_raw": 1.2249,
+  "impact_offset_raw_px": [
+    -0.8,
+    14.9
+  ],
+  "haze_removed": "alpha floor 8 subtracted, cell edges feathered 8% (removes any faint haze the AI left over the cells and the cut lines)",
+  "atlas": {
+    "pages": [
+      {
+        "file": "hammer_smash_p0.webp",
+        "width": 776,
+        "height": 940
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        759,
+        149,
+        177,
+        188,
+        31
+      ],
+      [
+        0,
+        449,
+        282,
+        195,
+        217,
+        122,
+        29
+      ],
+      [
+        0,
+        512,
+        4,
+        258,
+        256,
+        46,
+        70
+      ],
+      [
+        0,
+        236,
+        282,
+        209,
+        243,
+        78,
+        53
+      ],
+      [
+        0,
+        4,
+        282,
+        228,
+        252,
+        106,
+        19
+      ],
+      [
+        0,
+        263,
+        4,
+        245,
+        263,
+        83,
+        7
+      ],
+      [
+        0,
+        4,
+        4,
+        255,
+        274,
+        66,
+        7
+      ],
+      [
+        0,
+        4,
+        538,
+        236,
+        217,
+        60,
+        76
+      ],
+      [
+        0,
+        244,
+        538,
+        235,
+        217,
+        81,
+        70
+      ],
+      [
+        0,
+        483,
+        538,
+        194,
+        182,
+        90,
+        80
+      ],
+      [
+        0,
+        157,
+        759,
+        172,
+        155,
+        100,
+        104
+      ],
+      [
+        0,
+        333,
+        759,
+        116,
+        111,
+        111,
+        122
+      ],
+      [
+        0,
+        453,
+        759,
+        81,
+        71,
+        151,
+        136
+      ],
+      [
+        0,
+        538,
+        759,
+        60,
+        55,
+        155,
+        148
+      ],
+      [
+        0,
+        602,
+        759,
+        47,
+        42,
+        159,
+        155
+      ],
+      [
+        0,
+        653,
+        759,
+        17,
+        19,
+        168,
+        163
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "0ba6af50412dec9d94a8487543670b25b2adfff7ef84425681f93142fb888fce",
+    "json": "1bf6078f62340ecbe51d6fe6c8e7ee1e9110ae43c4333fc29b1ff1c1e8fc9ae7"
+  },
+  "pack": "hammer"
+}

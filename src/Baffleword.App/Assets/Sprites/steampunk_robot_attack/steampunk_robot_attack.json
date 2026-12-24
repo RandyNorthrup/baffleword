@@ -1,0 +1,286 @@
+{
+  "name": "steampunk_robot_attack",
+  "frame_width": 816,
+  "frame_height": 608,
+  "frame_count": 8,
+  "columns": 3,
+  "rows": 3,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 450.0,
+    "y": 597.0,
+    "kind": "ground_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Gearmaster attack: the piston punch. Frame 1 is pixel-identical to steampunk_robot_telegraph frame 13 (play it straight after the telegraph's hold). Frame 2 launches the punch; frame 3 (impact_frame) is the piston punch fully thrust toward the lower left with a burst of steam from the elbow: start steampunk_robot_steam_burst there with its pivot on fist_px, and lay steampunk_robot_gear over the targeted 2 x 2 block of tiles as it spins them. It holds, then the arm retracts and it settles back into its stance; the last frame is pixel-identical to steampunk_robot_idle_loop frame 1. Use frame_durations_ms. The preview shows the steam burst at the fist.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 450.0,
+    "y": 597.0,
+    "kind": "ground_center"
+  },
+  "suggested_duration_ms": 820,
+  "frame_durations_ms": [
+    70,
+    70,
+    100,
+    110,
+    110,
+    120,
+    110,
+    130
+  ],
+  "source": "anim/raw/steampunk-robot-attack-v1.png, anim/raw/steampunk-robot-telegraph-v2.png + picked model sheet",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI key poses registered on the planted back foot, normalised to the model sheet's scale; frame 1 is the telegraph's release frame",
+    "ai_originals": [
+      {
+        "file": "raw/steampunk-robot-attack-v1.png",
+        "sha256": "b133f5c59cd8e18b9ff3f0a33f86592b7dd69b5ece51555c90c1cfcd40819421",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "raw/steampunk-robot-telegraph-v2.png",
+        "sha256": "ee953640c279b98d55daf727f6e243a8929af40c8e559590fa7541cd11832344",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/steampunk-robot-model.png",
+        "sha256": "d87d1518426844eec0066f471044010d0ca0d4094119f6f6a27766dd8c4952f2",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.35,
+  "joins": "every Gearmaster sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "steampunk_robot_idle_loop",
+    "steampunk_robot_telegraph",
+    "steampunk_robot_attack",
+    "steampunk_robot_hurt",
+    "steampunk_robot_enraged",
+    "steampunk_robot_defeat"
+  ],
+  "placement": "the boss stands in the scene above the board, facing left; put the pivot (ground_center: the ground line under its idle pose's centre) on the boss's ground line and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 535,
+  "boss_width_px": 556,
+  "enraged_aura": {
+    "color": "#FF7A2E",
+    "rgb": [
+      255,
+      122,
+      46
+    ],
+    "strength": 0.46,
+    "strength_min": 0.32,
+    "strength_max": 0.6,
+    "pulse_period_ms": 600,
+    "spread_px": 10,
+    "blur_px": 15,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "steampunk_robot_enraged frames 6-end"
+    ],
+    "why": "furnace orange, the glow of its overheating copper plates, with a steady engine-like pulse; it reads against the warm foundry because it is far more saturated than the scene's golds"
+  },
+  "impact_frame": 3,
+  "effects": {
+    "steampunk_robot_steam_burst": "at fist_px from impact_frame (its pivot on fist_px)",
+    "steampunk_robot_gear": "over the targeted 2 x 2 block of tiles from impact_frame"
+  },
+  "fist_px": [
+    34.7,
+    502.5
+  ],
+  "atlas": {
+    "pages": [
+      {
+        "file": "steampunk_robot_attack_p0.webp",
+        "width": 1300,
+        "height": 2180
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        4,
+        613,
+        594,
+        195,
+        6
+      ],
+      [
+        0,
+        621,
+        4,
+        665,
+        545,
+        31,
+        56
+      ],
+      [
+        0,
+        596,
+        1148,
+        646,
+        493,
+        10,
+        108
+      ],
+      [
+        0,
+        4,
+        1680,
+        646,
+        493,
+        7,
+        108
+      ],
+      [
+        0,
+        654,
+        1680,
+        641,
+        493,
+        21,
+        108
+      ],
+      [
+        0,
+        4,
+        1148,
+        588,
+        528,
+        120,
+        72
+      ],
+      [
+        0,
+        573,
+        602,
+        558,
+        538,
+        163,
+        62
+      ],
+      [
+        0,
+        4,
+        602,
+        565,
+        542,
+        168,
+        58
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "cb061b1b35d50d4833867d539f0f816328aa82759074bf06e31beac7498c4dec",
+    "json": "4cacaf01837b0fdee4a862323fa86acd1a4a503fbc44ebea06906f15fd5ec8b2"
+  },
+  "pack": "boss-steampunk-robot",
+  "aura": {
+    "color": "#FF7A2E",
+    "strength_min": 0.32,
+    "strength_max": 0.6,
+    "pulse_period_ms": 600,
+    "spread_px": 10,
+    "blur_px": 15,
+    "pad_px": 55,
+    "scale": 2,
+    "frame_width": 463,
+    "frame_height": 359,
+    "atlas": {
+      "pages": [
+        {
+          "file": "steampunk_robot_attack_aura_p0.webp",
+          "width": 748,
+          "height": 1288
+        }
+      ],
+      "frames": [
+        [
+          0,
+          4,
+          4,
+          352,
+          343,
+          101,
+          9
+        ],
+        [
+          0,
+          4,
+          351,
+          379,
+          318,
+          19,
+          34
+        ],
+        [
+          0,
+          350,
+          673,
+          370,
+          294,
+          9,
+          58
+        ],
+        [
+          0,
+          4,
+          987,
+          369,
+          294,
+          8,
+          58
+        ],
+        [
+          0,
+          377,
+          987,
+          367,
+          294,
+          15,
+          58
+        ],
+        [
+          0,
+          4,
+          673,
+          342,
+          310,
+          64,
+          42
+        ],
+        [
+          0,
+          387,
+          351,
+          326,
+          314,
+          85,
+          38
+        ],
+        [
+          0,
+          360,
+          4,
+          330,
+          319,
+          88,
+          33
+        ]
+      ]
+    }
+  }
+}

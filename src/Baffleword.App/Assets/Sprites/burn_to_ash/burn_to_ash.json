@@ -1,0 +1,186 @@
+{
+  "name": "burn_to_ash",
+  "frame_width": 256,
+  "frame_height": 256,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 14,
+  "loop": false,
+  "anchor": {
+    "x": 128.0,
+    "y": 128.0,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Lava burns a tile to ash: a glowing burn front eats inward from the tile border (starting at the lava cracks), a dark scorch runs just ahead of it, the ash crust is revealed behind it and embers rise. Procedural from the AI ash layer, so no frame boils; the last frame is pixel-identical to ash_tile. Hide the letter from about frame 10 (the ash covers it).",
+  "tile_rect": [
+    32,
+    32,
+    192,
+    192
+  ],
+  "suggested_duration_ms": 1143,
+  "source": "raw/lava_layers_v2.png (cell 4 ash, cell 1 cracks) + procedural burn front",
+  "atlas": {
+    "pages": [
+      {
+        "file": "burn_to_ash_p0.webp",
+        "width": 848,
+        "height": 856
+      }
+    ],
+    "frames": [
+      [
+        0,
+        644,
+        4,
+        198,
+        198,
+        29,
+        29
+      ],
+      [
+        0,
+        4,
+        251,
+        198,
+        198,
+        29,
+        29
+      ],
+      [
+        0,
+        206,
+        251,
+        201,
+        198,
+        28,
+        29
+      ],
+      [
+        0,
+        433,
+        4,
+        207,
+        215,
+        22,
+        14
+      ],
+      [
+        0,
+        210,
+        4,
+        219,
+        221,
+        27,
+        27
+      ],
+      [
+        0,
+        4,
+        4,
+        202,
+        243,
+        27,
+        0
+      ],
+      [
+        0,
+        411,
+        251,
+        202,
+        196,
+        27,
+        30
+      ],
+      [
+        0,
+        617,
+        251,
+        202,
+        196,
+        27,
+        30
+      ],
+      [
+        0,
+        4,
+        453,
+        202,
+        196,
+        27,
+        30
+      ],
+      [
+        0,
+        210,
+        453,
+        202,
+        196,
+        27,
+        30
+      ],
+      [
+        0,
+        416,
+        453,
+        202,
+        196,
+        27,
+        30
+      ],
+      [
+        0,
+        622,
+        453,
+        202,
+        196,
+        27,
+        30
+      ],
+      [
+        0,
+        4,
+        653,
+        202,
+        196,
+        27,
+        30
+      ],
+      [
+        0,
+        210,
+        653,
+        202,
+        196,
+        27,
+        30
+      ],
+      [
+        0,
+        416,
+        653,
+        202,
+        196,
+        27,
+        30
+      ],
+      [
+        0,
+        622,
+        653,
+        202,
+        196,
+        27,
+        30
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "46f367d33783682109826e5746a9fc89b183086dbc289051fd39724e15414703",
+    "json": "045dbfcdca6182424264f37fd750fd0ff6b66631e7e33af8a5036dc859d7ecdd"
+  },
+  "pack": null
+}

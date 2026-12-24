@@ -1,0 +1,52 @@
+{
+  "name": "ash_tile",
+  "frame_width": 256,
+  "frame_height": 256,
+  "frame_count": 1,
+  "columns": 4,
+  "rows": 1,
+  "order": "row-major",
+  "fps": 1,
+  "loop": false,
+  "anchor": {
+    "x": 128.0,
+    "y": 128.0,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Static ash overlay for a tile burnt by lava (blocked until a cascade). It covers the whole tile. burn_to_ash ends on this exact image.",
+  "tile_rect": [
+    32,
+    32,
+    192,
+    192
+  ],
+  "suggested_duration_ms": 0,
+  "source": "raw/lava_layers_v2.png (cell 4)",
+  "static": true,
+  "atlas": {
+    "pages": [
+      {
+        "file": "ash_tile_p0.webp",
+        "width": 212,
+        "height": 204
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        4,
+        202,
+        196,
+        27,
+        30
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "b672cf4743851630b15fb55e625a0e9c65780e82c5192cf405b0b251f2a6b072",
+    "json": "7d0ad1b2a473204366a0677747a972320bebe57abdcf61bba6df82c5257897b2"
+  },
+  "pack": null
+}

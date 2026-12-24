@@ -1,0 +1,322 @@
+{
+  "name": "jester_in_the_box_enraged",
+  "frame_width": 624,
+  "frame_height": 752,
+  "frame_count": 21,
+  "columns": 5,
+  "rows": 5,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 316.5,
+    "y": 686.0,
+    "kind": "ground_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Jester in the Box enraged (phase 2, below half health), one sheet in two segments: play the transition (frames 1-9) once, then loop frames 10-21 as his idle for the rest of the fight. Transition: a jolt with his eyes wide and his bells ringing, he squashes down with his fists clenched as the bulbs start to blaze, then springs up tall with his fists raised and his bells glowing gold (frame 6: add a camera shake and a fanfare) into his enraged pose. Loop: the AI enraged pose animated procedurally with no redrawn frames: breathing, a tremble, the bulbs blazing and chasing, sparkles twinkling and the pulsing marquee-gold aura. Frame 1 is the idle pose (pixel-identical, pivot-aligned, to jester_in_the_box_idle_loop frame 1). From the loop, telegraph, hurt, attack and defeat cut in on their frame 2 (a pose change); draw the enraged_aura glow from the JSON over them while they play in phase 2. Use frame_durations_ms.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 316.5,
+    "y": 686.0,
+    "kind": "ground_center"
+  },
+  "suggested_duration_ms": 1830,
+  "frame_durations_ms": [
+    100,
+    70,
+    110,
+    90,
+    70,
+    70,
+    90,
+    100,
+    110,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85
+  ],
+  "source": "anim/raw/jester-in-the-box-enraged-v1.png + picked model sheet",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI key poses registered on the box (template matching); procedural jolt, power-up flash, gold aura, breathing, tremble, chasing bulbs and twinkling sparkles",
+    "ai_originals": [
+      {
+        "file": "raw/jester-in-the-box-enraged-v1.png",
+        "sha256": "a565aa9f9ce6d22d2a5108b014d6f137bcc5a2adc8f3637e3dcd065d2ba0a918",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/jester-in-the-box-model.png",
+        "sha256": "36fd170dfddbea894ec7c7fa27e223532915696b720724813a5f7a57829b109d",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.3,
+  "joins": "every Jester in the Box sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "jester_in_the_box_idle_loop",
+    "jester_in_the_box_telegraph",
+    "jester_in_the_box_attack",
+    "jester_in_the_box_hurt",
+    "jester_in_the_box_enraged",
+    "jester_in_the_box_defeat"
+  ],
+  "placement": "the boss's box stands in the scene above the board, facing left; put the pivot (ground_center: the ground line under his idle pose's centre) on the boss's ground line and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 556,
+  "boss_width_px": 461,
+  "enraged_aura": {
+    "color": "#FFC23D",
+    "rgb": [
+      255,
+      194,
+      61
+    ],
+    "strength": 0.47,
+    "strength_min": 0.32,
+    "strength_max": 0.62,
+    "pulse_period_ms": 400,
+    "spread_px": 11,
+    "blur_px": 16,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "jester_in_the_box_enraged frames 6-end"
+    ],
+    "why": "warm marquee gold, the glow of his blazing bulbs and bells when enraged, with a quick chasing-lights pulse; it reads on the dark fairground and fits his friendly character better than a red"
+  },
+  "segments": {
+    "transition": [
+      1,
+      9
+    ],
+    "loop": [
+      10,
+      21
+    ]
+  },
+  "loop_segment": [
+    10,
+    21
+  ],
+  "rage_tell": "the AI's spring stretched tall with fists raised and determined brows, the glowing gold bells, the blazing chasing bulbs, twinkling sparkles and the pulsing marquee-gold aura",
+  "atlas": {
+    "pages": [
+      {
+        "file": "jester_in_the_box_enraged_p0.webp",
+        "width": 2772,
+        "height": 3328
+      }
+    ],
+    "frames": [
+      [
+        0,
+        1946,
+        2149,
+        468,
+        564,
+        83,
+        127
+      ],
+      [
+        0,
+        1105,
+        2149,
+        414,
+        580,
+        149,
+        108
+      ],
+      [
+        0,
+        1523,
+        2149,
+        419,
+        569,
+        147,
+        119
+      ],
+      [
+        0,
+        4,
+        2850,
+        480,
+        471,
+        84,
+        217
+      ],
+      [
+        0,
+        488,
+        2850,
+        480,
+        471,
+        86,
+        217
+      ],
+      [
+        0,
+        609,
+        4,
+        612,
+        714,
+        6,
+        24
+      ],
+      [
+        0,
+        4,
+        4,
+        601,
+        725,
+        12,
+        12
+      ],
+      [
+        0,
+        1225,
+        4,
+        569,
+        714,
+        45,
+        25
+      ],
+      [
+        0,
+        1798,
+        4,
+        568,
+        712,
+        46,
+        26
+      ],
+      [
+        0,
+        559,
+        1442,
+        547,
+        698,
+        66,
+        40
+      ],
+      [
+        0,
+        1661,
+        733,
+        551,
+        704,
+        64,
+        35
+      ],
+      [
+        0,
+        4,
+        733,
+        548,
+        705,
+        66,
+        33
+      ],
+      [
+        0,
+        1110,
+        1442,
+        545,
+        698,
+        67,
+        38
+      ],
+      [
+        0,
+        1659,
+        1442,
+        547,
+        698,
+        66,
+        40
+      ],
+      [
+        0,
+        2216,
+        733,
+        550,
+        704,
+        65,
+        35
+      ],
+      [
+        0,
+        556,
+        733,
+        549,
+        705,
+        65,
+        33
+      ],
+      [
+        0,
+        2210,
+        1442,
+        545,
+        698,
+        67,
+        38
+      ],
+      [
+        0,
+        4,
+        2149,
+        547,
+        697,
+        66,
+        41
+      ],
+      [
+        0,
+        4,
+        1442,
+        551,
+        703,
+        64,
+        36
+      ],
+      [
+        0,
+        1109,
+        733,
+        548,
+        705,
+        66,
+        33
+      ],
+      [
+        0,
+        555,
+        2149,
+        546,
+        697,
+        66,
+        39
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "ca2fd2f53814734b3dbc118364c5714b3dfbeb6c4c68142d453bb66b2dc1ff4a",
+    "json": "b90f19b9d4af9cbd654ef4626cc0b0bb2db12c0588e6ed7f46af95f625cbdbba"
+  },
+  "pack": "boss-jester-in-the-box"
+}

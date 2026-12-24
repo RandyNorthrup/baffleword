@@ -1,0 +1,371 @@
+[
+  {
+    "category": "Music",
+    "title": "Riddle in the Dunes",
+    "author": "Baffleword",
+    "source": "Baffleword original audio library",
+    "license": "Original Baffleword audio",
+    "licenseUrl": "https://github.com/RandyNorthrup/baffleword",
+    "attribution": "Original score and sound design for Baffleword.",
+    "aiGenerated": true,
+    "notes": "Synthesized from the original score and instruments in the project. AI-assisted composition and synthesis, loudness-normalized and converted to 48 kHz stereo Ogg Vorbis.",
+    "files": [
+      "Music/boss_sphinx.ogg",
+      "Music/boss_sphinx_phase2.ogg"
+    ]
+  },
+  {
+    "category": "Sound",
+    "title": "Sphinx cues",
+    "author": "Baffleword",
+    "source": "Baffleword original audio library",
+    "license": "Original Baffleword audio",
+    "licenseUrl": "https://github.com/RandyNorthrup/baffleword",
+    "attribution": "Original score and sound design for Baffleword.",
+    "aiGenerated": true,
+    "notes": "Synthesized from the original score and instruments in the project. AI-assisted composition and synthesis, loudness-normalized and converted to 48 kHz stereo Ogg Vorbis.",
+    "files": [
+      "Sounds/sphinx_arrival.ogg",
+      "Sounds/sphinx_tell.ogg",
+      "Sounds/sphinx_hit.ogg",
+      "Sounds/sphinx_hurt.ogg",
+      "Sounds/sphinx_rage.ogg",
+      "Sounds/sphinx_defeat.ogg"
+    ]
+  },
+  {
+    "category": "Music",
+    "title": "Escapement",
+    "author": "Baffleword",
+    "source": "Baffleword original audio library",
+    "license": "Original Baffleword audio",
+    "licenseUrl": "https://github.com/RandyNorthrup/baffleword",
+    "attribution": "Original score and sound design for Baffleword.",
+    "aiGenerated": true,
+    "notes": "Synthesized from the original score and instruments in the project. AI-assisted composition and synthesis, loudness-normalized and converted to 48 kHz stereo Ogg Vorbis.",
+    "files": [
+      "Music/boss_steampunk_robot.ogg",
+      "Music/boss_steampunk_robot_phase2.ogg"
+    ]
+  },
+  {
+    "category": "Sound",
+    "title": "Gearmaster cues",
+    "author": "Baffleword",
+    "source": "Baffleword original audio library",
+    "license": "Original Baffleword audio",
+    "licenseUrl": "https://github.com/RandyNorthrup/baffleword",
+    "attribution": "Original score and sound design for Baffleword.",
+    "aiGenerated": true,
+    "notes": "Synthesized from the original score and instruments in the project. AI-assisted composition and synthesis, loudness-normalized and converted to 48 kHz stereo Ogg Vorbis.",
+    "files": [
+      "Sounds/steampunk_robot_arrival.ogg",
+      "Sounds/steampunk_robot_tell.ogg",
+      "Sounds/steampunk_robot_hit.ogg",
+      "Sounds/steampunk_robot_hurt.ogg",
+      "Sounds/steampunk_robot_rage.ogg",
+      "Sounds/steampunk_robot_defeat.ogg"
+    ]
+  },
+  {
+    "category": "Music",
+    "title": "The Borrowed Grimoire",
+    "author": "Baffleword",
+    "source": "Baffleword original audio library",
+    "license": "Original Baffleword audio",
+    "licenseUrl": "https://github.com/RandyNorthrup/baffleword",
+    "attribution": "Original score and sound design for Baffleword.",
+    "aiGenerated": true,
+    "notes": "Synthesized from the original score and instruments in the project. AI-assisted composition and synthesis, loudness-normalized and converted to 48 kHz stereo Ogg Vorbis.",
+    "files": [
+      "Music/boss_wizard.ogg",
+      "Music/boss_wizard_phase2.ogg"
+    ]
+  },
+  {
+    "category": "Sound",
+    "title": "Wizard cues",
+    "author": "Baffleword",
+    "source": "Baffleword original audio library",
+    "license": "Original Baffleword audio",
+    "licenseUrl": "https://github.com/RandyNorthrup/baffleword",
+    "attribution": "Original score and sound design for Baffleword.",
+    "aiGenerated": true,
+    "notes": "Synthesized from the original score and instruments in the project. AI-assisted composition and synthesis, loudness-normalized and converted to 48 kHz stereo Ogg Vorbis.",
+    "files": [
+      "Sounds/wizard_arrival.ogg",
+      "Sounds/wizard_tell.ogg",
+      "Sounds/wizard_hit.ogg",
+      "Sounds/wizard_hurt.ogg",
+      "Sounds/wizard_rage.ogg",
+      "Sounds/wizard_defeat.ogg"
+    ]
+  },
+  {
+    "category": "Music",
+    "title": "Zero Gravity",
+    "author": "Baffleword",
+    "source": "Baffleword original audio library",
+    "license": "Original Baffleword audio",
+    "licenseUrl": "https://github.com/RandyNorthrup/baffleword",
+    "attribution": "Original score and sound design for Baffleword.",
+    "aiGenerated": true,
+    "notes": "Synthesized from the original score and instruments in the project. AI-assisted composition and synthesis, loudness-normalized and converted to 48 kHz stereo Ogg Vorbis.",
+    "files": [
+      "Music/boss_alien_ufo.ogg",
+      "Music/boss_alien_ufo_phase2.ogg"
+    ]
+  },
+  {
+    "category": "Sound",
+    "title": "Alien UFO cues",
+    "author": "Baffleword",
+    "source": "Baffleword original audio library",
+    "license": "Original Baffleword audio",
+    "licenseUrl": "https://github.com/RandyNorthrup/baffleword",
+    "attribution": "Original score and sound design for Baffleword.",
+    "aiGenerated": true,
+    "notes": "Synthesized from the original score and instruments in the project. AI-assisted composition and synthesis, loudness-normalized and converted to 48 kHz stereo Ogg Vorbis.",
+    "files": [
+      "Sounds/alien_ufo_arrival.ogg",
+      "Sounds/alien_ufo_tell.ogg",
+      "Sounds/alien_ufo_hit.ogg",
+      "Sounds/alien_ufo_hurt.ogg",
+      "Sounds/alien_ufo_rage.ogg",
+      "Sounds/alien_ufo_defeat.ogg"
+    ]
+  },
+  {
+    "category": "Music",
+    "title": "High Score Virus",
+    "author": "Baffleword",
+    "source": "Baffleword original audio library",
+    "license": "Original Baffleword audio",
+    "licenseUrl": "https://github.com/RandyNorthrup/baffleword",
+    "attribution": "Original score and sound design for Baffleword.",
+    "aiGenerated": true,
+    "notes": "Synthesized from the original score and instruments in the project. AI-assisted composition and synthesis, loudness-normalized and converted to 48 kHz stereo Ogg Vorbis.",
+    "files": [
+      "Music/boss_glitch_virus.ogg",
+      "Music/boss_glitch_virus_phase2.ogg"
+    ]
+  },
+  {
+    "category": "Sound",
+    "title": "Glitch Virus cues",
+    "author": "Baffleword",
+    "source": "Baffleword original audio library",
+    "license": "Original Baffleword audio",
+    "licenseUrl": "https://github.com/RandyNorthrup/baffleword",
+    "attribution": "Original score and sound design for Baffleword.",
+    "aiGenerated": true,
+    "notes": "Synthesized from the original score and instruments in the project. AI-assisted composition and synthesis, loudness-normalized and converted to 48 kHz stereo Ogg Vorbis.",
+    "files": [
+      "Sounds/glitch_virus_arrival.ogg",
+      "Sounds/glitch_virus_tell.ogg",
+      "Sounds/glitch_virus_hit.ogg",
+      "Sounds/glitch_virus_hurt.ogg",
+      "Sounds/glitch_virus_rage.ogg",
+      "Sounds/glitch_virus_defeat.ogg"
+    ]
+  },
+  {
+    "category": "Music",
+    "title": "Eyes in the Canopy",
+    "author": "Baffleword",
+    "source": "Baffleword original audio library",
+    "license": "Original Baffleword audio",
+    "licenseUrl": "https://github.com/RandyNorthrup/baffleword",
+    "attribution": "Original score and sound design for Baffleword.",
+    "aiGenerated": true,
+    "notes": "Synthesized from the original score and instruments in the project. AI-assisted composition and synthesis, loudness-normalized and converted to 48 kHz stereo Ogg Vorbis.",
+    "files": [
+      "Music/boss_black_panther.ogg",
+      "Music/boss_black_panther_phase2.ogg"
+    ]
+  },
+  {
+    "category": "Sound",
+    "title": "Black Panther cues",
+    "author": "Baffleword",
+    "source": "Baffleword original audio library",
+    "license": "Original Baffleword audio",
+    "licenseUrl": "https://github.com/RandyNorthrup/baffleword",
+    "attribution": "Original score and sound design for Baffleword.",
+    "aiGenerated": true,
+    "notes": "Synthesized from the original score and instruments in the project. AI-assisted composition and synthesis, loudness-normalized and converted to 48 kHz stereo Ogg Vorbis.",
+    "files": [
+      "Sounds/black_panther_arrival.ogg",
+      "Sounds/black_panther_tell.ogg",
+      "Sounds/black_panther_hit.ogg",
+      "Sounds/black_panther_hurt.ogg",
+      "Sounds/black_panther_rage.ogg",
+      "Sounds/black_panther_defeat.ogg"
+    ]
+  },
+  {
+    "category": "Music",
+    "title": "Below the Current",
+    "author": "Baffleword",
+    "source": "Baffleword original audio library",
+    "license": "Original Baffleword audio",
+    "licenseUrl": "https://github.com/RandyNorthrup/baffleword",
+    "attribution": "Original score and sound design for Baffleword.",
+    "aiGenerated": true,
+    "notes": "Synthesized from the original score and instruments in the project. AI-assisted composition and synthesis, loudness-normalized and converted to 48 kHz stereo Ogg Vorbis.",
+    "files": [
+      "Music/boss_giant_octopus.ogg",
+      "Music/boss_giant_octopus_phase2.ogg"
+    ]
+  },
+  {
+    "category": "Sound",
+    "title": "Giant Octopus cues",
+    "author": "Baffleword",
+    "source": "Baffleword original audio library",
+    "license": "Original Baffleword audio",
+    "licenseUrl": "https://github.com/RandyNorthrup/baffleword",
+    "attribution": "Original score and sound design for Baffleword.",
+    "aiGenerated": true,
+    "notes": "Synthesized from the original score and instruments in the project. AI-assisted composition and synthesis, loudness-normalized and converted to 48 kHz stereo Ogg Vorbis.",
+    "files": [
+      "Sounds/giant_octopus_arrival.ogg",
+      "Sounds/giant_octopus_tell.ogg",
+      "Sounds/giant_octopus_hit.ogg",
+      "Sounds/giant_octopus_hurt.ogg",
+      "Sounds/giant_octopus_rage.ogg",
+      "Sounds/giant_octopus_defeat.ogg"
+    ]
+  },
+  {
+    "category": "Music",
+    "title": "Last Ride",
+    "author": "Baffleword",
+    "source": "Baffleword original audio library",
+    "license": "Original Baffleword audio",
+    "licenseUrl": "https://github.com/RandyNorthrup/baffleword",
+    "attribution": "Original score and sound design for Baffleword.",
+    "aiGenerated": true,
+    "notes": "Synthesized from the original score and instruments in the project. AI-assisted composition and synthesis, loudness-normalized and converted to 48 kHz stereo Ogg Vorbis.",
+    "files": [
+      "Music/boss_jester_in_the_box.ogg",
+      "Music/boss_jester_in_the_box_phase2.ogg"
+    ]
+  },
+  {
+    "category": "Sound",
+    "title": "Jester in the Box cues",
+    "author": "Baffleword",
+    "source": "Baffleword original audio library",
+    "license": "Original Baffleword audio",
+    "licenseUrl": "https://github.com/RandyNorthrup/baffleword",
+    "attribution": "Original score and sound design for Baffleword.",
+    "aiGenerated": true,
+    "notes": "Synthesized from the original score and instruments in the project. AI-assisted composition and synthesis, loudness-normalized and converted to 48 kHz stereo Ogg Vorbis.",
+    "files": [
+      "Sounds/jester_in_the_box_arrival.ogg",
+      "Sounds/jester_in_the_box_tell.ogg",
+      "Sounds/jester_in_the_box_hit.ogg",
+      "Sounds/jester_in_the_box_hurt.ogg",
+      "Sounds/jester_in_the_box_rage.ogg",
+      "Sounds/jester_in_the_box_defeat.ogg"
+    ]
+  },
+  {
+    "category": "Sound",
+    "title": "Roaming creature calls and movement",
+    "author": "Baffleword",
+    "source": "Baffleword original audio library",
+    "license": "Original Baffleword audio",
+    "licenseUrl": "https://github.com/RandyNorthrup/baffleword",
+    "attribution": "Original synthesized creature calls, foley and movement cues for Baffleword.",
+    "aiGenerated": true,
+    "notes": "Original oscillator and filtered-noise designs for twenty-two creatures; loudness-normalized, converted to 48 kHz stereo Ogg Vorbis q6.",
+    "files": [
+      "Sounds/visit_ants_act.ogg",
+      "Sounds/visit_ants_arrive.ogg",
+      "Sounds/visit_ants_leave.ogg",
+      "Sounds/visit_bats_act.ogg",
+      "Sounds/visit_bats_arrive.ogg",
+      "Sounds/visit_bats_leave.ogg",
+      "Sounds/visit_bone_wyrm_act.ogg",
+      "Sounds/visit_bone_wyrm_arrive.ogg",
+      "Sounds/visit_bone_wyrm_leave.ogg",
+      "Sounds/visit_dragon_act.ogg",
+      "Sounds/visit_dragon_arrive.ogg",
+      "Sounds/visit_dragon_leave.ogg",
+      "Sounds/visit_fairy_act.ogg",
+      "Sounds/visit_fairy_arrive.ogg",
+      "Sounds/visit_fairy_leave.ogg",
+      "Sounds/visit_frost_dragon_act.ogg",
+      "Sounds/visit_frost_dragon_arrive.ogg",
+      "Sounds/visit_frost_dragon_leave.ogg",
+      "Sounds/visit_golem_act.ogg",
+      "Sounds/visit_golem_arrive.ogg",
+      "Sounds/visit_golem_leave.ogg",
+      "Sounds/visit_mole_act.ogg",
+      "Sounds/visit_mole_arrive.ogg",
+      "Sounds/visit_mole_leave.ogg",
+      "Sounds/visit_monkey_act.ogg",
+      "Sounds/visit_monkey_arrive.ogg",
+      "Sounds/visit_monkey_leave.ogg",
+      "Sounds/visit_owl_act.ogg",
+      "Sounds/visit_owl_arrive.ogg",
+      "Sounds/visit_owl_leave.ogg",
+      "Sounds/visit_panther_act.ogg",
+      "Sounds/visit_panther_arrive.ogg",
+      "Sounds/visit_panther_leave.ogg",
+      "Sounds/visit_phoenix_act.ogg",
+      "Sounds/visit_phoenix_arrive.ogg",
+      "Sounds/visit_phoenix_leave.ogg",
+      "Sounds/visit_raccoon_act.ogg",
+      "Sounds/visit_raccoon_arrive.ogg",
+      "Sounds/visit_raccoon_leave.ogg",
+      "Sounds/visit_sandworm_act.ogg",
+      "Sounds/visit_sandworm_arrive.ogg",
+      "Sounds/visit_sandworm_leave.ogg",
+      "Sounds/visit_sloth_act.ogg",
+      "Sounds/visit_sloth_arrive.ogg",
+      "Sounds/visit_sloth_leave.ogg",
+      "Sounds/visit_snake_act.ogg",
+      "Sounds/visit_snake_arrive.ogg",
+      "Sounds/visit_snake_leave.ogg",
+      "Sounds/visit_spider_act.ogg",
+      "Sounds/visit_spider_arrive.ogg",
+      "Sounds/visit_spider_leave.ogg",
+      "Sounds/visit_storm_drake_act.ogg",
+      "Sounds/visit_storm_drake_arrive.ogg",
+      "Sounds/visit_storm_drake_leave.ogg",
+      "Sounds/visit_toucan_act.ogg",
+      "Sounds/visit_toucan_arrive.ogg",
+      "Sounds/visit_toucan_leave.ogg",
+      "Sounds/visit_ufo_act.ogg",
+      "Sounds/visit_ufo_arrive.ogg",
+      "Sounds/visit_ufo_leave.ogg",
+      "Sounds/visit_void_dragon_act.ogg",
+      "Sounds/visit_void_dragon_arrive.ogg",
+      "Sounds/visit_void_dragon_leave.ogg",
+      "Sounds/visit_yeti_act.ogg",
+      "Sounds/visit_yeti_arrive.ogg",
+      "Sounds/visit_yeti_leave.ogg"
+    ]
+  },
+  {
+    "category": "Sound",
+    "title": "Weather stingers",
+    "author": "Baffleword",
+    "source": "Baffleword original audio library",
+    "license": "Original Baffleword audio",
+    "licenseUrl": "https://github.com/RandyNorthrup/baffleword",
+    "attribution": "Original atmospheric percussion, wind and glass tones for five weather events.",
+    "aiGenerated": true,
+    "notes": "Original synthesized weather effects; loudness-normalized, converted to 48 kHz stereo Ogg Vorbis q6.",
+    "files": [
+      "Sounds/sky_aurora.ogg",
+      "Sounds/sky_earthquake.ogg",
+      "Sounds/sky_heatwave.ogg",
+      "Sounds/sky_rainbow.ogg",
+      "Sounds/sky_tornado.ogg"
+    ]
+  }
+]

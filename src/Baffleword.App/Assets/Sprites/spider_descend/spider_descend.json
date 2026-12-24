@@ -1,0 +1,225 @@
+{
+  "name": "spider_descend",
+  "frame_width": 400,
+  "frame_height": 796,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 200.0,
+    "y": 560.0,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Giant Spider descend (design 5b, Library): drops onto its tile on a silk thread, the legs unfold, it touches down on frame 10 (small landing squash) and settles. AI 4x4 poses from the uploaded model sheet, registered on the glowing abdomen rune; the vertical travel (380 px, ease-out) and the silk thread are procedural (thread_y = where the thread meets the spider; it runs up off the frame top, so extend it upward in the engine if the spider drops from higher). The last two frames are the standing pose = spider_idle_loop frame 1.",
+  "tile_rect": [
+    104,
+    464,
+    192,
+    192
+  ],
+  "footprint": {
+    "tiles": [
+      1,
+      1
+    ],
+    "rect": [
+      104,
+      464,
+      192,
+      192
+    ],
+    "grid_gap_px": 12,
+    "note": "rect = the covered tile block in frame px for a board pitch of tile_size_px + grid_gap_px; place the pivot on the centre of the covered block"
+  },
+  "pivot": {
+    "x": 200.0,
+    "y": 560.0,
+    "kind": "tile_center"
+  },
+  "suggested_duration_ms": 1333,
+  "source": "raw/spider_descend_v1.png",
+  "thread_y": [
+    59.0,
+    175.0,
+    270.0,
+    341.0,
+    381.0,
+    413.0,
+    418.0,
+    431.0,
+    448.0,
+    435.0,
+    449.0,
+    450.0,
+    443.0,
+    445.0,
+    442.0,
+    444.0
+  ],
+  "scale_from_source": 1.0345,
+  "leg_span_px": 300.0,
+  "atlas": {
+    "pages": [
+      {
+        "file": "spider_descend_p0.webp",
+        "width": 1592,
+        "height": 2108
+      }
+    ],
+    "frames": [
+      [
+        0,
+        734,
+        1506,
+        225,
+        326,
+        88,
+        0
+      ],
+      [
+        0,
+        512,
+        1506,
+        218,
+        432,
+        89,
+        0
+      ],
+      [
+        0,
+        280,
+        1506,
+        228,
+        524,
+        90,
+        0
+      ],
+      [
+        0,
+        4,
+        1506,
+        272,
+        597,
+        42,
+        0
+      ],
+      [
+        0,
+        924,
+        767,
+        300,
+        665,
+        38,
+        0
+      ],
+      [
+        0,
+        296,
+        4,
+        307,
+        739,
+        44,
+        0
+      ],
+      [
+        0,
+        1233,
+        4,
+        270,
+        737,
+        55,
+        0
+      ],
+      [
+        0,
+        4,
+        4,
+        288,
+        759,
+        42,
+        0
+      ],
+      [
+        0,
+        616,
+        767,
+        304,
+        709,
+        37,
+        0
+      ],
+      [
+        0,
+        312,
+        767,
+        300,
+        727,
+        46,
+        0
+      ],
+      [
+        0,
+        1228,
+        767,
+        307,
+        662,
+        43,
+        0
+      ],
+      [
+        0,
+        4,
+        767,
+        304,
+        735,
+        41,
+        0
+      ],
+      [
+        0,
+        607,
+        4,
+        310,
+        739,
+        44,
+        0
+      ],
+      [
+        0,
+        921,
+        4,
+        308,
+        739,
+        44,
+        0
+      ],
+      [
+        0,
+        963,
+        1506,
+        309,
+        306,
+        47,
+        434
+      ],
+      [
+        0,
+        1276,
+        1506,
+        309,
+        306,
+        47,
+        434
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "17585a6d80aec11aef97e36ee0efeb295e3df2e99b93cb6a362eda20d95d01d8",
+    "json": "e406bafcb497fad7e8d03b507451718e51b238fa19d26dd7c742513da8f334c8"
+  },
+  "pack": "visitor-spider"
+}

@@ -1,0 +1,27 @@
+<!-- SPDX-FileCopyrightText: 2025-2026 Randy Northrup -->
+<!-- SPDX-License-Identifier: MIT -->
+<UserControl x:Class="Baffleword.App.Views.ArcadeWeatherBanner"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Baffleword.App.ViewModels"
+             xmlns:controls="using:Baffleword.App.Controls"
+             xmlns:conv="using:Baffleword.App.Converters"
+             x:DataType="vm:ArcadeWeatherViewModel">
+  <UserControl.Resources>
+    <conv:ArcadeIconConverter x:Key="WeatherIcon" />
+  </UserControl.Resources>
+  <!-- The weather's HUD banner beside the board: the event's icon and name as it is announced ("Eruption in 2 s") and
+       as it starts ("Eruption!"), with what it does. It sits on a card of its own, so it reads on any world's scene,
+       and it holds still under reduced motion like the rest of the HUD. -->
+  <controls:NineSliceFrame Classes="card weather-banner" Padding="14" IsNarrow="True" x:Name="Card">
+    <StackPanel Spacing="4">
+      <Image Source="{Binding BannerIcon, Converter={StaticResource WeatherIcon}}"
+             Width="40"
+             Height="40"
+             HorizontalAlignment="Left"
+             x:Name="Icon" />
+      <TextBlock Text="{Binding BannerTitle}" Classes="title" TextWrapping="Wrap" x:Name="Title" />
+      <TextBlock Text="{Binding BannerText}" Classes="body weather-text" TextWrapping="Wrap" x:Name="Line" />
+    </StackPanel>
+  </controls:NineSliceFrame>
+</UserControl>

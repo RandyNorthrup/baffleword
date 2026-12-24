@@ -1,0 +1,63 @@
+<!-- SPDX-FileCopyrightText: 2025-2026 Randy Northrup -->
+<!-- SPDX-License-Identifier: MIT -->
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:Baffleword.App.Controls" xmlns:vm="using:Baffleword.App.ViewModels" xmlns:conv="using:Baffleword.App.Converters"
+             xmlns:b="using:Baffleword.App.Behaviors" xmlns:fx="using:Baffleword.Fx.Avalonia"
+             x:Class="Baffleword.App.Views.LoadoutView" x:DataType="vm:LoadoutViewModel">
+  <UserControl.Resources><conv:ArcadeIconConverter x:Key="ItemArt" /></UserControl.Resources>
+  <Grid RowDefinitions="Auto,*,Auto">
+    <fx:LivingScene Grid.RowSpan="3" Scene="{DynamicResource Look.Scene.Play}" />
+    <c:NineSliceFrame Classes="plaque room-title"><c:HeadingText Text="Loadout" Classes="h1" HorizontalAlignment="Center" /></c:NineSliceFrame>
+    <Grid Grid.Row="1" RowDefinitions="Auto,*" VerticalAlignment="Center">
+      <c:NineSliceFrame Classes="card" Grid.Row="0" Margin="24,0,24,10" Padding="18,12" MaxWidth="940" HorizontalAlignment="Stretch">
+        <StackPanel Spacing="8">
+          <ItemsControl ItemsSource="{Binding Slots}">
+            <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1" Columns="3" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:LoadoutChoice">
+                <Button Classes="secondary" Classes.mode-selected="{Binding Selected}" Command="{Binding Choose}" Click="OnSlotChosen" Margin="4" Padding="14,9"
+                        VerticalAlignment="Stretch" VerticalContentAlignment="Center" HorizontalContentAlignment="Stretch" HorizontalAlignment="Stretch" AutomationProperties.Name="{Binding Spoken}">
+                  <Grid ColumnDefinitions="34,10,*">
+                    <Image Source="{Binding Icon, Converter={StaticResource ItemArt}}" Width="32" Height="32" />
+                    <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                      <TextBlock Text="{Binding Detail}" Classes="detail" />
+                      <TextBlock Text="{Binding Name}" Classes="item" TextWrapping="Wrap" />
+                    </StackPanel>
+                  </Grid>
+                </Button>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <TextBlock Text="{Binding Instruction}" Classes="body" TextWrapping="Wrap" TextAlignment="Center" AutomationProperties.LiveSetting="Polite" />
+        </StackPanel>
+      </c:NineSliceFrame>
+      <c:NineSliceFrame Grid.Row="1" Classes="panel" MaxWidth="940" Margin="24,0" Padding="18,12" VerticalAlignment="Top">
+        <Grid RowDefinitions="Auto,*" RowSpacing="6">
+          <c:HeadingText Text="Your Bank" Classes="h2" />
+          <TextBlock Grid.Row="1" Text="Your bank is empty. Collect a Gem or buy an item in the shop between levels." Classes="panel-body" TextWrapping="Wrap" IsVisible="{Binding !Items.Count}" />
+          <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalContentAlignment="Top">
+            <ItemsControl x:Name="BankItems" ItemsSource="{Binding Items}" VerticalAlignment="Top">
+              <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="2" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:LoadoutChoice">
+                  <Button Classes="secondary" Command="{Binding Choose}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" VerticalContentAlignment="Center" HorizontalContentAlignment="Stretch"
+                          MinHeight="72" Padding="16,11" Margin="4" AutomationProperties.Name="{Binding Spoken}">
+                    <Grid ColumnDefinitions="34,12,*,10,Auto" RowSpacing="2" RowDefinitions="Auto,Auto">
+                      <Image Grid.RowSpan="2" Source="{Binding Icon, Converter={StaticResource ItemArt}}" Width="32" Height="32" />
+                      <TextBlock Grid.Column="2" Text="{Binding Name}" Classes="item" TextWrapping="Wrap" />
+                      <TextBlock Grid.Column="4" Text="{Binding Detail}" Classes="item" />
+                      <TextBlock Grid.Row="1" Grid.Column="2" Grid.ColumnSpan="3" Text="{Binding Help}" Classes="detail" TextWrapping="Wrap" />
+                    </Grid>
+                  </Button>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </Grid>
+      </c:NineSliceFrame>
+    </Grid>
+    <Grid Grid.Row="2" Classes="room-footer" MaxWidth="940">
+      <Button Content="Back" Command="{Binding BackCommand}" Classes="secondary" b:InitialFocus.IsPrimary="True" />
+    </Grid>
+  </Grid>
+</UserControl>

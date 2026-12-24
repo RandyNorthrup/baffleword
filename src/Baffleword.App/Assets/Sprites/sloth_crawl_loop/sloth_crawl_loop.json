@@ -1,0 +1,119 @@
+{
+  "name": "sloth_crawl_loop",
+  "frame_width": 368,
+  "frame_height": 416,
+  "frame_count": 6,
+  "columns": 3,
+  "rows": 2,
+  "order": "row-major",
+  "fps": 4,
+  "loop": true,
+  "anchor": {
+    "x": 184.0,
+    "y": 298.0,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Sloth crawl loop (very slow, 1.5 s per step cycle at 4 fps), facing RIGHT; crawls in place: the engine moves it along the top row at about 0.25 tiles/s (design 5b: ~20 s across the row; mirror for leftward). Registered on the ground line with chained horizontal alignment. The cut from the sitting pose into the crawl is a pose change; use a 150 ms cross-fade.",
+  "tile_rect": [
+    88,
+    202,
+    192,
+    192
+  ],
+  "footprint": {
+    "tiles": [
+      1,
+      1
+    ],
+    "rect": [
+      88,
+      202,
+      192,
+      192
+    ],
+    "grid_gap_px": 12,
+    "note": "rect = the covered tile block in frame px for a board pitch of tile_size_px + grid_gap_px; place the pivot on the centre of the covered block"
+  },
+  "pivot": {
+    "x": 184.0,
+    "y": 298.0,
+    "kind": "tile_center"
+  },
+  "suggested_duration_ms": 1500,
+  "source": "raw/sloth_crawl_v1.png",
+  "facing": "right",
+  "move_speed_tiles_per_s": 0.25,
+  "scale_from_source": 0.444,
+  "sit_width_px": 214.0,
+  "atlas": {
+    "pages": [
+      {
+        "file": "sloth_crawl_loop_p0.webp",
+        "width": 448,
+        "height": 480
+      }
+    ],
+    "frames": [
+      [
+        0,
+        208,
+        4,
+        220,
+        156,
+        73,
+        242
+      ],
+      [
+        0,
+        221,
+        165,
+        217,
+        153,
+        78,
+        247
+      ],
+      [
+        0,
+        4,
+        4,
+        200,
+        157,
+        89,
+        243
+      ],
+      [
+        0,
+        213,
+        324,
+        228,
+        151,
+        71,
+        252
+      ],
+      [
+        0,
+        4,
+        165,
+        213,
+        155,
+        81,
+        246
+      ],
+      [
+        0,
+        4,
+        324,
+        205,
+        152,
+        85,
+        248
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "cf91bd1a5aebcf96755263dce5d785d79e5f8cfbf9410a69cafc2fc04f72d552",
+    "json": "22b7bcdbb13e937a9aa39065312320284a4ca4b3f5bcbfe0df3da841c4138e5f"
+  },
+  "pack": "visitor-sloth"
+}

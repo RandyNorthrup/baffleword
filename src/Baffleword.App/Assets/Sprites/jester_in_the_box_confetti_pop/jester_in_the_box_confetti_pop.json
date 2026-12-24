@@ -1,0 +1,201 @@
+{
+  "name": "jester_in_the_box_confetti_pop",
+  "frame_width": 624,
+  "frame_height": 416,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 16,
+  "loop": false,
+  "anchor": {
+    "x": 312.0,
+    "y": 224.1,
+    "kind": "impact_point"
+  },
+  "tile_size_px": 192,
+  "notes": "Jester in the Box confetti pop: a one-shot burst of confetti and curly streamers (16 frames at 16 fps, 1 s): a gold flash star, a fountain of red, gold, blue, white and mint confetti bursting up and out, then fluttering down and fading to a last glint. The pivot is the burst point at its base: put it on jester_in_the_box_attack's box_top_px at its spring_frame (he springs out), or anywhere the game wants a celebration; scale by on-screen tile / tile_size_px. His defeat ends in this burst. The previews show it on a tile.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 312.0,
+    "y": 224.1,
+    "kind": "impact_point"
+  },
+  "suggested_duration_ms": 1000,
+  "source": "anim/raw/jester-in-the-box-confetti_pop-v1.png",
+  "scale_from_source": 1.15,
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI 4 x 4 effect sheet, split by components and registered on its impact point",
+    "ai_originals": [
+      {
+        "file": "raw/jester-in-the-box-confetti_pop-v1.png",
+        "sha256": "bc52840497486b8a1d253cc9b653e1ac56994b9c6313f78db41084077a580551",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "atlas": {
+    "pages": [
+      {
+        "file": "jester_in_the_box_confetti_pop_p0.webp",
+        "width": 912,
+        "height": 1240
+      }
+    ],
+    "frames": [
+      [
+        0,
+        272,
+        1033,
+        139,
+        133,
+        243,
+        157
+      ],
+      [
+        0,
+        4,
+        629,
+        237,
+        205,
+        174,
+        89
+      ],
+      [
+        0,
+        4,
+        4,
+        373,
+        356,
+        104,
+        46
+      ],
+      [
+        0,
+        381,
+        4,
+        415,
+        267,
+        94,
+        33
+      ],
+      [
+        0,
+        4,
+        364,
+        392,
+        261,
+        106,
+        40
+      ],
+      [
+        0,
+        400,
+        364,
+        489,
+        258,
+        114,
+        51
+      ],
+      [
+        0,
+        245,
+        629,
+        328,
+        204,
+        128,
+        109
+      ],
+      [
+        0,
+        4,
+        838,
+        477,
+        191,
+        18,
+        125
+      ],
+      [
+        0,
+        485,
+        838,
+        347,
+        156,
+        142,
+        136
+      ],
+      [
+        0,
+        4,
+        1033,
+        264,
+        147,
+        191,
+        146
+      ],
+      [
+        0,
+        415,
+        1033,
+        180,
+        108,
+        228,
+        181
+      ],
+      [
+        0,
+        599,
+        1033,
+        141,
+        85,
+        213,
+        192
+      ],
+      [
+        0,
+        744,
+        1033,
+        108,
+        73,
+        268,
+        182
+      ],
+      [
+        0,
+        4,
+        1184,
+        103,
+        50,
+        263,
+        189
+      ],
+      [
+        0,
+        111,
+        1184,
+        63,
+        42,
+        283,
+        189
+      ],
+      [
+        0,
+        856,
+        1033,
+        51,
+        53,
+        277,
+        197
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "4e7de993728d1b9a03db09ff181d035e7ef39ae4b92c1c8f0932b4a27b3a803a",
+    "json": "296733ed5b546fbd51ec6bdfc9674c80299e3245c4ad7dccbe2d013ddf15b649"
+  },
+  "pack": "boss-jester-in-the-box"
+}

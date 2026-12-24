@@ -1,0 +1,320 @@
+{
+  "name": "mole_king_attack",
+  "frame_width": 688,
+  "frame_height": 624,
+  "frame_count": 10,
+  "columns": 4,
+  "rows": 3,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 345.0,
+    "y": 568.0,
+    "kind": "ground_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Mole King attack: the sceptre slam. Frame 1 is pixel-identical to mole_king_telegraph frame 13 (play it straight after the telegraph's hold). Frame 2 swings the glowing sceptre over his head (a procedural golden light trail follows the daisy); frame 3 is the IMPACT (impact_frame): attach mole_king_dirt_burst at impact_px, in front of him, add a 60 ms hit-stop and a camera shake, and start the board effect (the letters he steals: the dirt burst on each tile, then wave 2's mole_hole_tile). Frames 4-9 hold, then the smug look and the recovery; frame 10 is the idle pose (pixel-identical to mole_king_idle_loop frame 1). Use frame_durations_ms. The preview shows the dirt burst attached.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 345.0,
+    "y": 568.0,
+    "kind": "ground_center"
+  },
+  "suggested_duration_ms": 940,
+  "frame_durations_ms": [
+    60,
+    70,
+    60,
+    110,
+    90,
+    110,
+    110,
+    100,
+    100,
+    130
+  ],
+  "source": "anim/raw/mole-king-attack-v3.png + anim/raw/mole-king-telegraph-v2.png pose 6 + picked/mole-king-model.png pose 1",
+  "impact_frame": 3,
+  "effect": "mole_king_dirt_burst",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI key poses registered on the planted back foot, each normalised to the model sheet's scale; procedural squash, settle and golden light trail",
+    "ai_originals": [
+      {
+        "file": "raw/mole-king-attack-v3.png",
+        "sha256": "7b54428a7ca7715ea181e2550a9c664d13bf508288070d8235264ac124e21144",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "raw/mole-king-telegraph-v2.png",
+        "sha256": "893d37136e5c5039c1d2424dba379ca8557b34c9836aded348cf61ef9e9df4fc",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/mole-king-model.png",
+        "sha256": "9ab6b13ccd4f97d715a379c5a6ddab74ea56703e9d2765cccab021057eaecafb",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.25,
+  "joins": "every Mole King sheet is built on one shared canvas and then trimmed; align them on the pivot (ground_center: the point on the ground line between his feet in the idle pose) and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "mole_king_idle_loop",
+    "mole_king_telegraph",
+    "mole_king_attack",
+    "mole_king_hurt",
+    "mole_king_enraged",
+    "mole_king_defeat"
+  ],
+  "placement": "the boss stands in the scene above the board; put the pivot on the boss's ground line. Scale by (on-screen tile / tile_size_px) to keep the Fire Dragon's size relation, or by your boss area's height / boss_height_px",
+  "boss_height_px": 522,
+  "enraged_aura": {
+    "color": "#FF4824",
+    "rgb": [
+      255,
+      72,
+      36
+    ],
+    "strength": 0.43,
+    "strength_min": 0.32,
+    "strength_max": 0.54,
+    "pulse_period_ms": 510,
+    "spread_px": 10,
+    "blur_px": 14,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "mole_king_enraged frames 6-21"
+    ],
+    "why": "red-orange: the default rage colour, and it reads against the green meadow and on both themes"
+  },
+  "impact_px": [
+    94.5,
+    561.6
+  ],
+  "atlas": {
+    "pages": [
+      {
+        "file": "mole_king_attack_p0.webp",
+        "width": 1704,
+        "height": 1988
+      }
+    ],
+    "frames": [
+      [
+        0,
+        576,
+        4,
+        577,
+        557,
+        103,
+        16
+      ],
+      [
+        0,
+        4,
+        4,
+        568,
+        566,
+        39,
+        7
+      ],
+      [
+        0,
+        4,
+        1563,
+        547,
+        418,
+        8,
+        195
+      ],
+      [
+        0,
+        520,
+        1107,
+        522,
+        445,
+        29,
+        171
+      ],
+      [
+        0,
+        1046,
+        1107,
+        522,
+        445,
+        29,
+        168
+      ],
+      [
+        0,
+        1060,
+        574,
+        512,
+        452,
+        11,
+        165
+      ],
+      [
+        0,
+        4,
+        1107,
+        512,
+        452,
+        11,
+        163
+      ],
+      [
+        0,
+        4,
+        574,
+        524,
+        529,
+        99,
+        44
+      ],
+      [
+        0,
+        532,
+        574,
+        524,
+        529,
+        99,
+        42
+      ],
+      [
+        0,
+        1157,
+        4,
+        540,
+        531,
+        86,
+        42
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "92ad4c9225d87d42053900381af4241af856fc7defc6d72a7ed56df4b49841df",
+    "json": "1ffc9ec1f55e9cca9695b1ff498d0d75e79ad5371fea9e4172657f9f696777ca"
+  },
+  "pack": "boss-mole-king",
+  "aura": {
+    "color": "#FF4824",
+    "strength_min": 0.32,
+    "strength_max": 0.54,
+    "pulse_period_ms": 510,
+    "spread_px": 10,
+    "blur_px": 14,
+    "pad_px": 52,
+    "scale": 2,
+    "frame_width": 396,
+    "frame_height": 364,
+    "atlas": {
+      "pages": [
+        {
+          "file": "mole_king_attack_aura_p0.webp",
+          "width": 988,
+          "height": 1172
+        }
+      ],
+      "frames": [
+        [
+          0,
+          337,
+          4,
+          329,
+          319,
+          55,
+          15
+        ],
+        [
+          0,
+          4,
+          4,
+          329,
+          322,
+          23,
+          12
+        ],
+        [
+          0,
+          4,
+          915,
+          318,
+          253,
+          8,
+          101
+        ],
+        [
+          0,
+          309,
+          642,
+          306,
+          266,
+          18,
+          90
+        ],
+        [
+          0,
+          619,
+          642,
+          306,
+          266,
+          18,
+          88
+        ],
+        [
+          0,
+          624,
+          330,
+          301,
+          269,
+          9,
+          88
+        ],
+        [
+          0,
+          4,
+          642,
+          301,
+          269,
+          9,
+          87
+        ],
+        [
+          0,
+          4,
+          330,
+          306,
+          308,
+          53,
+          26
+        ],
+        [
+          0,
+          314,
+          330,
+          306,
+          308,
+          53,
+          25
+        ],
+        [
+          0,
+          670,
+          4,
+          314,
+          309,
+          47,
+          25
+        ]
+      ]
+    }
+  }
+}

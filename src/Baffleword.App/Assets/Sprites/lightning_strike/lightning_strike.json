@@ -1,0 +1,193 @@
+{
+  "name": "lightning_strike",
+  "frame_width": 576,
+  "frame_height": 736,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 20,
+  "loop": false,
+  "anchor": {
+    "x": 288.0,
+    "y": 553.8181818181819,
+    "kind": "tile_center (impact point)"
+  },
+  "tile_size_px": 192,
+  "notes": "Lightning Storm strike on a tile: the sky glows, a leader flickers, the main bolt strikes with an impact flash and shockwave ring, crackling arcs run around the tile border, then fade to a faint charged rim. Tall frame: the tile sits in the lower part (anchor = tile centre, see tile_rect); the bolt fades into the sky at the top. Add a full-screen flash and a 60 ms hit-stop on frame 4, then switch the tile to lightning_charged_loop after the last frame. Registered on the tile rim the model drew in every frame.",
+  "tile_rect": [
+    192,
+    458,
+    192,
+    192
+  ],
+  "suggested_duration_ms": 800,
+  "source": "raw/lightning_strike_v1.png",
+  "frame_may_exceed_tile": true,
+  "atlas": {
+    "pages": [
+      {
+        "file": "lightning_strike_p0.webp",
+        "width": 1540,
+        "height": 2156
+      }
+    ],
+    "frames": [
+      [
+        0,
+        1162,
+        4,
+        320,
+        624,
+        128,
+        87
+      ],
+      [
+        0,
+        842,
+        4,
+        316,
+        651,
+        131,
+        58
+      ],
+      [
+        0,
+        471,
+        4,
+        367,
+        658,
+        125,
+        51
+      ],
+      [
+        0,
+        4,
+        4,
+        463,
+        659,
+        62,
+        54
+      ],
+      [
+        0,
+        857,
+        667,
+        509,
+        587,
+        35,
+        101
+      ],
+      [
+        0,
+        4,
+        667,
+        428,
+        594,
+        101,
+        103
+      ],
+      [
+        0,
+        4,
+        1265,
+        529,
+        452,
+        26,
+        237
+      ],
+      [
+        0,
+        436,
+        667,
+        417,
+        594,
+        64,
+        101
+      ],
+      [
+        0,
+        537,
+        1265,
+        371,
+        433,
+        94,
+        274
+      ],
+      [
+        0,
+        1220,
+        1265,
+        314,
+        430,
+        129,
+        275
+      ],
+      [
+        0,
+        912,
+        1265,
+        304,
+        432,
+        136,
+        275
+      ],
+      [
+        0,
+        4,
+        1721,
+        305,
+        429,
+        143,
+        274
+      ],
+      [
+        0,
+        313,
+        1721,
+        296,
+        427,
+        139,
+        278
+      ],
+      [
+        0,
+        613,
+        1721,
+        295,
+        347,
+        143,
+        358
+      ],
+      [
+        0,
+        912,
+        1721,
+        286,
+        329,
+        146,
+        376
+      ],
+      [
+        0,
+        1202,
+        1721,
+        282,
+        325,
+        147,
+        378
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "315c6d29d8d2abcb5ca0bf7794de1f45a0f35b00521be7f788cb1e8608957ca4",
+    "json": "b1539124697a9a12b647a9bdadc5b07dc43573d7eb7d17b9942f976af6dca78b"
+  },
+  "pack": null,
+  "segments": {
+    "calm": [
+      7,
+      16
+    ]
+  }
+}

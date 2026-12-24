@@ -1,0 +1,192 @@
+{
+  "name": "chain_lock_loop",
+  "frame_width": 288,
+  "frame_height": 288,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 8,
+  "loop": true,
+  "anchor": {
+    "x": 144.0,
+    "y": 144.0,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Locked (Chained) tile overlay, gap G-3: two heavy steel chains crossed over the tile through one open ring in the centre (the letter shows through it), a small golden padlock at the bottom-right corner. Draw it OVER the letter tile. Frame 1 is the static skin (use it alone for 'still'); the loop is a slow glint: frames 2-7 a highlight runs down the top-left/bottom-right chain, 6-11 down the other chain, 12-14 the padlock twinkles, 15-16 calm. Static base = one AI image, so nothing boils. chain_break frame 1 is pixel-identical to frame 1.",
+  "tile_rect": [
+    48,
+    48,
+    192,
+    192
+  ],
+  "suggested_duration_ms": 2000,
+  "source": "raw/chain_skin-v1.png (one AI overlay) + procedural glint",
+  "idle_hold_ms": 2000,
+  "provenance": {
+    "generator": "OpenAI image generation via the Codex CLI",
+    "derived": true,
+    "originals": "raw/ (byte-identical to the Codex originals, C2PA caBX intact)"
+  },
+  "atlas": {
+    "pages": [
+      {
+        "file": "chain_lock_loop_p0.webp",
+        "width": 1044,
+        "height": 1076
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        4,
+        256,
+        264,
+        16,
+        19
+      ],
+      [
+        0,
+        264,
+        4,
+        256,
+        264,
+        16,
+        19
+      ],
+      [
+        0,
+        524,
+        4,
+        256,
+        264,
+        16,
+        19
+      ],
+      [
+        0,
+        784,
+        4,
+        256,
+        264,
+        16,
+        19
+      ],
+      [
+        0,
+        4,
+        272,
+        256,
+        264,
+        16,
+        19
+      ],
+      [
+        0,
+        264,
+        272,
+        256,
+        264,
+        16,
+        19
+      ],
+      [
+        0,
+        524,
+        272,
+        256,
+        264,
+        16,
+        19
+      ],
+      [
+        0,
+        784,
+        272,
+        256,
+        264,
+        16,
+        19
+      ],
+      [
+        0,
+        4,
+        540,
+        256,
+        264,
+        16,
+        19
+      ],
+      [
+        0,
+        264,
+        540,
+        256,
+        264,
+        16,
+        19
+      ],
+      [
+        0,
+        524,
+        540,
+        256,
+        264,
+        16,
+        19
+      ],
+      [
+        0,
+        784,
+        540,
+        256,
+        264,
+        16,
+        19
+      ],
+      [
+        0,
+        4,
+        808,
+        256,
+        264,
+        16,
+        19
+      ],
+      [
+        0,
+        264,
+        808,
+        256,
+        264,
+        16,
+        19
+      ],
+      [
+        0,
+        524,
+        808,
+        256,
+        264,
+        16,
+        19
+      ],
+      [
+        0,
+        784,
+        808,
+        256,
+        264,
+        16,
+        19
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "18fbb02dceac90d6c5538fbbe34adb30b1fa9abb65777fa32f2f59f81d9f890a",
+    "json": "ab058e7e168286c02cdae8b1426e691fff1bef50ab6155c5894d51a05a6c6c7e"
+  },
+  "pack": "tricks"
+}

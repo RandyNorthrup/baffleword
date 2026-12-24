@@ -1,0 +1,268 @@
+{
+  "name": "wind_streaks_loop",
+  "frame_width": 816,
+  "frame_height": 240,
+  "frame_count": 24,
+  "columns": 4,
+  "rows": 6,
+  "order": "row-major",
+  "fps": 24,
+  "loop": true,
+  "anchor": {
+    "x": 408.0,
+    "y": 120.0,
+    "kind": "band_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Wind Gust overlay: semi-transparent white-cyan wind streaks blowing left -> right across ONE board row. The band is HORIZONTALLY TILEABLE with period tile_width_px (= 4 board pitches of 204 px) and loops seamlessly (every streak travels a whole number of periods per loop and wraps around). Tile it across the swept row (rotate 90 deg for a column, mirror for right -> left), fade the band in/out over 150 ms in code, and add leaf_particles on top. The 8 source streak sprites are in streaks/ for a particle-based gust.",
+  "suggested_duration_ms": 1000,
+  "source": "raw/wind_streaks_v1.png",
+  "tile_width_px": 816,
+  "tileable": "horizontal",
+  "direction": "left_to_right",
+  "band_height_px": 240,
+  "row_center_y": 120.0,
+  "sprites": [
+    "streaks/streak_01.png",
+    "streaks/streak_02.png",
+    "streaks/streak_03.png",
+    "streaks/streak_04.png",
+    "streaks/streak_05.png",
+    "streaks/streak_06.png",
+    "streaks/streak_07.png",
+    "streaks/streak_08.png"
+  ],
+  "tile_rect": null,
+  "atlas": {
+    "pages": [
+      {
+        "file": "wind_streaks_loop_p0.webp",
+        "width": 1644,
+        "height": 2396
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        2004,
+        816,
+        192,
+        0,
+        26
+      ],
+      [
+        0,
+        4,
+        2200,
+        816,
+        191,
+        0,
+        27
+      ],
+      [
+        0,
+        824,
+        2200,
+        816,
+        191,
+        0,
+        28
+      ],
+      [
+        0,
+        824,
+        2004,
+        816,
+        192,
+        0,
+        27
+      ],
+      [
+        0,
+        4,
+        1610,
+        816,
+        193,
+        0,
+        26
+      ],
+      [
+        0,
+        824,
+        1610,
+        816,
+        193,
+        0,
+        25
+      ],
+      [
+        0,
+        824,
+        1213,
+        816,
+        194,
+        0,
+        23
+      ],
+      [
+        0,
+        824,
+        1013,
+        816,
+        195,
+        0,
+        21
+      ],
+      [
+        0,
+        4,
+        1213,
+        816,
+        195,
+        0,
+        20
+      ],
+      [
+        0,
+        4,
+        813,
+        816,
+        196,
+        0,
+        18
+      ],
+      [
+        0,
+        824,
+        813,
+        816,
+        196,
+        0,
+        17
+      ],
+      [
+        0,
+        824,
+        410,
+        816,
+        197,
+        0,
+        16
+      ],
+      [
+        0,
+        824,
+        207,
+        816,
+        198,
+        0,
+        15
+      ],
+      [
+        0,
+        4,
+        410,
+        816,
+        198,
+        0,
+        15
+      ],
+      [
+        0,
+        4,
+        4,
+        816,
+        199,
+        0,
+        15
+      ],
+      [
+        0,
+        824,
+        4,
+        816,
+        199,
+        0,
+        15
+      ],
+      [
+        0,
+        4,
+        207,
+        816,
+        199,
+        0,
+        16
+      ],
+      [
+        0,
+        4,
+        612,
+        816,
+        197,
+        0,
+        18
+      ],
+      [
+        0,
+        824,
+        612,
+        816,
+        197,
+        0,
+        19
+      ],
+      [
+        0,
+        4,
+        1013,
+        816,
+        196,
+        0,
+        21
+      ],
+      [
+        0,
+        4,
+        1412,
+        816,
+        194,
+        0,
+        23
+      ],
+      [
+        0,
+        4,
+        1807,
+        816,
+        193,
+        0,
+        24
+      ],
+      [
+        0,
+        824,
+        1412,
+        816,
+        194,
+        0,
+        24
+      ],
+      [
+        0,
+        824,
+        1807,
+        816,
+        193,
+        0,
+        25
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "78339a4804a42001d67a2f473f2de08e1075dc7576429bc7581ad56c9e739a7c",
+    "json": "5ab893c70397db999f8217d63637a9c0b5126525b2b962a99ace3bf4f68981bd"
+  },
+  "pack": "storm"
+}

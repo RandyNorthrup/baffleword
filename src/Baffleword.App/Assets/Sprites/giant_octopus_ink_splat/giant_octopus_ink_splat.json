@@ -1,0 +1,201 @@
+{
+  "name": "giant_octopus_ink_splat",
+  "frame_width": 304,
+  "frame_height": 208,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 16,
+  "loop": false,
+  "anchor": {
+    "x": 152.0,
+    "y": 127.4,
+    "kind": "impact_point"
+  },
+  "tile_size_px": 192,
+  "notes": "Giant Octopus ink splat: a one-shot splat of dark indigo ink on a letter tile (16 frames at 16 fps, 1 s): a blob arrives and splats outward with glossy droplets, billows into a soft cloud over the tile, then thins into wisps; the last frame is one last faint wisp, so remove the overlay after it. The pivot is the splat's centre: put it on the tile's centre; scale by on-screen tile / tile_size_px. The previews show it on a tile.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 152.0,
+    "y": 127.4,
+    "kind": "impact_point"
+  },
+  "suggested_duration_ms": 1000,
+  "source": "anim/raw/giant-octopus-ink_splat-v1.png",
+  "scale_from_source": 0.66,
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI 4 x 4 effect sheet, split by components and registered on its impact point",
+    "ai_originals": [
+      {
+        "file": "raw/giant-octopus-ink_splat-v1.png",
+        "sha256": "b66cae8b40dd8aab733876d2c3636360e7f0d7b7a2508809fadf224ef727641a",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "atlas": {
+    "pages": [
+      {
+        "file": "giant_octopus_ink_splat_p0.webp",
+        "width": 560,
+        "height": 720
+      }
+    ],
+    "frames": [
+      [
+        0,
+        161,
+        571,
+        100,
+        79,
+        115,
+        87
+      ],
+      [
+        0,
+        367,
+        449,
+        188,
+        92,
+        72,
+        82
+      ],
+      [
+        0,
+        208,
+        318,
+        218,
+        126,
+        49,
+        59
+      ],
+      [
+        0,
+        227,
+        4,
+        234,
+        153,
+        38,
+        38
+      ],
+      [
+        0,
+        4,
+        4,
+        219,
+        158,
+        56,
+        29
+      ],
+      [
+        0,
+        4,
+        166,
+        215,
+        148,
+        56,
+        37
+      ],
+      [
+        0,
+        223,
+        166,
+        214,
+        138,
+        50,
+        45
+      ],
+      [
+        0,
+        4,
+        318,
+        200,
+        127,
+        55,
+        49
+      ],
+      [
+        0,
+        4,
+        449,
+        194,
+        118,
+        67,
+        51
+      ],
+      [
+        0,
+        202,
+        449,
+        161,
+        102,
+        82,
+        57
+      ],
+      [
+        0,
+        4,
+        571,
+        153,
+        90,
+        78,
+        58
+      ],
+      [
+        0,
+        392,
+        571,
+        120,
+        61,
+        97,
+        77
+      ],
+      [
+        0,
+        265,
+        571,
+        123,
+        64,
+        112,
+        64
+      ],
+      [
+        0,
+        4,
+        665,
+        109,
+        50,
+        111,
+        76
+      ],
+      [
+        0,
+        117,
+        665,
+        56,
+        48,
+        144,
+        72
+      ],
+      [
+        0,
+        177,
+        665,
+        39,
+        33,
+        146,
+        80
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "36988d3ea17e4108b57be99440330f116fabdef92650a1f3d0e3670af1f3ed27",
+    "json": "e05bbd63cc9d3aeca5a4214f288ce9f480bb7cd210753aa7fc06fe55e3a16401"
+  },
+  "pack": "boss-giant-octopus"
+}

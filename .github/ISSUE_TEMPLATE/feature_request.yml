@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2025-2026 Randy Northrup
+# SPDX-License-Identifier: MIT
+name: Idea
+description: Suggest something new, or an improvement.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        [ROADMAP.md](https://github.com/RandyNorthrup/baffleword/blob/main/ROADMAP.md) lists what is planned and what the game won't do.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to do?
+      description: What you want from the game, and what gets in the way today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would help?

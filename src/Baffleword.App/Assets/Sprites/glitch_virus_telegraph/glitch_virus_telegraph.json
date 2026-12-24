@@ -1,0 +1,386 @@
+{
+  "name": "glitch_virus_telegraph",
+  "frame_width": 608,
+  "frame_height": 560,
+  "frame_count": 13,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 314.0,
+    "y": 243.0,
+    "kind": "body_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Glitch Virus attack telegraph: the wind-up before it blasts the board with corrupting glitch pixels, built so players read it at a glance. Frame 1 is the idle pose (pixel-identical, pivot-aligned, to glitch_virus_idle_loop frame 1). Frames 1-6 wind up (AI key poses: it pulls inward with loose pixels sucked toward its core, its eyes narrow to slits and a bright cyan charging glow builds in its grin, crackling pixel sparks round it). Frames 7-12 are a loopable hold: the peak pose trembles, the grin pulses, square pixel sparks flicker around it and it glitches; loop them until the attack countdown ends. Frame 13 is the clean peak pose and is pixel-identical to glitch_virus_attack frame 1. Use frame_durations_ms. tell_point_px is the glowing grin.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 314.0,
+    "y": 243.0,
+    "kind": "body_center"
+  },
+  "suggested_duration_ms": 1270,
+  "frame_durations_ms": [
+    120,
+    120,
+    110,
+    110,
+    110,
+    120,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    100
+  ],
+  "source": "anim/raw/glitch-virus-telegraph-v1.png + picked model sheet",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI key poses registered on its round body and normalised to the model sheet's scale; procedural tremble, a pulsing glow in the grin, flickering pixel sparks and glitch flickers",
+    "ai_originals": [
+      {
+        "file": "raw/glitch-virus-telegraph-v1.png",
+        "sha256": "4e91d37a3f899223b9c3bb05743246fe614181d7ceedf13bb257efffa160f55f",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/glitch-virus-model.png",
+        "sha256": "62b557eb2e8a24531444c9d437303169507fc54d644e2c9f5af9d7cd344638b3",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.3,
+  "joins": "every Glitch Virus sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "glitch_virus_idle_loop",
+    "glitch_virus_telegraph",
+    "glitch_virus_attack",
+    "glitch_virus_hurt",
+    "glitch_virus_enraged",
+    "glitch_virus_defeat"
+  ],
+  "placement": "the boss floats in the scene above the board, facing left; put the pivot (body_center: the centre of its dark core, the same point in every floating frame) where it should float, and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 499,
+  "boss_width_px": 576,
+  "enraged_aura": {
+    "color": "#FF2E9A",
+    "rgb": [
+      255,
+      46,
+      154
+    ],
+    "strength": 0.48,
+    "strength_min": 0.3,
+    "strength_max": 0.66,
+    "pulse_period_ms": 260,
+    "spread_px": 10,
+    "blur_px": 14,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "glitch_virus_enraged frames 6-end"
+    ],
+    "why": "hot magenta, as the coordinator suggested and as its enraged pose glows, with a fast, flickery pulse that suits a glitch; it reads on the dark neon arcade and on both themes"
+  },
+  "segments": {
+    "windup": [
+      1,
+      6
+    ],
+    "hold_loop": [
+      7,
+      12
+    ],
+    "release": [
+      13,
+      13
+    ]
+  },
+  "tell_point_px": [
+    287.8,
+    313.3
+  ],
+  "tell_point_note": "the charging glow in its grin (frames 3-13): anchor an extra warning glow or a charge-up buzz here",
+  "atlas": {
+    "pages": [
+      {
+        "file": "glitch_virus_telegraph_p0.webp",
+        "width": 1636,
+        "height": 2560
+      }
+    ],
+    "frames": [
+      [
+        0,
+        545,
+        1559,
+        587,
+        508,
+        10,
+        39
+      ],
+      [
+        0,
+        1136,
+        1559,
+        494,
+        494,
+        32,
+        27
+      ],
+      [
+        0,
+        4,
+        2077,
+        465,
+        477,
+        59,
+        33
+      ],
+      [
+        0,
+        1093,
+        4,
+        507,
+        514,
+        35,
+        22
+      ],
+      [
+        0,
+        4,
+        523,
+        533,
+        514,
+        33,
+        13
+      ],
+      [
+        0,
+        541,
+        523,
+        537,
+        514,
+        32,
+        22
+      ],
+      [
+        0,
+        1082,
+        523,
+        538,
+        514,
+        31,
+        22
+      ],
+      [
+        0,
+        4,
+        4,
+        544,
+        515,
+        30,
+        21
+      ],
+      [
+        0,
+        4,
+        1041,
+        538,
+        514,
+        31,
+        22
+      ],
+      [
+        0,
+        552,
+        4,
+        537,
+        515,
+        31,
+        21
+      ],
+      [
+        0,
+        546,
+        1041,
+        542,
+        514,
+        30,
+        22
+      ],
+      [
+        0,
+        1092,
+        1041,
+        538,
+        514,
+        31,
+        22
+      ],
+      [
+        0,
+        4,
+        1559,
+        537,
+        514,
+        32,
+        22
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "d4ac74b122de02a9bba7ae4353093ac16910a41ba86f72e0d47a04906a25bda4",
+    "json": "5db7dc5ad74bf6ad4e5439ad1e1a4400c20f0f8cc714ec82b54df61cdd478276"
+  },
+  "pack": "boss-glitch-virus",
+  "aura": {
+    "color": "#FF2E9A",
+    "strength_min": 0.3,
+    "strength_max": 0.66,
+    "pulse_period_ms": 260,
+    "spread_px": 10,
+    "blur_px": 14,
+    "pad_px": 52,
+    "scale": 2,
+    "frame_width": 356,
+    "frame_height": 332,
+    "atlas": {
+      "pages": [
+        {
+          "file": "glitch_virus_telegraph_aura_p0.webp",
+          "width": 956,
+          "height": 1512
+        }
+      ],
+      "frames": [
+        [
+          0,
+          318,
+          920,
+          336,
+          296,
+          10,
+          25
+        ],
+        [
+          0,
+          658,
+          920,
+          291,
+          290,
+          20,
+          18
+        ],
+        [
+          0,
+          4,
+          1224,
+          278,
+          281,
+          33,
+          21
+        ],
+        [
+          0,
+          632,
+          615,
+          298,
+          300,
+          21,
+          15
+        ],
+        [
+          0,
+          319,
+          4,
+          308,
+          301,
+          21,
+          10
+        ],
+        [
+          0,
+          631,
+          4,
+          310,
+          301,
+          20,
+          15
+        ],
+        [
+          0,
+          4,
+          310,
+          310,
+          301,
+          20,
+          15
+        ],
+        [
+          0,
+          4,
+          4,
+          311,
+          302,
+          20,
+          14
+        ],
+        [
+          0,
+          4,
+          920,
+          310,
+          300,
+          20,
+          16
+        ],
+        [
+          0,
+          318,
+          310,
+          310,
+          301,
+          20,
+          15
+        ],
+        [
+          0,
+          632,
+          310,
+          311,
+          301,
+          20,
+          15
+        ],
+        [
+          0,
+          4,
+          615,
+          310,
+          301,
+          20,
+          15
+        ],
+        [
+          0,
+          318,
+          615,
+          310,
+          301,
+          20,
+          15
+        ]
+      ]
+    }
+  }
+}

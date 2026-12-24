@@ -1,0 +1,584 @@
+{
+  "name": "wizard_defeat",
+  "frame_width": 752,
+  "frame_height": 992,
+  "frame_count": 23,
+  "columns": 5,
+  "rows": 5,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 387.5,
+    "y": 929.0,
+    "kind": "ground_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Wizard defeat: the exit (about 2.3 s). The final word bowls him over (frame 2: white hit flash; add a hit-stop, a camera shake and the KO sound): his hat flies up and he lands sitting, the hat crumpled over his eyes and the closed spellbook on his head, sparkles fizzling. He gets up sheepishly, gives a little wave goodbye and raises his glowing staff; a swirl of cyan magic wraps him from the ground up, he dissolves into it feet first, and the swirl spirals up and fades. The last frame is empty. Frame 1 is the idle pose (pixel-identical, pivot-aligned, to wizard_idle_loop frame 1). Use frame_durations_ms.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 387.5,
+    "y": 929.0,
+    "kind": "ground_center"
+  },
+  "suggested_duration_ms": 2300,
+  "frame_durations_ms": [
+    90,
+    60,
+    80,
+    70,
+    150,
+    150,
+    150,
+    170,
+    170,
+    170,
+    70,
+    70,
+    70,
+    70,
+    75,
+    75,
+    75,
+    75,
+    65,
+    65,
+    65,
+    65,
+    200
+  ],
+  "source": "anim/raw/wizard-defeat-v1.png + picked model sheet",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI key poses registered on the planted back boot (the KO by the beard); procedural hit flash, squash, fizzling sparkles, the crystal's glow, the vanish as two ground-up wipes between the AI poses (the swirl wrapping him, then the empty swirl) and the swirl spiralling up and fading with sparkles",
+    "ai_originals": [
+      {
+        "file": "raw/wizard-defeat-v1.png",
+        "sha256": "9d67e8ee2292b030883994c965b20cf1f1873b40113e66fd34311e520719d165",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/wizard-model.png",
+        "sha256": "4e15611e117d357ed26303ea93bc04cbd77f51e3662418c7272669383e9be016",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.3,
+  "joins": "every Wizard sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "wizard_idle_loop",
+    "wizard_telegraph",
+    "wizard_attack",
+    "wizard_hurt",
+    "wizard_enraged",
+    "wizard_defeat"
+  ],
+  "placement": "the boss stands in the scene above the board, facing left; put the pivot (ground_center: the ground line under his idle pose's centre) on the boss's ground line and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 550,
+  "boss_width_px": 541,
+  "enraged_aura": {
+    "color": "#4FFFE0",
+    "rgb": [
+      79,
+      255,
+      224
+    ],
+    "strength": 0.48,
+    "strength_min": 0.34,
+    "strength_max": 0.62,
+    "pulse_period_ms": 700,
+    "spread_px": 11,
+    "blur_px": 16,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "wizard_enraged frames 6-end"
+    ],
+    "why": "bright aqua-cyan magic, his crystal's colour pushed toward mint so it is distinct from the Thunderbird's electric blue; it is the strongest contrast against his dark plum library, where his plum robes otherwise blend in (the model sheet's weak point)"
+  },
+  "segments": {
+    "knockout": [
+      1,
+      4
+    ],
+    "dazed": [
+      5,
+      7
+    ],
+    "goodbye": [
+      8,
+      10
+    ],
+    "vanish": [
+      11,
+      18
+    ],
+    "swirl_rises": [
+      19,
+      22
+    ],
+    "empty": [
+      23,
+      23
+    ]
+  },
+  "exit": "the last frame is empty: the boss has left the scene",
+  "atlas": {
+    "pages": [
+      {
+        "file": "wizard_defeat_p0.webp",
+        "width": 2740,
+        "height": 3068
+      }
+    ],
+    "frames": [
+      [
+        0,
+        561,
+        2002,
+        555,
+        568,
+        107,
+        365
+      ],
+      [
+        0,
+        1439,
+        1375,
+        646,
+        619,
+        85,
+        315
+      ],
+      [
+        0,
+        2089,
+        1375,
+        646,
+        619,
+        93,
+        307
+      ],
+      [
+        0,
+        1086,
+        2601,
+        557,
+        429,
+        89,
+        504
+      ],
+      [
+        0,
+        1744,
+        2002,
+        537,
+        476,
+        101,
+        458
+      ],
+      [
+        0,
+        4,
+        2601,
+        537,
+        462,
+        101,
+        472
+      ],
+      [
+        0,
+        545,
+        2601,
+        537,
+        462,
+        101,
+        472
+      ],
+      [
+        0,
+        1120,
+        2002,
+        620,
+        498,
+        13,
+        436
+      ],
+      [
+        0,
+        4,
+        2002,
+        553,
+        595,
+        132,
+        339
+      ],
+      [
+        0,
+        1285,
+        706,
+        571,
+        636,
+        114,
+        298
+      ],
+      [
+        0,
+        661,
+        4,
+        571,
+        665,
+        114,
+        298
+      ],
+      [
+        0,
+        1236,
+        4,
+        571,
+        665,
+        114,
+        298
+      ],
+      [
+        0,
+        1811,
+        4,
+        535,
+        665,
+        114,
+        298
+      ],
+      [
+        0,
+        4,
+        706,
+        521,
+        665,
+        128,
+        298
+      ],
+      [
+        0,
+        1860,
+        706,
+        521,
+        623,
+        128,
+        359
+      ],
+      [
+        0,
+        4,
+        1375,
+        520,
+        623,
+        129,
+        359
+      ],
+      [
+        0,
+        528,
+        1375,
+        492,
+        623,
+        144,
+        359
+      ],
+      [
+        0,
+        1024,
+        1375,
+        411,
+        622,
+        158,
+        360
+      ],
+      [
+        0,
+        895,
+        706,
+        386,
+        659,
+        176,
+        277
+      ],
+      [
+        0,
+        529,
+        706,
+        362,
+        661,
+        194,
+        209
+      ],
+      [
+        0,
+        320,
+        4,
+        337,
+        678,
+        212,
+        116
+      ],
+      [
+        0,
+        4,
+        4,
+        312,
+        698,
+        230,
+        10
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "d51ff3191d1a0dd7df999e071394d91e80495e3635891219a372dfbf2298a6c4",
+    "json": "9aa80b982fafd39e16d2ffc5aea5836b8ccb5477d776cb7163b55f33d501a304"
+  },
+  "pack": "boss-wizard",
+  "aura": {
+    "color": "#4FFFE0",
+    "strength_min": 0.34,
+    "strength_max": 0.62,
+    "pulse_period_ms": 700,
+    "spread_px": 11,
+    "blur_px": 16,
+    "pad_px": 59,
+    "scale": 2,
+    "frame_width": 435,
+    "frame_height": 555,
+    "atlas": {
+      "pages": [
+        {
+          "file": "wizard_defeat_aura_p0.webp",
+          "width": 1596,
+          "height": 1760
+        }
+      ],
+      "frames": [
+        [
+          0,
+          583,
+          1124,
+          327,
+          332,
+          59,
+          190
+        ],
+        [
+          0,
+          950,
+          389,
+          368,
+          357,
+          50,
+          165
+        ],
+        [
+          0,
+          4,
+          763,
+          368,
+          357,
+          54,
+          161
+        ],
+        [
+          0,
+          650,
+          1473,
+          329,
+          265,
+          47,
+          256
+        ],
+        [
+          0,
+          1273,
+          1124,
+          319,
+          285,
+          54,
+          236
+        ],
+        [
+          0,
+          4,
+          1473,
+          319,
+          281,
+          54,
+          240
+        ],
+        [
+          0,
+          327,
+          1473,
+          319,
+          281,
+          54,
+          240
+        ],
+        [
+          0,
+          914,
+          1124,
+          355,
+          296,
+          14,
+          226
+        ],
+        [
+          0,
+          4,
+          1124,
+          321,
+          345,
+          74,
+          177
+        ],
+        [
+          0,
+          622,
+          389,
+          324,
+          358,
+          71,
+          164
+        ],
+        [
+          0,
+          891,
+          4,
+          324,
+          370,
+          71,
+          164
+        ],
+        [
+          0,
+          1219,
+          4,
+          324,
+          370,
+          71,
+          164
+        ],
+        [
+          0,
+          4,
+          389,
+          305,
+          370,
+          71,
+          164
+        ],
+        [
+          0,
+          313,
+          389,
+          305,
+          369,
+          71,
+          165
+        ],
+        [
+          0,
+          376,
+          763,
+          305,
+          357,
+          71,
+          186
+        ],
+        [
+          0,
+          685,
+          763,
+          305,
+          357,
+          71,
+          186
+        ],
+        [
+          0,
+          994,
+          763,
+          286,
+          357,
+          79,
+          186
+        ],
+        [
+          0,
+          329,
+          1124,
+          250,
+          341,
+          86,
+          202
+        ],
+        [
+          0,
+          419,
+          4,
+          238,
+          374,
+          95,
+          145
+        ],
+        [
+          0,
+          661,
+          4,
+          226,
+          373,
+          104,
+          112
+        ],
+        [
+          0,
+          4,
+          4,
+          212,
+          381,
+          114,
+          65
+        ],
+        [
+          0,
+          220,
+          4,
+          195,
+          380,
+          125,
+          19
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  }
+}

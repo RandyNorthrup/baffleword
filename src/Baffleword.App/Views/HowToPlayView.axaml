@@ -1,0 +1,107 @@
+<!-- SPDX-FileCopyrightText: 2025-2026 Randy Northrup -->
+<!-- SPDX-License-Identifier: MIT -->
+<UserControl x:Class="Baffleword.App.Views.HowToPlayView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:b="using:Baffleword.App.Behaviors"
+             xmlns:vm="using:Baffleword.App.ViewModels"
+             xmlns:controls="using:Baffleword.App.Controls"
+             xmlns:fxa="using:Baffleword.Fx.Avalonia"
+             x:DataType="vm:HowToPlayViewModel">
+  <UserControl.Styles>
+    <Style Selector="Button.tab">
+      <Setter Property="Padding" Value="12,5" />
+      <Setter Property="MinHeight" Value="36" />
+      <Setter Property="Margin" Value="3,3" />
+    </Style>
+    <Style Selector="TextBlock.guide-heading">
+      <Setter Property="Margin" Value="0,10,0,6" />
+    </Style>
+    <Style Selector="TextBlock.guide-text">
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="LineHeight" Value="24" />
+    </Style>
+    <Style Selector="TextBlock.guide-bullet">
+      <Setter Property="Foreground" Value="{DynamicResource TextStrongBrush}" />
+      <Setter Property="LineHeight" Value="24" />
+      <Setter Property="Margin" Value="4,0,10,0" />
+    </Style>
+  </UserControl.Styles>
+
+  <Grid RowDefinitions="Auto,Auto,*,Auto">
+    <fxa:LivingScene Grid.RowSpan="4" x:Name="Scene" Scene="{DynamicResource Look.Scene.HowToPlay}" />
+
+    <controls:NineSliceFrame Grid.Row="0" Classes="plaque room-title">
+      <controls:HeadingText Text="How to Play" Classes="h1" HorizontalAlignment="Center" />
+    </controls:NineSliceFrame>
+
+    <!-- The guide's sections, one at a time: Basics, Play styles, Daily, Variants, Arcade and Scoring. -->
+    <ItemsControl Grid.Row="1"
+                  x:Name="SectionTabs"
+                  ItemsSource="{Binding Sections}"
+                  HorizontalAlignment="Center"
+                  Margin="24,0,24,12">
+      <ItemsControl.ItemsPanel>
+        <ItemsPanelTemplate>
+          <WrapPanel Orientation="Horizontal" HorizontalAlignment="Center" />
+        </ItemsPanelTemplate>
+      </ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="vm:HowToPlaySectionViewModel">
+          <Button Content="{Binding Title}"
+                  Command="{Binding SelectCommand}"
+                  Classes="secondary tab"
+                  Classes.mode-selected="{Binding IsSelected}" />
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+
+    <controls:NineSliceFrame Grid.Row="2"
+                             Classes="card room-content room-card">
+      <ScrollViewer x:Name="GuideScroller" VerticalScrollBarVisibility="Auto">
+        <!-- Right margin keeps the text clear of the scroll bar. -->
+        <ItemsControl x:Name="Guide"
+                      ItemsSource="{Binding Selected.Blocks}"
+                      Margin="0,0,16,0">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:HowToPlayBlock">
+              <StackPanel>
+                <TextBlock Text="{Binding Text}"
+                           Classes="title guide-heading"
+                           IsVisible="{Binding IsHeading}" />
+                <TextBlock Text="{Binding Text}"
+                           Classes="reading guide-text"
+                           Margin="0,0,0,10"
+                           IsVisible="{Binding IsParagraph}" />
+                <ItemsControl ItemsSource="{Binding Items}"
+                              Margin="0,0,0,10"
+                              IsVisible="{Binding IsBullets}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                      <Grid ColumnDefinitions="Auto,*" Margin="0,0,0,6">
+                        <TextBlock Grid.Column="0" Text="&#x2022;" Classes="reading guide-bullet" />
+                        <TextBlock Grid.Column="1" Text="{Binding}" Classes="reading guide-text" />
+                      </Grid>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+    </controls:NineSliceFrame>
+
+    <Grid Grid.Row="3" Classes="room-footer" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+      <Button Content="Back to Menu"
+              Command="{Binding BackCommand}"
+              b:InitialFocus.IsPrimary="True"
+              Classes="secondary" />
+      <Button Grid.Column="1"
+              Content="Replay the Tutorial"
+              x:Name="ReplayTutorialButton"
+              Command="{Binding ReplayTutorialCommand}"
+              Classes="secondary" />
+    </Grid>
+  </Grid>
+</UserControl>

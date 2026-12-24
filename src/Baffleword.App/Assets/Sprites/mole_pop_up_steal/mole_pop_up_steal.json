@@ -1,0 +1,284 @@
+{
+  "name": "mole_pop_up_steal",
+  "frame_width": 288,
+  "frame_height": 400,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 144.0,
+    "y": 264.0,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Mole pop-up and steal (design 5b, Whack-a-Mole): the soil bulges, bursts open into a hole, the mole pops up, grabs the tile's letter and drags it down the hole, leaving the hole. Hide the tile's letter from frame 2 and draw it yourself along letter_track (frame px, scale relative to the tile letter, rotation in degrees; behind_rim = clip it below the hole's front rim line at tile_center.y + 6). Frames 15-16 are pixel-identical to mole_hole_tile. AI 4x4 sheet from the uploaded model sheet, registered on the soil rim.",
+  "tile_rect": [
+    48,
+    168,
+    192,
+    192
+  ],
+  "suggested_duration_ms": 1333,
+  "footprint": {
+    "tiles": [
+      1,
+      1
+    ],
+    "rect": [
+      48,
+      168,
+      192,
+      192
+    ]
+  },
+  "pivot": {
+    "x": 144.0,
+    "y": 264.0,
+    "kind": "tile_center"
+  },
+  "source": "raw/mole_steal_v1.png",
+  "rim_outer_px": 204.0,
+  "letter_track": [
+    null,
+    {
+      "x": 144.0,
+      "y": 218.0,
+      "scale": 0.62,
+      "alpha": 1.0,
+      "rot": 0
+    },
+    {
+      "x": 146.0,
+      "y": 172.0,
+      "scale": 0.5,
+      "alpha": 1.0,
+      "rot": -6
+    },
+    {
+      "x": 142.0,
+      "y": 114.0,
+      "scale": 0.42,
+      "alpha": 1.0,
+      "rot": 5
+    },
+    {
+      "x": 147.0,
+      "y": 108.0,
+      "scale": 0.42,
+      "alpha": 1.0,
+      "rot": -4
+    },
+    {
+      "x": 144.0,
+      "y": 102.0,
+      "scale": 0.4,
+      "alpha": 1.0,
+      "rot": 0
+    },
+    {
+      "x": 144.0,
+      "y": 106.0,
+      "scale": 0.38,
+      "alpha": 1.0,
+      "rot": 0
+    },
+    {
+      "x": 148.0,
+      "y": 226.0,
+      "scale": 0.34,
+      "alpha": 1.0,
+      "rot": 0
+    },
+    {
+      "x": 148.0,
+      "y": 226.0,
+      "scale": 0.34,
+      "alpha": 1.0,
+      "rot": 3
+    },
+    {
+      "x": 148.0,
+      "y": 250.0,
+      "scale": 0.33,
+      "alpha": 1.0,
+      "rot": 0,
+      "behind_rim": true
+    },
+    {
+      "x": 146.0,
+      "y": 278.0,
+      "scale": 0.32,
+      "alpha": 0.9,
+      "rot": 0,
+      "behind_rim": true
+    },
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "atlas": {
+    "pages": [
+      {
+        "file": "mole_pop_up_steal_p0.webp",
+        "width": 732,
+        "height": 1156
+      }
+    ],
+    "frames": [
+      [
+        0,
+        482,
+        476,
+        229,
+        178,
+        26,
+        154
+      ],
+      [
+        0,
+        244,
+        476,
+        234,
+        189,
+        25,
+        143
+      ],
+      [
+        0,
+        239,
+        862,
+        224,
+        147,
+        31,
+        182
+      ],
+      [
+        0,
+        4,
+        476,
+        236,
+        208,
+        27,
+        121
+      ],
+      [
+        0,
+        4,
+        250,
+        242,
+        222,
+        24,
+        113
+      ],
+      [
+        0,
+        4,
+        4,
+        238,
+        242,
+        19,
+        91
+      ],
+      [
+        0,
+        246,
+        4,
+        231,
+        233,
+        30,
+        99
+      ],
+      [
+        0,
+        250,
+        250,
+        236,
+        218,
+        22,
+        118
+      ],
+      [
+        0,
+        481,
+        4,
+        239,
+        224,
+        24,
+        110
+      ],
+      [
+        0,
+        490,
+        250,
+        238,
+        215,
+        25,
+        116
+      ],
+      [
+        0,
+        4,
+        688,
+        238,
+        170,
+        25,
+        161
+      ],
+      [
+        0,
+        4,
+        862,
+        231,
+        154,
+        25,
+        181
+      ],
+      [
+        0,
+        246,
+        688,
+        238,
+        168,
+        22,
+        167
+      ],
+      [
+        0,
+        488,
+        688,
+        230,
+        158,
+        29,
+        176
+      ],
+      [
+        0,
+        467,
+        862,
+        234,
+        130,
+        23,
+        208
+      ],
+      [
+        0,
+        4,
+        1020,
+        234,
+        130,
+        23,
+        208
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "4f607143f7b89646cdf5b8e7186f79e704cd372e7b215b2c2a3b9cec8e96e8d6",
+    "json": "30251680600cc1549e7beb18d69437b977a5b5cecc4e8eb4d199d8514e65e582"
+  },
+  "pack": "boss-mole-king"
+}

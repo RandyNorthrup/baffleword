@@ -1,0 +1,386 @@
+{
+  "name": "giant_octopus_telegraph",
+  "frame_width": 656,
+  "frame_height": 672,
+  "frame_count": 13,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 276.0,
+    "y": 191.0,
+    "kind": "body_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Giant Octopus attack telegraph: the wind-up before its tentacles slam the board and drag tiles under, built so players read it at a glance. Frame 1 is the idle pose (pixel-identical, pivot-aligned, to giant_octopus_idle_loop frame 1). Frames 1-6 wind up (AI key poses: its eyes narrow and it swells, rears back and coils two tentacles high while a cloud of dark indigo ink billows out round its lower tentacles). Frames 7-12 are a loopable hold: the peak pose trembles with tension and bubbles rise through the ink; loop them until the attack countdown ends. Frame 13 is the clean peak pose and is pixel-identical to giant_octopus_attack frame 1. Use frame_durations_ms. tell_point_px is the raised coiled tentacle.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 276.0,
+    "y": 191.0,
+    "kind": "body_center"
+  },
+  "suggested_duration_ms": 1270,
+  "frame_durations_ms": [
+    120,
+    120,
+    110,
+    110,
+    110,
+    120,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    100
+  ],
+  "source": "anim/raw/giant-octopus-telegraph-v1.png + picked model sheet",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI key poses registered on the pearl of its diadem and normalised to the model sheet's scale; procedural tremble, a pulsing glow on the coiled tentacle and rising bubbles",
+    "ai_originals": [
+      {
+        "file": "raw/giant-octopus-telegraph-v1.png",
+        "sha256": "4f59588307a2cd4a41ed2fbfd5b58745740b9067e75375348c5d179ba183ef6b",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/giant-octopus-model.png",
+        "sha256": "798b5d5ed195eb185ef043b88962c9a121eac58ce3feb4024ec3f9b525c2f5b2",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.3,
+  "joins": "every Giant Octopus sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "giant_octopus_idle_loop",
+    "giant_octopus_telegraph",
+    "giant_octopus_attack",
+    "giant_octopus_hurt",
+    "giant_octopus_enraged",
+    "giant_octopus_defeat"
+  ],
+  "placement": "the boss floats in the scene above the board, facing left; put the pivot (body_center: the bottom of the pearl in its diadem, the same point in every floating frame) where it should float, and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 557,
+  "boss_width_px": 548,
+  "enraged_aura": {
+    "color": "#FF4A3D",
+    "rgb": [
+      255,
+      74,
+      61
+    ],
+    "strength": 0.46,
+    "strength_min": 0.32,
+    "strength_max": 0.6,
+    "pulse_period_ms": 800,
+    "spread_px": 11,
+    "blur_px": 16,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "giant_octopus_enraged frames 6-end"
+    ],
+    "why": "deep red-coral, the flush of its enraged skin, with a slow underwater pulse; it reads strongly against the blue water of Atlantis"
+  },
+  "segments": {
+    "windup": [
+      1,
+      6
+    ],
+    "hold_loop": [
+      7,
+      12
+    ],
+    "release": [
+      13,
+      13
+    ]
+  },
+  "tell_point_px": [
+    221.8,
+    96.1
+  ],
+  "tell_point_note": "the coiled tentacle raised high to strike (frames 4-13): anchor an extra warning glow or a rumble here",
+  "atlas": {
+    "pages": [
+      {
+        "file": "giant_octopus_telegraph_p0.webp",
+        "width": 1872,
+        "height": 2860
+      }
+    ],
+    "frames": [
+      [
+        0,
+        594,
+        1767,
+        555,
+        565,
+        45,
+        93
+      ],
+      [
+        0,
+        4,
+        2348,
+        565,
+        507,
+        19,
+        56
+      ],
+      [
+        0,
+        1153,
+        1767,
+        575,
+        560,
+        51,
+        13
+      ],
+      [
+        0,
+        4,
+        1767,
+        586,
+        577,
+        21,
+        14
+      ],
+      [
+        0,
+        4,
+        4,
+        621,
+        585,
+        29,
+        27
+      ],
+      [
+        0,
+        4,
+        593,
+        617,
+        583,
+        7,
+        23
+      ],
+      [
+        0,
+        625,
+        593,
+        618,
+        583,
+        6,
+        23
+      ],
+      [
+        0,
+        629,
+        4,
+        617,
+        585,
+        7,
+        21
+      ],
+      [
+        0,
+        1247,
+        1180,
+        618,
+        582,
+        6,
+        24
+      ],
+      [
+        0,
+        1250,
+        4,
+        618,
+        584,
+        6,
+        22
+      ],
+      [
+        0,
+        1247,
+        593,
+        618,
+        583,
+        7,
+        23
+      ],
+      [
+        0,
+        4,
+        1180,
+        618,
+        583,
+        6,
+        23
+      ],
+      [
+        0,
+        626,
+        1180,
+        617,
+        583,
+        7,
+        23
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "e2205a7a5564dbdcbb71a4c837525588984a009c65cb9934407eafe360c31e83",
+    "json": "c2c75b8e40456f238f7690b82fd0d4c22b50cb5b53adcc91daa253f78fdb44b8"
+  },
+  "pack": "boss-giant-octopus",
+  "aura": {
+    "color": "#FF4A3D",
+    "strength_min": 0.32,
+    "strength_max": 0.6,
+    "pulse_period_ms": 800,
+    "spread_px": 11,
+    "blur_px": 16,
+    "pad_px": 59,
+    "scale": 2,
+    "frame_width": 387,
+    "frame_height": 395,
+    "atlas": {
+      "pages": [
+        {
+          "file": "giant_octopus_telegraph_aura_p0.webp",
+          "width": 1096,
+          "height": 1696
+        }
+      ],
+      "frames": [
+        [
+          0,
+          351,
+          1043,
+          331,
+          334,
+          25,
+          50
+        ],
+        [
+          0,
+          4,
+          1386,
+          333,
+          305,
+          14,
+          31
+        ],
+        [
+          0,
+          686,
+          1043,
+          337,
+          331,
+          31,
+          10
+        ],
+        [
+          0,
+          4,
+          1043,
+          343,
+          339,
+          15,
+          11
+        ],
+        [
+          0,
+          4,
+          4,
+          359,
+          343,
+          20,
+          17
+        ],
+        [
+          0,
+          4,
+          351,
+          359,
+          342,
+          8,
+          15
+        ],
+        [
+          0,
+          367,
+          351,
+          359,
+          342,
+          8,
+          15
+        ],
+        [
+          0,
+          367,
+          4,
+          358,
+          343,
+          9,
+          14
+        ],
+        [
+          0,
+          730,
+          351,
+          359,
+          342,
+          8,
+          15
+        ],
+        [
+          0,
+          729,
+          4,
+          359,
+          343,
+          8,
+          14
+        ],
+        [
+          0,
+          4,
+          697,
+          358,
+          342,
+          9,
+          15
+        ],
+        [
+          0,
+          366,
+          697,
+          359,
+          342,
+          8,
+          15
+        ],
+        [
+          0,
+          729,
+          697,
+          359,
+          342,
+          8,
+          15
+        ]
+      ]
+    }
+  }
+}

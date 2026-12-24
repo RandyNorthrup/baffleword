@@ -1,0 +1,212 @@
+{
+  "name": "panther_pounce",
+  "frame_width": 336,
+  "frame_height": 352,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 14,
+  "loop": false,
+  "anchor": {
+    "x": 168.0,
+    "y": 209.5,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Panther pounce (design 5b): the eyes narrow, it emerges crouched, leaps with a speed blur, lands on the tile, slashes twice with glowing emerald claws, then springs away and dissolves back into the shadow (just the eyes, fading). Impact on frame 6 (hit-stop + shake), start panther_claw_slash on the tile at frame 7 and knock the combo meter down a tier. AI 4x4 from the uploaded model sheet, registered on the AI's fixed target-tile position (crouched body = 1.6 tiles). Frame 1 = panther_eyes_loop frame 1 (pixel-identical).",
+  "tile_rect": [
+    72,
+    114,
+    192,
+    192
+  ],
+  "footprint": {
+    "tiles": [
+      1,
+      1
+    ],
+    "rect": [
+      72,
+      114,
+      192,
+      192
+    ],
+    "grid_gap_px": 12,
+    "note": "rect = the covered tile block in frame px for a board pitch of tile_size_px + grid_gap_px; place the pivot on the centre of the covered block"
+  },
+  "pivot": {
+    "x": 168.0,
+    "y": 209.5,
+    "kind": "tile_center"
+  },
+  "suggested_duration_ms": 1143,
+  "source": "raw/panther_pounce_v1.png",
+  "impact_frame": 6,
+  "slash_frames": [
+    7,
+    8
+  ],
+  "scale_from_source": 1.0593,
+  "atlas": {
+    "pages": [
+      {
+        "file": "panther_pounce_p0.webp",
+        "width": 992,
+        "height": 1336
+      }
+    ],
+    "frames": [
+      [
+        0,
+        289,
+        1182,
+        245,
+        126,
+        39,
+        125
+      ],
+      [
+        0,
+        621,
+        634,
+        289,
+        270,
+        8,
+        46
+      ],
+      [
+        0,
+        4,
+        935,
+        318,
+        243,
+        3,
+        83
+      ],
+      [
+        0,
+        301,
+        634,
+        316,
+        294,
+        13,
+        25
+      ],
+      [
+        0,
+        330,
+        4,
+        313,
+        307,
+        8,
+        19
+      ],
+      [
+        0,
+        647,
+        4,
+        331,
+        305,
+        4,
+        17
+      ],
+      [
+        0,
+        607,
+        326,
+        317,
+        300,
+        3,
+        26
+      ],
+      [
+        0,
+        4,
+        326,
+        300,
+        304,
+        18,
+        25
+      ],
+      [
+        0,
+        326,
+        935,
+        330,
+        235,
+        6,
+        76
+      ],
+      [
+        0,
+        4,
+        4,
+        322,
+        318,
+        1,
+        0
+      ],
+      [
+        0,
+        308,
+        326,
+        295,
+        303,
+        16,
+        12
+      ],
+      [
+        0,
+        4,
+        634,
+        293,
+        297,
+        19,
+        19
+      ],
+      [
+        0,
+        660,
+        935,
+        273,
+        156,
+        29,
+        85
+      ],
+      [
+        0,
+        4,
+        1182,
+        281,
+        147,
+        18,
+        90
+      ],
+      [
+        0,
+        705,
+        1182,
+        280,
+        124,
+        25,
+        105
+      ],
+      [
+        0,
+        538,
+        1182,
+        163,
+        126,
+        87,
+        110
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "6ac192825962592936a2b2bc18904320abe1a340004d7874db4525c296d18c56",
+    "json": "e0c38a515e61852b848354347546c2340d130e3c145552a20214234f85c58c11"
+  },
+  "pack": "boss-black-panther",
+  "segments": {}
+}

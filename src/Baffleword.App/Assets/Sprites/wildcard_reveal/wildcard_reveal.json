@@ -1,0 +1,27 @@
+{
+  "name": "wildcard_reveal",
+  "image": "wildcard_reveal_sheet.png",
+  "frame_width": 272,
+  "frame_height": 272,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 16,
+  "loop": false,
+  "anchor": {
+    "x": 136.0,
+    "y": 136.0,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Wildcard used: the swirl spins up and collapses into the star, a white-gold starburst, then the tile skin bursts into a stardust ring and the centre is EMPTY from frame 8. Draw the chosen letter on the plain tile under it, fading in over frames 7-8 (the preview does this). Frame 1 is pixel-identical to wildcard_swirl_loop frame 1. Generated from an uploaded reference.",
+  "source": "raw/wildcard_reveal_v1.png",
+  "tile_rect": [
+    40,
+    40,
+    192,
+    192
+  ],
+  "suggested_duration_ms": 1000
+}

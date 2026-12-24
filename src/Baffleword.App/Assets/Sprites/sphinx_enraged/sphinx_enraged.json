@@ -1,0 +1,322 @@
+{
+  "name": "sphinx_enraged",
+  "frame_width": 976,
+  "frame_height": 800,
+  "frame_count": 21,
+  "columns": 5,
+  "rows": 5,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 690.0,
+    "y": 620.0,
+    "kind": "ground_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Sphinx enraged (phase 2, below half health), one sheet in two segments: play the transition (frames 1-9) once, then loop frames 10-21 as its idle for the rest of the fight. Transition: a jolt of anger, its eyes glowing turquoise, it rises to stand on all four legs with its wings opening and gives a commanding cry with a burst of turquoise light (frame 6: add a camera shake and a roar) into its enraged stance, wings fully spread and glowing lines across its body. Loop: the AI enraged stance animated procedurally with no redrawn frames: heavy breathing, a tremble, the pulsing turquoise aura and golden sand swirling around its paws. Frame 1 is the idle pose (pixel-identical, pivot-aligned, to sphinx_idle_loop frame 1). From the loop, telegraph, hurt, attack and defeat cut in on their frame 2 (a pose change); draw the enraged_aura glow from the JSON over them while they play in phase 2. Use frame_durations_ms.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 690.0,
+    "y": 620.0,
+    "kind": "ground_center"
+  },
+  "suggested_duration_ms": 1830,
+  "frame_durations_ms": [
+    100,
+    70,
+    110,
+    90,
+    70,
+    70,
+    90,
+    100,
+    110,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85
+  ],
+  "source": "anim/raw/sphinx-enraged-v1.png + picked model sheet",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI key poses registered on the planted hind paw; procedural jolt, shake, power-up flash, turquoise aura, breathing, tremble and swirling sand grains",
+    "ai_originals": [
+      {
+        "file": "raw/sphinx-enraged-v1.png",
+        "sha256": "ea597cb5478e86b13c11834bba997f08b53177463a56061a67175afa5e0c7fda",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/sphinx-model.png",
+        "sha256": "ec83adc1c463886751eda52781983a07c492197219d9cc0ee6378b38a0e3bb58",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.4,
+  "joins": "every Sphinx sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "sphinx_idle_loop",
+    "sphinx_telegraph",
+    "sphinx_attack",
+    "sphinx_hurt",
+    "sphinx_enraged",
+    "sphinx_defeat"
+  ],
+  "placement": "the boss sits or stands in the scene above the board, facing left; put the pivot (ground_center: the ground line under its idle pose's centre) on the boss's ground line and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 523,
+  "boss_width_px": 504,
+  "enraged_aura": {
+    "color": "#33E0CC",
+    "rgb": [
+      51,
+      224,
+      204
+    ],
+    "strength": 0.46,
+    "strength_min": 0.32,
+    "strength_max": 0.6,
+    "pulse_period_ms": 1100,
+    "spread_px": 10,
+    "blur_px": 15,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "sphinx_enraged frames 6-end"
+    ],
+    "why": "turquoise, the colour of its glowing eyes and lapis stripes when enraged, with a slow, regal pulse; it stands out against the golden desert, where a red-orange would blend into the sand"
+  },
+  "segments": {
+    "transition": [
+      1,
+      9
+    ],
+    "loop": [
+      10,
+      21
+    ]
+  },
+  "loop_segment": [
+    10,
+    21
+  ],
+  "rage_tell": "the AI's glowing turquoise eyes and headcloth stripes, the glowing golden lines across its body and its fully spread wings, the pulsing turquoise aura and swirling sand",
+  "atlas": {
+    "pages": [
+      {
+        "file": "sphinx_enraged_p0.webp",
+        "width": 3148,
+        "height": 3572
+      }
+    ],
+    "frames": [
+      [
+        0,
+        1910,
+        2959,
+        511,
+        531,
+        435,
+        123
+      ],
+      [
+        0,
+        1334,
+        2959,
+        572,
+        546,
+        387,
+        97
+      ],
+      [
+        0,
+        2425,
+        2959,
+        584,
+        530,
+        381,
+        118
+      ],
+      [
+        0,
+        4,
+        2959,
+        661,
+        608,
+        174,
+        41
+      ],
+      [
+        0,
+        669,
+        2959,
+        661,
+        608,
+        177,
+        41
+      ],
+      [
+        0,
+        2332,
+        2270,
+        809,
+        669,
+        10,
+        32
+      ],
+      [
+        0,
+        4,
+        2270,
+        787,
+        685,
+        25,
+        16
+      ],
+      [
+        0,
+        795,
+        2270,
+        786,
+        685,
+        32,
+        16
+      ],
+      [
+        0,
+        1585,
+        2270,
+        743,
+        678,
+        79,
+        21
+      ],
+      [
+        0,
+        767,
+        4,
+        762,
+        761,
+        66,
+        20
+      ],
+      [
+        0,
+        772,
+        781,
+        763,
+        744,
+        65,
+        16
+      ],
+      [
+        0,
+        4,
+        781,
+        764,
+        745,
+        65,
+        12
+      ],
+      [
+        0,
+        768,
+        1530,
+        764,
+        735,
+        64,
+        16
+      ],
+      [
+        0,
+        2302,
+        1530,
+        764,
+        726,
+        65,
+        19
+      ],
+      [
+        0,
+        2297,
+        4,
+        763,
+        746,
+        66,
+        16
+      ],
+      [
+        0,
+        1536,
+        1530,
+        762,
+        731,
+        66,
+        13
+      ],
+      [
+        0,
+        4,
+        1530,
+        760,
+        736,
+        67,
+        18
+      ],
+      [
+        0,
+        2302,
+        781,
+        759,
+        738,
+        68,
+        22
+      ],
+      [
+        0,
+        1539,
+        781,
+        759,
+        743,
+        67,
+        19
+      ],
+      [
+        0,
+        4,
+        4,
+        759,
+        773,
+        68,
+        14
+      ],
+      [
+        0,
+        1533,
+        4,
+        760,
+        756,
+        66,
+        18
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "c69d4e15a13876c24f54049bac3a08eb45bff9518e51fda1f44dceb0b8c98709",
+    "json": "20c421b99066fec13aaa28468f8ea2b757fee69396b8ba99ab10b4cca74755ea"
+  },
+  "pack": "boss-sphinx"
+}

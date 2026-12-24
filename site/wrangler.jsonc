@@ -1,0 +1,23 @@
+// SPDX-FileCopyrightText: 2025-2026 Randy Northrup
+// SPDX-License-Identifier: MIT
+{
+  // baffleword.com: static site on Cloudflare Workers. Deploy from this folder with `npx wrangler deploy`.
+  "name": "baffleword-site",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-09-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": true
+  },
+  "routes": [
+    { "pattern": "baffleword.com", "custom_domain": true },
+    { "pattern": "www.baffleword.com", "custom_domain": true }
+  ],
+  // Account tools and standings read the game service (server/wrangler.jsonc) without leaving Cloudflare.
+  "services": [{ "binding": "GAME_API", "service": "baffleword-online" }],
+  "workers_dev": false,
+  "preview_urls": false
+}

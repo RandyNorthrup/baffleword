@@ -1,0 +1,60 @@
+{
+  "name": "visit_monkey",
+  "frame_width": 320,
+  "frame_height": 320,
+  "frame_count": 3,
+  "columns": 3,
+  "rows": 1,
+  "order": "row-major",
+  "fps": 4,
+  "loop": false,
+  "anchor": {
+    "x": 160,
+    "y": 160,
+    "kind": "body_center"
+  },
+  "tile_size_px": 192,
+  "atlas": {
+    "pages": [
+      {
+        "file": "visit_monkey_p0.webp",
+        "width": 312,
+        "height": 656
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        4,
+        176,
+        245,
+        72,
+        37
+      ],
+      [
+        0,
+        4,
+        459,
+        225,
+        191,
+        47,
+        64
+      ],
+      [
+        0,
+        4,
+        253,
+        304,
+        202,
+        8,
+        59
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "cba6e076e07e71953dcb2483e00fdb3f20ca15c76e09b5873d710a8952baf577",
+    "json": "4e7f6e3c39e3d2589648d7eaf4a1c8b2e6e5a43fea2ccaa6f088a6a784b4a001"
+  },
+  "pack": "visitor-monkey"
+}

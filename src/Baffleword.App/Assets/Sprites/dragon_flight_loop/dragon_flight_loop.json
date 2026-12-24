@@ -1,0 +1,104 @@
+{
+  "name": "dragon_flight_loop",
+  "frame_width": 720,
+  "frame_height": 624,
+  "frame_count": 6,
+  "columns": 3,
+  "rows": 2,
+  "order": "row-major",
+  "fps": 10,
+  "loop": true,
+  "anchor": {
+    "x": 285.6,
+    "y": 340.6,
+    "kind": "body_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Fire Dragon flight loop: one wing beat in 6 frames (10 fps = 0.6 s per beat). Faces LEFT (fly right to left; mirror horizontally to fly left to right). Airborne: no footprint; the engine moves the pivot along the flight path (a straight or gently arcing pass across the board, see design 5b step 2) and should add a soft wing_shadow on the board below it. The body bob (rises on the downstroke) is baked in. Registered on the eye; same scale as every other dragon sheet (1.10 x the model sheet).",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 285.6,
+    "y": 340.6,
+    "kind": "body_center"
+  },
+  "suggested_duration_ms": 600,
+  "source": "raw/dragon_flight_v1.png",
+  "facing": "left",
+  "airborne": true,
+  "scale_from_source": 1.25,
+  "eye_offset_from_pivot_px": [
+    -118.8,
+    -87.5
+  ],
+  "atlas": {
+    "pages": [
+      {
+        "file": "dragon_flight_loop_p0.webp",
+        "width": 1284,
+        "height": 1536
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        4,
+        614,
+        592,
+        15,
+        19
+      ],
+      [
+        0,
+        579,
+        1098,
+        700,
+        387,
+        10,
+        151
+      ],
+      [
+        0,
+        4,
+        1098,
+        571,
+        433,
+        19,
+        148
+      ],
+      [
+        0,
+        4,
+        600,
+        578,
+        494,
+        85,
+        81
+      ],
+      [
+        0,
+        586,
+        600,
+        571,
+        457,
+        87,
+        59
+      ],
+      [
+        0,
+        622,
+        4,
+        615,
+        524,
+        10,
+        13
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "c444532c8ee8f47021d4f3c21d97d464e1c8d0115c8830ee5fe77c735e32ba87",
+    "json": "e52dda2f3fd7b6104f6c19ff1ddbc3d82d7610c38126f5798042b30a2e6dda95"
+  },
+  "pack": "visitor-dragon"
+}

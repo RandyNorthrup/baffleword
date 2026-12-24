@@ -1,0 +1,571 @@
+{
+  "name": "steampunk_robot_idle_loop",
+  "frame_width": 592,
+  "frame_height": 560,
+  "frame_count": 24,
+  "columns": 5,
+  "rows": 5,
+  "order": "row-major",
+  "fps": 8,
+  "loop": true,
+  "anchor": {
+    "x": 295.0,
+    "y": 550.0,
+    "kind": "ground_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Gearmaster idle loop (3 s at 8 fps) while it stands in the scene above the board. Procedural animation of the model sheet's idle pose (pose 1), with no redrawn frame: an engine-like hum (two small compressions of the body), a slow weight shift, the gears in its chest porthole turning one full revolution per loop, the wind-up key ticking back and forth, its teal eyes pulsing, the painted steam billowing and puffs of steam from the left shoulder vent (frames 3-12) and the right one (frames 14-23). Frame 1 is the exact model pose and is pixel-identical (pivot-aligned) to frame 1 of steampunk_robot_telegraph, steampunk_robot_hurt, steampunk_robot_enraged and steampunk_robot_defeat and to the last frame of steampunk_robot_attack.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 295.0,
+    "y": 550.0,
+    "kind": "ground_center"
+  },
+  "suggested_duration_ms": 3000,
+  "frame_durations_ms": [
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125
+  ],
+  "source": "picked model sheet pose 1 + procedural",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "the model sheet's idle pose (pose 1), animated procedurally (displacement warps, the porthole's gears turned, pulsing eye glows and steam puffs)",
+    "ai_originals": [
+      {
+        "file": "../picked/steampunk-robot-model.png",
+        "sha256": "d87d1518426844eec0066f471044010d0ca0d4094119f6f6a27766dd8c4952f2",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.35,
+  "joins": "every Gearmaster sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "steampunk_robot_idle_loop",
+    "steampunk_robot_telegraph",
+    "steampunk_robot_attack",
+    "steampunk_robot_hurt",
+    "steampunk_robot_enraged",
+    "steampunk_robot_defeat"
+  ],
+  "placement": "the boss stands in the scene above the board, facing left; put the pivot (ground_center: the ground line under its idle pose's centre) on the boss's ground line and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 535,
+  "boss_width_px": 556,
+  "enraged_aura": {
+    "color": "#FF7A2E",
+    "rgb": [
+      255,
+      122,
+      46
+    ],
+    "strength": 0.46,
+    "strength_min": 0.32,
+    "strength_max": 0.6,
+    "pulse_period_ms": 600,
+    "spread_px": 10,
+    "blur_px": 15,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "steampunk_robot_enraged frames 6-end"
+    ],
+    "why": "furnace orange, the glow of its overheating copper plates, with a steady engine-like pulse; it reads against the warm foundry because it is far more saturated than the scene's golds"
+  },
+  "atlas": {
+    "pages": [
+      {
+        "file": "steampunk_robot_idle_loop_p0.webp",
+        "width": 2856,
+        "height": 2748
+      }
+    ],
+    "frames": [
+      [
+        0,
+        1144,
+        2201,
+        565,
+        542,
+        13,
+        11
+      ],
+      [
+        0,
+        1144,
+        1653,
+        565,
+        543,
+        13,
+        10
+      ],
+      [
+        0,
+        1713,
+        1653,
+        565,
+        543,
+        13,
+        10
+      ],
+      [
+        0,
+        1713,
+        1104,
+        565,
+        544,
+        13,
+        9
+      ],
+      [
+        0,
+        2284,
+        554,
+        566,
+        545,
+        13,
+        8
+      ],
+      [
+        0,
+        4,
+        4,
+        566,
+        546,
+        13,
+        7
+      ],
+      [
+        0,
+        574,
+        4,
+        566,
+        546,
+        13,
+        7
+      ],
+      [
+        0,
+        1144,
+        4,
+        566,
+        546,
+        13,
+        7
+      ],
+      [
+        0,
+        1714,
+        4,
+        566,
+        546,
+        13,
+        7
+      ],
+      [
+        0,
+        4,
+        1104,
+        565,
+        545,
+        13,
+        8
+      ],
+      [
+        0,
+        2282,
+        1104,
+        565,
+        544,
+        13,
+        9
+      ],
+      [
+        0,
+        2282,
+        1653,
+        565,
+        543,
+        13,
+        10
+      ],
+      [
+        0,
+        1713,
+        2201,
+        565,
+        542,
+        13,
+        11
+      ],
+      [
+        0,
+        4,
+        2201,
+        566,
+        543,
+        12,
+        10
+      ],
+      [
+        0,
+        4,
+        1653,
+        566,
+        544,
+        12,
+        9
+      ],
+      [
+        0,
+        573,
+        1104,
+        566,
+        545,
+        12,
+        8
+      ],
+      [
+        0,
+        2284,
+        4,
+        566,
+        546,
+        12,
+        7
+      ],
+      [
+        0,
+        4,
+        554,
+        566,
+        546,
+        12,
+        7
+      ],
+      [
+        0,
+        574,
+        554,
+        566,
+        546,
+        12,
+        7
+      ],
+      [
+        0,
+        1144,
+        554,
+        566,
+        546,
+        12,
+        7
+      ],
+      [
+        0,
+        1714,
+        554,
+        566,
+        546,
+        12,
+        7
+      ],
+      [
+        0,
+        1143,
+        1104,
+        566,
+        545,
+        12,
+        8
+      ],
+      [
+        0,
+        574,
+        1653,
+        566,
+        544,
+        12,
+        9
+      ],
+      [
+        0,
+        574,
+        2201,
+        566,
+        543,
+        12,
+        10
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "93ca5dda8888ef420ef39bf35be52408ef53edc6b6841ca1f3cf7655ebc7c990",
+    "json": "7b96df0b972b22b88444bfbd1a200d75b34360fa1dccdebfc7288d0122e4cbf2"
+  },
+  "pack": "boss-steampunk-robot",
+  "aura": {
+    "color": "#FF7A2E",
+    "strength_min": 0.32,
+    "strength_max": 0.6,
+    "pulse_period_ms": 600,
+    "spread_px": 10,
+    "blur_px": 15,
+    "pad_px": 55,
+    "scale": 2,
+    "frame_width": 351,
+    "frame_height": 335,
+    "atlas": {
+      "pages": [
+        {
+          "file": "steampunk_robot_idle_loop_aura_p0.webp",
+          "width": 1676,
+          "height": 1624
+        }
+      ],
+      "frames": [
+        [
+          0,
+          338,
+          653,
+          330,
+          319,
+          10,
+          9
+        ],
+        [
+          0,
+          672,
+          653,
+          330,
+          319,
+          10,
+          9
+        ],
+        [
+          0,
+          1006,
+          653,
+          330,
+          319,
+          10,
+          9
+        ],
+        [
+          0,
+          1340,
+          653,
+          330,
+          319,
+          10,
+          9
+        ],
+        [
+          0,
+          1006,
+          4,
+          330,
+          320,
+          10,
+          8
+        ],
+        [
+          0,
+          1340,
+          4,
+          330,
+          320,
+          10,
+          8
+        ],
+        [
+          0,
+          4,
+          4,
+          330,
+          321,
+          10,
+          7
+        ],
+        [
+          0,
+          338,
+          4,
+          330,
+          321,
+          10,
+          7
+        ],
+        [
+          0,
+          4,
+          329,
+          330,
+          320,
+          10,
+          8
+        ],
+        [
+          0,
+          338,
+          329,
+          330,
+          320,
+          10,
+          8
+        ],
+        [
+          0,
+          4,
+          977,
+          330,
+          319,
+          10,
+          9
+        ],
+        [
+          0,
+          338,
+          977,
+          330,
+          319,
+          10,
+          9
+        ],
+        [
+          0,
+          672,
+          977,
+          330,
+          319,
+          10,
+          9
+        ],
+        [
+          0,
+          1006,
+          977,
+          330,
+          319,
+          10,
+          9
+        ],
+        [
+          0,
+          1340,
+          977,
+          330,
+          319,
+          10,
+          9
+        ],
+        [
+          0,
+          4,
+          1300,
+          330,
+          319,
+          10,
+          9
+        ],
+        [
+          0,
+          672,
+          329,
+          330,
+          320,
+          10,
+          8
+        ],
+        [
+          0,
+          1006,
+          329,
+          330,
+          320,
+          10,
+          8
+        ],
+        [
+          0,
+          672,
+          4,
+          330,
+          321,
+          10,
+          7
+        ],
+        [
+          0,
+          1340,
+          329,
+          330,
+          320,
+          10,
+          8
+        ],
+        [
+          0,
+          4,
+          653,
+          330,
+          320,
+          10,
+          8
+        ],
+        [
+          0,
+          338,
+          1300,
+          330,
+          319,
+          10,
+          9
+        ],
+        [
+          0,
+          672,
+          1300,
+          330,
+          319,
+          10,
+          9
+        ],
+        [
+          0,
+          1006,
+          1300,
+          330,
+          319,
+          10,
+          9
+        ]
+      ]
+    }
+  }
+}

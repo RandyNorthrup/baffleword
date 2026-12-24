@@ -1,0 +1,192 @@
+{
+  "name": "vine_cut_retract",
+  "frame_width": 320,
+  "frame_height": 320,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 14,
+  "loop": false,
+  "anchor": {
+    "x": 160.0,
+    "y": 160.0,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Overgrown vines cut (Shears, a word beside it, PRUNE/CHOP/SHEAR): three snip glints, then the vine withdraws back to the corners it grew from (reverse of vine_overgrow's geodesic growth, with a wilting front), green leaves pop off and scatter with spin and gravity, the two flowers fall away, and the tile is clear by frame 16 (empty). Frame 1 is pixel-identical to wave1/vine_overgrow's last frame after anchor alignment (this frame is 320 px instead of 256 so the leaves are not clipped: offset +32 px). The scattered leaves are the wave-3 leaf_particles sprites; for more leaves, spawn extra leaf_particles in code.",
+  "tile_rect": [
+    64,
+    64,
+    192,
+    192
+  ],
+  "suggested_duration_ms": 1143,
+  "source": "wave1/vine_overgrow frame 16 (procedural retract) + wave3 leaf_particles (AI leaves)",
+  "first_frame_equals": "wave1/vine_overgrow last frame (anchor-aligned, offset [32, 32])",
+  "offset_from_vine_overgrow_frame": [
+    32,
+    32
+  ],
+  "leaves_spawned": 26,
+  "atlas": {
+    "pages": [
+      {
+        "file": "vine_cut_retract_p0.webp",
+        "width": 772,
+        "height": 1264
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        576,
+        233,
+        226,
+        43,
+        47
+      ],
+      [
+        0,
+        241,
+        576,
+        252,
+        226,
+        24,
+        47
+      ],
+      [
+        0,
+        497,
+        576,
+        252,
+        226,
+        24,
+        47
+      ],
+      [
+        0,
+        253,
+        806,
+        251,
+        225,
+        25,
+        47
+      ],
+      [
+        0,
+        508,
+        806,
+        233,
+        224,
+        43,
+        47
+      ],
+      [
+        0,
+        4,
+        1036,
+        233,
+        222,
+        43,
+        47
+      ],
+      [
+        0,
+        241,
+        1036,
+        236,
+        222,
+        43,
+        47
+      ],
+      [
+        0,
+        4,
+        806,
+        245,
+        226,
+        43,
+        47
+      ],
+      [
+        0,
+        515,
+        310,
+        250,
+        244,
+        43,
+        36
+      ],
+      [
+        0,
+        4,
+        310,
+        250,
+        262,
+        48,
+        24
+      ],
+      [
+        0,
+        504,
+        4,
+        250,
+        273,
+        53,
+        23
+      ],
+      [
+        0,
+        263,
+        4,
+        237,
+        292,
+        52,
+        18
+      ],
+      [
+        0,
+        4,
+        4,
+        255,
+        302,
+        45,
+        18
+      ],
+      [
+        0,
+        258,
+        310,
+        253,
+        262,
+        40,
+        24
+      ],
+      [
+        0,
+        481,
+        1036,
+        38,
+        31,
+        29,
+        266
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "38ae9677d55b4e0eaf1390baed67ee21eb0ff68a11c472f6df2dd7f86c1850c5",
+    "json": "c778158e1a62a0cde11eb10fc99be28abd7bf6cd9bbc160b86017143c54088f0"
+  },
+  "pack": null
+}

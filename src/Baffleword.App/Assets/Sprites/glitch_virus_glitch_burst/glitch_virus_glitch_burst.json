@@ -1,0 +1,201 @@
+{
+  "name": "glitch_virus_glitch_burst",
+  "frame_width": 272,
+  "frame_height": 192,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 16,
+  "loop": false,
+  "anchor": {
+    "x": 136.0,
+    "y": 107.2,
+    "kind": "impact_point"
+  },
+  "tile_size_px": 192,
+  "notes": "Glitch Virus glitch burst: a one-shot burst of corrupting glitch pixels (16 frames at 16 fps, 1 s) on a letter tile: a bright flash square, then cyan and magenta pixel blocks and torn scanline strips bursting out and flickering away. The pivot is the burst's centre: put it on the tile's centre; scale by on-screen tile / tile_size_px. The tile it hits becomes a static tile (a shader in M7, no sheet). The previews show it on a tile.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 136.0,
+    "y": 107.2,
+    "kind": "impact_point"
+  },
+  "suggested_duration_ms": 1000,
+  "source": "anim/raw/glitch-virus-glitch_burst-v1.png",
+  "scale_from_source": 0.62,
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI 4 x 4 effect sheet, split by components and registered on its impact point",
+    "ai_originals": [
+      {
+        "file": "raw/glitch-virus-glitch_burst-v1.png",
+        "sha256": "e6ccaff8687da92d09cf231d03069e18f9d48393562315689f592e40d6df68b1",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "atlas": {
+    "pages": [
+      {
+        "file": "glitch_virus_glitch_burst_p0.webp",
+        "width": 480,
+        "height": 568
+      }
+    ],
+    "frames": [
+      [
+        0,
+        166,
+        451,
+        70,
+        66,
+        101,
+        73
+      ],
+      [
+        0,
+        213,
+        254,
+        153,
+        92,
+        57,
+        58
+      ],
+      [
+        0,
+        4,
+        254,
+        205,
+        107,
+        23,
+        51
+      ],
+      [
+        0,
+        4,
+        4,
+        238,
+        128,
+        12,
+        39
+      ],
+      [
+        0,
+        246,
+        4,
+        217,
+        127,
+        27,
+        39
+      ],
+      [
+        0,
+        4,
+        136,
+        197,
+        114,
+        36,
+        49
+      ],
+      [
+        0,
+        205,
+        136,
+        196,
+        108,
+        33,
+        57
+      ],
+      [
+        0,
+        4,
+        365,
+        181,
+        82,
+        43,
+        68
+      ],
+      [
+        0,
+        189,
+        365,
+        152,
+        76,
+        58,
+        68
+      ],
+      [
+        0,
+        4,
+        451,
+        158,
+        67,
+        58,
+        69
+      ],
+      [
+        0,
+        240,
+        451,
+        121,
+        55,
+        79,
+        84
+      ],
+      [
+        0,
+        365,
+        451,
+        110,
+        48,
+        83,
+        81
+      ],
+      [
+        0,
+        4,
+        522,
+        81,
+        40,
+        98,
+        83
+      ],
+      [
+        0,
+        89,
+        522,
+        60,
+        24,
+        103,
+        86
+      ],
+      [
+        0,
+        153,
+        522,
+        21,
+        21,
+        123,
+        86
+      ],
+      [
+        0,
+        178,
+        522,
+        15,
+        14,
+        126,
+        90
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "9bc436b31f8317424b5af8597083947d584f511b760a3ba2c9a4f3af6983477b",
+    "json": "c13f293c6b9f30760759f1ba54dc8db66f96548dbb258330cd4da2d36b9329f3"
+  },
+  "pack": "boss-glitch-virus"
+}

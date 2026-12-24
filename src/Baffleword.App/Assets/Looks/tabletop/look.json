@@ -1,0 +1,1102 @@
+{
+  "schema": 1,
+  "id": "tabletop",
+  "name": "Game-night tabletop",
+  "kind": "menu",
+  "placeholder": false,
+  "styles": [],
+  "defaultFor": [],
+  "variants": [
+    "light",
+    "dark"
+  ],
+  "ambient": "ambient.dust-motes",
+  "scene": {
+    "image": {
+      "light": "scene/scene-light.jpg",
+      "dark": "scene/scene-dark.jpg"
+    },
+    "depth": {
+      "light": "scene/depth-light.png",
+      "dark": "scene/depth-dark.png"
+    },
+    "rooms": {
+      "title": {
+        "image": {
+          "light": "scene/lodge-light.jpg",
+          "dark": "scene/lodge-dark.jpg"
+        }
+      },
+      "statistics": {
+        "image": {
+          "light": "scene/statistics-light.jpg",
+          "dark": "scene/statistics-dark.jpg"
+        },
+        "depth": {
+          "light": "scene/statistics-depth-light.png",
+          "dark": "scene/statistics-depth-dark.png"
+        }
+      },
+      "settings": {
+        "image": {
+          "light": "scene/settings-light.jpg",
+          "dark": "scene/settings-dark.jpg"
+        },
+        "depth": {
+          "light": "scene/settings-depth-light.png",
+          "dark": "scene/settings-depth-dark.png"
+        }
+      },
+      "achievements": {
+        "image": {
+          "light": "scene/achievements-light.jpg",
+          "dark": "scene/achievements-dark.jpg"
+        },
+        "depth": {
+          "light": "scene/achievements-depth-light.png",
+          "dark": "scene/achievements-depth-dark.png"
+        }
+      },
+      "highScores": {
+        "image": {
+          "light": "scene/highScores-light.jpg",
+          "dark": "scene/highScores-dark.jpg"
+        },
+        "depth": {
+          "light": "scene/highScores-depth-light.png",
+          "dark": "scene/highScores-depth-dark.png"
+        }
+      },
+      "howToPlay": {
+        "image": {
+          "light": "scene/howToPlay-light.jpg",
+          "dark": "scene/howToPlay-dark.jpg"
+        },
+        "depth": {
+          "light": "scene/howToPlay-depth-light.png",
+          "dark": "scene/howToPlay-depth-dark.png"
+        }
+      },
+      "about": {
+        "image": {
+          "light": "scene/about-light.jpg",
+          "dark": "scene/about-dark.jpg"
+        },
+        "depth": {
+          "light": "scene/about-depth-light.png",
+          "dark": "scene/about-depth-dark.png"
+        }
+      },
+      "custom": {
+        "image": {
+          "light": "scene/custom-light.jpg",
+          "dark": "scene/custom-dark.jpg"
+        },
+        "depth": {
+          "light": "scene/custom-depth-light.png",
+          "dark": "scene/custom-depth-dark.png"
+        }
+      }
+    },
+    "safeArea": [
+      0.0625,
+      0.0859,
+      0.875,
+      0.8281
+    ],
+    "contentArea": [
+      0.74,
+      0.86
+    ],
+    "parallax": 0.006,
+    "depthOfField": 0.65,
+    "vignette": 0.35,
+    "tint": {
+      "light": "#1FFFF4DC",
+      "dark": "#2E0C0603"
+    }
+  },
+  "frames": {
+    "panel": {
+      "image": {
+        "light": "frames/panel-light.png",
+        "dark": "frames/panel-dark.png"
+      },
+      "insets": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "padding": [
+        21,
+        22,
+        21,
+        23
+      ],
+      "narrowPadding": [
+        21,
+        22,
+        21,
+        23
+      ],
+      "scale": 2
+    },
+    "card": {
+      "image": {
+        "light": "frames/card-light.png",
+        "dark": "frames/card-dark.png"
+      },
+      "insets": [
+        34,
+        34,
+        34,
+        34
+      ],
+      "padding": [
+        25,
+        32,
+        25,
+        28
+      ],
+      "narrowPadding": [
+        25,
+        32,
+        25,
+        28
+      ],
+      "scale": 2
+    },
+    "listPanel": {
+      "image": {
+        "light": "frames/listPanel-light.png",
+        "dark": "frames/listPanel-dark.png"
+      },
+      "insets": [
+        37,
+        37,
+        37,
+        37
+      ],
+      "padding": [
+        36,
+        24,
+        37,
+        25
+      ],
+      "narrowPadding": [
+        36,
+        24,
+        37,
+        25
+      ],
+      "scale": 2,
+      "edges": "tile",
+      "center": "tile"
+    },
+    "plaque": {
+      "image": {
+        "light": "frames/plaque-light.png",
+        "dark": "frames/plaque-dark.png"
+      },
+      "insets": [
+        44,
+        36,
+        44,
+        36
+      ],
+      "padding": [
+        23,
+        17,
+        23,
+        15
+      ],
+      "narrowPadding": [
+        12,
+        17,
+        12,
+        25
+      ],
+      "scale": 2
+    },
+    "button": {
+      "image": {
+        "light": "frames/button-light.png",
+        "dark": "frames/button-dark.png"
+      },
+      "insets": [
+        28,
+        28,
+        28,
+        28
+      ],
+      "scale": 2
+    },
+    "buttonPrimary": {
+      "image": {
+        "light": "frames/buttonPrimary-light.png",
+        "dark": "frames/buttonPrimary-dark.png"
+      },
+      "insets": [
+        28,
+        28,
+        28,
+        28
+      ],
+      "scale": 2,
+      "states": {
+        "pressed": {
+          "light": "frames/buttonPrimary-pressed-light.png",
+          "dark": "frames/buttonPrimary-pressed-dark.png"
+        },
+        "focus": {
+          "light": "frames/buttonPrimary-focus-light.png",
+          "dark": "frames/buttonPrimary-focus-dark.png"
+        }
+      }
+    },
+    "buttonDanger": {
+      "image": {
+        "light": "frames/buttonDanger-light.png",
+        "dark": "frames/buttonDanger-dark.png"
+      },
+      "insets": [
+        28,
+        28,
+        28,
+        28
+      ],
+      "scale": 2
+    },
+    "iconButton": {
+      "image": {
+        "light": "frames/iconButton-light.png",
+        "dark": "frames/iconButton-dark.png"
+      },
+      "insets": [
+        54,
+        54,
+        54,
+        54
+      ],
+      "scale": 2
+    },
+    "timerBar": {
+      "image": {
+        "light": "frames/timerBar-light.png",
+        "dark": "frames/timerBar-dark.png"
+      },
+      "insets": [
+        24,
+        22,
+        24,
+        22
+      ],
+      "scale": 2
+    },
+    "timerFill": {
+      "image": {
+        "light": "frames/timerFill-light.png",
+        "dark": "frames/timerFill-dark.png"
+      },
+      "insets": [
+        16,
+        14,
+        16,
+        14
+      ],
+      "scale": 2
+    },
+    "timerFillWarning": {
+      "image": {
+        "light": "frames/timerFillWarning-light.png",
+        "dark": "frames/timerFillWarning-dark.png"
+      },
+      "insets": [
+        16,
+        14,
+        16,
+        14
+      ],
+      "scale": 2
+    },
+    "tray": {
+      "image": {
+        "light": "frames/tray-light.png",
+        "dark": "frames/tray-dark.png"
+      },
+      "insets": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "scale": 2
+    },
+    "trayInner": {
+      "image": {
+        "light": "frames/trayInner-light.png",
+        "dark": "frames/trayInner-dark.png"
+      },
+      "insets": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "scale": 2
+    },
+    "tileNormal": {
+      "image": {
+        "light": "frames/tileNormal-light.png",
+        "dark": "frames/tileNormal-dark.png"
+      },
+      "insets": [
+        26,
+        26,
+        26,
+        26
+      ],
+      "scale": 2
+    },
+    "tileLit": {
+      "image": {
+        "light": "frames/tileLit-light.png",
+        "dark": "frames/tileLit-dark.png"
+      },
+      "insets": [
+        26,
+        26,
+        26,
+        26
+      ],
+      "scale": 2
+    },
+    "tileSelected": {
+      "image": {
+        "light": "frames/tileSelected-light.png",
+        "dark": "frames/tileSelected-dark.png"
+      },
+      "insets": [
+        26,
+        26,
+        26,
+        26
+      ],
+      "scale": 2
+    }
+  },
+  "colors": {
+    "light": {
+      "TextStrong": "#2B1A0C",
+      "TextBody": "#3F2A17",
+      "TextMuted": "#5E4630",
+      "Primary": "#6D3D0E",
+      "OnPrimary": "#2B1A0C",
+      "OnSecondary": "#FFFCF2",
+      "OnDanger": "#FFF2EC",
+      "OnPanel": "#FFF4DC",
+      "OnPanelMuted": "#FFF1D2",
+      "Success": "#165427",
+      "Error": "#A3261B",
+      "GoldText": "#7A4A0C",
+      "TileText": "#2B1D12",
+      "TileTextHalo": "#FBF5E8",
+      "SelectedTileText": "#0E2A47",
+      "SelectedTileTextHalo": "#D3ECFC",
+      "HeadingFillTop": "#FFF0B8",
+      "HeadingFillBottom": "#E9A93A",
+      "HeadingOutline": "#3A2210",
+      "HeadingShadow": "#80000000",
+      "FocusRing": "#FFF1C2",
+      "FocusRingInner": "#2B1A0C"
+    },
+    "dark": {
+      "TextStrong": "#2B1A0C",
+      "TextBody": "#3A2614",
+      "TextMuted": "#4F3B27",
+      "Primary": "#653709",
+      "OnPrimary": "#2B1A0C",
+      "OnSecondary": "#FFF4DC",
+      "OnDanger": "#FFF2EC",
+      "OnPanel": "#FFF0D4",
+      "OnPanelMuted": "#D9C79F",
+      "Success": "#144825",
+      "Error": "#9A2318",
+      "GoldText": "#6E420A",
+      "TileText": "#2B1D12",
+      "TileTextHalo": "#F1E7D1",
+      "SelectedTileText": "#0E2A47",
+      "SelectedTileTextHalo": "#C8E6F9",
+      "HeadingFillTop": "#FFE9A6",
+      "HeadingFillBottom": "#E09E2E",
+      "HeadingOutline": "#2A1709",
+      "HeadingShadow": "#99000000",
+      "FocusRing": "#FFE9A6",
+      "FocusRingInner": "#1A0F06"
+    }
+  },
+  "title": {
+    "size": [
+      1536,
+      1024
+    ],
+    "shadow": {
+      "light": {
+        "offset": [
+          -0.12,
+          0.04
+        ],
+        "size": [
+          1.15,
+          0.26
+        ],
+        "opacity": 0.34
+      },
+      "dark": {
+        "offset": [
+          0.12,
+          0.04
+        ],
+        "size": [
+          1.15,
+          0.26
+        ],
+        "opacity": 0.42
+      }
+    },
+    "logo": {
+      "image": {
+        "light": "title/logo-light.png",
+        "dark": "title/logo-dark.png"
+      },
+      "box": [
+        300,
+        41,
+        928,
+        300
+      ],
+      "pin": [
+        "top"
+      ]
+    },
+    "spots": [
+      {
+        "world": "verdant-meadow",
+        "pin": [
+          "left",
+          "top"
+        ],
+        "motion": "sway",
+        "effect": "title.petals",
+        "prop": {
+          "image": {
+            "light": "title/verdant-meadow-prop-light.png",
+            "dark": "title/verdant-meadow-prop-dark.png"
+          },
+          "box": [
+            37,
+            -32,
+            275,
+            272
+          ],
+          "base": [
+            175,
+            240
+          ],
+          "footprint": 83.3,
+          "z": 0
+        },
+        "standIn": {
+          "image": {
+            "light": "title/verdant-meadow-standin-light.png",
+            "dark": "title/verdant-meadow-standin-dark.png"
+          },
+          "box": [
+            78,
+            24,
+            191,
+            216
+          ],
+          "base": [
+            174,
+            240
+          ],
+          "footprint": 66.0,
+          "z": 1
+        }
+      },
+      {
+        "world": "glacier-peaks",
+        "pin": [
+          "left",
+          "bottom"
+        ],
+        "motion": "shake",
+        "effect": "title.snow",
+        "prop": {
+          "image": {
+            "light": "title/glacier-peaks-prop-light.png",
+            "dark": "title/glacier-peaks-prop-dark.png"
+          },
+          "box": [
+            75,
+            627,
+            198,
+            260
+          ],
+          "base": [
+            174,
+            887
+          ],
+          "footprint": 138.0,
+          "z": 15
+        },
+        "standIn": {
+          "image": {
+            "light": "title/glacier-peaks-standin-light.png",
+            "dark": "title/glacier-peaks-standin-dark.png"
+          },
+          "box": [
+            85,
+            744,
+            178,
+            143
+          ],
+          "base": [
+            174,
+            887
+          ],
+          "footprint": 90.0,
+          "z": 16
+        }
+      },
+      {
+        "world": "ember-caldera",
+        "pin": [
+          "left"
+        ],
+        "motion": "rumble",
+        "effect": "title.embers",
+        "prop": {
+          "image": {
+            "light": "title/ember-caldera-prop-light.png",
+            "dark": "title/ember-caldera-prop-dark.png"
+          },
+          "box": [
+            46,
+            465,
+            151,
+            155
+          ],
+          "base": [
+            122,
+            620
+          ],
+          "footprint": 78.0,
+          "z": 9
+        },
+        "standIn": {
+          "image": {
+            "light": "title/ember-caldera-standin-light.png",
+            "dark": "title/ember-caldera-standin-dark.png"
+          },
+          "box": [
+            54,
+            524,
+            136,
+            96
+          ],
+          "base": [
+            122,
+            620
+          ],
+          "footprint": 25.3,
+          "z": 10
+        }
+      },
+      {
+        "world": "storm-coast",
+        "pin": [
+          "right",
+          "bottom"
+        ],
+        "motion": "rock",
+        "effect": "title.spray",
+        "prop": {
+          "image": {
+            "light": "title/storm-coast-prop-light.png",
+            "dark": "title/storm-coast-prop-dark.png"
+          },
+          "box": [
+            1005,
+            700,
+            345,
+            247
+          ],
+          "base": [
+            1178,
+            947
+          ],
+          "footprint": 230.7,
+          "z": 19
+        },
+        "standIn": {
+          "image": {
+            "light": "title/storm-coast-standin-light.png",
+            "dark": "title/storm-coast-standin-dark.png"
+          },
+          "box": [
+            1023,
+            750,
+            310,
+            197
+          ],
+          "base": [
+            1178,
+            947
+          ],
+          "footprint": 64.7,
+          "z": 20
+        }
+      },
+      {
+        "world": "shifting-sands",
+        "pin": [
+          "right",
+          "top"
+        ],
+        "motion": "pulse",
+        "effect": "title.sand",
+        "prop": {
+          "image": {
+            "light": "title/shifting-sands-prop-light.png",
+            "dark": "title/shifting-sands-prop-dark.png"
+          },
+          "box": [
+            1292,
+            -188,
+            235,
+            433
+          ],
+          "base": [
+            1410,
+            245
+          ],
+          "footprint": 170.0,
+          "z": 2
+        },
+        "standIn": {
+          "image": {
+            "light": "title/shifting-sands-standin-light.png",
+            "dark": "title/shifting-sands-standin-dark.png"
+          },
+          "box": [
+            1328,
+            25,
+            165,
+            220
+          ],
+          "base": [
+            1410,
+            245
+          ],
+          "footprint": 102.7,
+          "z": 3
+        }
+      },
+      {
+        "world": "clockwork-foundry",
+        "pin": [
+          "right"
+        ],
+        "motion": "tick",
+        "effect": "title.sparks",
+        "prop": {
+          "image": {
+            "light": "title/clockwork-foundry-prop-light.png",
+            "dark": "title/clockwork-foundry-prop-dark.png"
+          },
+          "box": [
+            1335,
+            458,
+            209,
+            197
+          ],
+          "base": [
+            1439,
+            655
+          ],
+          "footprint": 80.0,
+          "z": 12
+        },
+        "standIn": {
+          "image": {
+            "light": "title/clockwork-foundry-standin-light.png",
+            "dark": "title/clockwork-foundry-standin-dark.png"
+          },
+          "box": [
+            1346,
+            481,
+            181,
+            174
+          ],
+          "base": [
+            1436,
+            655
+          ],
+          "footprint": 96.0,
+          "z": 13
+        }
+      },
+      {
+        "world": "arcane-library",
+        "pin": [
+          "left"
+        ],
+        "motion": "pulse",
+        "effect": "title.runes",
+        "prop": {
+          "image": {
+            "light": "title/arcane-library-prop-light.png",
+            "dark": "title/arcane-library-prop-dark.png"
+          },
+          "box": [
+            -62,
+            235,
+            290,
+            270
+          ],
+          "base": [
+            83,
+            505
+          ],
+          "footprint": 62.0,
+          "z": 6
+        },
+        "standIn": {
+          "image": {
+            "light": "title/arcane-library-standin-light.png",
+            "dark": "title/arcane-library-standin-dark.png"
+          },
+          "box": [
+            12,
+            316,
+            205,
+            189
+          ],
+          "base": [
+            114,
+            505
+          ],
+          "footprint": 24.0,
+          "z": 7
+        }
+      },
+      {
+        "world": "starfall-void",
+        "pin": [
+          "right"
+        ],
+        "motion": "pulse",
+        "effect": "title.stars",
+        "prop": {
+          "image": {
+            "light": "title/starfall-void-prop-light.png",
+            "dark": "title/starfall-void-prop-dark.png"
+          },
+          "box": [
+            1245,
+            212,
+            433,
+            273
+          ],
+          "base": [
+            1462,
+            485
+          ],
+          "footprint": 82.7,
+          "z": 4
+        },
+        "standIn": {
+          "image": {
+            "light": "title/starfall-void-standin-light.png",
+            "dark": "title/starfall-void-standin-dark.png"
+          },
+          "box": [
+            1259,
+            368,
+            262,
+            117
+          ],
+          "base": [
+            1390,
+            485
+          ],
+          "footprint": 22.0,
+          "z": 5
+        }
+      },
+      {
+        "world": "neon-arcade",
+        "pin": [
+          "left",
+          "bottom"
+        ],
+        "motion": "hop",
+        "effect": "title.pixels",
+        "prop": {
+          "image": {
+            "light": "title/neon-arcade-prop-light.png",
+            "dark": "title/neon-arcade-prop-dark.png"
+          },
+          "box": [
+            280,
+            666,
+            228,
+            248
+          ],
+          "base": [
+            394,
+            914
+          ],
+          "footprint": 81.3,
+          "z": 17
+        },
+        "standIn": {
+          "image": {
+            "light": "title/neon-arcade-standin-light.png",
+            "dark": "title/neon-arcade-standin-dark.png"
+          },
+          "box": [
+            304,
+            691,
+            181,
+            223
+          ],
+          "base": [
+            394,
+            914
+          ],
+          "footprint": 43.3,
+          "z": 18
+        }
+      },
+      {
+        "world": "emerald-jungle",
+        "pin": [
+          "right",
+          "bottom"
+        ],
+        "motion": "hop",
+        "effect": "title.fireflies",
+        "prop": {
+          "image": {
+            "light": "title/emerald-jungle-prop-light.png",
+            "dark": "title/emerald-jungle-prop-dark.png"
+          },
+          "box": [
+            1358,
+            819,
+            125,
+            188
+          ],
+          "base": [
+            1420,
+            1007
+          ],
+          "footprint": 60.0,
+          "z": 21
+        },
+        "standIn": {
+          "image": {
+            "light": "title/emerald-jungle-standin-light.png",
+            "dark": "title/emerald-jungle-standin-dark.png"
+          },
+          "box": [
+            1364,
+            838,
+            112,
+            169
+          ],
+          "base": [
+            1420,
+            1007
+          ],
+          "footprint": 62.0,
+          "z": 22
+        }
+      },
+      {
+        "world": "undersea-atlantis",
+        "pin": [
+          "left",
+          "bottom"
+        ],
+        "motion": "rock",
+        "effect": "title.spray",
+        "prop": {
+          "image": {
+            "light": "title/undersea-atlantis-prop-light.png",
+            "dark": "title/undersea-atlantis-prop-dark.png"
+          },
+          "box": [
+            392.08,
+            870.14,
+            108.0,
+            83.73
+          ],
+          "base": [
+            446.08,
+            953.86
+          ],
+          "footprint": 34.56,
+          "z": 24
+        },
+        "standIn": {
+          "image": {
+            "light": "title/undersea-atlantis-standin-light.png",
+            "dark": "title/undersea-atlantis-standin-dark.png"
+          },
+          "box": [
+            393.01,
+            870.14,
+            107.07,
+            83.73
+          ],
+          "base": [
+            446.08,
+            953.86
+          ],
+          "footprint": 34.25,
+          "z": 25
+        }
+      },
+      {
+        "world": "amusement-park",
+        "pin": [
+          "right",
+          "bottom"
+        ],
+        "motion": "sway",
+        "effect": "title.sparks",
+        "prop": {
+          "image": {
+            "light": "title/amusement-park-prop-light.png",
+            "dark": "title/amusement-park-prop-dark.png"
+          },
+          "box": [
+            989.47,
+            895.1,
+            94.05,
+            118.0
+          ],
+          "base": [
+            1036.43,
+            1013.1
+          ],
+          "footprint": 30.03,
+          "z": 26
+        },
+        "standIn": {
+          "image": {
+            "light": "title/amusement-park-standin-light.png",
+            "dark": "title/amusement-park-standin-dark.png"
+          },
+          "box": [
+            991.22,
+            895.1,
+            90.31,
+            118.0
+          ],
+          "base": [
+            1036.43,
+            1013.1
+          ],
+          "footprint": 28.97,
+          "z": 27
+        }
+      }
+    ],
+    "creatures": [
+      {
+        "name": "dragon",
+        "pin": [
+          "left"
+        ],
+        "image": {
+          "light": "title/dragon-light.png",
+          "dark": "title/dragon-dark.png"
+        },
+        "box": [
+          174,
+          365,
+          307,
+          270
+        ],
+        "base": [
+          328,
+          635
+        ],
+        "footprint": 196.0,
+        "z": 11
+      },
+      {
+        "name": "sloth",
+        "pin": [
+          "right"
+        ],
+        "image": {
+          "light": "title/sloth-light.png",
+          "dark": "title/sloth-dark.png"
+        },
+        "box": [
+          1054,
+          332,
+          259,
+          280
+        ],
+        "base": [
+          1183,
+          612
+        ],
+        "footprint": 141.3,
+        "z": 8,
+        "letter": {
+          "text": "B",
+          "center": [
+            1201,
+            492
+          ],
+          "size": [
+            93,
+            83
+          ],
+          "angle": 14
+        }
+      },
+      {
+        "name": "spider",
+        "pin": [
+          "right"
+        ],
+        "image": {
+          "light": "title/spider-light.png",
+          "dark": "title/spider-dark.png"
+        },
+        "box": [
+          1207,
+          582,
+          224,
+          195
+        ],
+        "base": [
+          1319,
+          777
+        ],
+        "footprint": 146.0,
+        "z": 14
+      }
+    ]
+  }
+}

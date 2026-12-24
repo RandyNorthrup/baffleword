@@ -1,0 +1,156 @@
+{
+  "name": "jester_in_the_box_pie_splat",
+  "frame_width": 384,
+  "frame_height": 272,
+  "frame_count": 11,
+  "columns": 4,
+  "rows": 3,
+  "order": "row-major",
+  "fps": 16,
+  "loop": false,
+  "anchor": {
+    "x": 192.0,
+    "y": 135.1,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Jester in the Box pie splat: a custard pie that splats onto a letter tile (11 frames at 16 fps, 0.7 s): the pie flies in from the upper left, splats in a burst of cream and crust, the cream sags and slides down the tile in drips, then the last blobs fade; the last frame is a few faint blobs, so remove the overlay after it. The pivot is the tile's centre; scale by on-screen tile / tile_size_px. Play it on each tile from jester_in_the_box_attack's impact_frame. The previews show it on a tile.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 192.0,
+    "y": 135.1,
+    "kind": "tile_center"
+  },
+  "suggested_duration_ms": 688,
+  "source": "anim/raw/jester-in-the-box-pie_splat-v2.png",
+  "scale_from_source": 0.9,
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI 4 x 4 effect sheet (frames 1-11; 12-16 are empty or nearly so), split by components and registered on its cells' centre (the invisible tile's centre)",
+    "ai_originals": [
+      {
+        "file": "raw/jester-in-the-box-pie_splat-v2.png",
+        "sha256": "06fb09caadd0cef1b3f697d55ab006afdd99efe33fc80ed1c0db1d2d17b1124f",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "atlas": {
+    "pages": [
+      {
+        "file": "jester_in_the_box_pie_splat_p0.webp",
+        "width": 572,
+        "height": 700
+      }
+    ],
+    "frames": [
+      [
+        0,
+        177,
+        411,
+        205,
+        152,
+        96,
+        35
+      ],
+      [
+        0,
+        220,
+        4,
+        250,
+        199,
+        74,
+        39
+      ],
+      [
+        0,
+        4,
+        4,
+        212,
+        206,
+        82,
+        41
+      ],
+      [
+        0,
+        4,
+        214,
+        189,
+        193,
+        94,
+        56
+      ],
+      [
+        0,
+        197,
+        214,
+        184,
+        185,
+        107,
+        57
+      ],
+      [
+        0,
+        386,
+        411,
+        179,
+        152,
+        110,
+        87
+      ],
+      [
+        0,
+        4,
+        411,
+        169,
+        158,
+        110,
+        96
+      ],
+      [
+        0,
+        4,
+        573,
+        168,
+        123,
+        112,
+        124
+      ],
+      [
+        0,
+        385,
+        214,
+        157,
+        166,
+        124,
+        76
+      ],
+      [
+        0,
+        176,
+        573,
+        149,
+        98,
+        122,
+        102
+      ],
+      [
+        0,
+        329,
+        573,
+        152,
+        95,
+        117,
+        107
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "3ad68f5e1d313025058b5bae3a18875b43858c92836ebd0228ce43c625f586b4",
+    "json": "64b009e857e03c3cb7d04f7f4f9c6441b6fa01a7fdc3e67a400893359c5f80c6"
+  },
+  "pack": "boss-jester-in-the-box"
+}

@@ -1,0 +1,18 @@
+<!-- SPDX-FileCopyrightText: 2025-2026 Randy Northrup -->
+<!-- SPDX-License-Identifier: MIT -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Baffleword.App.ViewModels"
+             xmlns:controls="using:Baffleword.App.Controls"
+             xmlns:views="using:Baffleword.App.Views"
+             x:Class="Baffleword.App.Views.BossStageView"
+             ClipToBounds="False"
+             x:DataType="vm:BossStageViewModel">
+  <!-- The room at the top keeps raised wings and the enraged glow, which reach past the stage, inside the window. -->
+  <controls:BossSprite x:Name="Sprite"
+                       Margin="0,18,0,0"
+                       Act="{Binding Act}"
+                       ShowsAura="{Binding ShowsAura}"
+                       ReferenceSheet="{Binding Art.Idle}"
+                       IsReducedMotion="{Binding $parent[views:ArcadeGameView].ReducedMotion}" />
+</UserControl>

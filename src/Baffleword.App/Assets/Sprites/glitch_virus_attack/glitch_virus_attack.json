@@ -1,0 +1,283 @@
+{
+  "name": "glitch_virus_attack",
+  "frame_width": 704,
+  "frame_height": 608,
+  "frame_count": 8,
+  "columns": 3,
+  "rows": 3,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 326.0,
+    "y": 296.0,
+    "kind": "body_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Glitch Virus attack: the glitch blast. Frame 1 is pixel-identical to glitch_virus_telegraph frame 13 (play it straight after the telegraph's hold). Frame 2 lunges toward the lower left with its mouth opening; frame 3 (impact_frame) blasts a few glitch pixel blocks from its mouth: play glitch_virus_glitch_burst on each targeted tile then (the pixels fly from mouth_px). It grins gleefully, drifts back and re-forms; the last frame is pixel-identical to glitch_virus_idle_loop frame 1. Use frame_durations_ms. The preview shows the burst near the mouth.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 326.0,
+    "y": 296.0,
+    "kind": "body_center"
+  },
+  "suggested_duration_ms": 820,
+  "frame_durations_ms": [
+    70,
+    70,
+    100,
+    110,
+    110,
+    120,
+    110,
+    130
+  ],
+  "source": "anim/raw/glitch-virus-attack-v1.png, anim/raw/glitch-virus-telegraph-v1.png + picked model sheet",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI key poses registered on its round body, normalised to the model sheet's scale; a procedural glow and glitch flicker at the impact; frame 1 is the telegraph's release frame",
+    "ai_originals": [
+      {
+        "file": "raw/glitch-virus-attack-v1.png",
+        "sha256": "bcd0c539d2d241994f916f9e13972a2506fb12d4e149576a8a9c0667d6e4df5c",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "raw/glitch-virus-telegraph-v1.png",
+        "sha256": "4e91d37a3f899223b9c3bb05743246fe614181d7ceedf13bb257efffa160f55f",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/glitch-virus-model.png",
+        "sha256": "62b557eb2e8a24531444c9d437303169507fc54d644e2c9f5af9d7cd344638b3",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.3,
+  "joins": "every Glitch Virus sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "glitch_virus_idle_loop",
+    "glitch_virus_telegraph",
+    "glitch_virus_attack",
+    "glitch_virus_hurt",
+    "glitch_virus_enraged",
+    "glitch_virus_defeat"
+  ],
+  "placement": "the boss floats in the scene above the board, facing left; put the pivot (body_center: the centre of its dark core, the same point in every floating frame) where it should float, and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 499,
+  "boss_width_px": 576,
+  "enraged_aura": {
+    "color": "#FF2E9A",
+    "rgb": [
+      255,
+      46,
+      154
+    ],
+    "strength": 0.48,
+    "strength_min": 0.3,
+    "strength_max": 0.66,
+    "pulse_period_ms": 260,
+    "spread_px": 10,
+    "blur_px": 14,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "glitch_virus_enraged frames 6-end"
+    ],
+    "why": "hot magenta, as the coordinator suggested and as its enraged pose glows, with a fast, flickery pulse that suits a glitch; it reads on the dark neon arcade and on both themes"
+  },
+  "impact_frame": 3,
+  "effect": "glitch_virus_glitch_burst",
+  "mouth_px": [
+    211.1,
+    413.2
+  ],
+  "atlas": {
+    "pages": [
+      {
+        "file": "glitch_virus_attack_p0.webp",
+        "width": 1248,
+        "height": 2124
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        1094,
+        537,
+        514,
+        44,
+        75
+      ],
+      [
+        0,
+        4,
+        4,
+        604,
+        556,
+        90,
+        7
+      ],
+      [
+        0,
+        612,
+        4,
+        629,
+        526,
+        58,
+        30
+      ],
+      [
+        0,
+        4,
+        564,
+        613,
+        526,
+        64,
+        30
+      ],
+      [
+        0,
+        587,
+        1612,
+        548,
+        487,
+        10,
+        87
+      ],
+      [
+        0,
+        621,
+        564,
+        581,
+        517,
+        23,
+        79
+      ],
+      [
+        0,
+        4,
+        1612,
+        579,
+        505,
+        30,
+        88
+      ],
+      [
+        0,
+        545,
+        1094,
+        587,
+        508,
+        22,
+        92
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "03a0f6fc991ded253d1dbbe921ddd7f37351d3714b16d78d8fa4d453f17cabdf",
+    "json": "8392787358b91ba8ab2b02d1f96e0119c18bb56341bc1be5f6187781035fac20"
+  },
+  "pack": "boss-glitch-virus",
+  "aura": {
+    "color": "#FF2E9A",
+    "strength_min": 0.3,
+    "strength_max": 0.66,
+    "pulse_period_ms": 260,
+    "spread_px": 10,
+    "blur_px": 14,
+    "pad_px": 52,
+    "scale": 2,
+    "frame_width": 404,
+    "frame_height": 356,
+    "atlas": {
+      "pages": [
+        {
+          "file": "glitch_virus_attack_aura_p0.webp",
+          "width": 716,
+          "height": 1244
+        }
+      ],
+      "frames": [
+        [
+          0,
+          4,
+          639,
+          310,
+          300,
+          26,
+          42
+        ],
+        [
+          0,
+          4,
+          4,
+          346,
+          320,
+          49,
+          9
+        ],
+        [
+          0,
+          354,
+          4,
+          356,
+          307,
+          34,
+          19
+        ],
+        [
+          0,
+          4,
+          328,
+          351,
+          307,
+          36,
+          19
+        ],
+        [
+          0,
+          344,
+          943,
+          318,
+          287,
+          9,
+          48
+        ],
+        [
+          0,
+          359,
+          328,
+          335,
+          301,
+          15,
+          44
+        ],
+        [
+          0,
+          318,
+          639,
+          333,
+          296,
+          19,
+          48
+        ],
+        [
+          0,
+          4,
+          943,
+          336,
+          296,
+          16,
+          51
+        ]
+      ]
+    }
+  }
+}

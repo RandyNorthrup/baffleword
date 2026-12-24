@@ -1,0 +1,54 @@
+# SPDX-FileCopyrightText: 2025-2026 Randy Northrup
+# SPDX-License-Identifier: MIT
+name: Bug report
+description: Something in the game, online play or the website doesn't work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Logs can have your user name in file paths: remove what you don't want to publish. For a security problem, use [private reporting](https://github.com/RandyNorthrup/baffleword/security/advisories/new) instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead. A screenshot helps.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Baffleword version
+      description: Shown on the title screen.
+      placeholder: "2.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: System
+      options:
+        - Windows
+        - macOS, Apple silicon
+        - macOS, Intel
+        - Linux
+        - Website
+    validations:
+      required: true
+  - type: input
+    id: details
+    attributes:
+      label: System version and screen
+      description: The screen's size, scaling and refresh rate matter when something looks wrong.
+      placeholder: "Windows 11, 2560 x 1440 at 150%, 144 Hz"
+  - type: input
+    id: board
+    attributes:
+      label: Board code or Arcade level, if it is about one
+      placeholder: "4-0K3M-9X2Q-HT7B-1K"
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: The last lines of the newest file in the Logs folder (SUPPORT.md says where it is).
+      render: text

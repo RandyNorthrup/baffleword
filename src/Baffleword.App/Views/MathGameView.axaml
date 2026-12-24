@@ -1,0 +1,341 @@
+<!-- SPDX-FileCopyrightText: 2025-2026 Randy Northrup -->
+<!-- SPDX-License-Identifier: MIT -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Baffleword.App.ViewModels"
+             xmlns:c="using:Baffleword.App.Controls"
+             xmlns:b="using:Baffleword.App.Behaviors"
+             xmlns:fx="using:Baffleword.Fx.Avalonia"
+             x:Class="Baffleword.App.Views.MathGameView"
+             x:DataType="vm:MathGameViewModel">
+  <UserControl.Styles>
+    <Style Selector="TextBlock">
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="TextBlock.felt">
+      <Setter Property="Foreground" Value="{DynamicResource OnPanelBrush}" />
+    </Style>
+    <Style Selector="Border.cell:focus-visible">
+      <Setter Property="BorderBrush" Value="{DynamicResource FocusRingBrush}" />
+      <Setter Property="BorderThickness" Value="3" />
+    </Style>
+  </UserControl.Styles>
+  <Grid>
+    <fx:LivingScene Scene="{DynamicResource Look.Scene.Game}" IsHitTestVisible="False" />
+    <Grid Margin="20,14" RowDefinitions="Auto,*,Auto" MaxWidth="1380">
+      <c:NineSliceFrame Grid.Row="0" Classes="plaque" HorizontalAlignment="Center" Padding="28,8" Margin="0,0,0,10">
+        <c:HeadingText Text="{Binding Title}" Classes="h1" HorizontalAlignment="Center" />
+      </c:NineSliceFrame>
+      <ScrollViewer Grid.Row="1"
+                    IsVisible="{Binding IsSetup}"
+                    HorizontalScrollBarVisibility="Disabled"
+                    VerticalScrollBarVisibility="Auto">
+        <Grid ColumnDefinitions="1.25*,16,*" MaxWidth="1040" VerticalAlignment="Center" Margin="4">
+          <c:NineSliceFrame Classes="panel" Padding="24,20">
+            <StackPanel Spacing="10" IsEnabled="{Binding Ready}">
+              <c:HeadingText Text="Choose a Puzzle" Classes="h2" />
+              <StackPanel Spacing="4">
+                <TextBlock Classes="label felt" Text="Puzzle or Learning Preset" />
+                <ComboBox Classes="game-picker" ItemsSource="{x:Static vm:MathGameViewModel.Choices}"
+                          SelectedIndex="{Binding Choice, Mode=TwoWay}"
+                          HorizontalAlignment="Stretch"
+                          AutomationProperties.Name="Puzzle or learning preset" />
+              </StackPanel>
+              <TextBlock Text="{Binding Rules}" Classes="body felt" />
+              <Grid ColumnDefinitions="*,12,*" IsVisible="{Binding StandardRules}">
+                <StackPanel Spacing="4">
+                  <TextBlock Classes="label felt" Text="Play Style" />
+                  <ComboBox Classes="game-picker" ItemsSource="{x:Static vm:MathGameViewModel.Styles}"
+                            SelectedIndex="{Binding StyleIndex, Mode=TwoWay}"
+                            HorizontalAlignment="Stretch"
+                            AutomationProperties.Name="Play style" />
+                </StackPanel>
+                <StackPanel Spacing="4" Grid.Column="2">
+                  <TextBlock Classes="label felt" Text="Board Size" />
+                  <ComboBox Classes="game-picker" ItemsSource="{x:Static vm:MathGameViewModel.Sizes}"
+                            SelectedIndex="{Binding SizeIndex, Mode=TwoWay}"
+                            HorizontalAlignment="Stretch"
+                            AutomationProperties.Name="Board size" />
+                </StackPanel>
+              </Grid>
+              <StackPanel Spacing="4" IsVisible="{Binding CanSetDifficulty}">
+                <TextBlock Classes="label felt" Text="Difficulty" />
+                <ComboBox Classes="game-picker" ItemsSource="{x:Static vm:MathGameViewModel.Levels}"
+                          SelectedIndex="{Binding DifficultyIndex, Mode=TwoWay}"
+                          HorizontalAlignment="Stretch"
+                          AutomationProperties.Name="Difficulty" />
+              </StackPanel>
+              <StackPanel Spacing="4" IsVisible="{Binding CanSetTimer}">
+                <TextBlock Classes="label felt" Text="Round Length" />
+                <ComboBox Classes="game-picker" ItemsSource="{x:Static vm:MathGameViewModel.Timers}"
+                          SelectedIndex="{Binding TimerIndex, Mode=TwoWay}"
+                          HorizontalAlignment="Stretch"
+                          AutomationProperties.Name="Round length" />
+              </StackPanel>
+              <TextBlock Text="{Binding SetupNote}" Classes="caption felt" />
+              <Button Classes="primary"
+                      x:Name="StartButton"
+                      Content="Start Round"
+                      Command="{Binding StartCommand}"
+                      HorizontalAlignment="Stretch"
+                      b:InitialFocus.IsPrimary="True" />
+              <Button Classes="secondary"
+                      Content="Local Records"
+                      Command="{Binding RecordsCommand}"
+                      IsVisible="{Binding StandardRules}"
+                      HorizontalAlignment="Stretch" />
+            </StackPanel>
+          </c:NineSliceFrame>
+          <StackPanel Grid.Column="2" Spacing="12" IsVisible="{Binding StandardRules}" IsEnabled="{Binding Ready}">
+            <c:NineSliceFrame Classes="panel" Padding="24,20">
+              <StackPanel Spacing="10">
+                <c:HeadingText Text="Daily Math" Classes="h2" />
+                <TextBlock Text="{Binding DailyStreak}"
+                           Classes="caption felt"
+                           IsVisible="{Binding DailyStreak, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                <TextBlock Classes="body felt" Text="{Binding DailyDescription}" />
+                <Button Classes="primary"
+                        Content="{Binding DailyAction}"
+                        Command="{Binding DailyCommand}"
+                        HorizontalAlignment="Stretch" />
+              </StackPanel>
+            </c:NineSliceFrame>
+            <c:NineSliceFrame Classes="card" Padding="24,20">
+              <StackPanel Spacing="10">
+                <c:HeadingText Text="Play a Math Code" Classes="h2" />
+                <TextBox Classes="game-entry code-entry" Text="{Binding CodeInput, Mode=TwoWay}"
+                         MaxLength="30"
+                         PlaceholderText="M1-…"
+                         AutomationProperties.Name="Math board code" />
+                <Button Classes="secondary"
+                        Content="Replay Board"
+                        Command="{Binding ReplayCommand}"
+                        HorizontalAlignment="Stretch" />
+              </StackPanel>
+            </c:NineSliceFrame>
+          </StackPanel>
+          <c:NineSliceFrame Grid.Column="2"
+                            Classes="card"
+                            Padding="24,20"
+                            VerticalAlignment="Top"
+                            IsVisible="{Binding !StandardRules}">
+            <StackPanel Spacing="10">
+              <c:HeadingText Text="Your First Path" Classes="h2" />
+              <TextBlock Classes="body"
+                         Text="Choose a target on the right. Drag across numbers that touch, then lift your finger or release the mouse to try your answer." />
+              <TextBlock Classes="body" Text="Use Hint to light a starting tile. You can try again as often as you like." />
+            </StackPanel>
+          </c:NineSliceFrame>
+        </Grid>
+      </ScrollViewer>
+      <Grid Grid.Row="1" IsVisible="{Binding Playing}" ColumnDefinitions="1*,12,2.45*,12,1.05*" VerticalAlignment="Stretch">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" VerticalAlignment="Top">
+          <c:NineSliceFrame Classes="panel" Padding="17,18">
+            <StackPanel Spacing="8">
+              <TextBlock Text="{Binding BoardLabel}" Classes="caption felt" />
+              <TextBlock Text="Score" Classes="caption felt" Margin="0,6,0,0" />
+              <TextBlock Text="{Binding Score}" Classes="figure felt" />
+              <TextBlock Text="{Binding ClockText}" Classes="score felt" AutomationProperties.Name="Round clock" />
+              <TextBlock Text="{Binding RoundTip}" Classes="body felt" Margin="0,4" />
+              <Button Content="Hint"
+                      Classes="secondary"
+                      Command="{Binding HintCommand}"
+                      IsVisible="{Binding CanHint}"
+                      HorizontalAlignment="Stretch" />
+              <Button Content="Pause" Classes="secondary" Command="{Binding PauseCommand}" HorizontalAlignment="Stretch" />
+            </StackPanel>
+          </c:NineSliceFrame>
+        </ScrollViewer>
+        <Grid x:Name="BoardSpace" Grid.Column="2" SizeChanged="OnBoardSpaceChanged">
+          <c:NineSliceFrame x:Name="Tray"
+                            Classes="tray"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Top"
+                            Padding="10">
+            <c:NineSliceFrame x:Name="InnerTray" Classes="tray-inner" Padding="8">
+              <Grid>
+                <ItemsControl x:Name="Board"
+                              ItemsSource="{Binding Tiles}"
+                              Background="Transparent"
+                              KeyDown="OnBoardKey"
+                              LostFocus="OnBoardFocusLost"
+                              KeyboardNavigation.TabNavigation="Once"
+                              PointerPressed="OnPressed"
+                              PointerMoved="OnMoved"
+                              PointerReleased="OnReleased"
+                              PointerCaptureLost="OnLost">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <UniformGrid Columns="{Binding Columns}" Rows="{Binding Columns}" />
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:MathTileViewModel">
+                      <Border Classes="cell"
+                              Tag="{Binding}"
+                              Focusable="{Binding !Cell.IsBlocked}"
+                              AutomationProperties.Name="{Binding SpokenName}"
+                              BorderThickness="3"
+                              CornerRadius="9"
+                              FocusAdorner="{x:Null}"
+                              Background="Transparent">
+                        <c:NineSliceFrame Classes="tile"
+                                          Classes.selected="{Binding Selected}"
+                                          Classes.lit="{Binding Hint}"
+                                          Classes.blocked="{Binding Cell.IsBlocked}"
+                                          IsHitTestVisible="False">
+                          <Grid>
+                            <c:TileGlyph Classes="tile-letter"
+                                         Classes.selected="{Binding Selected}"
+                                         Text="{Binding Cell.Letter}"
+                                         FontSize="{Binding $parent[ItemsControl].FontSize}"
+                                         HorizontalAlignment="Center"
+                                         VerticalAlignment="Center" />
+                            <TextBlock Text="⊘"
+                                       IsVisible="{Binding Cell.IsBlocked}"
+                                       FontSize="{StaticResource SectionTextSize}"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding ValueLabel}"
+                                       Classes="caption"
+                                       HorizontalAlignment="Right"
+                                       VerticalAlignment="Bottom"
+                                       Margin="0,0,6,4" />
+                            <TextBlock Text="{Binding Step}"
+                                       Classes="caption"
+                                       IsVisible="{Binding Selected}"
+                                       HorizontalAlignment="Left"
+                                       VerticalAlignment="Top"
+                                       Margin="6,2,0,0" />
+                            <TextBlock Text="★" IsVisible="{Binding Hint}" HorizontalAlignment="Right" Margin="0,2,6,0" />
+                          </Grid>
+                        </c:NineSliceFrame>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <c:MathTraceLayer x:Name="TraceLayer" IsHitTestVisible="False" />
+              </Grid>
+            </c:NineSliceFrame>
+          </c:NineSliceFrame>
+        </Grid>
+        <c:NineSliceFrame Grid.Column="4" Classes="panel" Padding="17,18" MaxHeight="490" VerticalAlignment="Top">
+          <Grid RowDefinitions="Auto,Auto,Auto,Auto,*">
+            <TextBlock Text="{Binding GoalTitle}" Classes="h2 felt" />
+            <ItemsControl Grid.Row="1" ItemsSource="{Binding TargetLabels}" Margin="0,6,0,0">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <WrapPanel />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                  <Border CornerRadius="8"
+                          Background="{DynamicResource SurfaceBrush}"
+                          Padding="6,3"
+                          MinWidth="32"
+                          Margin="2">
+                    <TextBlock Text="{Binding}"
+                               Classes="title"
+                               TextAlignment="Center"
+                               Foreground="{DynamicResource TextStrongBrush}" />
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Grid.Row="2" Text="{Binding Progress}" Classes="body felt" Margin="0,8,0,10" />
+            <TextBlock Grid.Row="3" Text="Your Finds" Classes="caption felt" IsVisible="{Binding !!Finds.Count}" />
+            <ScrollViewer Grid.Row="4" MaxHeight="215" HorizontalScrollBarVisibility="Disabled">
+              <ItemsControl ItemsSource="{Binding Finds}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="x:String">
+                    <TextBlock Text="{Binding}" Classes="body felt" Margin="0,4" />
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </ScrollViewer>
+          </Grid>
+        </c:NineSliceFrame>
+      </Grid>
+      <c:NineSliceFrame Grid.Row="1"
+                        IsVisible="{Binding Paused}"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Classes="panel"
+                        Padding="32,24">
+        <StackPanel Spacing="12" Width="292">
+          <c:HeadingText Text="Paused" Classes="h1" HorizontalAlignment="Center" />
+          <TextBlock Text="{Binding Progress}" Classes="body felt" HorizontalAlignment="Center" />
+          <TextBlock Text="Drag through touching tiles and release. With a keyboard, move with arrows, select with Space and submit with Enter."
+                     Classes="body felt"
+                     TextAlignment="Center" />
+          <Button x:Name="ResumeButton"
+                  Content="Resume"
+                  Classes="primary"
+                  Command="{Binding ResumeCommand}"
+                  HorizontalAlignment="Stretch" />
+          <Button Content="Finish Round"
+                  Classes="secondary"
+                  Command="{Binding FinishCommand}"
+                  HorizontalAlignment="Stretch" />
+        </StackPanel>
+      </c:NineSliceFrame>
+      <ScrollViewer Grid.Row="1"
+                    IsVisible="{Binding Results}"
+                    VerticalAlignment="Center"
+                    HorizontalScrollBarVisibility="Disabled">
+        <c:NineSliceFrame Classes="panel" Padding="30,24" MaxWidth="570" Margin="4">
+          <StackPanel Spacing="10">
+            <c:HeadingText Text="{Binding ResultTitle}" Classes="h1" HorizontalAlignment="Center" />
+            <TextBlock Text="{Binding BoardLabel}" Classes="caption felt" HorizontalAlignment="Center" />
+            <TextBlock Text="{Binding ScoreText}" Classes="figure felt" HorizontalAlignment="Center" />
+            <TextBlock Text="{Binding Progress}" Classes="body felt" HorizontalAlignment="Center" />
+            <TextBlock Classes="code felt"
+                       HorizontalAlignment="Center"
+                       Text="{Binding BoardCode}"
+                       IsVisible="{Binding CanShare}" />
+            <Button Content="Copy Result and Code"
+                    Command="{Binding ShareCommand}"
+                    Classes="secondary"
+                    IsVisible="{Binding CanShare}"
+                    HorizontalAlignment="Stretch" />
+            <Button Content="Retry Save"
+                    Command="{Binding RetryCommand}"
+                    Classes="secondary"
+                    IsVisible="{Binding SaveFailed}"
+                    HorizontalAlignment="Stretch" />
+            <Button x:Name="NextButton"
+                    Content="Choose Another Puzzle"
+                    Command="{Binding SetupCommand}"
+                    Classes="primary"
+                    IsEnabled="{Binding Ready}"
+                    HorizontalAlignment="Stretch" />
+          </StackPanel>
+        </c:NineSliceFrame>
+      </ScrollViewer>
+      <!-- As wide as the setup's cards, so Back lines up under them. -->
+      <Grid Grid.Row="2" MinHeight="50" ColumnDefinitions="Auto,*,Auto" MaxWidth="1040" Margin="4,8,4,0">
+        <Button Content="Back to Play"
+                x:Name="BackButton"
+                MinWidth="146"
+                VerticalAlignment="Center"
+                IsVisible="{Binding IsSetup}"
+                Classes="secondary"
+                Command="{Binding BackCommand}"
+                IsEnabled="{Binding Ready}" />
+        <c:NineSliceFrame Grid.Column="1"
+                          Classes="card"
+                          MaxWidth="670"
+                          Margin="8,0"
+                          Padding="18,10"
+                          HorizontalAlignment="Center"
+                          IsVisible="{Binding StatusText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+          <TextBlock Text="{Binding StatusText}"
+                     Classes="reading"
+                     TextAlignment="Center"
+                     AutomationProperties.LiveSetting="Polite" />
+        </c:NineSliceFrame>
+      </Grid>
+    </Grid>
+  </Grid>
+</UserControl>

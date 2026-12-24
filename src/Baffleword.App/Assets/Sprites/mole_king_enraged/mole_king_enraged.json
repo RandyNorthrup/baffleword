@@ -1,0 +1,321 @@
+{
+  "name": "mole_king_enraged",
+  "frame_width": 784,
+  "frame_height": 720,
+  "frame_count": 21,
+  "columns": 5,
+  "rows": 5,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 410.0,
+    "y": 662.0,
+    "kind": "ground_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Mole King enraged (phase 2, below half health), one sheet in two segments: play the transition (frames 1-9) once, then loop frames 10-21 as his idle for the rest of the fight. Transition: outrage, gathering fury, a stomp and roar with a golden power-up flash from the crown (frame 6: add a camera shake and a roar), then he settles into the enraged stance. Loop: the AI enraged stance animated procedurally with no redrawn frames: three heavy breaths, a tremble, the crown's pulsing glow and sparkles, a pulsing red-orange rage aura around his silhouette and puffs of steam from his head. Frame 1 is the idle pose (pixel-identical, pivot-aligned, to mole_king_idle_loop frame 1). From the loop, telegraph, hurt, attack and defeat cut in on their frame 2 (a pose change); keep a red-orange outer glow on him while they play in phase 2. Use frame_durations_ms (fps is a fallback).",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 410.0,
+    "y": 662.0,
+    "kind": "ground_center"
+  },
+  "suggested_duration_ms": 1830,
+  "frame_durations_ms": [
+    100,
+    70,
+    110,
+    90,
+    70,
+    70,
+    90,
+    100,
+    110,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85,
+    85
+  ],
+  "source": "anim/raw/mole-king-enraged-v3.png + picked/mole-king-model.png pose 1 + procedural",
+  "segments": {
+    "transition": [
+      1,
+      9
+    ],
+    "loop": [
+      10,
+      21
+    ]
+  },
+  "loop_segment": [
+    10,
+    21
+  ],
+  "rage_tell": "flushed red face (AI), pulsing red-orange aura, crown glow and sparkles, steam puffs",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI key poses registered on the back foot; procedural jolt, shake, power-up flash, rage aura, breathing, tremble, crown glow, sparkles and steam",
+    "ai_originals": [
+      {
+        "file": "raw/mole-king-enraged-v3.png",
+        "sha256": "f8eb28713eecd0be3daaec178d41ca66d7e07ca73f6c410ca384e21942bec494",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/mole-king-model.png",
+        "sha256": "9ab6b13ccd4f97d715a379c5a6ddab74ea56703e9d2765cccab021057eaecafb",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.25,
+  "joins": "every Mole King sheet is built on one shared canvas and then trimmed; align them on the pivot (ground_center: the point on the ground line between his feet in the idle pose) and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "mole_king_idle_loop",
+    "mole_king_telegraph",
+    "mole_king_attack",
+    "mole_king_hurt",
+    "mole_king_enraged",
+    "mole_king_defeat"
+  ],
+  "placement": "the boss stands in the scene above the board; put the pivot on the boss's ground line. Scale by (on-screen tile / tile_size_px) to keep the Fire Dragon's size relation, or by your boss area's height / boss_height_px",
+  "boss_height_px": 522,
+  "enraged_aura": {
+    "color": "#FF4824",
+    "rgb": [
+      255,
+      72,
+      36
+    ],
+    "strength": 0.43,
+    "strength_min": 0.32,
+    "strength_max": 0.54,
+    "pulse_period_ms": 510,
+    "spread_px": 10,
+    "blur_px": 14,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "mole_king_enraged frames 6-21"
+    ],
+    "why": "red-orange: the default rage colour, and it reads against the green meadow and on both themes"
+  },
+  "atlas": {
+    "pages": [
+      {
+        "file": "mole_king_enraged_p0.webp",
+        "width": 2840,
+        "height": 3040
+      }
+    ],
+    "frames": [
+      [
+        0,
+        1064,
+        2477,
+        540,
+        531,
+        151,
+        136
+      ],
+      [
+        0,
+        4,
+        2477,
+        521,
+        558,
+        163,
+        101
+      ],
+      [
+        0,
+        529,
+        2477,
+        531,
+        537,
+        156,
+        130
+      ],
+      [
+        0,
+        1608,
+        2477,
+        568,
+        481,
+        77,
+        186
+      ],
+      [
+        0,
+        2180,
+        2477,
+        568,
+        481,
+        80,
+        186
+      ],
+      [
+        0,
+        4,
+        4,
+        731,
+        702,
+        44,
+        9
+      ],
+      [
+        0,
+        739,
+        4,
+        711,
+        666,
+        55,
+        44
+      ],
+      [
+        0,
+        1454,
+        4,
+        710,
+        666,
+        61,
+        44
+      ],
+      [
+        0,
+        2168,
+        4,
+        668,
+        593,
+        9,
+        117
+      ],
+      [
+        0,
+        662,
+        1892,
+        655,
+        580,
+        43,
+        130
+      ],
+      [
+        0,
+        1325,
+        710,
+        658,
+        586,
+        41,
+        124
+      ],
+      [
+        0,
+        4,
+        710,
+        657,
+        589,
+        42,
+        121
+      ],
+      [
+        0,
+        665,
+        1303,
+        656,
+        584,
+        42,
+        126
+      ],
+      [
+        0,
+        1982,
+        1892,
+        653,
+        578,
+        44,
+        131
+      ],
+      [
+        0,
+        1985,
+        1303,
+        653,
+        582,
+        44,
+        127
+      ],
+      [
+        0,
+        665,
+        710,
+        656,
+        588,
+        42,
+        122
+      ],
+      [
+        0,
+        4,
+        1303,
+        657,
+        585,
+        42,
+        125
+      ],
+      [
+        0,
+        1321,
+        1892,
+        657,
+        580,
+        42,
+        130
+      ],
+      [
+        0,
+        1325,
+        1303,
+        656,
+        584,
+        42,
+        126
+      ],
+      [
+        0,
+        1987,
+        710,
+        653,
+        586,
+        44,
+        123
+      ],
+      [
+        0,
+        4,
+        1892,
+        654,
+        581,
+        43,
+        128
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "752b4c3b2aa168d718242e580c79b259cd65679b69562642c670454ec765ae78",
+    "json": "5c1cf50a18b7d0b02e7769985934a536206465d6b6ebb2c40cc460329e7fcabb"
+  },
+  "pack": "boss-mole-king"
+}

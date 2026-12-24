@@ -1,0 +1,13 @@
+<!-- SPDX-FileCopyrightText: 2025-2026 Randy Northrup -->
+<!-- SPDX-License-Identifier: MIT -->
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Baffleword.ArcadeJudge</RootNamespace>
+    <AssemblyName>Baffleword.ArcadeJudge</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Baffleword.Core/Baffleword.Core.csproj" />
+    <Content Include="../../src/Baffleword.App/Assets/WordLists/english.txt" Link="english.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

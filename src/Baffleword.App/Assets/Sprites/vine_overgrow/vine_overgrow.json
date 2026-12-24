@@ -1,0 +1,187 @@
+{
+  "name": "vine_overgrow",
+  "frame_width": 256,
+  "frame_height": 256,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 128.0,
+    "y": 128.0,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Wave-1 fix. Procedural growth (geodesic reveal along the vines) from ONE generated fully-overgrown frame, so no grown pixel ever disappears. The pilot's blurry flower spots are gone: the original flowers were replaced by exemplar leaf patches, and real AI bud-to-bloom sprites pop in as the vine reaches each spot, then open over the last frames. Play reversed for 'cut'. Last frame = static overgrown state.",
+  "tile_rect": [
+    32,
+    32,
+    192,
+    192
+  ],
+  "suggested_duration_ms": 1333,
+  "source": "pilot raw/vine_overgrow_v1.png (cell r3c3) + raw/vine_bloom_v1.png (bloom stages [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15])",
+  "reversible": true,
+  "atlas": {
+    "pages": [
+      {
+        "file": "vine_overgrow_p0.webp",
+        "width": 952,
+        "height": 916
+      }
+    ],
+    "frames": [
+      [
+        0,
+        705,
+        690,
+        212,
+        189,
+        15,
+        31
+      ],
+      [
+        0,
+        475,
+        690,
+        226,
+        206,
+        11,
+        26
+      ],
+      [
+        0,
+        240,
+        690,
+        231,
+        217,
+        11,
+        15
+      ],
+      [
+        0,
+        4,
+        690,
+        232,
+        220,
+        11,
+        15
+      ],
+      [
+        0,
+        4,
+        464,
+        232,
+        222,
+        11,
+        15
+      ],
+      [
+        0,
+        240,
+        464,
+        233,
+        222,
+        11,
+        15
+      ],
+      [
+        0,
+        477,
+        464,
+        233,
+        222,
+        11,
+        15
+      ],
+      [
+        0,
+        714,
+        464,
+        233,
+        222,
+        11,
+        15
+      ],
+      [
+        0,
+        478,
+        234,
+        233,
+        224,
+        11,
+        15
+      ],
+      [
+        0,
+        715,
+        234,
+        233,
+        224,
+        11,
+        15
+      ],
+      [
+        0,
+        241,
+        234,
+        233,
+        225,
+        11,
+        15
+      ],
+      [
+        0,
+        4,
+        4,
+        233,
+        226,
+        11,
+        15
+      ],
+      [
+        0,
+        241,
+        4,
+        233,
+        226,
+        11,
+        15
+      ],
+      [
+        0,
+        478,
+        4,
+        233,
+        226,
+        11,
+        15
+      ],
+      [
+        0,
+        715,
+        4,
+        233,
+        226,
+        11,
+        15
+      ],
+      [
+        0,
+        4,
+        234,
+        233,
+        226,
+        11,
+        15
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "27679fa8257199da08b4debea3cea947b99e22e90aece04b4412f51ae7898547",
+    "json": "ce709a180ab136a3fd50237b4a5382dcb9396cdc142d34346a249337f08c398c"
+  },
+  "pack": null
+}

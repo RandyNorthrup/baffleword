@@ -1,0 +1,195 @@
+{
+  "name": "dragon_landing_dust_back",
+  "frame_width": 640,
+  "frame_height": 448,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 16,
+  "loop": false,
+  "anchor": {
+    "x": 320.0,
+    "y": 266.9,
+    "kind": "impact_point"
+  },
+  "tile_size_px": 192,
+  "notes": "Dust burst and debris when the dragon touches down. Two layers of the same 16 frames: dragon_landing_dust_back (upper half of the ring, draw BEHIND the dragon) and dragon_landing_dust (draw IN FRONT). Start both on dragon_landing frame 5 with their pivot on the claw line, where the feet meet the board: the dragon's pivot + offset_from_dragon_pivot_px (160 px straight down at sheet scale; scale it with the dragon). They keep playing over dragon_idle_loop. The preview shows landing + dust running into the idle loop. This is the BACK layer.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 320.0,
+    "y": 266.9,
+    "kind": "impact_point"
+  },
+  "suggested_duration_ms": 1000,
+  "pair": "dragon_landing_dust",
+  "source": "raw/dragon_landing_dust_v1.png",
+  "scale_from_source": 1.6,
+  "play_on": "dragon_landing impact_frame (5)",
+  "place": "pivot on the dragon's claw line: dragon pivot + offset_from_dragon_pivot_px",
+  "offset_from_dragon_pivot_px": [
+    0,
+    160
+  ],
+  "atlas": {
+    "pages": [
+      {
+        "file": "dragon_landing_dust_back_p0.webp",
+        "width": 1192,
+        "height": 1492
+      }
+    ],
+    "frames": [
+      [
+        0,
+        392,
+        1403,
+        311,
+        49,
+        172,
+        232
+      ],
+      [
+        0,
+        567,
+        937,
+        510,
+        157,
+        55,
+        124
+      ],
+      [
+        0,
+        600,
+        503,
+        568,
+        216,
+        29,
+        65
+      ],
+      [
+        0,
+        4,
+        4,
+        598,
+        255,
+        19,
+        26
+      ],
+      [
+        0,
+        4,
+        503,
+        592,
+        234,
+        31,
+        47
+      ],
+      [
+        0,
+        606,
+        4,
+        582,
+        236,
+        28,
+        45
+      ],
+      [
+        0,
+        595,
+        263,
+        593,
+        235,
+        25,
+        46
+      ],
+      [
+        0,
+        4,
+        263,
+        587,
+        236,
+        28,
+        45
+      ],
+      [
+        0,
+        4,
+        741,
+        568,
+        192,
+        47,
+        89
+      ],
+      [
+        0,
+        4,
+        937,
+        559,
+        178,
+        42,
+        103
+      ],
+      [
+        0,
+        4,
+        1119,
+        556,
+        149,
+        59,
+        132
+      ],
+      [
+        0,
+        4,
+        1272,
+        539,
+        127,
+        57,
+        154
+      ],
+      [
+        0,
+        576,
+        741,
+        541,
+        180,
+        36,
+        101
+      ],
+      [
+        0,
+        564,
+        1119,
+        498,
+        144,
+        58,
+        137
+      ],
+      [
+        0,
+        547,
+        1272,
+        462,
+        105,
+        77,
+        176
+      ],
+      [
+        0,
+        4,
+        1403,
+        384,
+        83,
+        112,
+        198
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "ad88ebe76c10595627b8443f712d4f48a0b6283d4c0966c9102778a2e1f0b918",
+    "json": "b4814c00725bdad5889330721afe43f73af28f6822f258c2f8b0d4494ee15bff"
+  },
+  "pack": "visitor-dragon"
+}

@@ -1,0 +1,741 @@
+{
+  "name": "steampunk_robot_defeat",
+  "frame_width": 848,
+  "frame_height": 704,
+  "frame_count": 31,
+  "columns": 6,
+  "rows": 6,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 416.0,
+    "y": 634.0,
+    "kind": "ground_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Gearmaster defeat: the exit (about 2.8 s). The final word knocks it out (frame 2: white hit flash; add a hit-stop, a camera shake and the KO sound): it jolts with a spring and a cog popping out of its dome, winds down and slumps sitting, its eyes dark and its key stopped. A round brass floor hatch appears under it and its two doors slide open; after a beat it descends smoothly through the hatch like a lift going down (its pose moved down and clipped at the hatch's near edge), then the doors slide shut, a puff of steam escapes and the hatch fades away. The last frame is empty. Frame 1 is the idle pose (pixel-identical, pivot-aligned, to steampunk_robot_idle_loop frame 1). Use frame_durations_ms.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 416.0,
+    "y": 634.0,
+    "kind": "ground_center"
+  },
+  "suggested_duration_ms": 2820,
+  "frame_durations_ms": [
+    90,
+    60,
+    90,
+    70,
+    170,
+    170,
+    70,
+    110,
+    70,
+    70,
+    70,
+    70,
+    150,
+    75,
+    75,
+    75,
+    75,
+    75,
+    75,
+    75,
+    75,
+    75,
+    75,
+    80,
+    80,
+    90,
+    90,
+    90,
+    90,
+    90,
+    200
+  ],
+  "source": "anim/raw/steampunk-robot-defeat-v2.png, anim/raw/steampunk-robot-defeat-v1.png + picked model sheet",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI key poses registered on the planted back foot; procedural hit flash and slump squash; the AI floor hatch (defeat v1 pose 6) with procedural sliding brass doors; the smooth descent (the slumped pose translated down and clipped at the hatch's near edge, between its back and front layers) and puffs of steam",
+    "ai_originals": [
+      {
+        "file": "raw/steampunk-robot-defeat-v2.png",
+        "sha256": "2736e4e2562ddf27c5ea15b37dcf75daf77e91abd89eb0c10b8140a24765e4c6",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "raw/steampunk-robot-defeat-v1.png",
+        "sha256": "f22bb48ff306e4b54e61d72fedc109d0d1560fb4463b6fb9fc8d6ded66140e4d",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/steampunk-robot-model.png",
+        "sha256": "d87d1518426844eec0066f471044010d0ca0d4094119f6f6a27766dd8c4952f2",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.35,
+  "joins": "every Gearmaster sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "steampunk_robot_idle_loop",
+    "steampunk_robot_telegraph",
+    "steampunk_robot_attack",
+    "steampunk_robot_hurt",
+    "steampunk_robot_enraged",
+    "steampunk_robot_defeat"
+  ],
+  "placement": "the boss stands in the scene above the board, facing left; put the pivot (ground_center: the ground line under its idle pose's centre) on the boss's ground line and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 535,
+  "boss_width_px": 556,
+  "enraged_aura": {
+    "color": "#FF7A2E",
+    "rgb": [
+      255,
+      122,
+      46
+    ],
+    "strength": 0.46,
+    "strength_min": 0.32,
+    "strength_max": 0.6,
+    "pulse_period_ms": 600,
+    "spread_px": 10,
+    "blur_px": 15,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "steampunk_robot_enraged frames 6-end"
+    ],
+    "why": "furnace orange, the glow of its overheating copper plates, with a steady engine-like pulse; it reads against the warm foundry because it is far more saturated than the scene's golds"
+  },
+  "segments": {
+    "knockout": [
+      1,
+      4
+    ],
+    "wound_down": [
+      5,
+      6
+    ],
+    "hatch_opens": [
+      7,
+      13
+    ],
+    "descent": [
+      14,
+      23
+    ],
+    "hatch_closes": [
+      24,
+      30
+    ],
+    "empty": [
+      31,
+      31
+    ]
+  },
+  "exit": "the last frame is empty: the boss has left the scene",
+  "atlas": {
+    "pages": [
+      {
+        "file": "steampunk_robot_defeat_p0.webp",
+        "width": 3116,
+        "height": 3640
+      }
+    ],
+    "frames": [
+      [
+        0,
+        555,
+        1859,
+        565,
+        542,
+        134,
+        95
+      ],
+      [
+        0,
+        4,
+        4,
+        624,
+        627,
+        206,
+        10
+      ],
+      [
+        0,
+        632,
+        4,
+        624,
+        627,
+        212,
+        6
+      ],
+      [
+        0,
+        1124,
+        1859,
+        569,
+        509,
+        70,
+        128
+      ],
+      [
+        0,
+        2131,
+        1247,
+        547,
+        547,
+        88,
+        90
+      ],
+      [
+        0,
+        4,
+        1859,
+        547,
+        547,
+        88,
+        90
+      ],
+      [
+        0,
+        1260,
+        4,
+        705,
+        608,
+        12,
+        90
+      ],
+      [
+        0,
+        1969,
+        4,
+        705,
+        608,
+        12,
+        90
+      ],
+      [
+        0,
+        4,
+        635,
+        705,
+        608,
+        12,
+        90
+      ],
+      [
+        0,
+        713,
+        635,
+        705,
+        608,
+        12,
+        90
+      ],
+      [
+        0,
+        1422,
+        635,
+        705,
+        608,
+        12,
+        90
+      ],
+      [
+        0,
+        2131,
+        635,
+        705,
+        608,
+        12,
+        90
+      ],
+      [
+        0,
+        4,
+        1247,
+        705,
+        608,
+        12,
+        90
+      ],
+      [
+        0,
+        713,
+        1247,
+        705,
+        592,
+        12,
+        106
+      ],
+      [
+        0,
+        1422,
+        1247,
+        705,
+        549,
+        12,
+        149
+      ],
+      [
+        0,
+        1697,
+        1859,
+        705,
+        485,
+        12,
+        213
+      ],
+      [
+        0,
+        713,
+        2410,
+        705,
+        407,
+        12,
+        291
+      ],
+      [
+        0,
+        2131,
+        2410,
+        705,
+        323,
+        12,
+        375
+      ],
+      [
+        0,
+        1422,
+        2832,
+        705,
+        240,
+        12,
+        458
+      ],
+      [
+        0,
+        2131,
+        2832,
+        705,
+        240,
+        12,
+        458
+      ],
+      [
+        0,
+        4,
+        3151,
+        705,
+        240,
+        12,
+        458
+      ],
+      [
+        0,
+        713,
+        3151,
+        705,
+        240,
+        12,
+        458
+      ],
+      [
+        0,
+        1422,
+        3151,
+        705,
+        240,
+        12,
+        458
+      ],
+      [
+        0,
+        2131,
+        3151,
+        705,
+        240,
+        12,
+        458
+      ],
+      [
+        0,
+        4,
+        3395,
+        705,
+        240,
+        12,
+        458
+      ],
+      [
+        0,
+        713,
+        2832,
+        705,
+        264,
+        12,
+        434
+      ],
+      [
+        0,
+        4,
+        2832,
+        705,
+        315,
+        12,
+        383
+      ],
+      [
+        0,
+        1422,
+        2410,
+        705,
+        367,
+        12,
+        331
+      ],
+      [
+        0,
+        4,
+        2410,
+        705,
+        418,
+        12,
+        280
+      ],
+      [
+        0,
+        2406,
+        1859,
+        704,
+        461,
+        12,
+        237
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "c94125b63b7c61e42d51d0e14d4ff86020203f1f86b11141e42addc981801c79",
+    "json": "115d4c84ed87932f73d6b6d6c68754a7f9f1275e6a53bdf21fe19f38c2efe053"
+  },
+  "pack": "boss-steampunk-robot",
+  "aura": {
+    "color": "#FF7A2E",
+    "strength_min": 0.32,
+    "strength_max": 0.6,
+    "pulse_period_ms": 600,
+    "spread_px": 10,
+    "blur_px": 15,
+    "pad_px": 55,
+    "scale": 2,
+    "frame_width": 479,
+    "frame_height": 407,
+    "atlas": {
+      "pages": [
+        {
+          "file": "steampunk_robot_defeat_aura_p0.webp",
+          "width": 1884,
+          "height": 2016
+        }
+      ],
+      "frames": [
+        [
+          0,
+          4,
+          1080,
+          330,
+          319,
+          71,
+          51
+        ],
+        [
+          0,
+          4,
+          4,
+          360,
+          361,
+          107,
+          9
+        ],
+        [
+          0,
+          368,
+          4,
+          360,
+          361,
+          110,
+          7
+        ],
+        [
+          0,
+          338,
+          1080,
+          333,
+          302,
+          38,
+          68
+        ],
+        [
+          0,
+          1217,
+          725,
+          322,
+          321,
+          47,
+          49
+        ],
+        [
+          0,
+          1543,
+          725,
+          322,
+          321,
+          47,
+          49
+        ],
+        [
+          0,
+          4,
+          725,
+          399,
+          351,
+          10,
+          49
+        ],
+        [
+          0,
+          732,
+          4,
+          401,
+          352,
+          9,
+          49
+        ],
+        [
+          0,
+          1137,
+          4,
+          401,
+          352,
+          9,
+          49
+        ],
+        [
+          0,
+          4,
+          369,
+          401,
+          352,
+          9,
+          49
+        ],
+        [
+          0,
+          409,
+          369,
+          401,
+          352,
+          9,
+          49
+        ],
+        [
+          0,
+          814,
+          369,
+          401,
+          352,
+          9,
+          49
+        ],
+        [
+          0,
+          1219,
+          369,
+          401,
+          352,
+          9,
+          49
+        ],
+        [
+          0,
+          407,
+          725,
+          401,
+          344,
+          9,
+          57
+        ],
+        [
+          0,
+          812,
+          725,
+          401,
+          322,
+          9,
+          79
+        ],
+        [
+          0,
+          675,
+          1080,
+          401,
+          290,
+          9,
+          111
+        ],
+        [
+          0,
+          4,
+          1403,
+          401,
+          251,
+          9,
+          150
+        ],
+        [
+          0,
+          813,
+          1403,
+          401,
+          209,
+          9,
+          192
+        ],
+        [
+          0,
+          409,
+          1658,
+          401,
+          168,
+          9,
+          233
+        ],
+        [
+          0,
+          814,
+          1658,
+          401,
+          167,
+          9,
+          234
+        ],
+        [
+          0,
+          1219,
+          1658,
+          401,
+          167,
+          9,
+          234
+        ],
+        [
+          0,
+          4,
+          1842,
+          401,
+          167,
+          9,
+          234
+        ],
+        [
+          0,
+          409,
+          1842,
+          401,
+          167,
+          9,
+          234
+        ],
+        [
+          0,
+          814,
+          1842,
+          401,
+          167,
+          9,
+          234
+        ],
+        [
+          0,
+          1219,
+          1842,
+          401,
+          167,
+          9,
+          234
+        ],
+        [
+          0,
+          4,
+          1658,
+          401,
+          180,
+          9,
+          221
+        ],
+        [
+          0,
+          1218,
+          1403,
+          401,
+          205,
+          9,
+          196
+        ],
+        [
+          0,
+          409,
+          1403,
+          400,
+          230,
+          9,
+          171
+        ],
+        [
+          0,
+          1479,
+          1080,
+          399,
+          254,
+          10,
+          146
+        ],
+        [
+          0,
+          1080,
+          1080,
+          395,
+          270,
+          12,
+          128
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "name": "clock_bonus",
+  "frame_width": 208,
+  "frame_height": 208,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 18,
+  "loop": false,
+  "anchor": {
+    "x": 104.0,
+    "y": 104.0,
+    "kind": "dial_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Clock tile used (+time): the hand spins into a blur, the dial glows cyan, then a time-ripple ring with clock ticks bursts out and the watch dissolves into cyan/gold sparkles. Frame 1 is pixel-identical to clock_tick_loop frame 1 (badge scale: watch body = 50% of tile_size_px). Pair with a HUD time pop. The watch shrinks ~30% at the release flash (frame 5), which reads as a recoil.",
+  "source": "raw/clock_bonus_v1.png",
+  "tile_rect": [
+    8,
+    8,
+    192,
+    192
+  ],
+  "suggested_duration_ms": 889,
+  "atlas": {
+    "pages": [
+      {
+        "file": "clock_bonus_p0.webp",
+        "width": 512,
+        "height": 592
+      }
+    ],
+    "frames": [
+      [
+        0,
+        267,
+        323,
+        100,
+        127,
+        54,
+        27
+      ],
+      [
+        0,
+        144,
+        323,
+        119,
+        130,
+        43,
+        31
+      ],
+      [
+        0,
+        301,
+        167,
+        140,
+        138,
+        34,
+        36
+      ],
+      [
+        0,
+        4,
+        461,
+        137,
+        124,
+        36,
+        46
+      ],
+      [
+        0,
+        4,
+        4,
+        157,
+        159,
+        24,
+        25
+      ],
+      [
+        0,
+        165,
+        4,
+        146,
+        157,
+        31,
+        26
+      ],
+      [
+        0,
+        4,
+        167,
+        151,
+        152,
+        28,
+        28
+      ],
+      [
+        0,
+        315,
+        4,
+        154,
+        155,
+        28,
+        26
+      ],
+      [
+        0,
+        159,
+        167,
+        138,
+        140,
+        35,
+        34
+      ],
+      [
+        0,
+        4,
+        323,
+        136,
+        134,
+        36,
+        37
+      ],
+      [
+        0,
+        145,
+        461,
+        128,
+        121,
+        40,
+        43
+      ],
+      [
+        0,
+        371,
+        323,
+        94,
+        125,
+        57,
+        42
+      ],
+      [
+        0,
+        277,
+        461,
+        83,
+        87,
+        66,
+        50
+      ],
+      [
+        0,
+        364,
+        461,
+        58,
+        50,
+        73,
+        72
+      ],
+      [
+        0,
+        426,
+        461,
+        47,
+        42,
+        78,
+        75
+      ],
+      [
+        0,
+        477,
+        461,
+        28,
+        30,
+        87,
+        72
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "8626653bcb3f8d4cab589f493eb5bcd2b47d8080a7a4b737b405ed21fbe8523e",
+    "json": "bfc00579f6352228917fdd4d3aa97fd24bfdd0143df636338cbb5e8ad08a104d"
+  },
+  "pack": null
+}

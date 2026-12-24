@@ -1,0 +1,187 @@
+{
+  "name": "frost_bloom",
+  "frame_width": 288,
+  "frame_height": 288,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 16,
+  "loop": false,
+  "anchor": {
+    "x": 144.0,
+    "y": 144.0,
+    "kind": "tile_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Frost forms over the tile: fern crystals grow in from the four corners along their branches, then the slab crystallises from the rim inward. The last frame is pixel-identical to ice_shatter frame 1 (the frozen state), so it hands off to ice_crack_*, ice_melt and ice_shatter. Play reversed for a thaw.",
+  "tile_rect": [
+    48,
+    48,
+    192,
+    192
+  ],
+  "suggested_duration_ms": 1000,
+  "source": "raw/frost_ferns_v1.png (growth texture) + ice_shatter frame 1 (final state); procedural",
+  "reversible": true,
+  "atlas": {
+    "pages": [
+      {
+        "file": "frost_bloom_p0.webp",
+        "width": 836,
+        "height": 820
+      }
+    ],
+    "frames": [
+      [
+        0,
+        600,
+        619,
+        184,
+        183,
+        52,
+        53
+      ],
+      [
+        0,
+        402,
+        619,
+        194,
+        193,
+        47,
+        47
+      ],
+      [
+        0,
+        4,
+        420,
+        195,
+        195,
+        47,
+        46
+      ],
+      [
+        0,
+        203,
+        420,
+        195,
+        195,
+        47,
+        46
+      ],
+      [
+        0,
+        402,
+        420,
+        195,
+        195,
+        47,
+        46
+      ],
+      [
+        0,
+        601,
+        420,
+        195,
+        195,
+        47,
+        46
+      ],
+      [
+        0,
+        4,
+        619,
+        195,
+        195,
+        47,
+        46
+      ],
+      [
+        0,
+        203,
+        619,
+        195,
+        195,
+        47,
+        46
+      ],
+      [
+        0,
+        628,
+        212,
+        201,
+        199,
+        43,
+        45
+      ],
+      [
+        0,
+        4,
+        4,
+        204,
+        204,
+        42,
+        43
+      ],
+      [
+        0,
+        212,
+        4,
+        204,
+        204,
+        42,
+        43
+      ],
+      [
+        0,
+        420,
+        4,
+        204,
+        204,
+        42,
+        43
+      ],
+      [
+        0,
+        628,
+        4,
+        204,
+        204,
+        42,
+        43
+      ],
+      [
+        0,
+        4,
+        212,
+        204,
+        204,
+        42,
+        43
+      ],
+      [
+        0,
+        212,
+        212,
+        204,
+        204,
+        42,
+        43
+      ],
+      [
+        0,
+        420,
+        212,
+        204,
+        204,
+        42,
+        43
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "75cbb1819b35e52724b4ef7c93de462ea20085be8149f5f08368a99d0a1fe8a8",
+    "json": "d327c2880b21f5a0a5d22dd8ca40b54b35ad03be9b3692574b8cd6ee95c16017"
+  },
+  "pack": null
+}

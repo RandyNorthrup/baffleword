@@ -1,0 +1,330 @@
+{
+  "name": "mole_king_hurt",
+  "frame_width": 608,
+  "frame_height": 544,
+  "frame_count": 11,
+  "columns": 4,
+  "rows": 3,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 266.0,
+    "y": 532.0,
+    "kind": "ground_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Mole King hurt: the short recoil when the player's word lands (about 0.9 s). Frame 2 is the hit (impact_frame): a white flash on a squashed, struck pose; add a 40-60 ms hit-stop, a small camera shake and the damage number there. He is knocked back a little and settles (AI key poses: struck, recoil, dazed, recovering, an annoyed glare while he straightens his crown). Frames 1 and 11 are the idle pose (pixel-identical, pivot-aligned, to mole_king_idle_loop frame 1), so it returns straight to the idle loop. If words land faster than it plays, restart it from frame 2. Use frame_durations_ms.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 266.0,
+    "y": 532.0,
+    "kind": "ground_center"
+  },
+  "suggested_duration_ms": 910,
+  "frame_durations_ms": [
+    80,
+    60,
+    70,
+    80,
+    80,
+    80,
+    80,
+    90,
+    100,
+    90,
+    100
+  ],
+  "source": "anim/raw/mole-king-hurt-v3.png + picked/mole-king-model.png pose 1",
+  "impact_frame": 2,
+  "restart_frame": 2,
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI key poses registered on the back foot; procedural hit flash, squash and knock-back",
+    "ai_originals": [
+      {
+        "file": "raw/mole-king-hurt-v3.png",
+        "sha256": "1b71f11dc6bb5ba6c495bd19d9570e70bea03178ae121c1e98beaa47475ac2a7",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/mole-king-model.png",
+        "sha256": "9ab6b13ccd4f97d715a379c5a6ddab74ea56703e9d2765cccab021057eaecafb",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.25,
+  "joins": "every Mole King sheet is built on one shared canvas and then trimmed; align them on the pivot (ground_center: the point on the ground line between his feet in the idle pose) and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "mole_king_idle_loop",
+    "mole_king_telegraph",
+    "mole_king_attack",
+    "mole_king_hurt",
+    "mole_king_enraged",
+    "mole_king_defeat"
+  ],
+  "placement": "the boss stands in the scene above the board; put the pivot on the boss's ground line. Scale by (on-screen tile / tile_size_px) to keep the Fire Dragon's size relation, or by your boss area's height / boss_height_px",
+  "boss_height_px": 522,
+  "enraged_aura": {
+    "color": "#FF4824",
+    "rgb": [
+      255,
+      72,
+      36
+    ],
+    "strength": 0.43,
+    "strength_min": 0.32,
+    "strength_max": 0.54,
+    "pulse_period_ms": 510,
+    "spread_px": 10,
+    "blur_px": 14,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "mole_king_enraged frames 6-21"
+    ],
+    "why": "red-orange: the default rage colour, and it reads against the green meadow and on both themes"
+  },
+  "atlas": {
+    "pages": [
+      {
+        "file": "mole_king_hurt_p0.webp",
+        "width": 1664,
+        "height": 2060
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        4,
+        540,
+        531,
+        7,
+        6
+      ],
+      [
+        0,
+        552,
+        1554,
+        567,
+        478,
+        24,
+        58
+      ],
+      [
+        0,
+        556,
+        539,
+        547,
+        503,
+        46,
+        27
+      ],
+      [
+        0,
+        558,
+        1048,
+        549,
+        501,
+        52,
+        32
+      ],
+      [
+        0,
+        1111,
+        1048,
+        549,
+        501,
+        44,
+        36
+      ],
+      [
+        0,
+        1092,
+        4,
+        548,
+        505,
+        18,
+        32
+      ],
+      [
+        0,
+        4,
+        539,
+        548,
+        505,
+        12,
+        32
+      ],
+      [
+        0,
+        4,
+        1554,
+        544,
+        501,
+        14,
+        36
+      ],
+      [
+        0,
+        1107,
+        539,
+        550,
+        502,
+        8,
+        34
+      ],
+      [
+        0,
+        4,
+        1048,
+        550,
+        502,
+        8,
+        32
+      ],
+      [
+        0,
+        548,
+        4,
+        540,
+        531,
+        7,
+        6
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "3daf62b0961da2a83c4f475d807c066cfb60faa5103ca9198bb2d0de7e9de223",
+    "json": "f906831158ed3850454e7e74577cdf374a37994954e53128d7dac4109430e07b"
+  },
+  "pack": "boss-mole-king",
+  "aura": {
+    "color": "#FF4824",
+    "strength_min": 0.32,
+    "strength_max": 0.54,
+    "pulse_period_ms": 510,
+    "spread_px": 10,
+    "blur_px": 14,
+    "pad_px": 52,
+    "scale": 2,
+    "frame_width": 356,
+    "frame_height": 324,
+    "atlas": {
+      "pages": [
+        {
+          "file": "mole_king_hurt_aura_p0.webp",
+          "width": 976,
+          "height": 1216
+        }
+      ],
+      "frames": [
+        [
+          0,
+          4,
+          4,
+          315,
+          309,
+          7,
+          7
+        ],
+        [
+          0,
+          328,
+          916,
+          330,
+          284,
+          15,
+          33
+        ],
+        [
+          0,
+          642,
+          4,
+          319,
+          296,
+          26,
+          18
+        ],
+        [
+          0,
+          650,
+          617,
+          320,
+          294,
+          29,
+          20
+        ],
+        [
+          0,
+          4,
+          916,
+          320,
+          294,
+          25,
+          22
+        ],
+        [
+          0,
+          4,
+          317,
+          319,
+          296,
+          12,
+          20
+        ],
+        [
+          0,
+          327,
+          317,
+          319,
+          296,
+          9,
+          20
+        ],
+        [
+          0,
+          650,
+          317,
+          318,
+          295,
+          10,
+          22
+        ],
+        [
+          0,
+          4,
+          617,
+          319,
+          295,
+          8,
+          21
+        ],
+        [
+          0,
+          327,
+          617,
+          319,
+          295,
+          8,
+          20
+        ],
+        [
+          0,
+          323,
+          4,
+          315,
+          309,
+          7,
+          7
+        ]
+      ]
+    }
+  }
+}

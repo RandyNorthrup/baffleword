@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "medallion": "medallion.png",
+  "medallionGlow": "medallion-glow.png",
+  "ribbons": {
+    "crimson": {
+      "image": "ribbon-crimson.png",
+      "insets": [
+        154,
+        155
+      ]
+    },
+    "gold": {
+      "image": "ribbon-gold.png",
+      "insets": [
+        195,
+        195
+      ]
+    }
+  },
+  "rosettes": {
+    "crimson": "rosette-crimson.png",
+    "gold": "rosette-gold.png"
+  },
+  "confetti": {
+    "image": "confetti.png",
+    "columns": 4,
+    "rows": 2
+  }
+}

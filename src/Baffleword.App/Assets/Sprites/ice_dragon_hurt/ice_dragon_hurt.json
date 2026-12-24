@@ -1,0 +1,331 @@
+{
+  "name": "ice_dragon_hurt",
+  "frame_width": 656,
+  "frame_height": 608,
+  "frame_count": 11,
+  "columns": 4,
+  "rows": 3,
+  "order": "row-major",
+  "fps": 12,
+  "loop": false,
+  "anchor": {
+    "x": 324.0,
+    "y": 570.0,
+    "kind": "ground_center"
+  },
+  "tile_size_px": 192,
+  "notes": "Ice Dragon hurt: the short recoil when the player's word lands (about 0.9 s). Frame 2 is the hit (impact_frame): a white flash on a squashed, struck pose; add a 40-60 ms hit-stop, a small camera shake and the damage number there. It rears back, eyes shut, ice chips flying, staggers, shakes its head and settles with an icy glare and a puff of frost (AI key poses with a procedural knock-back). Frames 1 and 11 are the idle pose (pixel-identical, pivot-aligned, to ice_dragon_idle_loop frame 1), so it returns straight to the idle loop. If words land faster than it plays, restart it from frame 2. Use frame_durations_ms.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 324.0,
+    "y": 570.0,
+    "kind": "ground_center"
+  },
+  "suggested_duration_ms": 910,
+  "frame_durations_ms": [
+    80,
+    60,
+    70,
+    80,
+    80,
+    80,
+    80,
+    90,
+    100,
+    90,
+    100
+  ],
+  "source": "anim/raw/ice-dragon-hurt-v1.png + picked model sheet",
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI key poses registered on the near hind foot; procedural hit flash, squash and knock-back",
+    "ai_originals": [
+      {
+        "file": "raw/ice-dragon-hurt-v1.png",
+        "sha256": "3e2406e03a3e687b8b66978ad51a95507474fcf72429a8f753f95ed0e8661207",
+        "c2pa_caBX": true
+      },
+      {
+        "file": "../picked/ice-dragon-model.png",
+        "sha256": "387a951d0383f51cffcb810b70b74ef9b2309623de991489ca5b5b5ef0fba6a4",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "facing": "left",
+  "scale_from_source": 1.5,
+  "joins": "every Ice Dragon sheet is built on one shared canvas and then trimmed; align them on the pivot and the shared frames match pixel for pixel",
+  "pivot_aligned_with": [
+    "ice_dragon_idle_loop",
+    "ice_dragon_telegraph",
+    "ice_dragon_attack",
+    "ice_dragon_hurt",
+    "ice_dragon_enraged",
+    "ice_dragon_defeat"
+  ],
+  "placement": "the boss stands in the scene above the board, facing left; put the pivot (ground_center: the ground line under its idle pose's centre) on the boss's ground line and scale by on-screen tile / tile_size_px, or by your boss area's height / boss_height_px",
+  "boss_height_px": 499,
+  "boss_width_px": 528,
+  "enraged_aura": {
+    "color": "#7FDBFF",
+    "rgb": [
+      127,
+      219,
+      255
+    ],
+    "strength": 0.47,
+    "strength_min": 0.34,
+    "strength_max": 0.6,
+    "pulse_period_ms": 900,
+    "spread_px": 10,
+    "blur_px": 15,
+    "draw": "an outer glow BEHIND the sprite: dilate the frame's alpha by spread_px, Gaussian-blur it by blur_px (sigma), tint it with color and multiply by alpha = strength_min + (strength_max - strength_min) * (0.5 + 0.5 * sin(2 * pi * t / pulse_period_ms)); scale spread_px and blur_px with the sprite",
+    "when": "phase 2 (below half health), on every sheet of the boss",
+    "baked_into": [
+      "ice_dragon_enraged frames 6-end"
+    ],
+    "why": "icy blue-white, as the coordinator suggested: a cold, slow pulse that matches its glowing crystal spikes; a little more saturated than white so it still reads on the snowy Glacier Peaks scene"
+  },
+  "impact_frame": 2,
+  "restart_frame": 2,
+  "atlas": {
+    "pages": [
+      {
+        "file": "ice_dragon_hurt_p0.webp",
+        "width": 1764,
+        "height": 2096
+      }
+    ],
+    "frames": [
+      [
+        0,
+        520,
+        572,
+        539,
+        509,
+        52,
+        86
+      ],
+      [
+        0,
+        543,
+        4,
+        556,
+        535,
+        81,
+        43
+      ],
+      [
+        0,
+        4,
+        4,
+        535,
+        564,
+        101,
+        9
+      ],
+      [
+        0,
+        1103,
+        4,
+        512,
+        533,
+        137,
+        41
+      ],
+      [
+        0,
+        4,
+        572,
+        512,
+        533,
+        129,
+        45
+      ],
+      [
+        0,
+        4,
+        1618,
+        563,
+        474,
+        59,
+        105
+      ],
+      [
+        0,
+        571,
+        1618,
+        563,
+        474,
+        53,
+        105
+      ],
+      [
+        0,
+        1172,
+        1109,
+        586,
+        479,
+        7,
+        120
+      ],
+      [
+        0,
+        4,
+        1109,
+        580,
+        505,
+        20,
+        90
+      ],
+      [
+        0,
+        588,
+        1109,
+        580,
+        505,
+        20,
+        88
+      ],
+      [
+        0,
+        1063,
+        572,
+        539,
+        509,
+        52,
+        86
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "e3f85cbd1b593fcfb2cd1ca418ffb115a39224688524872bfd031cfecb8e9eb1",
+    "json": "fa5ff385fced065835c8d2815cca0b1f1bcfdfbdb0f366a6a78913eddb04efe4"
+  },
+  "pack": "boss-ice-dragon",
+  "aura": {
+    "color": "#7FDBFF",
+    "strength_min": 0.34,
+    "strength_max": 0.6,
+    "pulse_period_ms": 900,
+    "spread_px": 10,
+    "blur_px": 15,
+    "pad_px": 55,
+    "scale": 2,
+    "frame_width": 383,
+    "frame_height": 359,
+    "atlas": {
+      "pages": [
+        {
+          "file": "ice_dragon_hurt_aura_p0.webp",
+          "width": 1024,
+          "height": 1236
+        }
+      ],
+      "frames": [
+        [
+          0,
+          312,
+          335,
+          315,
+          298,
+          32,
+          49
+        ],
+        [
+          0,
+          321,
+          4,
+          323,
+          313,
+          45,
+          27
+        ],
+        [
+          0,
+          4,
+          4,
+          313,
+          327,
+          55,
+          10
+        ],
+        [
+          0,
+          648,
+          4,
+          304,
+          310,
+          72,
+          26
+        ],
+        [
+          0,
+          4,
+          335,
+          304,
+          310,
+          68,
+          28
+        ],
+        [
+          0,
+          4,
+          949,
+          329,
+          282,
+          34,
+          57
+        ],
+        [
+          0,
+          337,
+          949,
+          329,
+          282,
+          31,
+          57
+        ],
+        [
+          0,
+          680,
+          649,
+          340,
+          284,
+          8,
+          65
+        ],
+        [
+          0,
+          4,
+          649,
+          334,
+          296,
+          17,
+          51
+        ],
+        [
+          0,
+          342,
+          649,
+          334,
+          296,
+          17,
+          50
+        ],
+        [
+          0,
+          631,
+          335,
+          315,
+          298,
+          32,
+          49
+        ]
+      ]
+    }
+  }
+}

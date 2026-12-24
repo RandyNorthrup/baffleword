@@ -1,0 +1,201 @@
+{
+  "name": "steampunk_robot_steam_burst",
+  "frame_width": 416,
+  "frame_height": 288,
+  "frame_count": 16,
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "fps": 16,
+  "loop": false,
+  "anchor": {
+    "x": 208.0,
+    "y": 222.0,
+    "kind": "impact_point"
+  },
+  "tile_size_px": 192,
+  "notes": "Gearmaster steam burst: a one-shot burst of white steam (16 frames at 16 fps, about 1 s): a sharp hiss, thick round billows rolling up and out, thinning into wisps; the last frame is one last faint wisp, so remove the overlay after it. The pivot is the burst point at its base. Play it at steampunk_robot_attack's fist_px from its impact_frame (the piston punch), and wherever the game wants a hiss of steam (a vent, the gear landing on the board); scale by on-screen tile / tile_size_px. The previews show it on a tile.",
+  "tile_rect": null,
+  "footprint": null,
+  "pivot": {
+    "x": 208.0,
+    "y": 222.0,
+    "kind": "impact_point"
+  },
+  "suggested_duration_ms": 1000,
+  "source": "anim/raw/steampunk-robot-steam_burst-v1.png",
+  "scale_from_source": 1.0,
+  "provenance": {
+    "kind": "derived",
+    "note": "This sheet is a DERIVED file: sliced, registered, resampled and composited from the AI originals listed here, plus procedural animation. The originals are kept byte-identical, with their C2PA caBX chunk, in anim/raw/ (and the model sheet in picked/); this re-encoded sheet carries no C2PA chunk of its own.",
+    "generator": "OpenAI image generation through the Codex CLI (codex-cli 0.159.0, the owner's ChatGPT sign-in)",
+    "how": "AI 4 x 4 effect sheet, split by components and registered on its impact point",
+    "ai_originals": [
+      {
+        "file": "raw/steampunk-robot-steam_burst-v1.png",
+        "sha256": "a02109517e056e76621e6141ac20555648cb33b344e58df3347cdb5f7ac414bf",
+        "c2pa_caBX": true
+      }
+    ]
+  },
+  "atlas": {
+    "pages": [
+      {
+        "file": "steampunk_robot_steam_burst_p0.webp",
+        "width": 788,
+        "height": 1072
+      }
+    ],
+    "frames": [
+      [
+        0,
+        4,
+        914,
+        136,
+        152,
+        143,
+        107
+      ],
+      [
+        0,
+        329,
+        709,
+        186,
+        177,
+        115,
+        89
+      ],
+      [
+        0,
+        4,
+        486,
+        303,
+        219,
+        51,
+        49
+      ],
+      [
+        0,
+        4,
+        4,
+        372,
+        242,
+        15,
+        29
+      ],
+      [
+        0,
+        380,
+        4,
+        341,
+        232,
+        35,
+        36
+      ],
+      [
+        0,
+        276,
+        250,
+        306,
+        229,
+        52,
+        39
+      ],
+      [
+        0,
+        4,
+        250,
+        268,
+        232,
+        83,
+        37
+      ],
+      [
+        0,
+        512,
+        486,
+        269,
+        212,
+        61,
+        57
+      ],
+      [
+        0,
+        311,
+        486,
+        197,
+        218,
+        112,
+        43
+      ],
+      [
+        0,
+        157,
+        709,
+        168,
+        195,
+        118,
+        65
+      ],
+      [
+        0,
+        519,
+        709,
+        140,
+        165,
+        127,
+        95
+      ],
+      [
+        0,
+        663,
+        709,
+        93,
+        162,
+        179,
+        97
+      ],
+      [
+        0,
+        289,
+        914,
+        68,
+        132,
+        173,
+        111
+      ],
+      [
+        0,
+        4,
+        709,
+        149,
+        201,
+        135,
+        42
+      ],
+      [
+        0,
+        144,
+        914,
+        66,
+        144,
+        182,
+        98
+      ],
+      [
+        0,
+        214,
+        914,
+        71,
+        133,
+        188,
+        109
+      ]
+    ]
+  },
+  "source_sha256": {
+    "png": "c2aecb3b529da05acbfdb956a31eb69ff7eff9d205c345bb75f7334c8dd07095",
+    "json": "9033cc1ac382a35d611520c5937e546a23bf1ff7c32e3a9637a1b8f65f6073aa"
+  },
+  "pack": "boss-steampunk-robot"
+}

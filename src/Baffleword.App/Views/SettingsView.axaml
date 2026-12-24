@@ -1,0 +1,233 @@
+<!-- SPDX-FileCopyrightText: 2025-2026 Randy Northrup -->
+<!-- SPDX-License-Identifier: MIT -->
+<UserControl x:Class="Baffleword.App.Views.SettingsView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:b="using:Baffleword.App.Behaviors"
+             xmlns:vm="using:Baffleword.App.ViewModels"
+             xmlns:controls="using:Baffleword.App.Controls"
+             xmlns:fxa="using:Baffleword.Fx.Avalonia"
+             x:DataType="vm:SettingsViewModel">
+  <UserControl.Styles>
+    <Style Selector="TextBlock.section">
+      <Setter Property="Margin" Value="0,0,0,8" />
+    </Style>
+    <Style Selector="Button.choice">
+      <Setter Property="Padding" Value="10,6" />
+      <Setter Property="MinHeight" Value="38" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+    </Style>
+  </UserControl.Styles>
+
+  <Grid RowDefinitions="Auto,*,Auto">
+    <fxa:LivingScene Grid.RowSpan="3" x:Name="Scene" Scene="{DynamicResource Look.Scene.Settings}" />
+
+    <controls:NineSliceFrame Grid.Row="0" Classes="plaque room-title">
+      <controls:HeadingText Text="Settings" Classes="h1" HorizontalAlignment="Center" />
+    </controls:NineSliceFrame>
+
+    <ScrollViewer Grid.Row="1"
+                  Classes="room-content"
+                  HorizontalScrollBarVisibility="Disabled"
+                  VerticalScrollBarVisibility="Auto">
+      <controls:NineSliceFrame Classes="card room-card"
+                               x:Name="SettingsCard"
+                               VerticalAlignment="Top">
+        <StackPanel>
+          <Grid ColumnDefinitions="*,36,*">
+            <StackPanel Grid.Column="0">
+              <TextBlock Text="Display" Classes="title section" />
+
+              <TextBlock Text="Display Mode"
+                         Classes="label"
+                         Margin="0,0,0,5" />
+              <UniformGrid Rows="1"
+                           Margin="0,0,0,10">
+                <Button Content="Fullscreen"
+                        x:Name="FullscreenButton"
+                        Command="{Binding UseFullscreenCommand}"
+                        Classes="secondary choice"
+                        Classes.mode-selected="{Binding IsFullscreenSelected}"
+                        Margin="0,0,3,0" />
+                <Button Content="Windowed"
+                        x:Name="WindowedButton"
+                        Command="{Binding UseWindowedCommand}"
+                        Classes="secondary choice"
+                        Classes.mode-selected="{Binding IsWindowedSelected}"
+                        Margin="3,0,3,0" />
+                <Button Content="Maximized"
+                        x:Name="MaximisedButton"
+                        Command="{Binding UseMaximisedCommand}"
+                        Classes="secondary choice"
+                        Classes.mode-selected="{Binding IsMaximisedSelected}"
+                        Margin="3,0,0,0" />
+              </UniformGrid>
+
+              <TextBlock Text="UI Size"
+                         Classes="label"
+                         Margin="0,0,0,5" />
+              <UniformGrid Rows="1"
+                           Margin="0,0,0,10">
+                <Button Content="Auto"
+                        x:Name="AutoUiSizeButton"
+                        Command="{Binding UseAutoUiSizeCommand}"
+                        Classes="secondary choice"
+                        Classes.mode-selected="{Binding IsAutoUiSizeSelected}"
+                        Margin="0,0,3,0" />
+                <Button Content="100%"
+                        Command="{Binding UseUiSize100Command}"
+                        Classes="secondary choice"
+                        Classes.mode-selected="{Binding IsUiSize100Selected}"
+                        Margin="3,0,3,0" />
+                <Button Content="125%"
+                        Command="{Binding UseUiSize125Command}"
+                        Classes="secondary choice"
+                        Classes.mode-selected="{Binding IsUiSize125Selected}"
+                        Margin="3,0,3,0" />
+                <Button Content="150%"
+                        Command="{Binding UseUiSize150Command}"
+                        Classes="secondary choice"
+                        Classes.mode-selected="{Binding IsUiSize150Selected}"
+                        Margin="3,0,0,0" />
+              </UniformGrid>
+              <TextBlock Text="F11 or Alt+Enter switches fullscreen on any screen."
+                         Classes="caption"
+                         TextWrapping="Wrap"
+                         Margin="0,-4,0,12" />
+
+              <TextBlock Text="Theme"
+                         Classes="label"
+                         Margin="0,0,0,5" />
+              <UniformGrid Rows="1"
+                           Margin="0,0,0,10">
+                <Button Content="System"
+                        Command="{Binding UseSystemThemeCommand}"
+                        Classes="secondary choice"
+                        Classes.mode-selected="{Binding IsSystemThemeSelected}"
+                        Margin="0,0,3,0" />
+                <Button Content="Light"
+                        Command="{Binding UseLightThemeCommand}"
+                        Classes="secondary choice"
+                        Classes.mode-selected="{Binding IsLightThemeSelected}"
+                        Margin="3,0,3,0" />
+                <Button Content="Dark"
+                        Command="{Binding UseDarkThemeCommand}"
+                        Classes="secondary choice"
+                        Classes.mode-selected="{Binding IsDarkThemeSelected}"
+                        Margin="3,0,0,0" />
+              </UniformGrid>
+
+              <Button Classes="secondary" Content="Board Styles" Command="{Binding StylesCommand}"
+                      HorizontalAlignment="Stretch" Margin="0,4,0,12" />
+
+              <TextBlock Text="Effects Quality"
+                         Classes="label"
+                         Margin="0,0,0,5" />
+              <UniformGrid Rows="1"
+                           Margin="0,0,0,10">
+                <Button Content="Auto"
+                        Command="{Binding UseAutoQualityCommand}"
+                        Classes="secondary choice"
+                        Classes.mode-selected="{Binding IsAutoQualitySelected}"
+                        Margin="0,0,3,0" />
+                <Button Content="High"
+                        Command="{Binding UseHighQualityCommand}"
+                        Classes="secondary choice"
+                        Classes.mode-selected="{Binding IsHighQualitySelected}"
+                        Margin="3,0,3,0" />
+                <Button Content="Low"
+                        Command="{Binding UseLowQualityCommand}"
+                        Classes="secondary choice"
+                        Classes.mode-selected="{Binding IsLowQualitySelected}"
+                        Margin="3,0,0,0" />
+              </UniformGrid>
+
+              <CheckBox Content="Reduced Motion"
+                        IsChecked="{Binding IsReducedMotion}"
+                        Classes="themed" />
+              <TextBlock Text="Turns off shaking, flashes and moving scenes."
+                         Classes="caption"
+                         TextWrapping="Wrap"
+                         Margin="30,3,0,0" />
+            </StackPanel>
+
+            <StackPanel Grid.Column="2">
+              <TextBlock Text="Sound" Classes="title section" />
+
+              <!-- Each volume shows its value; a slider saves once, when it is let go (or stepped with a key), and the
+                   sound-effects slider plays the click there, at the new volume. -->
+              <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,3">
+                <TextBlock Text="Sound Effects Volume" Classes="label" />
+                <TextBlock Grid.Column="1"
+                           x:Name="SfxVolumeValue"
+                           Text="{Binding SfxVolumeText}"
+                           Classes="body strong" />
+              </Grid>
+              <Slider x:Name="SfxSlider"
+                      Minimum="0"
+                      Maximum="1"
+                      TickFrequency="0.1"
+                      SmallChange="0.05"
+                      LargeChange="0.1"
+                      Value="{Binding SfxVolume}"
+                      IsEnabled="{Binding CanAdjustSfxVolume}"
+                      Classes="themed"
+                      Margin="0,0,0,3" />
+              <CheckBox Content="Mute Sound Effects"
+                        IsChecked="{Binding IsSfxMuted}"
+                        Classes="themed"
+                        Margin="0,0,0,14" />
+
+              <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,3">
+                <TextBlock Text="Music Volume" Classes="label" />
+                <TextBlock Grid.Column="1"
+                           x:Name="MusicVolumeValue"
+                           Text="{Binding MusicVolumeText}"
+                           Classes="body strong" />
+              </Grid>
+              <Slider x:Name="MusicSlider"
+                      Minimum="0"
+                      Maximum="1"
+                      TickFrequency="0.1"
+                      SmallChange="0.05"
+                      LargeChange="0.1"
+                      Value="{Binding MusicVolume}"
+                      IsEnabled="{Binding CanAdjustMusicVolume}"
+                      Classes="themed"
+                      Margin="0,0,0,3" />
+              <CheckBox Content="Mute Music"
+                        IsChecked="{Binding IsMusicMuted}"
+                        Classes="themed" />
+
+              <TextBlock Text="Tutorial" Classes="title section" Margin="0,18,0,6" />
+              <Button Content="Replay the Tutorial"
+                      Command="{Binding ReplayTutorialCommand}"
+                      Classes="secondary"
+                      HorizontalAlignment="Left"
+                      x:Name="ReplayTutorialButton" />
+
+              <TextBlock Text="Arcade" Classes="title section" Margin="0,18,0,6" />
+              <Button Content="Show Intro Cards Again"
+                      Command="{Binding ShowIntroCardsAgainCommand}"
+                      Classes="secondary"
+                      HorizontalAlignment="Left"
+                      x:Name="ShowIntroCardsAgainButton" />
+              <TextBlock Text="{Binding IntroCardsText}"
+                         Classes="caption"
+                         TextWrapping="Wrap"
+                         IsVisible="{Binding IntroCardsText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                         Margin="0,6,0,0" />
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+      </controls:NineSliceFrame>
+    </ScrollViewer>
+
+    <Grid Grid.Row="2" Classes="room-footer">
+      <Button Content="Back"
+              Command="{Binding BackCommand}"
+              b:InitialFocus.IsPrimary="True"
+              Classes="secondary" />
+    </Grid>
+  </Grid>
+</UserControl>
