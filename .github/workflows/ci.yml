@@ -55,7 +55,7 @@ jobs:
           dotnet-version: "10.0.x"
 
       - name: Restore
-        run: dotnet restore
+        run: dotnet restore --locked-mode
 
       - name: Format check
         if: matrix.shard == 'rest'
@@ -248,7 +248,7 @@ jobs:
       # The left-out rule flags every SQL constant. The build's CA2100 checks real string building in SQL.
       - name: Semgrep
         run: |
-          python -m pip install --quiet --require-hashes --requirement tools/ci/requirements-semgrep.txt
+          python -m pip install --quiet --require-hashes --no-deps --requirement tools/ci/requirements-semgrep.txt
           semgrep scan --error --quiet --metrics=off \
             --exclude-rule csharp.lang.security.sqli.csharp-sqli.csharp-sqli \
             --config p/csharp --config p/typescript --config p/javascript --config p/python \
@@ -262,11 +262,15 @@ jobs:
         with:
           node-version: 24
 
-      - name: Markdown
+      - name: Install the linters
         working-directory: tools/ci
-        run: |
-          npm ci --no-fund --ignore-scripts
-          cd ../.. && tools/ci/node_modules/.bin/markdownlint-cli2
+        run: npm ci --no-fund --ignore-scripts
+
+      - name: Markdown
+        run: tools/ci/node_modules/.bin/markdownlint-cli2
+
+      - name: Duplicated code
+        run: tools/ci/node_modules/.bin/jscpd src server/src server/ArcadeJudge site tools build
 
   sign-off:
     name: Sign-off

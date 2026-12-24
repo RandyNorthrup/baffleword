@@ -51,11 +51,20 @@ public sealed class AboutRenderTests
                     Expect(heading.Text == "Third-Party Licenses", $"the heading names the licenses, not '{heading.Text}'");
                     Expect(shown.Any(t => t.Classes.Contains("notice-title") && t.Text == "Third-party notices"), "the notices' title shows");
                     Expect(shown.Any(t => t.Classes.Contains("notice-section")), "the notices' sections show");
-                    Expect(shown.Any(t => t.Classes.Contains("notice-cell-header")) && shown.Any(t => t.Classes.Contains("notice-text")), "the notices' tables and text show");
+                    Expect(shown.Any(t => t.Classes.Contains("notice-text")), "the notices' text shows");
                     Expect(!shown.Any(t => t.Text!.StartsWith("Lilita One", StringComparison.Ordinal)), "the credits make way for the notices");
                     Expect(scroller.Offset.Y < 0.5, "the notices start at their top");
                     double lowest = shown.Where(t => scroller.IsVisualAncestorOf(t)).Max(t => t.TranslatePoint(new Point(0, t.Bounds.Height), scroller)!.Value.Y);
                     Expect(lowest > scroller.Bounds.Height - 40, $"the notices fill the page to its foot, not only to {lowest:0} of {scroller.Bounds.Height:0}");
+
+                    // On a small window the first table starts below the fold.
+                    for (int page = 0; page < 3 && !Visible(window).Any(t => t.Classes.Contains("notice-cell-header")); page++)
+                    {
+                        scroller.Offset += new Vector(0, scroller.Viewport.Height);
+                        RenderHost.Pump(4);
+                    }
+
+                    Expect(Visible(window).Any(t => t.Classes.Contains("notice-cell-header")), "the notices' first table shows within three pages");
 
                     scroller.Offset = new Vector(0, scroller.Extent.Height);
                     RenderHost.Pump(4);

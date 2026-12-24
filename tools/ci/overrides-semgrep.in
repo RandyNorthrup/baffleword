@@ -1,0 +1,3 @@
+# Semgrep still asks for older releases of these, which have known vulnerabilities.
+mcp>=1.30.0,<2
+wcmatch>=13.0.0

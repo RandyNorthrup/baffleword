@@ -11,9 +11,10 @@
     "deploy": "npm run judge:publish && wrangler d1 migrations apply DB --remote && wrangler deploy"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "5.20261125.1",
+    "@cloudflare/workers-types": "5.20261217.1",
+    "fast-check": "5.0.1",
     "typescript": "6.0.3",
-    "vitest": "5.0.3",
-    "wrangler": "4.168.0"
+    "vitest": "5.1.2",
+    "wrangler": "4.177.0"
   }
 }
