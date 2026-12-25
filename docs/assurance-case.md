@@ -41,7 +41,7 @@ problem.
 | Harassment | Quick messages are preset. Free text needs friendship and consent on both sides, and goes through moderation. Players can block and report. |
 | Script injection on the website | Text is escaped, and the content security policy allows no inline code: only the site's own scripts and, on the account page, Cloudflare's bot check. |
 | A malicious change or dependency | Protected branch and tags, review, required checks, CodeQL, secret scanning, dependency review, and versions pinned by lock file, commit or digest. |
-| A build is tampered with | GitHub Actions builds from the tag with minimal rights. Every file has a checksum and a signed provenance statement. Published releases can't be changed. |
+| A build is tampered with | GitHub Actions builds from the tag with minimal rights. Every file has a checksum and a signed provenance statement. The Windows programs are signed in a job that runs nothing from the repository. Published releases can't be changed. |
 
 ## Design principles
 
@@ -69,8 +69,8 @@ problem.
 
 ## What remains
 
-- **The programs aren't signed** with a Windows or Apple certificate, so the system can't tell the player who made them.
-  Checksums and provenance statements make up for this only for players who check them.
+- **The Mac app isn't signed** with an Apple certificate, so macOS can't tell the player who made it. Checksums and
+  provenance statements make up for this only for players who check them.
 - **One maintainer.** Nobody else reviews the maintainer's own changes. Automated checks, public history and protected
   tags reduce the risk but don't remove it.
 - **Help from outside.** A player can still use a solver next to the game. The server sees only unlikely results.

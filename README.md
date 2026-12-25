@@ -31,10 +31,12 @@
 Unpack the download and start **Baffleword**. There is nothing to install, no account to make and nothing to pay.
 Your progress is kept in your user profile, so a new version picks it up.
 
-The programs aren't signed with a paid certificate, so your system asks before the first start:
+Your system may ask before the first start:
 
-- **Windows:** choose **More info**, then **Run anyway**.
-- **macOS:** open the app once, then go to **System Settings → Privacy & Security** and choose **Open Anyway**.
+- **Windows:** the programs are signed by Randy Northrup, but Windows can still ask while a version is new. Choose
+  **More info**, then **Run anyway**.
+- **macOS:** the app isn't signed with a paid Apple certificate. Open it once, then go to **System Settings → Privacy &
+  Security** and choose **Open Anyway**.
 
 [How to check a download](SECURITY.md#check-a-download) shows how to confirm that a file is the one GitHub built from
 this source.

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2025-2026 Randy Northrup
+# SPDX-License-Identifier: MIT
 """Move the audio that may not be passed on as separate files into the game's one audio pack.
 
 ElevenLabs' terms allow the sounds and music made with it inside a game, but not as isolated audio files. So the

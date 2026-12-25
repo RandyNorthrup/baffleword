@@ -533,10 +533,10 @@
           "Avalonia.Desktop": "[12.2.2, )",
           "Avalonia.Fonts.Inter": "[12.2.2, )",
           "Avalonia.Themes.Fluent": "[12.2.2, )",
-          "Baffleword.Audio": "[0.2.0, )",
-          "Baffleword.Core": "[0.2.0, )",
-          "Baffleword.Data": "[0.2.0, )",
-          "Baffleword.Fx": "[0.2.0, )",
+          "Baffleword.Audio": "[0.2.1, )",
+          "Baffleword.Core": "[0.2.1, )",
+          "Baffleword.Data": "[0.2.1, )",
+          "Baffleword.Fx": "[0.2.1, )",
           "Microsoft.Extensions.DependencyInjection": "[10.0.16, )",
           "Serilog": "[4.4.2, )",
           "Serilog.Extensions.Logging": "[10.0.0, )",
@@ -562,7 +562,7 @@
       "baffleword.data": {
         "type": "Project",
         "dependencies": {
-          "Baffleword.Core": "[0.2.0, )",
+          "Baffleword.Core": "[0.2.1, )",
           "Microsoft.Data.Sqlite": "[10.0.16, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.16, )",
           "SQLitePCLRaw.bundle_e_sqlite3": "[2.1.14, )"

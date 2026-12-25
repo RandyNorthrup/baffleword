@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2025-2026 Randy Northrup
+# SPDX-License-Identifier: MIT
 # Known vulnerabilities that can't reach this project, each with the reason. Checked by the OpenSSF Scorecard.
 
 [[IgnoredVulns]]

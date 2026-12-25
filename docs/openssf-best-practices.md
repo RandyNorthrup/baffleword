@@ -28,7 +28,7 @@ meets it, and says plainly where it doesn't.
 | Accessibility and translation | Keyboard play, contrast tests, reduced motion, UI size. The game is in English only, because its word list is |
 | Dependencies | Listed in lock files and in each release's component list; Dependabot proposes updates |
 | Coverage | CI fails below 90% of lines and 80% of branches |
-| Signed releases | Each file has a signed provenance statement, and release tags can't be moved; [how to check](../SECURITY.md#check-a-download) |
+| Signed releases | Each file has a signed provenance statement, the Windows programs are signed, and release tags can't be moved; [how to check](../SECURITY.md#check-a-download) |
 | Input checks and hardening | [Assurance case](assurance-case.md) |
 
 ## Gold

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2025-2026 Randy Northrup
+# SPDX-License-Identifier: MIT
 """The words Baffleword accepts from a player but never asks for.
 
 They are ordinary entries of the tournament list, so tracing one scores and results list them. The game never sets
