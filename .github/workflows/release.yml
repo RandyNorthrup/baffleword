@@ -141,6 +141,7 @@ jobs:
     with:
       from: unsigned-game
       to: signed-game
+    secrets: inherit # the environment's secrets reach a called workflow only this way
 
   # Without the right to sign, because it runs code from the repository.
   installer:
@@ -204,6 +205,7 @@ jobs:
     with:
       from: unsigned-installer
       to: download-win-x64
+    secrets: inherit # the environment's secrets reach a called workflow only this way
 
   windows:
     name: Check the Windows downloads
