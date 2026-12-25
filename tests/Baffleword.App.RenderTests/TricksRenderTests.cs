@@ -52,31 +52,31 @@ public sealed class TricksRenderTests
     [Trait(LookGates.Size, LookGates.Small)]
     [MemberData(nameof(AtTheSmallSizes))]
     public Task TheTargetingPrompt_PassesTheReadabilityGates_AtTheSmallSizes(string lookId, string themeName, int width, int height) =>
-        JudgePromptAsync(lookId, themeName, width, height);
+        JudgePromptAsync(lookId, themeName, width, height, TestContext.Current.CancellationToken);
 
     [Theory(Timeout = 600_000)]
     [Trait(LookGates.Size, LookGates.Large)]
     [MemberData(nameof(AtFullHd))]
     public Task TheTargetingPrompt_PassesTheReadabilityGates_AtFullHd(string lookId, string themeName, int width, int height) =>
-        JudgePromptAsync(lookId, themeName, width, height);
+        JudgePromptAsync(lookId, themeName, width, height, TestContext.Current.CancellationToken);
 
     [Theory(Timeout = 900_000)]
     [Trait(LookGates.Size, LookGates.FourK)]
     [MemberData(nameof(AtFourK))]
     public Task TheTargetingPrompt_PassesTheReadabilityGates_AtFourK(string lookId, string themeName, int width, int height) =>
-        JudgePromptAsync(lookId, themeName, width, height);
+        JudgePromptAsync(lookId, themeName, width, height, TestContext.Current.CancellationToken);
 
     [Theory(Timeout = 300_000)]
     [Trait(LookGates.Size, LookGates.Small)]
     [MemberData(nameof(AnchoredAtTheSmallSizes))]
     public Task WhileTheAnchorHolds_ItsChainsCoverNoLetterAndNoText_AtTheSmallSizes(string lookId, string themeName, int width, int height) =>
-        JudgeAnchorAsync(lookId, themeName, width, height);
+        JudgeAnchorAsync(lookId, themeName, width, height, TestContext.Current.CancellationToken);
 
     [Theory(Timeout = 600_000)]
     [Trait(LookGates.Size, LookGates.Large)]
     [MemberData(nameof(AnchoredAtFullHd))]
     public Task WhileTheAnchorHolds_ItsChainsCoverNoLetterAndNoText_AtFullHd(string lookId, string themeName, int width, int height) =>
-        JudgeAnchorAsync(lookId, themeName, width, height);
+        JudgeAnchorAsync(lookId, themeName, width, height, TestContext.Current.CancellationToken);
 
     [Theory(Timeout = 120_000)]
     [InlineData(false)]
@@ -150,7 +150,7 @@ public sealed class TricksRenderTests
 
     // Holds the Anchor (its drop played out), opens a Wild's targeting prompt under the board, and compares the screen
     // with the chains shown and hidden: no pixel of a tile, and none of any text outside the board, may change.
-    private static async Task JudgeAnchorAsync(string lookId, string themeName, int width, int height)
+    private static async Task JudgeAnchorAsync(string lookId, string themeName, int width, int height, CancellationToken cancellationToken)
     {
         (List<string> problems, List<string> report) = await RenderHost.Session.Dispatch(
             () =>
@@ -234,12 +234,12 @@ public sealed class TricksRenderTests
                     HeadlessTestApp.Looks.Show(LookContext.Menus);
                 }
             },
-            TestContext.Current.CancellationToken);
+            cancellationToken);
 
         await File.WriteAllLinesAsync(
             Path.Combine(Directory.CreateDirectory(Path.Combine(RenderHost.CaptureDirectory, "arcade", "tricks", "anchor")).FullName, $"{lookId}-{themeName}-{width}x{height}.txt"),
             report,
-            TestContext.Current.CancellationToken);
+            cancellationToken);
         problems.Should().BeEmpty();
     }
 
@@ -330,7 +330,7 @@ public sealed class TricksRenderTests
         return data;
     }
 
-    private static async Task JudgePromptAsync(string lookId, string themeName, int width, int height)
+    private static async Task JudgePromptAsync(string lookId, string themeName, int width, int height, CancellationToken cancellationToken)
     {
         List<string> problems = await RenderHost.Session.Dispatch(
             () =>
@@ -377,7 +377,7 @@ public sealed class TricksRenderTests
                     HeadlessTestApp.Looks.Show(LookContext.Menus);
                 }
             },
-            TestContext.Current.CancellationToken);
+            cancellationToken);
 
         problems.Should().BeEmpty();
     }
