@@ -3,11 +3,13 @@
 # SPDX-License-Identifier: MIT
 """Build the download for one platform, as the release workflow publishes it.
 
-Usage: python build/package.py <win-x64|linux-x64|osx-x64|osx-arm64> [--output artifacts/release]
+Usage: python build/package.py <win-x64|linux-x64|osx-x64|osx-arm64> [--output artifacts/release] [--from FOLDER]
 
 Windows gets a zip, Linux a tar.gz and macOS a zip with Baffleword.app. The archive's bytes depend only on the files in
 it: names are sorted and every entry has the commit's time, so the same commit gives the same archive. macOS builds need
 a Mac, for the icon and the signature Apple silicon asks of every program.
+
+--from packs a finished build instead of making one, such as a game whose programs were signed since.
 
 A Mac app is sealed as a whole, and everything beside its program must be signed code. So there the game is one program
 file with its native libraries, and its art and notices are in Contents/Resources, where the game looks for them
@@ -50,6 +52,14 @@ FORBIDDEN = {".pdb", ".xml", ".ogg", ".oga", ".wav", ".mp3", ".flac", ".opus"}
 
 def run(*command: str | pathlib.Path) -> str:
     return subprocess.run([str(part) for part in command], cwd=ROOT, check=True, text=True, stdout=subprocess.PIPE).stdout
+
+
+def game_version() -> str:
+    return run("dotnet", "msbuild", PROJECT, "-getProperty:Version").strip()
+
+
+def commit_time() -> int:
+    return int(os.environ.get("SOURCE_DATE_EPOCH") or run("git", "log", "-1", "--format=%ct").strip())
 
 
 def publish(runtime: str, folder: pathlib.Path) -> None:
@@ -162,12 +172,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("runtime", choices=RUNTIMES)
     parser.add_argument("--output", type=pathlib.Path, default=ROOT / "artifacts/release")
+    parser.add_argument("--from", dest="finished", type=pathlib.Path)
     options = parser.parse_args()
     runtime = options.runtime
     output = options.output.resolve()
 
-    version = run("dotnet", "msbuild", PROJECT, "-getProperty:Version").strip()
-    when = int(os.environ.get("SOURCE_DATE_EPOCH") or run("git", "log", "-1", "--format=%ct").strip())
+    version = game_version()
+    when = commit_time()
     stage = output / f"stage-{runtime}"
     if stage.exists():
         shutil.rmtree(stage)
@@ -176,7 +187,10 @@ def main() -> None:
     folder = app / "Contents/MacOS" if mac else stage / "Baffleword"
     folder.mkdir(parents=True)
 
-    publish(runtime, folder)
+    if options.finished:
+        shutil.copytree(options.finished, folder, dirs_exist_ok=True)
+    else:
+        publish(runtime, folder)
     check(folder, "Baffleword.exe" if runtime.startswith("win") else "Baffleword")
     if mac:
         make_mac_app(app, version)

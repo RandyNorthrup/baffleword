@@ -19,12 +19,19 @@ public static class Program
     public const string DefaultFontFamily = "fonts:Inter#Inter";
 
     /// <summary>
+    /// The name the game holds on Windows while it runs. The installer looks for it, so that nobody replaces or removes a
+    /// running game (build/windows/Baffleword.iss).
+    /// </summary>
+    public const string RunningName = "Baffleword.Running";
+
+    /// <summary>
     /// Starts the desktop application.
     /// </summary>
     /// <param name="args">Command-line arguments.</param>
     [STAThread]
     public static void Main(string[] args)
     {
+        using Mutex? running = MarkAsRunning();
         BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
     }
 
@@ -39,5 +46,27 @@ public static class Program
             .WithInterFont()
             .With(new FontManagerOptions { DefaultFamilyName = DefaultFontFamily })
             .LogToTrace();
+    }
+
+    /// <summary>
+    /// Holds <see cref="RunningName"/> on Windows.
+    /// </summary>
+    /// <returns>The held name, or null where there is nothing to hold.</returns>
+    internal static Mutex? MarkAsRunning()
+    {
+        if (!OperatingSystem.IsWindows())
+        {
+            return null;
+        }
+
+        try
+        {
+            return new Mutex(initiallyOwned: false, RunningName);
+        }
+        catch (UnauthorizedAccessException)
+        {
+            // Another game runs as administrator, and holds the name already.
+            return null;
+        }
     }
 }

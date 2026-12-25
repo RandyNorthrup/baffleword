@@ -1,0 +1,89 @@
+# SPDX-FileCopyrightText: 2025-2026 Randy Northrup
+# SPDX-License-Identifier: MIT
+#
+# Signs the Windows programs in an artifact with Azure Artifact Signing, as CN=Randy Northrup, and keeps the result as
+# another artifact. The release workflow calls it, first for the game and its uninstaller, then for the installer.
+#
+# No password is stored anywhere: Azure accepts GitHub's token for this repository's "release" environment only, which
+# only version tags can use, and lets it do nothing but sign with this one certificate. Every step of a job in that
+# environment can sign, so this one runs only pinned actions and the commands below, and never the game or anything else
+# from the repository.
+name: Sign
+
+on:
+  workflow_call:
+    inputs:
+      from:
+        description: The artifact with the programs to sign
+        required: true
+        type: string
+      to:
+        description: The artifact to keep the result as
+        required: true
+        type: string
+    secrets:
+      AZURE_CLIENT_ID:
+        description: The identity that may sign, from the "release" environment
+        required: false
+      AZURE_TENANT_ID:
+        description: The directory that identity is in, from the same environment
+        required: false
+
+permissions: {}
+
+jobs:
+  sign:
+    name: Sign
+    runs-on: windows-latest
+    timeout-minutes: 30
+    environment: release
+    permissions:
+      id-token: write # signs in to Azure
+    steps:
+      - name: Get the files
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ inputs.from }}
+          path: ${{ runner.temp }}\files
+
+      # Microsoft's and Avalonia's own signatures stay. The rest is ours, or lost its signature when it was compiled.
+      - name: List the programs without a signature
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem "$env:RUNNER_TEMP\files" -Recurse -File -Include *.exe, *.dll |
+            Where-Object { (Get-AuthenticodeSignature -LiteralPath $_.FullName).Status -eq 'NotSigned' }
+          if (-not ($files.Name -match '^Baffleword.*\.exe$')) { throw 'No Baffleword program is among the files to sign.' }
+          $files | ForEach-Object { [IO.Path]::GetRelativePath($env:RUNNER_TEMP, $_.FullName) } |
+            Tee-Object "$env:RUNNER_TEMP\to-sign.txt"
+
+      - name: Sign in to Azure
+        uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true
+
+      - name: Sign the programs
+        uses: azure/artifact-signing-action@c7ab2a863ab5f9a846ddb8265964877ef296ee82 # v2.0.0
+        with:
+          endpoint: https://wus.codesigning.azure.net/
+          signing-account-name: scnetsolutions
+          certificate-profile-name: SAKUtility
+          files-catalog: ${{ runner.temp }}\to-sign.txt
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
+          description: Baffleword
+          description-url: https://baffleword.com
+          exclude-environment-credential: true
+          # A build job could write to the cache that this would take its signing tools from.
+          cache-dependencies: false
+
+      - name: Keep the signed files
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ inputs.to }}
+          path: ${{ runner.temp }}\files
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
