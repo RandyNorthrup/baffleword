@@ -31,6 +31,10 @@ write access and sees security reports. Access ends after 12 months without acti
 
 ## If the maintainer isn't available
 
+A person the maintainer trusts holds the maintainer's credentials for an emergency. If the maintainer can't continue, that
+person can answer issues, merge changes and publish a release by following [docs/releasing.md](docs/releasing.md). No
+release step needs the maintainer's own computer.
+
 The game doesn't need the project's servers. Everything except online play keeps working, including the Daily. The source
 builds with the steps in [CONTRIBUTING.md](CONTRIBUTING.md), and [server/README.md](server/README.md) explains how to
 host the online service, so anyone can fork the project under its licenses and carry on.

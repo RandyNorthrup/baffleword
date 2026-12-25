@@ -69,4 +69,4 @@ check every program in the download with a script from this repository:
 ./build/check-signatures.ps1 Baffleword-windows-x64.zip
 ```
 
-The Mac app isn't signed with an Apple certificate yet, which is why macOS asks before the first start.
+The Mac app isn't signed with an Apple certificate, which is why macOS asks before the first start.
