@@ -238,7 +238,7 @@ internal static class RenderHost
         using Bitmap frame = window.CaptureRenderedFrame() ?? throw new InvalidOperationException("No frame was rendered.");
         string path = Path.Combine(CaptureDirectory, fileName);
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-        frame.Save(path);
+        frame.Save(path, PngBitmapEncoderOptions.Default);
         return path;
     }
 

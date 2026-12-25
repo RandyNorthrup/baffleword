@@ -96,18 +96,18 @@ public sealed class LookCatalogLoaderTests : IDisposable
             AJpegOf(look.Scene.Rooms[LookRoom.Trophy].Image.For(variant)).Should().Be(new PixelSize(1536, 1024), why);
             look.Scene.Rooms[LookRoom.Trophy].Depth.Should().NotBeNull($"{look.Id}'s trophy stage drifts by its depth map");
             look.Scene.Thumbnail.Should().NotBeNull($"{look.Id} has a thumbnail for the scape picker");
-            AJpegOf(look.Scene.Thumbnail!.For(variant)).Should().Be(new PixelSize(384, 256), why);
+            AJpegOf(look.Scene.Thumbnail.For(variant)).Should().Be(new PixelSize(384, 256), why);
 
             look.AmbientPresetId.Should().BeNull($"{look.Id} brings its own particles");
             look.Particles.Should().NotBeNull(why);
-            look.Particles!.FrameCount.Should().Be(8, "each sheet is four by two frames");
+            look.Particles.FrameCount.Should().Be(8, "each sheet is four by two frames");
             look.Particles.Emitters.Should().NotBeEmpty(why);
 
             look.Colors[variant].Keys.Should().Contain(LookColorTokens.Required, why).And.Contain(LookColorTokens.Trail, $"{look.Id} colors the trail");
             look.Colors[variant].Should().ContainKey("Scrim", $"{look.Id} sets the scrim behind its dialogs");
             look.Colors[variant]["Scrim"].A.Should().BeInRange((byte)0x80, (byte)0xC0, $"{look.Id}'s scrim dims the screen behind a dialog and still shows it");
             look.Celebration.Should().NotBeNull(why);
-            look.Celebration!.Colourway.Should().Be(_redPalette.Contains(look.Id) ? CelebrationColourway.Gold : CelebrationColourway.Crimson, $"{look.Id}'s ribbon reads over its palette");
+            look.Celebration.Colourway.Should().Be(_redPalette.Contains(look.Id) ? CelebrationColourway.Gold : CelebrationColourway.Crimson, $"{look.Id}'s ribbon reads over its palette");
             look.Celebration.GlowOpacity.Should().BeInRange(0.6, 0.8, why);
         }
     }

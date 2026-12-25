@@ -479,12 +479,14 @@ public sealed class AboutViewModelTests
         string[] buildOnly = ["StyleCop.Analyzers", "StyleCop.Analyzers.Unstable", "SonarAnalyzer.CSharp", "Avalonia.BuildServices"];
         string notices = File.ReadAllText(Path.Combine(RepositoryRoot(), "THIRD-PARTY-NOTICES.md"));
         using JsonDocument lockFile = JsonDocument.Parse(File.ReadAllText(Path.Combine(RepositoryRoot(), "src", "Baffleword.App", "packages.lock.json")));
-        List<string> shipped = [.. lockFile.RootElement.GetProperty("dependencies").EnumerateObject()
-            .SelectMany(target => target.Value.EnumerateObject())
-            .Where(package => package.Value.GetProperty("type").GetString() != "Project")
-            .Select(package => package.Name)
-            .Where(name => !buildOnly.Contains(name, StringComparer.Ordinal) && !name.EndsWith(".NativeAssets.WebAssembly", StringComparison.Ordinal))
-            .Distinct(StringComparer.Ordinal)];
+        List<string> shipped = [
+            .. lockFile.RootElement.GetProperty("dependencies").EnumerateObject()
+                .SelectMany(target => target.Value.EnumerateObject())
+                .Where(package => package.Value.GetProperty("type").GetString() != "Project")
+                .Select(package => package.Name)
+                .Where(name => !buildOnly.Contains(name, StringComparer.Ordinal) && !name.EndsWith(".NativeAssets.WebAssembly", StringComparison.Ordinal))
+                .Distinct(StringComparer.Ordinal)
+        ];
 
         shipped.Should().HaveCountGreaterThan(30, "the game ships the user interface, graphics, audio, database and logging libraries");
         shipped.Where(name => !Regex.IsMatch(notices, $@"(?<![\w.]){Regex.Escape(name)}(?![\w])", RegexOptions.CultureInvariant))

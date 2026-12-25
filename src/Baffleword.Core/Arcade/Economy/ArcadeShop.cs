@@ -63,13 +63,15 @@ public static class ArcadeShop
         int stock = Math.Min(economy.ShopStock, order.Length);
         int[] chosen = [.. order.Take(stock).Order()];
         int deal = economy.DealPercentOff > 0 && stock > 0 ? stream.NextInt(stock) : -1;
-        return [.. chosen.Select((index, i) =>
-        {
-            ConsumableDefinition consumable = pool[index];
-            return i == deal
-                ? new ShopOffer(consumable, economy.DealPrice(consumable.Price), IsDeal: true)
-                : new ShopOffer(consumable, consumable.Price, IsDeal: false);
-        })];
+        return [
+            .. chosen.Select((index, i) =>
+            {
+                ConsumableDefinition consumable = pool[index];
+                return i == deal
+                    ? new ShopOffer(consumable, economy.DealPrice(consumable.Price), IsDeal: true)
+                    : new ShopOffer(consumable, consumable.Price, IsDeal: false);
+            })
+        ];
     }
 
     /// <summary>

@@ -38,7 +38,11 @@ public sealed class TutorialTileViewModel : ViewModelBase
     /// <summary>Gets or sets the tile's letter (a rotation moves the letters).</summary>
     public string Letter
     {
-        get => _letter;
+        get
+        {
+            return _letter;
+        }
+
         set
         {
             if (SetProperty(ref _letter, value))

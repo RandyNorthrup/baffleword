@@ -36,7 +36,7 @@ public sealed class PackedAudioTests
         {
             using Stream? stream = bank.Open(file);
             stream.Should().NotBeNull($"{file} is packed into the game's assembly");
-            DecodedAudio audio = decoder.Decode(stream!, file);
+            DecodedAudio audio = decoder.Decode(stream, file);
             audio.SampleRate.Should().Be(48_000, $"{file} ships in the mix format");
             audio.Channels.Should().Be(2, $"{file} ships in stereo");
             audio.FrameCount.Should().BePositive($"{file} has sound");
@@ -62,10 +62,12 @@ public sealed class PackedAudioTests
     {
         string root = RepositoryRoot(new DirectoryInfo(AppContext.BaseDirectory))!.FullName;
         using JsonDocument credits = JsonDocument.Parse(File.ReadAllText(Path.Combine(root, "src", "Baffleword.App", "Assets", "Credits", "audio.json")));
-        List<string> generated = [.. credits.RootElement.EnumerateArray()
-            .Where(entry => entry.GetProperty("license").GetString()!.Contains("ElevenLabs", StringComparison.Ordinal))
-            .SelectMany(entry => entry.GetProperty("files").EnumerateArray())
-            .Select(file => file.GetString()!)];
+        List<string> generated = [
+            .. credits.RootElement.EnumerateArray()
+                .Where(entry => entry.GetProperty("license").GetString()!.Contains("ElevenLabs", StringComparison.Ordinal))
+                .SelectMany(entry => entry.GetProperty("files").EnumerateArray())
+                .Select(file => file.GetString()!)
+        ];
 
         generated.Should().NotBeEmpty();
         Pack().Files.Should().BeEquivalentTo(generated, "the license allows this audio in a game but not as isolated files");
@@ -80,8 +82,10 @@ public sealed class PackedAudioTests
             folders.Add(game);
         }
 
-        List<string> loose = [.. folders.SelectMany(folder => Directory.EnumerateFiles(folder, "*", SearchOption.AllDirectories))
-            .Where(path => _audioExtensions.Contains(Path.GetExtension(path), StringComparer.OrdinalIgnoreCase))];
+        List<string> loose = [
+            .. folders.SelectMany(folder => Directory.EnumerateFiles(folder, "*", SearchOption.AllDirectories))
+                .Where(path => _audioExtensions.Contains(Path.GetExtension(path), StringComparer.OrdinalIgnoreCase))
+        ];
 
         loose.Should().BeEmpty("the sounds and music ship inside the game's assembly; their licenses forbid shipping them as files");
     }

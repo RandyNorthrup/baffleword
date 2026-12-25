@@ -33,7 +33,7 @@ public sealed class ArcadeChallengeTests
         var cleared = new WorldProgress([.. fresh.Worlds.Select((w, i) => w with { LevelsCleared = i < 2 ? 11 : 0 })]);
         ArcadeChallenge? rush = ArcadeChallenge.Rush(cleared, seed);
         rush.Should().NotBeNull();
-        rush!.World.Levels.Select(l => l.Boss!.Id).Should().Equal("mole-king", "ice-dragon");
+        rush.World.Levels.Select(l => l.Boss!.Id).Should().Equal("mole-king", "ice-dragon");
         rush.Scenes.Select(world => world.Id).Should().Equal("meadow", "glacier");
     }
 }

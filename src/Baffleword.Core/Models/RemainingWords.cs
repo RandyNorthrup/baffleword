@@ -25,9 +25,11 @@ public static class RemainingWords
         HashSet<string> board = new(boardWords, StringComparer.OrdinalIgnoreCase);
         HashSet<string> found = new(foundWords.Where(board.Contains), StringComparer.OrdinalIgnoreCase);
 
-        return [.. board
-            .GroupBy(word => word.Length)
-            .OrderBy(group => group.Key)
-            .Select(group => new WordLengthGroup(group.Key, group.Count(), group.Count(found.Contains)))];
+        return [
+            .. board
+                .GroupBy(word => word.Length)
+                .OrderBy(group => group.Key)
+                .Select(group => new WordLengthGroup(group.Key, group.Count(), group.Count(found.Contains)))
+        ];
     }
 }

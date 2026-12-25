@@ -148,7 +148,11 @@ public sealed class RoundResultsViewModel : ViewModelBase, IEscapeHandler
     /// </summary>
     public int TotalPossibleWords
     {
-        get => _totalPossibleWords;
+        get
+        {
+            return _totalPossibleWords;
+        }
+
         private set
         {
             if (SetProperty(ref _totalPossibleWords, value))
@@ -179,7 +183,11 @@ public sealed class RoundResultsViewModel : ViewModelBase, IEscapeHandler
     /// </summary>
     public TrophyMoment? Trophy
     {
-        get => _trophy;
+        get
+        {
+            return _trophy;
+        }
+
         private set
         {
             if (SetProperty(ref _trophy, value))
@@ -217,7 +225,11 @@ public sealed class RoundResultsViewModel : ViewModelBase, IEscapeHandler
     /// </summary>
     public int MissedCount
     {
-        get => _missedCount;
+        get
+        {
+            return _missedCount;
+        }
+
         private set
         {
             if (SetProperty(ref _missedCount, value))
@@ -446,7 +458,11 @@ public sealed class RoundResultsViewModel : ViewModelBase, IEscapeHandler
     /// </summary>
     public int HintsUsed
     {
-        get => _hintsUsed;
+        get
+        {
+            return _hintsUsed;
+        }
+
         private set
         {
             if (SetProperty(ref _hintsUsed, value))

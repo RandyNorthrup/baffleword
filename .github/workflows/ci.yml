@@ -98,7 +98,7 @@ jobs:
           fi
           coverage=()
           if [ "$COVERAGE" = 'true' ]; then
-            coverage=(--collect "XPlat Code Coverage" --results-directory "artifacts/coverage/$SHARD")
+            coverage=(--settings tools/ci/coverage.runsettings --results-directory "artifacts/coverage/$SHARD")
           fi
           echo "shard $SHARD: filter '$filter'"
           dotnet test "${project[@]}" --configuration Release --no-build --verbosity normal --filter "$filter" "${coverage[@]}"
@@ -194,7 +194,7 @@ jobs:
           dotnet test tests/Baffleword.App.RenderTests/Baffleword.App.RenderTests.csproj
           --configuration Release --no-build --verbosity normal
           --filter FullyQualifiedName~OnlinePlayFlowTests
-          --collect "XPlat Code Coverage" --results-directory artifacts/coverage/online
+          --settings tools/ci/coverage.runsettings --results-directory artifacts/coverage/online
           -- xUnit.Explicit=only
 
       - name: Show the service's log

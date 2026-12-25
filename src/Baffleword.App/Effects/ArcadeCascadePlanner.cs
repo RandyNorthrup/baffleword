@@ -56,15 +56,17 @@ public static class ArcadeCascadePlanner
     public static ImmutableArray<ArcadeTileMotion> PlanMoves(IReadOnlyList<TileMove> moves, double step, bool reducedMotion)
     {
         ArgumentNullException.ThrowIfNull(moves);
-        return [.. moves.Where(move => move.From != move.To).Select(move => reducedMotion
-            ? new ArcadeTileMotion(move.TileId, ArcadeTileMotionKind.FadeIn, 0, FadeSeconds, 0, 0)
-            : new ArcadeTileMotion(
-                move.TileId,
-                ArcadeTileMotionKind.Slide,
-                0,
-                SlideSeconds,
-                (move.From.Row - move.To.Row) * step,
-                (move.From.Column - move.To.Column) * step))];
+        return [
+            .. moves.Where(move => move.From != move.To).Select(move => reducedMotion
+                ? new ArcadeTileMotion(move.TileId, ArcadeTileMotionKind.FadeIn, 0, FadeSeconds, 0, 0)
+                : new ArcadeTileMotion(
+                    move.TileId,
+                    ArcadeTileMotionKind.Slide,
+                    0,
+                    SlideSeconds,
+                    (move.From.Row - move.To.Row) * step,
+                    (move.From.Column - move.To.Column) * step))
+        ];
     }
 
     /// <summary>

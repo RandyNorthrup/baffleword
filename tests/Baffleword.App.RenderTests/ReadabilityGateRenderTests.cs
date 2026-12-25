@@ -27,6 +27,7 @@ using Xunit;
 /// <see cref="LookGates"/>). The Play hub's scape pickers are screens of their own, so the gates above judge
 /// them at the four sizes up to full HD, and at the 3840 x 2160 layout (FourK).
 /// </summary>
+/// <param name="gate">Collects the readings of every case.</param>
 [Collection(HeadlessRenderGroup.Name)]
 public sealed class ReadabilityGateRenderTests(ReadabilityGateFixture gate) : IClassFixture<ReadabilityGateFixture>
 {

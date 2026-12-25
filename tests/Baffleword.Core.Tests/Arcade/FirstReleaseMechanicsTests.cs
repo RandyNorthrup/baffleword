@@ -169,7 +169,7 @@ public sealed class FirstReleaseMechanicsTests
     [Fact]
     public void TheSphinxCastsMiragesAndTheWizardNamesTheWordHeSteals()
     {
-        BossDefinition Boss(string id) => ArcadeCatalog.Default.Worlds.SelectMany(world => world.Levels).Select(level => level.Boss).First(found => found?.Id == id)!;
+        static BossDefinition Boss(string id) => ArcadeCatalog.Default.Worlds.SelectMany(world => world.Levels).Select(level => level.Boss).First(found => found?.Id == id)!;
         BossDefinition sphinx = Boss("sphinx");
         ArcadeMechanics.OfBoss(sphinx).Should().Contain("mirage");
         BossAttack cast = sphinx.Phases[0].Attacks.Single(attack => attack.Kind == BossAttackKind.Mirage);

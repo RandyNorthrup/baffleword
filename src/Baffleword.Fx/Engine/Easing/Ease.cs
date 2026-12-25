@@ -304,7 +304,7 @@ public static class Ease
     /// </summary>
     /// <param name="kind">The curve.</param>
     /// <returns><see langword="true"/> for back, elastic, bounce and spring curves.</returns>
-    public static bool Overshoots(EaseKind kind) => kind is >= EaseKind.InBack and <= EaseKind.InOutBounce
+    public static bool Overshoots(EaseKind kind) => kind is (>= EaseKind.InBack and <= EaseKind.InOutBounce)
         or EaseKind.Spring;
 
     /// <summary>

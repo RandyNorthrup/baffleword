@@ -10,11 +10,11 @@ using Avalonia;
 using Baffleword.Fx;
 using Baffleword.Fx.Engine;
 
-/// <summary>
+/// <content>
 /// Reads and checks a look's own <c>particles</c>: its sheet (a PNG in every variant that divides into its grid) and
 /// its emitters (frames on the sheet, a motion, a rate, a size, and optionally a region and an angle), naming the look
 /// and the piece in every problem.
-/// </summary>
+/// </content>
 internal sealed partial class LookReader
 {
     private const int MaxSheetGrid = 16;
@@ -24,8 +24,8 @@ internal sealed partial class LookReader
     private const double MaxAngle = 360;
 
     private static double[]? EmitterNumbers(JsonElement owner, string property, int count) =>
-        owner.TryGetProperty(property, out JsonElement list) && list.ValueKind == JsonValueKind.Array && list.GetArrayLength() == count
-            && list.EnumerateArray().All(value => value.ValueKind == JsonValueKind.Number)
+        owner.TryGetProperty(property, out JsonElement list) && list.ValueKind == JsonValueKind.Array
+        && list.GetArrayLength() == count && list.EnumerateArray().All(value => value.ValueKind == JsonValueKind.Number)
             ? [.. list.EnumerateArray().Select(value => value.GetDouble())]
             : null;
 

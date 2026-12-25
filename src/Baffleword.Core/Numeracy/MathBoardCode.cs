@@ -20,13 +20,6 @@ public sealed record MathBoardCode(MathPuzzleMode Mode, int Size, MathDifficulty
     private const string Difficulties = "EMH";
     private const string Practices = "NKDAT";
 
-    /// <inheritdoc/>
-    public override string ToString()
-    {
-        string payload = string.Create(CultureInfo.InvariantCulture, $"M1-{Modes[(int)Mode]}{Size}{Difficulties[(int)Difficulty]}{Practices[(int)Practice]}-{Seed.Code}");
-        return $"{payload}-{Check(payload)}";
-    }
-
     /// <summary>Parses a complete code and verifies its check character.</summary>
     /// <param name="text">The shared code.</param>
     /// <param name="code">The decoded rules and seed.</param>
@@ -57,6 +50,13 @@ public sealed record MathBoardCode(MathPuzzleMode Mode, int Size, MathDifficulty
 
         code = new MathBoardCode((MathPuzzleMode)mode, size, (MathDifficulty)difficulty, (MathPractice)practice, seed);
         return true;
+    }
+
+    /// <inheritdoc/>
+    public override string ToString()
+    {
+        string payload = string.Create(CultureInfo.InvariantCulture, $"M1-{Modes[(int)Mode]}{Size}{Difficulties[(int)Difficulty]}{Practices[(int)Practice]}-{Seed.Code}");
+        return $"{payload}-{Check(payload)}";
     }
 
     private static char Check(string payload)

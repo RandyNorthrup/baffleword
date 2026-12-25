@@ -7,7 +7,7 @@ namespace Baffleword.App.Looks;
 using Baffleword.Core.Arcade;
 using Microsoft.Extensions.Logging;
 
-/// <summary>Earned dice and trails persist separately from the selected scenery.</summary>
+/// <content>Earned dice and trails persist separately from the selected scenery.</content>
 public sealed partial class LookService
 {
     private readonly IArcadeRelicStore? _styleRelics;

@@ -72,7 +72,11 @@ public sealed class BoardStylesViewModel : ViewModelBase, IEscapeHandler, IDispo
     /// <summary>Gets or sets the live preview.</summary>
     public BoardStyleChoice? Selected
     {
-        get => _selected;
+        get
+        {
+            return _selected;
+        }
+
         set
         {
             if (SetProperty(ref _selected, value))

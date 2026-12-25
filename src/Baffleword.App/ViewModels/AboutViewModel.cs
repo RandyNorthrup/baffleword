@@ -87,7 +87,11 @@ public sealed class AboutViewModel : ViewModelBase, IEscapeHandler
     /// </summary>
     public bool IsShowingLicenses
     {
-        get => _isShowingLicenses;
+        get
+        {
+            return _isShowingLicenses;
+        }
+
         private set
         {
             if (SetProperty(ref _isShowingLicenses, value))

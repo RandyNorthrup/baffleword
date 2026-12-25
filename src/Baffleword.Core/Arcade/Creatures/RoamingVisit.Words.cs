@@ -6,7 +6,7 @@ namespace Baffleword.Core.Arcade;
 
 using Baffleword.Core.Achievements;
 
-/// <summary>Word-native counterplay for announced creature actions.</summary>
+/// <content>Word-native counterplay for announced creature actions.</content>
 public sealed partial class RoamingVisit
 {
     private static readonly HashSet<string> _slothFoods = new(StringComparer.Ordinal)

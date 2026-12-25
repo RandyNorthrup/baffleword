@@ -130,7 +130,7 @@ public sealed class ArcadeGameViewModelBossTests
 
         await WaitForAsync(() => game.Phase == ArcadePhase.Playing);
         game.Session.Should().BeSameAs(session);
-        game.Session!.Timer.Remaining.Should().Be(TimeSpan.FromSeconds(30));
+        game.Session.Timer.Remaining.Should().Be(TimeSpan.FromSeconds(30));
         host.ProgressStore.Runs.Should().BeEmpty();
         host.Navigation.Verify(navigation => navigation.NavigateTo<ArcadeHubViewModel>(), Times.Never());
     }

@@ -7,21 +7,6 @@ namespace Baffleword.App.Services;
 using Baffleword.Core.Setup;
 
 /// <summary>
-/// Where the tracing tutorial goes when it ends.
-/// </summary>
-public enum TutorialReturn
-{
-    /// <summary>On to the round the player chose on the Play hub (the first Play).</summary>
-    PlayRound,
-
-    /// <summary>Back to How to Play, which replayed it.</summary>
-    HowToPlay,
-
-    /// <summary>Back to Settings, which replayed it.</summary>
-    Settings,
-}
-
-/// <summary>
 /// First-run onboarding: the tracing tutorial on the first Play (replayable from How to Play and Settings) and the
 /// Arcade primer before the first run, each shown once and remembered in the settings.
 /// </summary>

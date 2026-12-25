@@ -79,10 +79,12 @@ public sealed class ArcadeShopTests
     public void BeforeABoss_TheShopCanStockWhatItsAttacksCallFor(string boss, string[] counters)
     {
         ArcadeLevelDefinition level = ArcadeCatalog.Default.Worlds.SelectMany(world => world.Levels).Single(stage => stage.Boss?.Id == boss);
-        string[] seen = [.. Enumerable.Range(1, 60)
-            .SelectMany(seed => ArcadeShop.StockFor(new BoardSeed((ulong)seed), level.Number, _economy, [level]))
-            .Select(offer => offer.Consumable.Id)
-            .Distinct(StringComparer.Ordinal)];
+        string[] seen = [
+            .. Enumerable.Range(1, 60)
+                .SelectMany(seed => ArcadeShop.StockFor(new BoardSeed((ulong)seed), level.Number, _economy, [level]))
+                .Select(offer => offer.Consumable.Id)
+                .Distinct(StringComparer.Ordinal)
+        ];
         seen.Should().Contain(counters);
     }
 

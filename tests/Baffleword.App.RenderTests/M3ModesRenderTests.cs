@@ -202,7 +202,7 @@ public sealed class M3ModesRenderTests
 
                     scene.ViewModel.HintCommand.Execute(null);
                     scene.ViewModel.HintCommand.Execute(null);
-                    int pathLength = scene.ViewModel.CurrentHint!.Path.Count;
+                    int pathLength = scene.ViewModel.CurrentHint.Path.Count;
                     RenderHost.PumpUntil(() => scene.Underlay.Diagnostics.GhostTrailPoints == pathLength, "the full ghost trail");
                     RenderHost.SaveCapture(scene.Window, $"{name}-hint-ghost-trail.png");
                     Expect(problems, name, scene.ViewModel.CurrentWord.Length == 0, "the trail never selects or enters the word");

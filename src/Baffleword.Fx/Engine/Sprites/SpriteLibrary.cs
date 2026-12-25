@@ -58,17 +58,15 @@ public sealed class SpriteLibrary : IDisposable
         ArgumentNullException.ThrowIfNull(sheets);
         _sheets = sheets.ToImmutableDictionary(StringComparer.Ordinal);
         _packed = packed;
+        Packs = [.. packed.Values.Select(entry => entry.Manifest.Pack!).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal)];
         BudgetBytes = budgetBytes;
     }
 
     /// <summary>Gets a library with no sheets.</summary>
     public static SpriteLibrary Empty { get; } = new(new Dictionary<string, SpriteSheet>());
 
-    /// <summary>Gets the names of the sheets loaded now.</summary>
-    public IReadOnlyCollection<string> Names => [.. Volatile.Read(ref _sheets).Keys];
-
     /// <summary>Gets the packs the library knows, loaded or not.</summary>
-    public IReadOnlyCollection<string> Packs => [.. _packed.Values.Select(entry => entry.Manifest.Pack!).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal)];
+    public IReadOnlyCollection<string> Packs { get; }
 
     /// <summary>Gets the most memory the decoded images may take.</summary>
     public long BudgetBytes { get; }
@@ -130,6 +128,10 @@ public sealed class SpriteLibrary : IDisposable
         return new SpriteLibrary(sheets, packed, budgetBytes);
     }
 
+    /// <summary>Lists the sheets loaded now.</summary>
+    /// <returns>Their names.</returns>
+    public IReadOnlyCollection<string> LoadedNames() => [.. Volatile.Read(ref _sheets).Keys];
+
     /// <summary>
     /// Gets the packs that hold any of some sheets: what a level must acquire before it plays them.
     /// </summary>
@@ -138,11 +140,13 @@ public sealed class SpriteLibrary : IDisposable
     public IReadOnlyList<string> PacksFor(IEnumerable<string> sheetNames)
     {
         ArgumentNullException.ThrowIfNull(sheetNames);
-        return [.. sheetNames
-            .Where(name => _packed.ContainsKey(name))
-            .Select(name => _packed[name].Manifest.Pack!)
-            .Distinct(StringComparer.Ordinal)
-            .Order(StringComparer.Ordinal)];
+        return [
+            .. sheetNames
+                .Where(name => _packed.ContainsKey(name))
+                .Select(name => _packed[name].Manifest.Pack!)
+                .Distinct(StringComparer.Ordinal)
+                .Order(StringComparer.Ordinal)
+        ];
     }
 
     /// <summary>
@@ -382,9 +386,11 @@ public sealed class SpriteLibrary : IDisposable
     private PackMember[]? MembersWithinBudget(string pack, List<string> problems)
     {
         PackMember[] members =
-            [.. _packed.Where(entry => string.Equals(entry.Value.Manifest.Pack, pack, StringComparison.Ordinal))
-                .OrderBy(entry => entry.Key, StringComparer.Ordinal)
-                .Select(entry => new PackMember(entry.Key, entry.Value.ManifestPath, entry.Value.Manifest.DecodedBytes))];
+            [
+                .. _packed.Where(entry => string.Equals(entry.Value.Manifest.Pack, pack, StringComparison.Ordinal))
+                    .OrderBy(entry => entry.Key, StringComparer.Ordinal)
+                    .Select(entry => new PackMember(entry.Key, entry.Value.ManifestPath, entry.Value.Manifest.DecodedBytes))
+            ];
         if (members.Length == 0)
         {
             problems.Add($"Sprite pack '{pack}' was left out: no sheet is in it.");

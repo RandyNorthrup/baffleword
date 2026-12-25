@@ -28,10 +28,11 @@ public sealed class AudioPack
     {
         _data = data;
         _entries = entries;
+        Files = [.. entries.Keys.Order(StringComparer.Ordinal)];
     }
 
     /// <summary>Gets the names of the files in the pack, such as <c>Sounds/coin_tile.ogg</c>, in ordinal order.</summary>
-    public IReadOnlyList<string> Files => [.. _entries.Keys.Order(StringComparer.Ordinal)];
+    public IReadOnlyList<string> Files { get; }
 
     /// <summary>Reads a pack.</summary>
     /// <param name="stream">The pack, from its first byte.</param>

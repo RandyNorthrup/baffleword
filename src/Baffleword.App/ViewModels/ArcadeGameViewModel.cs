@@ -425,7 +425,11 @@ public sealed partial class ArcadeGameViewModel : ViewModelBase, IDisposable, IP
     /// </summary>
     public ViewModelBase? BossStage
     {
-        get => _bossStage;
+        get
+        {
+            return _bossStage;
+        }
+
         internal set
         {
             if (SetProperty(ref _bossStage, value))
@@ -448,7 +452,11 @@ public sealed partial class ArcadeGameViewModel : ViewModelBase, IDisposable, IP
     /// </summary>
     public bool IsContinueOffered
     {
-        get => _isContinueOffered;
+        get
+        {
+            return _isContinueOffered;
+        }
+
         private set
         {
             if (SetProperty(ref _isContinueOffered, value))
@@ -493,7 +501,11 @@ public sealed partial class ArcadeGameViewModel : ViewModelBase, IDisposable, IP
     /// <summary>Gets where the screen is in the run.</summary>
     public ArcadePhase Phase
     {
-        get => _phase;
+        get
+        {
+            return _phase;
+        }
+
         private set
         {
             if (SetProperty(ref _phase, value))
@@ -540,7 +552,11 @@ public sealed partial class ArcadeGameViewModel : ViewModelBase, IDisposable, IP
     /// </summary>
     public TrophyMoment? Trophy
     {
-        get => _trophy;
+        get
+        {
+            return _trophy;
+        }
+
         private set
         {
             if (SetProperty(ref _trophy, value))
@@ -574,7 +590,11 @@ public sealed partial class ArcadeGameViewModel : ViewModelBase, IDisposable, IP
     /// <summary>Gets a value indicating whether play is paused.</summary>
     public bool IsPaused
     {
-        get => _isPaused;
+        get
+        {
+            return _isPaused;
+        }
+
         private set
         {
             if (SetProperty(ref _isPaused, value))
@@ -602,7 +622,11 @@ public sealed partial class ArcadeGameViewModel : ViewModelBase, IDisposable, IP
     /// <summary>Gets the score.</summary>
     public int Score
     {
-        get => _score;
+        get
+        {
+            return _score;
+        }
+
         private set
         {
             if (SetProperty(ref _score, value))
@@ -623,7 +647,11 @@ public sealed partial class ArcadeGameViewModel : ViewModelBase, IDisposable, IP
     /// <summary>Gets the level's star scores, lowest (the target) first; empty in Endless.</summary>
     public IReadOnlyList<int> StarScores
     {
-        get => _starScores;
+        get
+        {
+            return _starScores;
+        }
+
         private set
         {
             if (SetProperty(ref _starScores, value))
@@ -689,7 +717,11 @@ public sealed partial class ArcadeGameViewModel : ViewModelBase, IDisposable, IP
     /// <summary>Gets a value indicating whether the clock is slowed.</summary>
     public bool IsSlowed
     {
-        get => _isSlowed;
+        get
+        {
+            return _isSlowed;
+        }
+
         private set
         {
             if (SetProperty(ref _isSlowed, value))
@@ -702,7 +734,11 @@ public sealed partial class ArcadeGameViewModel : ViewModelBase, IDisposable, IP
     /// <summary>Gets a value indicating whether the clock is frozen.</summary>
     public bool IsFrozen
     {
-        get => _isFrozen;
+        get
+        {
+            return _isFrozen;
+        }
+
         private set
         {
             if (SetProperty(ref _isFrozen, value))
@@ -717,7 +753,11 @@ public sealed partial class ArcadeGameViewModel : ViewModelBase, IDisposable, IP
     /// </summary>
     public bool IsSlowWaiting
     {
-        get => _isSlowWaiting;
+        get
+        {
+            return _isSlowWaiting;
+        }
+
         private set
         {
             if (SetProperty(ref _isSlowWaiting, value))
@@ -761,7 +801,11 @@ public sealed partial class ArcadeGameViewModel : ViewModelBase, IDisposable, IP
     /// <summary>Gets the combo meter's heat.</summary>
     public ComboHeat ComboHeat
     {
-        get => _comboHeat;
+        get
+        {
+            return _comboHeat;
+        }
+
         private set
         {
             if (SetProperty(ref _comboHeat, value))
@@ -805,7 +849,11 @@ public sealed partial class ArcadeGameViewModel : ViewModelBase, IDisposable, IP
     /// <summary>Gets the coins: the wallet's, plus any tiles awarded in the level being played.</summary>
     public int Coins
     {
-        get => _coins;
+        get
+        {
+            return _coins;
+        }
+
         private set
         {
             if (SetProperty(ref _coins, value))
@@ -852,7 +900,11 @@ public sealed partial class ArcadeGameViewModel : ViewModelBase, IDisposable, IP
     /// <summary>Gets the stars the result shows.</summary>
     public int ResultStars
     {
-        get => _resultStars;
+        get
+        {
+            return _resultStars;
+        }
+
         private set
         {
             if (SetProperty(ref _resultStars, value))
@@ -890,7 +942,11 @@ public sealed partial class ArcadeGameViewModel : ViewModelBase, IDisposable, IP
     /// <summary>Gets the result's coins line.</summary>
     public string ResultCoinsText
     {
-        get => _resultCoinsText;
+        get
+        {
+            return _resultCoinsText;
+        }
+
         private set
         {
             if (SetProperty(ref _resultCoinsText, value))
@@ -938,7 +994,11 @@ public sealed partial class ArcadeGameViewModel : ViewModelBase, IDisposable, IP
     /// </summary>
     public IntroCardViewModel? Intro
     {
-        get => _intro;
+        get
+        {
+            return _intro;
+        }
+
         private set
         {
             if (SetProperty(ref _intro, value))
@@ -1870,7 +1930,7 @@ public sealed partial class ArcadeGameViewModel : ViewModelBase, IDisposable, IP
                         _effects.PresetPlayed(FxPresetIds.BombBlast, rect);
                     }
 
-                    ShowFeedback(string.Create(CultureInfo.InvariantCulture, $"Boom! −{_session!.Rules.Tuning.Tiles.BombPenalty.TotalSeconds:0} s"), good: false, bad: true);
+                    ShowFeedback(string.Create(CultureInfo.InvariantCulture, $"Boom! −{_session.Rules.Tuning.Tiles.BombPenalty.TotalSeconds:0} s"), good: false, bad: true);
                     break;
                 case BurstEffect burst when ArcadeTileArt.Burst(applied.ModifierId) is { } sheet:
                     PlaySprite(sheet, burst.Position);
@@ -1880,7 +1940,8 @@ public sealed partial class ArcadeGameViewModel : ViewModelBase, IDisposable, IP
                     if (kind == WeatherKind.Eruption)
                     {
                         TimeSpan flight = !ReducedMotion && _sprites?.TryGet(sheet, out _) == true
-                            ? _sprites.Timeline(sheet, SpriteClip.Once, false).Duration : TimeSpan.Zero;
+                            ? _sprites.Timeline(sheet, SpriteClip.Once, false).Duration
+                            : TimeSpan.Zero;
                         _arcadeSounds.LavaBomb(_playClock, flight);
                     }
 
@@ -1954,10 +2015,12 @@ public sealed partial class ArcadeGameViewModel : ViewModelBase, IDisposable, IP
             // shows, still plays them on the resume.
             PlayTileEffects(tick.Effects);
             SyncBoard();
-            int[] flipped = [.. tick.Effects
-                .Where(effect => effect.Applied && effect.ModifierId == SpinnerModifier.ModifierId && effect.Effect is ChangeFaceEffect && effect.TileId is not null)
-                .Select(effect => effect.TileId!.Value)
-                .Distinct()];
+            int[] flipped = [
+                .. tick.Effects
+                    .Where(effect => effect.Applied && effect.ModifierId == SpinnerModifier.ModifierId && effect.Effect is ChangeFaceEffect && effect.TileId is not null)
+                    .Select(effect => effect.TileId!.Value)
+                    .Distinct()
+            ];
 
             // A word in hand shows the tiles as the board shows them now: a spinner that turned under the trace shows its
             // new face, which the submission reads; a tile that faded shows "?" (one "?" for any face, Qu included, so the
@@ -1967,10 +2030,12 @@ public sealed partial class ArcadeGameViewModel : ViewModelBase, IDisposable, IP
                 CurrentWord = TraceText();
             }
 
-            TileMove[] moves = [.. tick.Moves
-                .GroupBy(move => move.TileId)
-                .Select(group => new TileMove(group.Key, group.First().From, group.Last().To))
-                .Where(move => move.From != move.To)];
+            TileMove[] moves = [
+                .. tick.Moves
+                    .GroupBy(move => move.TileId)
+                    .Select(group => new TileMove(group.Key, group.First().From, group.Last().To))
+                    .Where(move => move.From != move.To)
+            ];
             if (moves.Length > 0 || flipped.Length > 0)
             {
                 TileMovesPlayed?.Invoke(this, new ArcadeTileMovesEventArgs(moves, flipped));
@@ -2228,7 +2293,7 @@ public sealed partial class ArcadeGameViewModel : ViewModelBase, IDisposable, IP
             ArcadeTile tile = board.TileAt(square);
             if (tile.Has(BombModifier.ModifierId) && _byId.TryGetValue(tile.Id, out ArcadeTileViewModel? view))
             {
-                view.Update(tile, square, board.IsSubmerged(square), DarkAt(_session!, square), _session!.Visits, board.IsCovered(square), _session.LanternLit, board.IsOccupied(square));
+                view.Update(tile, square, board.IsSubmerged(square), DarkAt(_session, square), _session.Visits, board.IsCovered(square), _session.LanternLit, board.IsOccupied(square));
                 view.IsGoalLit = _session.Goal?.Lit.Contains(square) == true;
             }
         }

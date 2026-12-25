@@ -9,6 +9,7 @@ using Baffleword.Core.Arcade;
 using Baffleword.Fx;
 
 /// <summary>Plays Arcade audio from resolved game events and owns the loops audible during one level.</summary>
+/// <param name="player">Plays the sounds.</param>
 internal sealed class ArcadeSounds(ISoundEffectPlayer player)
 {
     private static readonly TimeSpan _loopFade = TimeSpan.FromMilliseconds(150);

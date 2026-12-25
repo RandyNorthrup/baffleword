@@ -63,7 +63,11 @@ public sealed class ScapePickerViewModel : ViewModelBase, IDisposable
     /// <summary>Gets the name of the scape the family's rounds show now; empty without a catalog.</summary>
     public string CurrentName
     {
-        get => _currentName;
+        get
+        {
+            return _currentName;
+        }
+
         private set
         {
             if (SetProperty(ref _currentName, value))

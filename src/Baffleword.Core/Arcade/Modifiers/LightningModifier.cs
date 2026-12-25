@@ -35,9 +35,11 @@ public sealed class LightningModifier : TileModifier
 
         ArcadeBoard board = context.Board;
         var onPath = new HashSet<TilePosition>(context.Path);
-        TilePosition[] chained = [.. board.Positions.Where(square => !onPath.Contains(square)
-            && !board.TileAt(square).IsWildcard
-            && string.Equals(board.TileAt(square).Face, context.Tile.Face, StringComparison.Ordinal))];
+        TilePosition[] chained = [
+            .. board.Positions.Where(square => !onPath.Contains(square)
+                && !board.TileAt(square).IsWildcard
+                && string.Equals(board.TileAt(square).Face, context.Tile.Face, StringComparison.Ordinal))
+        ];
         List<ModifierEffect> effects = [new LightningChainEffect(context.Position, chained.Length + 1)];
         foreach (TilePosition square in chained)
         {

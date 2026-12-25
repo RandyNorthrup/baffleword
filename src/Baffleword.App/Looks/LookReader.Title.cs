@@ -6,9 +6,9 @@ namespace Baffleword.App.Looks;
 
 using System.Text.Json;
 
-/// <summary>
+/// <content>
 /// Reads and checks a menu look's <c>title</c>: the illustrated wordmark in each theme variant.
-/// </summary>
+/// </content>
 internal sealed partial class LookReader
 {
     private LookImageSet? TitleLogo(JsonElement root, LookKind kind)

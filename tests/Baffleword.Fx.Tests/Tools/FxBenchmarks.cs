@@ -49,8 +49,10 @@ public sealed class FxBenchmarks
     {
         ImmutableArray<FxRect> word = [.. _word.Select(FxTestScene.Tile)];
         ImmutableArray<FxRect> rejected = [FxTestScene.Tile(12), FxTestScene.Tile(13), FxTestScene.Tile(14)];
-        PathUpdatedCommand[] paths = [.. Enumerable.Range(1, _word.Length).Select(n =>
-            new PathUpdatedCommand([.. _word.Take(n).Select(t => FxTestScene.Tile(t).Center)], FxTestScene.TileSize))];
+        PathUpdatedCommand[] paths = [
+            .. Enumerable.Range(1, _word.Length).Select(n =>
+                new PathUpdatedCommand([.. _word.Take(n).Select(t => FxTestScene.Tile(t).Center)], FxTestScene.TileSize))
+        ];
         var accept = new WordAcceptedCommand(word, 7, 120);
         var reject = new WordRejectedCommand(rejected);
         var score = new ScorePoppedCommand(FxTestScene.Tile(10).Center, FxTestScene.ScoreText, FxTestScene.TileSize);

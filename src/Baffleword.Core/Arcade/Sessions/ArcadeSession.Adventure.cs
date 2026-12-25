@@ -7,7 +7,7 @@ namespace Baffleword.Core.Arcade;
 using Baffleword.Core.Models;
 using Baffleword.Core.Services;
 
-/// <summary>Delayed and board-wide effects of collectible tiles.</summary>
+/// <content>Delayed and board-wide effects of collectible tiles.</content>
 public sealed partial class ArcadeSession
 {
     private string? _escapeWord;

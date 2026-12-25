@@ -27,6 +27,9 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "System.*"
         update-types: ["version-update:semver-major"]
+      # Avalonia is built on this major of Skia, and SkiaVertexInterop calls it directly.
+      - dependency-name: "SkiaSharp*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: npm
     directory: /server
     schedule: { interval: weekly, day: monday }

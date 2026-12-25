@@ -41,7 +41,7 @@ public sealed class SoundFlowSoundEffectPlayer : ISoundEffectPlayer
     /// <param name="audioDevice">The shared SoundFlow audio device.</param>
     /// <param name="logger">The logger instance.</param>
     public SoundFlowSoundEffectPlayer(SoundFlowAudioDevice audioDevice, ILogger<SoundFlowSoundEffectPlayer> logger)
-        : this(audioDevice, new AudioFileDecoder(), AudioBank.NoEffects(), TimeProvider.System, new Random(), logger)
+        : this(audioDevice, new AudioFileDecoder(), AudioBank.NoEffects(), TimeProvider.System, Random.Shared, logger)
     {
     }
 
@@ -74,7 +74,11 @@ public sealed class SoundFlowSoundEffectPlayer : ISoundEffectPlayer
     /// <inheritdoc/>
     public bool IsMuted
     {
-        get => _isMuted;
+        get
+        {
+            return _isMuted;
+        }
+
         set
         {
             _isMuted = value;
@@ -85,7 +89,11 @@ public sealed class SoundFlowSoundEffectPlayer : ISoundEffectPlayer
     /// <inheritdoc/>
     public float Volume
     {
-        get => _volume;
+        get
+        {
+            return _volume;
+        }
+
         set
         {
             _volume = Math.Clamp(value, 0f, 1f);

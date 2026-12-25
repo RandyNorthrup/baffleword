@@ -1,5 +1,4 @@
 {
-  "$schema": "https://raw.githubusercontent.com/kucherenko/jscpd/master/packages/jscpd/schema.json",
   "format": [
     "csharp",
     "typescript",
@@ -9,7 +8,7 @@
   ],
   "minTokens": 60,
   "minLines": 8,
-  "threshold": 0.25,
+  "threshold": 0.2,
   "reporters": [
     "console"
   ],

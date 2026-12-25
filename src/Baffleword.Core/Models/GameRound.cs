@@ -121,7 +121,11 @@ public sealed class GameRound
     /// </remarks>
     public GameRoundState State
     {
-        get => _state;
+        get
+        {
+            return _state;
+        }
+
         set
         {
             bool shouldRun = value == GameRoundState.Playing;

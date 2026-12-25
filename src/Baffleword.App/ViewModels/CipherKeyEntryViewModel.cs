@@ -47,7 +47,11 @@ public sealed class CipherKeyEntryViewModel : ViewModelBase
     /// <summary>Gets a value indicating whether the letter is revealed.</summary>
     public bool IsRevealed
     {
-        get => _isRevealed;
+        get
+        {
+            return _isRevealed;
+        }
+
         internal set
         {
             if (SetProperty(ref _isRevealed, value))

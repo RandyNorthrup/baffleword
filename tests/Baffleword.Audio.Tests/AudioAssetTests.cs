@@ -289,7 +289,9 @@ public sealed class AudioAssetTests
 
     private static List<CreditEntry> LoadCredits()
     {
-        return [.. Directory.EnumerateFiles(Path.Combine(ShippedAudioSpec.AssetsRoot, "Credits"), "*audio.json")
-            .SelectMany(path => JsonSerializer.Deserialize<List<CreditEntry>>(File.ReadAllText(path), _jsonOptions) ?? [])];
+        return [
+            .. Directory.EnumerateFiles(Path.Combine(ShippedAudioSpec.AssetsRoot, "Credits"), "*audio.json")
+                .SelectMany(path => JsonSerializer.Deserialize<List<CreditEntry>>(File.ReadAllText(path), _jsonOptions) ?? [])
+        ];
     }
 }

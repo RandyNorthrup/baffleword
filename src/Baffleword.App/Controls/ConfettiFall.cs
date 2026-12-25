@@ -121,6 +121,7 @@ public sealed class ConfettiFall : Control
 
     // The pieces, spread from a fixed seed so every showing (and capture) starts the same.
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Security", "CA5394:Do not use insecure randomness", Justification = "Confetti placement does not require cryptographic randomness.")]
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Security", "S2245:Using pseudorandom number generators (PRNGs) is security-sensitive", Justification = "Confetti placement does not require cryptographic randomness.")]
     private void Scatter(int count)
     {
         _pieces.Clear();

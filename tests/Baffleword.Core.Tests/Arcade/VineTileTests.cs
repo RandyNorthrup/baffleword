@@ -50,7 +50,7 @@ public sealed class VineTileTests
     [Fact]
     public void TheSameSeedAndMoves_SpreadTheSameWay()
     {
-        string?[] Play()
+        static string?[] Play()
         {
             ArcadeSession session = Session(maximum: 1);
             for (int i = 0; i < 40; i++)

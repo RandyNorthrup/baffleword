@@ -219,7 +219,7 @@ public sealed class M5VariantsRenderTests
                     Show(new GameView { DataContext = midRound }, theme, $"{name}-cipher-mid-round-800x600.png", problems, window =>
                     {
                         CheckCipherBoard(window, midRound, problems, $"{name} mid-round");
-                        CipherKeyViewModel key = midRound.CipherKey!;
+                        CipherKeyViewModel key = midRound.CipherKey;
                         Expect(problems, name, "STAROP".All(letter => key.Entries.Single(entry => entry.Letter == letter).IsRevealed), "the found words' letters are revealed");
                         Expect(problems, name, Named<TextBlock>(window, "CipherKeySummary").Text == string.Create(CultureInfo.InvariantCulture, $"{key.RevealedCount} of 13 letters revealed"), "the key's count follows the reveals");
                         Expect(problems, name, newByTops.Count > 0, "control: TOPS reveals a letter STAR did not");
@@ -361,7 +361,7 @@ public sealed class M5VariantsRenderTests
                         Expect(problems, name, Named<TextBlock>(window, "CipherSummaryLine").Text == $"You revealed {partial.CipherKey!.RevealedCount} of the board's 13 letters.", "it says how many letters were revealed");
                         List<Border> entries = KeyEntries(window, "CipherResultsKey");
                         Expect(problems, name, entries.Count == 13, $"the key lists every letter on the board ({entries.Count})");
-                        Expect(problems, name, entries.Count(e => e.Classes.Contains("missed")) == 13 - partial.CipherKey!.RevealedCount, "the letters never revealed are marked");
+                        Expect(problems, name, entries.Count(e => e.Classes.Contains("missed")) == 13 - partial.CipherKey.RevealedCount, "the letters never revealed are marked");
                         Expect(problems, name, entries.TrueForAll(e => Texts(e).Any(t => t.Length == 1 && char.IsAsciiLetterUpper(t[0]))) && entries.TrueForAll(e => RenderHost.FindAll<CipherGlyph>(e, g => g.IsEffectivelyVisible).Count == 1), "every line shows its letter and its symbol");
                         Expect(problems, name, !Named<Border>(window, "CipherSolvedBanner").IsEffectivelyVisible, "no solved banner for a partial key");
                         Expect(problems, name, Texts(window).Contains("Tournament · Cipher · Standard"), "the subtitle names the variant");

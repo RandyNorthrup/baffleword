@@ -150,8 +150,11 @@ public sealed class IntroCardCatalog
             ?? throw new InvalidOperationException($"The embedded intro cards '{ResourceName}' are missing.");
         using var reader = new StreamReader(stream);
         IntroCardCatalog tiles = Parse(reader.ReadToEnd(), tuning);
-        return new IntroCardCatalog([.. tiles.Cards, .. RoamingCreature.All.Select(creature =>
-            new IntroCard("visit-" + creature.Id, creature.Name, creature.Does, creature.Tip, "icon:visit_" + creature.Id.Replace('-', '_')))]);
+        return new IntroCardCatalog([
+            .. tiles.Cards,
+            .. RoamingCreature.All.Select(creature =>
+                new IntroCard("visit-" + creature.Id, creature.Name, creature.Does, creature.Tip, "icon:visit_" + creature.Id.Replace('-', '_')))
+        ]);
     }
 
     private static Dictionary<string, string> Numbers(TileTuning tiles, WeatherTuning weather) => new(StringComparer.Ordinal)

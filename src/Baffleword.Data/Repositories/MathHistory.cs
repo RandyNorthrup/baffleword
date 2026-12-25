@@ -10,6 +10,7 @@ using Baffleword.Data.Models;
 using Microsoft.Data.Sqlite;
 
 /// <summary>Persists local math results and arbitrates ranked Daily Math starts.</summary>
+/// <param name="database">The saved game.</param>
 public sealed class MathHistory(BafflewordDatabase database)
 {
     /// <summary>Claims the ranked attempt before revealing the board.</summary>

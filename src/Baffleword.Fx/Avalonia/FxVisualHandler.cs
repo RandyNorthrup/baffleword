@@ -23,12 +23,10 @@ internal sealed class FxVisualHandler : CompositionCustomVisualHandler
     /// <summary>The message that tells the handler to release its engine (the layer left the visual tree).</summary>
     internal static readonly object ShutdownMessage = new();
 
-    private const float SizeTolerance = 0.01f;
-
+    private readonly RenderContextCache _contexts = new();
     private readonly FxEngineOptions _options;
     private readonly FxLayerDiagnostics _diagnostics;
     private FxEngine? _engine;
-    private FxRenderContext? _context;
     private TimeProvider? _clock;
     private TimeSpan? _lastTick;
     private bool _isTicking;
@@ -136,15 +134,6 @@ internal sealed class FxVisualHandler : CompositionCustomVisualHandler
         }
     }
 
-    private static float PixelScaleOf(SKCanvas canvas)
-    {
-        SKMatrix matrix = canvas.TotalMatrix;
-        float scale = MathF.Sqrt((matrix.ScaleX * matrix.ScaleX) + (matrix.SkewY * matrix.SkewY));
-        return scale > 0f ? scale : 1f;
-    }
-
-    private static bool Near(float a, float b) => MathF.Abs(a - b) < SizeTolerance;
-
     private void RenderFrame(ISkiaSharpApiLeaseFeature leaseFeature)
     {
         long start = Stopwatch.GetTimestamp();
@@ -162,7 +151,7 @@ internal sealed class FxVisualHandler : CompositionCustomVisualHandler
         long drawing = GC.GetAllocatedBytesForCurrentThread();
         SKCanvas canvas = lease.SkCanvas;
         Vector size = EffectiveSize;
-        FxRenderContext context = ContextFor(lease.GrContext, (float)size.X, (float)size.Y, PixelScaleOf(canvas));
+        FxRenderContext context = _contexts.For(lease.GrContext, size, canvas);
         int save = canvas.Save();
         canvas.ClipRect(new SKRect(0f, 0f, context.Width, context.Height));
         engine.Render(canvas, context);
@@ -172,19 +161,6 @@ internal sealed class FxVisualHandler : CompositionCustomVisualHandler
         {
             StartTicking();
         }
-    }
-
-    private FxRenderContext ContextFor(GRRecordingContext? gpu, float width, float height, float pixelScale)
-    {
-        FxRenderContext? current = _context;
-        if (current is null || !ReferenceEquals(current.Gpu, gpu) || !Near(current.Width, width)
-            || !Near(current.Height, height) || !Near(current.PixelScale, pixelScale))
-        {
-            current = new FxRenderContext(gpu, width, height, pixelScale);
-            _context = current;
-        }
-
-        return current;
     }
 
     private FxEngine EnsureEngine() => _engine ??= new FxEngine(_options);
@@ -219,7 +195,7 @@ internal sealed class FxVisualHandler : CompositionCustomVisualHandler
         }
 
         _engine = null;
-        _context = null;
+        _contexts.Clear();
         _lastTick = null;
     }
 }

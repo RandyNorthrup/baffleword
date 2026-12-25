@@ -96,7 +96,7 @@ public sealed class AchievementRepositoryKeyAndProgressTests : IDisposable
         AchievementProgressRecord? progress = await _sut.GetProgressAsync("words_found_lifetime");
 
         progress.Should().Be(new AchievementProgressRecord("words_found_lifetime", 37, _earlier));
-        progress!.UpdatedAt!.Value.Kind.Should().Be(DateTimeKind.Utc);
+        progress.UpdatedAt!.Value.Kind.Should().Be(DateTimeKind.Utc);
     }
 
     [Fact]

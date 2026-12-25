@@ -51,7 +51,11 @@ public sealed class VisitorStatusViewModel : ViewModelBase
     /// <summary>Gets remaining health as a share of this visitor's starting health.</summary>
     public double HealthShare
     {
-        get => _health;
+        get
+        {
+            return _health;
+        }
+
         private set
         {
             if (SetProperty(ref _health, value))
@@ -248,7 +252,8 @@ public sealed class VisitorStatusViewModel : ViewModelBase
             {
                 Impact = new BossAct(BossActKind.Idle, effect, SpriteClip.Once, ++_poseNumber, 0);
                 ImpactBounds = effect == "dragon_flame_jet" && visit.Marks.Count > 0
-                    ? new Rect(0, visit.Marks[0].Row * step, boardSize, tile) : new Rect(left, Y, Size, Size);
+                    ? new Rect(0, visit.Marks[0].Row * step, boardSize, tile)
+                    : new Rect(left, Y, Size, Size);
                 _impactUntil = session.Timer.Elapsed + TimeSpan.FromSeconds(0.9);
             }
         }

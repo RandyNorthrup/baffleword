@@ -82,19 +82,6 @@ public readonly record struct SpriteClip
     }
 
     /// <summary>
-    /// Gets this clip played faster (or slower) than its sheet's own speed.
-    /// </summary>
-    /// <param name="rate">How many times the sheet's own speed: above 0; 1 is the sheet's own.</param>
-    /// <returns>The clip.</returns>
-    public SpriteClip Faster(double rate)
-    {
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(rate);
-
-        // The sheet's own speed is stored as the default, so a clip at rate 1 is the clip itself.
-        return this with { Rate = rate is > 1 or < 1 ? rate : 0 };
-    }
-
-    /// <summary>
     /// Gets a range of frames, played once.
     /// </summary>
     /// <param name="first">The first frame, zero-based.</param>
@@ -106,5 +93,18 @@ public readonly record struct SpriteClip
         ArgumentOutOfRangeException.ThrowIfNegative(first);
         ArgumentOutOfRangeException.ThrowIfLessThan(last, first);
         return new() { Mode = SpriteClipMode.Range, First = first, Last = last, IsReversed = reversed };
+    }
+
+    /// <summary>
+    /// Gets this clip played faster (or slower) than its sheet's own speed.
+    /// </summary>
+    /// <param name="rate">How many times the sheet's own speed: above 0; 1 is the sheet's own.</param>
+    /// <returns>The clip.</returns>
+    public SpriteClip Faster(double rate)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(rate);
+
+        // The sheet's own speed is stored as the default, so a clip at rate 1 is the clip itself.
+        return this with { Rate = rate is > 1 or < 1 ? rate : 0 };
     }
 }

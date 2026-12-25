@@ -98,7 +98,7 @@ public sealed class ArcadeHubRenderTests
         PixelSize size = bitmap.PixelSize;
         int stride = size.Width * 4;
         byte[] pixels = new byte[stride * size.Height];
-        IntPtr buffer = Marshal.AllocHGlobal(pixels.Length);
+        nint buffer = Marshal.AllocHGlobal(pixels.Length);
         try
         {
             bitmap.CopyPixels(new PixelRect(size), buffer, pixels.Length, stride);

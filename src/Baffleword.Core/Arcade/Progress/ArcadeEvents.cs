@@ -404,9 +404,11 @@ public static class ArcadeEvents
     {
         ArgumentNullException.ThrowIfNull(before);
         ArgumentNullException.ThrowIfNull(after);
-        List<ArcadeCounterEvent> events = [.. after.Worlds
-            .Where(world => IsMastered(world) && !WasMastered(before, world.World.Id))
-            .Select(world => Total(WorldMastered(world.World.Id)))];
+        List<ArcadeCounterEvent> events = [
+            .. after.Worlds
+                .Where(world => IsMastered(world) && !WasMastered(before, world.World.Id))
+                .Select(world => Total(WorldMastered(world.World.Id)))
+        ];
         int earned = ArcadeCosmetic.EarnedCount(after);
         if (earned > ArcadeCosmetic.EarnedCount(before))
         {

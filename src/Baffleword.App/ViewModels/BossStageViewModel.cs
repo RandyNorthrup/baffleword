@@ -70,7 +70,11 @@ public sealed class BossStageViewModel : ViewModelBase
     /// <summary>Gets what the boss plays now.</summary>
     public BossAct Act
     {
-        get => _act;
+        get
+        {
+            return _act;
+        }
+
         private set
         {
             if (SetProperty(ref _act, value))
@@ -101,7 +105,11 @@ public sealed class BossStageViewModel : ViewModelBase
     /// <summary>Gets a value indicating whether the fight is in phase 2.</summary>
     public bool IsEnraged
     {
-        get => _isEnraged;
+        get
+        {
+            return _isEnraged;
+        }
+
         private set
         {
             if (SetProperty(ref _isEnraged, value))

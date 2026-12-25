@@ -170,8 +170,10 @@ public sealed class AchievementsScreenRenderTests
     private static AchievementService ShippedService()
     {
         var service = new AchievementService(NullLogger<AchievementService>.Instance, timeProvider: new FixedTimeProvider(new DateTimeOffset(_unlockedAt)));
-        service.LoadState([.. _shippedUnlocks
-            .Select(id => new Achievement { Id = id, IsUnlocked = true, UnlockedAt = _unlockedAt })]);
+        service.LoadState([
+            .. _shippedUnlocks
+                .Select(id => new Achievement { Id = id, IsUnlocked = true, UnlockedAt = _unlockedAt })
+        ]);
         var round = new GameRound(BoardOf(4), TimeSpan.FromMinutes(3), 3);
         round.AddWordResult(new WordResult("XYZ", WordStatus.NotInDictionary, 0, TimeSpan.FromSeconds(40)));
         service.CheckAchievements(round, new GameStatistics { TotalRoundsPlayed = 37, TotalWordsFound = 412, HighestRoundScore = 500 });
@@ -187,8 +189,10 @@ public sealed class AchievementsScreenRenderTests
             NullLogger<AchievementService>.Instance,
             features: FeatureAvailability.All,
             timeProvider: new FixedTimeProvider(new DateTimeOffset(_unlockedAt)));
-        service.LoadState([.. _previewUnlocks
-            .Select(id => new Achievement { Id = id, IsUnlocked = true, UnlockedAt = _unlockedAt })]);
+        service.LoadState([
+            .. _previewUnlocks
+                .Select(id => new Achievement { Id = id, IsUnlocked = true, UnlockedAt = _unlockedAt })
+        ]);
         service.RecordEvent("ice.layers-thawed", 600);
         service.RecordEvent("vines.cut", 120);
         service.RecordEvent("bombs.defused", 1000);

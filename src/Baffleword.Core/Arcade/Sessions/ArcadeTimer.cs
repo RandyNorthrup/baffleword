@@ -77,7 +77,11 @@ public sealed class ArcadeTimer
     /// </summary>
     public double DrainRate
     {
-        get => _drainRate;
+        get
+        {
+            return _drainRate;
+        }
+
         set
         {
             if (value < 0 || !double.IsFinite(value))

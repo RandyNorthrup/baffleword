@@ -116,8 +116,10 @@ public sealed class AboutRenderTests
                 {
                     RenderHost.Pump();
                     List<string> texts = [.. view.GetVisualDescendants().OfType<TextBlock>().Where(t => t.IsEffectivelyVisible).Select(t => t.Text ?? string.Empty)];
-                    List<string> links = [.. view.GetVisualDescendants().OfType<Button>().Where(b => b.Classes.Contains("credit-link") && b.IsEffectivelyVisible)
-                        .Select(b => ((TextBlock)b.Content!).Text ?? string.Empty)];
+                    List<string> links = [
+                        .. view.GetVisualDescendants().OfType<Button>().Where(b => b.Classes.Contains("credit-link") && b.IsEffectivelyVisible)
+                            .Select(b => ((TextBlock)b.Content!).Text ?? string.Empty)
+                    ];
                     List<string> notes = [.. viewModel.CreditGroups.SelectMany(g => g.Entries).Select(e => e.Entry.Notes).Where(n => n.Length > 0)];
                     return (texts, links, notes);
                 }

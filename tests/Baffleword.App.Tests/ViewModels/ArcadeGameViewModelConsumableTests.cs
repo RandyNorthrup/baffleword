@@ -178,7 +178,7 @@ public sealed class ArcadeGameViewModelConsumableTests
         game.Slots[0].UseCommand.Execute(null);
 
         change.Should().NotBeNull();
-        change!.Shaken.Should().NotBeEmpty();
+        change.Shaken.Should().NotBeEmpty();
         change.Cascade.Should().Be(CascadeResult.None);
         string after = string.Concat(game.Tiles.OrderBy(tile => tile.Row).ThenBy(tile => tile.Column).Select(tile => tile.Face));
         after.Should().NotBe(before);

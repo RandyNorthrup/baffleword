@@ -12,7 +12,7 @@ using Baffleword.Audio;
 using Baffleword.Core.Models;
 using Microsoft.Extensions.Logging;
 
-/// <summary>Server-acknowledged moves and live scores on the usual word board.</summary>
+/// <content>Server-acknowledged moves and live scores on the usual word board.</content>
 public sealed partial class GameViewModel
 {
     private static readonly TimeSpan _lastWordsLimit = TimeSpan.FromSeconds(4);

@@ -35,7 +35,11 @@ public sealed class ScreenShake
     /// <summary>Gets or sets a value indicating whether the shake may move anything; disabling clears trauma.</summary>
     public bool IsEnabled
     {
-        get => _isEnabled;
+        get
+        {
+            return _isEnabled;
+        }
+
         set
         {
             _isEnabled = value;

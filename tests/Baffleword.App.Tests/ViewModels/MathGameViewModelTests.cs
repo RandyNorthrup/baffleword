@@ -397,7 +397,7 @@ public sealed class MathGameViewModelTests : IAsyncLifetime
         }
 
         found.Should().NotBeNull($"{game.BoardCode} has another find of up to {LongestTrace} tiles");
-        return [.. found!.Select(cell => game.Tiles.Single(tile => (tile.Cell.Row, tile.Cell.Column) == (cell.Row, cell.Column)))];
+        return [.. found.Select(cell => game.Tiles.Single(tile => (tile.Cell.Row, tile.Cell.Column) == (cell.Row, cell.Column)))];
     }
 
     private static async Task Finish(MathGameViewModel game)

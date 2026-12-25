@@ -294,7 +294,7 @@ public sealed class GameViewModelModesTests : IDisposable
         _sounds.Verify(s => s.Play(SoundEffect.HintChime, new SoundPlayOptions(2f, 0f)), Times.Once, "the second tier rings a whole tone higher");
 
         sut.HintCommand.Execute(null);
-        sut.CurrentHint!.Tier.Should().Be(HintTier.FullPath);
+        sut.CurrentHint.Tier.Should().Be(HintTier.FullPath);
         _effects.CommandsOf<HintTrailCommand>()[^1].Points.Should().HaveCount(first.Path.Count, "the full path is revealed");
         _sounds.Verify(s => s.Play(SoundEffect.HintChime, new SoundPlayOptions(4f, 0f)), Times.Once, "the third tier rings two whole tones higher");
         _sounds.Verify(s => s.Play(SoundEffect.HintChime, It.IsAny<SoundPlayOptions>()), Times.Exactly(3));
@@ -318,7 +318,7 @@ public sealed class GameViewModelModesTests : IDisposable
         sut.HintText.Should().BeEmpty();
         sut.Tiles.Should().OnlyContain(tile => !tile.IsHintStart && !tile.IsHintNext);
         sut.HintCommand.Execute(null);
-        sut.CurrentHint!.Word.Should().NotBe(hint.Word);
+        sut.CurrentHint.Word.Should().NotBe(hint.Word);
         sut.HintsUsed.Should().Be(2);
     }
 

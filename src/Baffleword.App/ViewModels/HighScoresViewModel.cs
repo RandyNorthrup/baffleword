@@ -79,7 +79,11 @@ public sealed class HighScoresViewModel : ViewModelBase, IEscapeHandler
     /// </summary>
     public GameMode SelectedMode
     {
-        get => _selectedMode;
+        get
+        {
+            return _selectedMode;
+        }
+
         private set
         {
             if (SetProperty(ref _selectedMode, value))
@@ -96,7 +100,11 @@ public sealed class HighScoresViewModel : ViewModelBase, IEscapeHandler
     /// </summary>
     public HighScoreKind SelectedKind
     {
-        get => _selectedKind;
+        get
+        {
+            return _selectedKind;
+        }
+
         private set
         {
             if (SetProperty(ref _selectedKind, value))
@@ -119,7 +127,11 @@ public sealed class HighScoresViewModel : ViewModelBase, IEscapeHandler
     /// </summary>
     public GameVariants SelectedVariant
     {
-        get => _selectedVariant;
+        get
+        {
+            return _selectedVariant;
+        }
+
         private set
         {
             if (SetProperty(ref _selectedVariant, value))

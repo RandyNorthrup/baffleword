@@ -116,8 +116,10 @@ public sealed class ArcadeTileSkinRenderTests
                 try
                 {
                     RenderHost.Pump(4);
-                    List<(ArcadeSheetView Sheet, int? Frame)> before = [.. RenderHost.FindAll<ArcadeSheetView>(view, sheet => sheet.IsEffectivelyVisible && sheet.Name is null)
-                        .Select(sheet => (sheet, Player(sheet).Diagnostics.LastFrame))];
+                    List<(ArcadeSheetView Sheet, int? Frame)> before = [
+                        .. RenderHost.FindAll<ArcadeSheetView>(view, sheet => sheet.IsEffectivelyVisible && sheet.Name is null)
+                            .Select(sheet => (sheet, Player(sheet).Diagnostics.LastFrame))
+                    ];
                     for (int i = 0; i < 9; i++)
                     {
                         clock.Advance(TimeSpan.FromMilliseconds(40));

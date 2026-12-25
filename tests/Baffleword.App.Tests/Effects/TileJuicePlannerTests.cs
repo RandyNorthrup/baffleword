@@ -39,7 +39,7 @@ public sealed class TileJuicePlannerTests
     [Fact]
     public void AcceptedWord_LongerWords_HopHigher()
     {
-        double Peak(int length) => TileJuicePlanner.Plan(Accepted([.. Enumerable.Range(0, length)]), _layout, reducedMotion: false)[0]
+        static double Peak(int length) => TileJuicePlanner.Plan(Accepted([.. Enumerable.Range(0, length)]), _layout, reducedMotion: false)[0]
             .Keyframes.Max(k => k.ScaleY);
 
         Peak(8).Should().BeGreaterThan(Peak(3));

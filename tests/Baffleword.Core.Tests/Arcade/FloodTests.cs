@@ -88,7 +88,7 @@ public sealed class FloodTests
         ConsumableUse used = ConsumableEffects.Apply(session, _pump);
 
         used.Drained.Should().Be(new WaterChangedEffect(3, 0, 3));
-        used.Drained!.DrainedFromTheHighest.Should().BeTrue();
+        used.Drained.DrainedFromTheHighest.Should().BeTrue();
         ArcadeEvents.ForConsumable(used).Should().Equal(new ArcadeCounterEvent(ArcadeEvents.TopRowDrains, CounterKind.Total, 1));
     }
 

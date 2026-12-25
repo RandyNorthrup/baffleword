@@ -250,7 +250,7 @@ public sealed class ArcadeSessionTests
     [Fact]
     public void TheSameSeedAndMoves_GiveTheSameSession()
     {
-        string Play()
+        static string Play()
         {
             (ArcadeSession session, TrieDictionaryProvider dictionary) = Session(Level(spawns: [new(GoldModifier.ModifierId, 0.3, 2)], timer: 300));
             for (int i = 0; i < 12; i++)

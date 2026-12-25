@@ -37,9 +37,6 @@ public sealed record WorldProgress
     /// <summary>Gets a value indicating whether the complete twelve-world campaign is cleared.</summary>
     public bool CampaignComplete => Worlds.Count >= 12 && Worlds.All(standing => standing.World.IsPlayable && standing.LevelsCleared == standing.World.Levels.Count);
 
-    /// <summary>Gets the ids of the worlds reached, in world order.</summary>
-    public IReadOnlyList<string> ReachedWorldIds => [.. Worlds.Where(world => world.IsReached).Select(world => world.World.Id)];
-
     /// <summary>
     /// Gets progress in which every world is reached and nothing is earned: for previews and screens shown before
     /// progress has loaded.

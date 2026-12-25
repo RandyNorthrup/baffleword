@@ -15,7 +15,7 @@ if [ "${1:-all}" != report ]; then
   rm -rf artifacts/coverage
   # Counting makes the code slower, so frame times are only reported, as on CI's shared machines.
   export CI=true
-  dotnet test --configuration Release --collect "XPlat Code Coverage" --results-directory artifacts/coverage/all \
+  dotnet test --configuration Release --settings tools/ci/coverage.runsettings --results-directory artifacts/coverage/all \
     --filter 'FullyQualifiedName!~ReadabilityGateRenderTests&LookGateSize!=Large&LookGateSize!=FourK'
 fi
 
@@ -25,7 +25,7 @@ dotnet reportgenerator \
   "-targetdir:artifacts/coverage/report" \
   "-reporttypes:TextSummary;MarkdownSummaryGithub;Cobertura" \
   "-assemblyfilters:+Baffleword*;-*Tests" \
-  "-filefilters:-*.axaml;-*.g.cs" \
+  "-filefilters:-*.g.cs" \
   "minimumCoverageThresholds:lineCoverage=${LINES_WANTED:-90}" \
   "minimumCoverageThresholds:branchCoverage=${BRANCHES_WANTED:-80}"
 head -25 artifacts/coverage/report/Summary.txt

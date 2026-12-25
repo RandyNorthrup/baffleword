@@ -110,12 +110,14 @@ public sealed class WeatherTests
     [Fact]
     public void AThunderstorm_Strikes2To4Times_EachStrikeMakingALightningTile()
     {
-        int[] strikes = [.. Enumerable.Range(1, 12).Select(seed =>
-        {
-            ArcadeSession session = Session(WeatherKind.Thunderstorm, at: 2, seed: seed);
-            return BombTileTests.Play(session, TimeSpan.FromSeconds(8.1)).Count(effect => effect.Trigger == ModifierTrigger.Weather
-                && effect.Effect is PlaceModifierEffect { ModifierId: LightningModifier.ModifierId });
-        })];
+        int[] strikes = [
+            .. Enumerable.Range(1, 12).Select(seed =>
+            {
+                ArcadeSession session = Session(WeatherKind.Thunderstorm, at: 2, seed: seed);
+                return BombTileTests.Play(session, TimeSpan.FromSeconds(8.1)).Count(effect => effect.Trigger == ModifierTrigger.Weather
+                    && effect.Effect is PlaceModifierEffect { ModifierId: LightningModifier.ModifierId });
+            })
+        ];
 
         strikes.Should().AllSatisfy(count => count.Should().BeInRange(2, 4));
         strikes.Distinct().Should().HaveCountGreaterThan(1, "the number of strikes is drawn per storm");

@@ -6,7 +6,7 @@ namespace Baffleword.Fx.Engine;
 
 using SkiaSharp;
 
-/// <summary>Reusable shape details for the earned trace materials.</summary>
+/// <content>Reusable shape details for the earned trace materials.</content>
 internal sealed partial class TrailPainter
 {
     private static readonly SKColor[] _prismBeads = [new(255, 128, 149), new(255, 211, 100), new(119, 242, 195), new(119, 208, 253), new(215, 163, 255)];

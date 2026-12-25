@@ -273,7 +273,8 @@ public sealed partial class OnlineService : IDisposable
         catch (Exception error) when (error is HttpRequestException or TaskCanceledException or InvalidDataException or JsonException)
         {
             Result = error is HttpRequestException { StatusCode: { } status } && status < System.Net.HttpStatusCode.InternalServerError
-                ? error.Message : "The online score couldn't be delivered, so it isn't in the standings. The round still counts in your statistics.";
+                ? error.Message
+                : "The online score couldn't be delivered, so it isn't in the standings. The round still counts in your statistics.";
         }
 
         return Result;

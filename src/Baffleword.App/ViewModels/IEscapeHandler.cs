@@ -12,12 +12,6 @@ namespace Baffleword.App.ViewModels;
 public interface IEscapeHandler
 {
     /// <summary>
-    /// Answers Escape.
-    /// </summary>
-    /// <returns><see langword="true"/> when the screen did something with it.</returns>
-    bool HandleEscape();
-
-    /// <summary>
     /// Answers Escape with a screen's command (its Back), when the command can run.
     /// </summary>
     /// <param name="command">The command.</param>
@@ -33,4 +27,10 @@ public interface IEscapeHandler
         command.Execute(null);
         return true;
     }
+
+    /// <summary>
+    /// Answers Escape.
+    /// </summary>
+    /// <returns><see langword="true"/> when the screen did something with it.</returns>
+    bool HandleEscape();
 }

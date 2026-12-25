@@ -48,11 +48,13 @@ public sealed class ArcadeProgressService : IArcadeProgressService
         ArgumentNullException.ThrowIfNull(worlds);
         ArgumentNullException.ThrowIfNull(levels);
         ILookup<string, ArcadeLevelRecord> byWorld = levels.ToLookup(record => record.WorldId, StringComparer.Ordinal);
-        List<(ArcadeWorld World, int Stars, int Cleared)> earned = [.. worlds.Select(world =>
-        {
-            ArcadeLevelRecord[] known = [.. byWorld[world.Id].Where(record => record.Level >= 1 && record.Level <= world.Levels.Count)];
-            return (world, known.Sum(record => Math.Clamp(record.BestStars, 0, ArcadeLevelDefinition.MaximumStars)), known.Count(record => record.Clears > 0));
-        })];
+        List<(ArcadeWorld World, int Stars, int Cleared)> earned = [
+            .. worlds.Select(world =>
+            {
+                ArcadeLevelRecord[] known = [.. byWorld[world.Id].Where(record => record.Level >= 1 && record.Level <= world.Levels.Count)];
+                return (world, known.Sum(record => Math.Clamp(record.BestStars, 0, ArcadeLevelDefinition.MaximumStars)), known.Count(record => record.Clears > 0));
+            })
+        ];
         int total = earned.Sum(world => world.Stars);
         return new WorldProgress([.. earned.Select(world => new WorldStanding(world.World, total >= world.World.StarsToUnlock, world.Stars, world.Cleared))]);
     }

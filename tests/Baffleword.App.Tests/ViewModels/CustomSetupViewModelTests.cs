@@ -209,7 +209,7 @@ public sealed class CustomSetupViewModelTests
         sut.CipherEnabled = false;
 
         sut.IsValid.Should().BeTrue("turning one off makes the rules valid again");
-        sut.Setup!.IsNumbers.Should().BeTrue();
+        sut.Setup.IsNumbers.Should().BeTrue();
         sut.StartCommand.CanExecute(null).Should().BeTrue();
     }
 

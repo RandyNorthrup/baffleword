@@ -64,8 +64,10 @@ public sealed class LoadoutViewModel : ViewModelBase, IEscapeHandler, IFlushesOn
         {
             await _economy.LoadAsync().ConfigureAwait(true);
             _equipped = ConsumableLoadout.Fill(_economy.Loadout, _economy.Bank, _economy.Economy);
-            Items = [.. _economy.Economy.Consumables.Where(item => _economy.Bank.CountOf(item.Id) > 0).Select(item =>
-                new LoadoutChoice(item.Name, item.Icon, $"×{_economy.Bank.CountOf(item.Id)}", item.Description, false, new RelayCommand(() => _write = AssignAsync(item))))];
+            Items = [
+                .. _economy.Economy.Consumables.Where(item => _economy.Bank.CountOf(item.Id) > 0).Select(item =>
+                    new LoadoutChoice(item.Name, item.Icon, $"×{_economy.Bank.CountOf(item.Id)}", item.Description, false, new RelayCommand(() => _write = AssignAsync(item))))
+            ];
             Present();
         }
         catch (SqliteException)

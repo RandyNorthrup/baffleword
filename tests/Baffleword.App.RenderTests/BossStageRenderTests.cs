@@ -249,7 +249,7 @@ public sealed class BossStageRenderTests
                         RenderFrame(screen.Window);
                     }
 
-                    string[] loaded = [.. ArcadeStage.Sprites.Names.Where(name => ArcadeStage.Sprites.TryGet(name, out _))];
+                    string[] loaded = [.. ArcadeStage.Sprites.LoadedNames().Where(name => ArcadeStage.Sprites.TryGet(name, out _))];
                     string[] packs = [.. ArcadeStage.Sprites.PacksFor(loaded)];
                     return (Median(screen.Sprite.Frames.Milliseconds()), Median(screen.Sprite.Frames.Allocations()), packs, screen.Sprite.DrewAura);
                 }

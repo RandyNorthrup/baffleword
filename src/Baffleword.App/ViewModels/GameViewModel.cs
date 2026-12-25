@@ -215,7 +215,11 @@ public sealed partial class GameViewModel : ViewModelBase, IDisposable, IPausesW
     /// </summary>
     public string CurrentWord
     {
-        get => _currentWord;
+        get
+        {
+            return _currentWord;
+        }
+
         set
         {
             if (SetProperty(ref _currentWord, value))
@@ -239,7 +243,11 @@ public sealed partial class GameViewModel : ViewModelBase, IDisposable, IPausesW
     /// </summary>
     public TimeSpan TimeRemaining
     {
-        get => _timeRemaining;
+        get
+        {
+            return _timeRemaining;
+        }
+
         private set
         {
             if (SetProperty(ref _timeRemaining, value))
@@ -273,7 +281,11 @@ public sealed partial class GameViewModel : ViewModelBase, IDisposable, IPausesW
     /// </summary>
     public TimeSpan TimerDuration
     {
-        get => _timerDuration;
+        get
+        {
+            return _timerDuration;
+        }
+
         private set
         {
             if (SetProperty(ref _timerDuration, value))
@@ -294,7 +306,11 @@ public sealed partial class GameViewModel : ViewModelBase, IDisposable, IPausesW
     /// </summary>
     public bool IsTimed
     {
-        get => _isTimed;
+        get
+        {
+            return _isTimed;
+        }
+
         private set
         {
             if (SetProperty(ref _isTimed, value))
@@ -333,7 +349,11 @@ public sealed partial class GameViewModel : ViewModelBase, IDisposable, IPausesW
     /// </summary>
     public bool IsAwaitingReady
     {
-        get => _isAwaitingReady;
+        get
+        {
+            return _isAwaitingReady;
+        }
+
         private set
         {
             if (SetProperty(ref _isAwaitingReady, value))
@@ -380,7 +400,11 @@ public sealed partial class GameViewModel : ViewModelBase, IDisposable, IPausesW
     /// </summary>
     public GameVariants DisplayVariant
     {
-        get => _displayVariant;
+        get
+        {
+            return _displayVariant;
+        }
+
         private set
         {
             if (SetProperty(ref _displayVariant, value))
@@ -427,7 +451,11 @@ public sealed partial class GameViewModel : ViewModelBase, IDisposable, IPausesW
     /// </summary>
     public CipherKeyViewModel? CipherKey
     {
-        get => _cipherKey;
+        get
+        {
+            return _cipherKey;
+        }
+
         private set
         {
             if (SetProperty(ref _cipherKey, value))
@@ -452,7 +480,11 @@ public sealed partial class GameViewModel : ViewModelBase, IDisposable, IPausesW
     /// </summary>
     public WordsLeftViewModel? WordsLeft
     {
-        get => _wordsLeft;
+        get
+        {
+            return _wordsLeft;
+        }
+
         private set
         {
             if (SetProperty(ref _wordsLeft, value))
@@ -482,7 +514,11 @@ public sealed partial class GameViewModel : ViewModelBase, IDisposable, IPausesW
     /// </summary>
     public int HintsUsed
     {
-        get => _hintsUsed;
+        get
+        {
+            return _hintsUsed;
+        }
+
         private set
         {
             if (SetProperty(ref _hintsUsed, value))
@@ -508,7 +544,11 @@ public sealed partial class GameViewModel : ViewModelBase, IDisposable, IPausesW
     /// </summary>
     public string HintText
     {
-        get => _hintText;
+        get
+        {
+            return _hintText;
+        }
+
         private set
         {
             if (SetProperty(ref _hintText, value))
@@ -552,7 +592,11 @@ public sealed partial class GameViewModel : ViewModelBase, IDisposable, IPausesW
     /// </summary>
     public bool IsPaused
     {
-        get => _isPaused;
+        get
+        {
+            return _isPaused;
+        }
+
         private set
         {
             if (SetProperty(ref _isPaused, value))
@@ -568,7 +612,11 @@ public sealed partial class GameViewModel : ViewModelBase, IDisposable, IPausesW
     /// </summary>
     public bool IsConfirmingFinish
     {
-        get => _isConfirmingFinish;
+        get
+        {
+            return _isConfirmingFinish;
+        }
+
         private set
         {
             if (SetProperty(ref _isConfirmingFinish, value))
@@ -1416,12 +1464,14 @@ public sealed partial class GameViewModel : ViewModelBase, IDisposable, IPausesW
 
         // The reveal runs out from where the word ended: the nearest tiles turn first.
         int columns = BoardColumns;
-        int[] turned = [.. Tiles
-            .Select((tile, index) => (Tile: tile, Index: index))
-            .Where(entry => entry.Tile.Reveal(revealed))
-            .Select(entry => entry.Index)
-            .OrderBy(index => SquaredDistance(index, lastTile, columns))
-            .ThenBy(index => index)];
+        int[] turned = [
+            .. Tiles
+                .Select((tile, index) => (Tile: tile, Index: index))
+                .Where(entry => entry.Tile.Reveal(revealed))
+                .Select(entry => entry.Index)
+                .OrderBy(index => SquaredDistance(index, lastTile, columns))
+                .ThenBy(index => index)
+        ];
         _effects.TilesRevealed(turned);
         CipherKey?.Refresh(revealed);
 
@@ -1761,7 +1811,7 @@ public sealed partial class GameViewModel : ViewModelBase, IDisposable, IPausesW
 
         // The last words may still be on their way to the match. The service has the final say, so a slow one holds the
         // results back only briefly.
-        await Task.WhenAny(_matchSubmissions, Task.Delay(_lastWordsLimit)).ConfigureAwait(true);
+        await Task.WhenAny(_matchSubmissions, Task.Delay(_lastWordsLimit, CancellationToken.None)).ConfigureAwait(true);
         if (_disposed || !ReferenceEquals(_currentRound, ending))
         {
             return;

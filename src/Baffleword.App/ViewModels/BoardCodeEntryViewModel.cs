@@ -43,7 +43,11 @@ public sealed class BoardCodeEntryViewModel : ViewModelBase
     /// </summary>
     public string Text
     {
-        get => _text;
+        get
+        {
+            return _text;
+        }
+
         set
         {
             if (!SetProperty(ref _text, value ?? string.Empty))

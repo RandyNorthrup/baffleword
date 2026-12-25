@@ -26,7 +26,7 @@ public sealed class ArcadeProgressServiceTests
     {
         WorldProgress progress = ArcadeProgressService.Measure(_worlds, []);
 
-        progress.ReachedWorldIds.Should().Equal("meadow");
+        Reached(progress).Should().Equal("meadow");
         progress.TotalStars.Should().Be(0);
         progress.Find("meadow")!.IsPlayable.Should().BeTrue();
         progress.Find("glacier")!.IsReached.Should().BeFalse();
@@ -44,7 +44,7 @@ public sealed class ArcadeProgressServiceTests
         WorldProgress progress = ArcadeProgressService.Measure(_worlds, MeadowRecords(stars));
 
         progress.TotalStars.Should().Be(stars);
-        progress.ReachedWorldIds.Should().Equal(reached);
+        Reached(progress).Should().Equal(reached);
         progress.Find("glacier")!.World.IsPlayable.Should().BeTrue("Glacier Peaks has its levels from M7");
         progress.Find("caldera")!.World.IsPlayable.Should().BeTrue("Ember Caldera has its levels from M7");
         progress.Find("sands")!.IsPlayable.Should().BeFalse("the world requires 72 total stars");
@@ -76,7 +76,7 @@ public sealed class ArcadeProgressServiceTests
     {
         WorldProgress all = WorldProgress.AllReached(_worlds);
 
-        all.ReachedWorldIds.Should().HaveCount(12);
+        Reached(all).Should().HaveCount(12);
         all.TotalStars.Should().Be(0);
     }
 
@@ -166,6 +166,8 @@ public sealed class ArcadeProgressServiceTests
         repository.Verify(r => r.RecordRunAsync(run), Times.Once);
         service.Worlds.Should().BeSameAs(ArcadeCatalog.Default.Worlds);
     }
+
+    private static IEnumerable<string> Reached(WorldProgress progress) => progress.Worlds.Where(world => world.IsReached).Select(world => world.World.Id);
 
     private static List<ArcadeLevelRecord> MeadowRecords(int stars)
     {

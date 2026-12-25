@@ -32,30 +32,30 @@ license, in the Apache License 2.0 part near the end of this section.
 
 | Component | Version | License |
 |---|---|---|
-| Avalonia | 12.0.3 | MIT |
-| ANGLE | 2.1.25547.20250602 | BSD-3-Clause |
-| SkiaSharp | 3.119.4-preview.1.1 | MIT |
+| Avalonia | 12.2.2 | MIT |
+| ANGLE | 2.1.27548.20260419 | BSD-3-Clause |
+| SkiaSharp | 3.119.4 | MIT |
 | HarfBuzzSharp | 8.3.1.3 | MIT |
 | Skia, HarfBuzz and the other native code in SkiaSharp and HarfBuzzSharp | Bundled with SkiaSharp and HarfBuzzSharp | Several, reproduced in full |
-| MicroCom.Runtime | 0.11.4 | MIT |
-| Tmds.DBus.Protocol | 0.92.0 | MIT |
-| SoundFlow | 1.4.1 | MIT |
+| MicroCom.Runtime | 0.11.7 | MIT |
+| Tmds.DBus.Protocol | 0.94.1 | MIT |
+| SoundFlow | 1.4.2 | MIT |
 | miniaudio | 0.11.24 | Public domain (Unlicense) or MIT No Attribution |
 | NVorbis | 0.10.5 | MIT |
-| Microsoft.Data.Sqlite | 10.0.8 | MIT |
-| System.Security.Cryptography.ProtectedData | 10.0.8 | MIT |
-| SQLitePCLRaw | 2.1.13 | Apache-2.0 |
-| SQLite | 3.53.3 | Public domain |
-| Serilog, Serilog.Sinks.File, Serilog.Sinks.Debug, Serilog.Extensions.Logging | 4.3.1, 7.0.0, 3.0.0, 10.0.0 | Apache-2.0 |
+| Microsoft.Data.Sqlite | 10.0.16 | MIT |
+| System.Security.Cryptography.ProtectedData | 10.0.16 | MIT |
+| SQLitePCLRaw | 2.1.14 | Apache-2.0 |
+| SQLite | 3.54.0 | Public domain |
+| Serilog, Serilog.Sinks.File, Serilog.Sinks.Debug, Serilog.Extensions.Logging | 4.4.2, 8.0.0, 3.0.1, 10.0.0 | Apache-2.0 |
 | .NET 10 runtime | The .NET 10 release the build is made with | MIT |
-| Microsoft.Extensions libraries | 10.0.0 and 10.0.8 | MIT |
+| Microsoft.Extensions libraries | 10.0.0 and 10.0.16 | MIT |
 
 ### Avalonia
 
 Avalonia, the user interface framework, by the Avalonia Team. Source:
 <https://github.com/AvaloniaUI/Avalonia>. License: MIT.
 
-Packages, all at version 12.0.3: `Avalonia`, `Avalonia.Desktop`,
+Packages, all at version 12.2.2: `Avalonia`, `Avalonia.Desktop`,
 `Avalonia.Themes.Fluent`, `Avalonia.Fonts.Inter`, `Avalonia.Skia`,
 `Avalonia.HarfBuzz`, `Avalonia.Win32`, `Avalonia.X11`, `Avalonia.FreeDesktop`,
 `Avalonia.FreeDesktop.AtSpi`, `Avalonia.Native` and
@@ -92,7 +92,7 @@ SOFTWARE.
 ### ANGLE
 
 ANGLE, the OpenGL ES implementation that Avalonia uses on Windows, from the
-`Avalonia.Angle.Windows.Natives` package, version 2.1.25547.20250602. It ships
+`Avalonia.Angle.Windows.Natives` package, version 2.1.27548.20260419. It ships
 in the Windows build only, as `av_libglesv2.dll`. Source:
 <https://github.com/AvaloniaUI/angle>. License: BSD-3-Clause.
 
@@ -172,12 +172,12 @@ library, by Microsoft. Source: <https://github.com/mono/SkiaSharp>. The
 packages' project link is <https://go.microsoft.com/fwlink/?linkid=868515>.
 License: MIT.
 
-- `SkiaSharp` 3.119.4-preview.1.1
-- `SkiaSharp.NativeAssets.Win32` 3.119.4-preview.1.1, Windows build,
+- `SkiaSharp` 3.119.4
+- `SkiaSharp.NativeAssets.Win32` 3.119.4, Windows build,
   `libSkiaSharp.dll`
-- `SkiaSharp.NativeAssets.Linux` 3.119.4-preview.1.1, Linux build,
+- `SkiaSharp.NativeAssets.Linux` 3.119.4, Linux build,
   `libSkiaSharp.so`
-- `SkiaSharp.NativeAssets.macOS` 3.119.4-preview.1.1, macOS builds,
+- `SkiaSharp.NativeAssets.macOS` 3.119.4, macOS builds,
   `libSkiaSharp.dylib`
 - `HarfBuzzSharp` 8.3.1.3
 - `HarfBuzzSharp.NativeAssets.Win32` 8.3.1.3, Windows build,
@@ -220,7 +220,7 @@ section.
 ### MicroCom.Runtime
 
 MicroCom.Runtime, a COM interop library that Avalonia depends on, by Nikita
-Tsukanov. Package `MicroCom.Runtime` 0.11.4. Source:
+Tsukanov. Package `MicroCom.Runtime` 0.11.7. Source:
 <https://github.com/kekekeks/MicroCom>. License: MIT. The package has no
 license file of its own; the copyright line below comes from its metadata.
 
@@ -251,7 +251,7 @@ SOFTWARE.
 ### Tmds.DBus.Protocol
 
 Tmds.DBus.Protocol, a D-Bus library that `Avalonia.FreeDesktop` depends on, by
-Tom Deseyn. Package `Tmds.DBus.Protocol` 0.92.0. Source:
+Tom Deseyn. Package `Tmds.DBus.Protocol` 0.94.1. Source:
 <https://github.com/tmds/Tmds.DBus>. License: MIT. The package has no license
 file of its own; its metadata names Tom Deseyn as the copyright holder.
 
@@ -282,7 +282,7 @@ SOFTWARE.
 ### SoundFlow
 
 SoundFlow, the audio engine, by LSXPrime (Ahmed Abdallah). Package `SoundFlow`
-1.4.1. Source: <https://github.com/LSXPrime/SoundFlow>. License: MIT. The
+1.4.2. Source: <https://github.com/LSXPrime/SoundFlow>. License: MIT. The
 package metadata's copyright line is "Copyright (c) 2025 LSXPrime". The
 package's `LICENSE.md`, verbatim:
 
@@ -455,7 +455,7 @@ SOFTWARE.
 ### Microsoft.Data.Sqlite
 
 Microsoft.Data.Sqlite, the SQLite database provider, by Microsoft. Packages
-`Microsoft.Data.Sqlite` 10.0.8 and `Microsoft.Data.Sqlite.Core` 10.0.8.
+`Microsoft.Data.Sqlite` 10.0.16 and `Microsoft.Data.Sqlite.Core` 10.0.16.
 Source: <https://github.com/dotnet/efcore>. License: MIT. The packages have no
 license file of their own; the copyright line below comes from their metadata.
 
@@ -486,7 +486,7 @@ SOFTWARE.
 ### SQLitePCLRaw
 
 SQLitePCLRaw, the low-level SQLite bindings, by Eric Sink. Packages, all at
-version 2.1.13: `SQLitePCLRaw.bundle_e_sqlite3`, `SQLitePCLRaw.core`,
+version 2.1.14: `SQLitePCLRaw.bundle_e_sqlite3`, `SQLitePCLRaw.core`,
 `SQLitePCLRaw.provider.e_sqlite3` and `SQLitePCLRaw.lib.e_sqlite3`, which
 holds the SQLite library itself (`e_sqlite3.dll` in the Windows build,
 `libe_sqlite3.so` in the Linux build). Source:
@@ -499,8 +499,8 @@ holds the SQLite library itself (`e_sqlite3.dll` in the Windows build,
 
 ### SQLite
 
-SQLite 3.53.3, the database engine, built into `SQLitePCLRaw.lib.e_sqlite3`
-2.1.13. Source: <https://sqlite.org>. SQLite is in the public domain
+SQLite 3.54.0, the database engine, built into `SQLitePCLRaw.lib.e_sqlite3`
+2.1.14. Source: <https://sqlite.org>. SQLite is in the public domain
 (<https://sqlite.org/copyright.html>), so there is no license text to
 reproduce.
 
@@ -512,12 +512,12 @@ License 2.0 part near the end of this section. None of the packages has a
 license file or a NOTICE file of its own, so the copyright holders below come
 from the package metadata.
 
-- `Serilog` 4.3.1. Copyright line: "Copyright © Serilog Contributors". Source:
+- `Serilog` 4.4.2. Copyright line: "Copyright © Serilog Contributors". Source:
   <https://github.com/serilog/serilog>.
-- `Serilog.Sinks.File` 7.0.0. No copyright line; the package's authors are
+- `Serilog.Sinks.File` 8.0.0. No copyright line; the package's authors are
   "Serilog Contributors". Source:
   <https://github.com/serilog/serilog-sinks-file>.
-- `Serilog.Sinks.Debug` 3.0.0. No copyright line; the package's authors are
+- `Serilog.Sinks.Debug` 3.0.1. No copyright line; the package's authors are
   "Serilog Contributors". Source:
   <https://github.com/serilog/serilog-sinks-debug>.
 - `Serilog.Extensions.Logging` 10.0.0. No copyright line; the package's
@@ -534,10 +534,10 @@ License: MIT.
 - `Microsoft.NETCore.App.Runtime.<platform>` of the .NET 10 release the build
   is made with, for the platform of each build: `win-x64`, `linux-x64`,
   `osx-x64` or `osx-arm64`
-- `Microsoft.Extensions.DependencyInjection` 10.0.8
-- `Microsoft.Extensions.DependencyInjection.Abstractions` 10.0.8
+- `Microsoft.Extensions.DependencyInjection` 10.0.16
+- `Microsoft.Extensions.DependencyInjection.Abstractions` 10.0.16
 - `Microsoft.Extensions.Logging` 10.0.0
-- `Microsoft.Extensions.Logging.Abstractions` 10.0.8
+- `Microsoft.Extensions.Logging.Abstractions` 10.0.16
 - `Microsoft.Extensions.Options` 10.0.0
 - `Microsoft.Extensions.Primitives` 10.0.0
 
@@ -4958,7 +4958,7 @@ Inter, by Rasmus Andersson and the Inter Project Authors. Source:
 declared.
 
 - Inter 3.019 (Thin, Light, Regular, Medium, SemiBold and Bold), inside the
-  `Avalonia.Fonts.Inter` 12.0.3 package. The package has no font license file.
+  `Avalonia.Fonts.Inter` 12.2.2 package. The package has no font license file.
   The fonts' own copyright string reads "Copyright 2020 The Inter Project
   Authors (https://github.com/rsms/inter)", and their license string names the
   SIL Open Font License, Version 1.1.

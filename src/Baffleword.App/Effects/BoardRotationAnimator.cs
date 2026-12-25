@@ -61,7 +61,11 @@ public sealed class BoardRotationAnimator : IFxCommandSink
     /// </summary>
     public TimeProvider? TimeProvider
     {
-        get => _timeProvider;
+        get
+        {
+            return _timeProvider;
+        }
+
         set
         {
             if (!ReferenceEquals(value, _timeProvider))

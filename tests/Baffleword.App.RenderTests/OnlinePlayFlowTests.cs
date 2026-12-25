@@ -61,8 +61,8 @@ public sealed class OnlinePlayFlowTests
             }));
             INavigationService nav = services.GetRequiredService<INavigationService>();
             ((MainMenuViewModel)nav.CurrentViewModel!).PlayCommand.Execute(null);
-            ((PlayViewModel)nav.CurrentViewModel!).OnlineCommand.Execute(null);
-            var lobby = (OnlineLobbyViewModel)nav.CurrentViewModel!;
+            ((PlayViewModel)nav.CurrentViewModel).OnlineCommand.Execute(null);
+            var lobby = (OnlineLobbyViewModel)nav.CurrentViewModel;
             Capture(new OnlineLobbyView { DataContext = lobby }, "online/guest.png");
             lobby.Handle = oak;
             lobby.Consent = true;
@@ -100,14 +100,14 @@ public sealed class OnlinePlayFlowTests
             lobby.Code = new BoardCode(GameMode.Standard, new BoardSeed(42)).ToString();
             lobby.Play.Execute(null);
             RenderHost.PumpUntil(() => nav.CurrentViewModel is GameViewModel, "the signed board to start");
-            var game = (GameViewModel)nav.CurrentViewModel!;
+            var game = (GameViewModel)nav.CurrentViewModel;
             Await(game.Initialization);
             Trace(game, [1, 5, 6, 7]);
             game.FoundWords.Should().Contain(w => w.Word == "PANE");
             game.PauseCommand.Execute(null);
             game.SubmitOnlineCommand.Execute(null);
             RenderHost.PumpUntil(() => nav.CurrentViewModel is RoundResultsViewModel { OnlineResult: var message } && message.Contains("verified", StringComparison.Ordinal), "the signed result to appear");
-            var result = (RoundResultsViewModel)nav.CurrentViewModel!;
+            var result = (RoundResultsViewModel)nav.CurrentViewModel;
             result.OnlineResult.Should().Be("Online score verified · 1 point");
             result.SubtitleText.Should().Be("Board-code challenge · Standard");
             result.HasBoardCode.Should().BeTrue();

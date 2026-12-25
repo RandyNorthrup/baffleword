@@ -7,7 +7,7 @@ namespace Baffleword.App.ViewModels;
 using System.Text.Json;
 using Baffleword.App.Services.Online;
 
-/// <summary>Matchmaking, Word Cup and private conversations.</summary>
+/// <content>Matchmaking, Word Cup and private conversations.</content>
 public sealed partial class OnlineLobbyViewModel
 {
     // Reads of a search or a countdown that may fail in a row before it is given up.
@@ -65,7 +65,11 @@ public sealed partial class OnlineLobbyViewModel
     /// <summary>Gets or sets the week whose standings the player wants to read.</summary>
     public string CupWeek
     {
-        get => _cupWeek;
+        get
+        {
+            return _cupWeek;
+        }
+
         set
         {
             if (SetProperty(ref _cupWeek, value ?? string.Empty))
@@ -241,11 +245,13 @@ public sealed partial class OnlineLobbyViewModel
                 int played = playedStages.Length;
                 CupBoards = [.. Enumerable.Range(1, 3).Except(playedStages.Select(row => row.GetProperty("stage").GetInt32()))];
                 CupStage = CupBoards.Count > 0 ? CupBoards[0] : 0;
-                CupResults = [.. playedStages.Select(row =>
-                {
-                    int number = row.GetProperty("stage").GetInt32();
-                    return row.GetProperty("points").ValueKind == JsonValueKind.Number ? $"Board {number} · {OnlineProtocol.Points(row.GetProperty("points").GetInt32())}" : $"Board {number} · attempt started";
-                })];
+                CupResults = [
+                    .. playedStages.Select(row =>
+                    {
+                        int number = row.GetProperty("stage").GetInt32();
+                        return row.GetProperty("points").ValueKind == JsonValueKind.Number ? $"Board {number} · {OnlineProtocol.Points(row.GetProperty("points").GetInt32())}" : $"Board {number} · attempt started";
+                    })
+                ];
                 var ends = DateTimeOffset.FromUnixTimeMilliseconds(e.GetProperty("closes").GetInt64()).UtcDateTime;
                 Cup = $"{width} × {width} · {played} of 3 boards started · ends {ends:MMM d} UTC";
                 Entries = (await _service.GetAsync<RankedTable>($"events/{_event}/standings").ConfigureAwait(true)).Entries;
@@ -298,11 +304,13 @@ public sealed partial class OnlineLobbyViewModel
         JsonElement feed = await _service.GetAsync<JsonElement>("chat?handle=" + Uri.EscapeDataString(SelectedContact?.Handle ?? string.Empty)).ConfigureAwait(true);
         JsonElement[] messages = [.. feed.GetProperty("messages").EnumerateArray()];
         CanReportChat = messages.Any(m => m.GetProperty("sender").GetString() != _service.Player?.Id);
-        Conversation = [.. messages.Select(m =>
-        {
-            string author = m.GetProperty("sender").GetString() == _service.Player?.Id ? "You" : SelectedContact?.Handle ?? string.Empty;
-            string? words = m.GetProperty("phrase").GetString() ?? m.GetProperty("content").GetString();
-            return $"{author} · {words}";
-        })];
+        Conversation = [
+            .. messages.Select(m =>
+            {
+                string author = m.GetProperty("sender").GetString() == _service.Player?.Id ? "You" : SelectedContact?.Handle ?? string.Empty;
+                string? words = m.GetProperty("phrase").GetString() ?? m.GetProperty("content").GetString();
+                return $"{author} · {words}";
+            })
+        ];
     }
 }

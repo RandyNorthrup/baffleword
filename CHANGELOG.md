@@ -2,10 +2,10 @@
 
 What changed for players and builders in each release. Versions follow [Semantic Versioning](https://semver.org/).
 
-## 2.0.0 - 2026-12-24
+## 0.2.0 - 2026-12-24
 
-The first open-source release, and close to a new game since 1.5.7. Your high scores, achievements and settings from
-older versions carry over.
+The first open-source release, and close to a new game. Version numbers start again here, so 0.2.0 is newer than 1.5.7.
+Your high scores, achievements and settings from older versions carry over.
 
 ### New ways to play
 
@@ -45,7 +45,7 @@ older versions carry over.
 - Downloads for Windows, macOS (Apple silicon and Intel) and Linux are built by GitHub Actions and come with checksums, a
   list of components and a signed statement of where they came from.
 
-### If you have 1.5.7 or older on Windows
+### If you installed 1.0.0 to 1.5.7 on Windows
 
 The Windows installer is gone: unpack the download and start the game. **Uninstalling the old version deletes your saved
 game,** because the old installer used the same folder. To remove it, copy `%LOCALAPPDATA%\Baffleword\baffleword.db`

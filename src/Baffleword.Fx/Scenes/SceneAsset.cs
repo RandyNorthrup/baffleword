@@ -18,7 +18,7 @@ public sealed class SceneAsset : IDisposable
 {
     private readonly Func<SceneTextures> _decode;
     private readonly Func<SceneTextures>? _decodeLarge;
-    private readonly object _gate = new();
+    private readonly Lock _gate = new();
     private SceneTextures? _textures;
     private bool _disposed;
 

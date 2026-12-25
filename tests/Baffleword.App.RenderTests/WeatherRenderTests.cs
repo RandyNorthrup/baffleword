@@ -153,8 +153,10 @@ public sealed class WeatherRenderTests
                     stage.PlayFor(game, TimeSpan.FromSeconds(10.25));
                     FxLayer overlay = RenderHost.Find<FxLayer>(view, layer => layer.Name == "ArcadeOverlayFx");
                     FxLayer underlay = RenderHost.Find<FxLayer>(view, layer => layer.Name == "UnderlayFx");
-                    List<SpriteSheetPlayer> skins = [.. RenderHost.FindAll<ArcadeSheetView>(RenderHost.Find<ItemsControl>(view, items => items.Name == "LetterGrid"), sheet => sheet.IsEffectivelyVisible && sheet.SheetName is not null)
-                        .Select(sheet => RenderHost.Find<SpriteSheetPlayer>(sheet))];
+                    List<SpriteSheetPlayer> skins = [
+                        .. RenderHost.FindAll<ArcadeSheetView>(RenderHost.Find<ItemsControl>(view, items => items.Name == "LetterGrid"), sheet => sheet.IsEffectivelyVisible && sheet.SheetName is not null)
+                            .Select(sheet => RenderHost.Find<SpriteSheetPlayer>(sheet))
+                    ];
                     Step(clock, 8);
                     overlay.Diagnostics.Frames.Reset();
                     underlay.Diagnostics.Frames.Reset();

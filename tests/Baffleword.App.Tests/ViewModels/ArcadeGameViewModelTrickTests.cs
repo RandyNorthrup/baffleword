@@ -226,7 +226,7 @@ public sealed class ArcadeGameViewModelTrickTests
 
             SpritePlayedCommand sweep = host.Effects.CommandsOf<SpritePlayedCommand>().Single(command => command.Sheet == ArcadeTileArt.TorchWall);
             sweep.SweptTo.Should().NotBeNull();
-            sweep.SweptTo!.Value.X.Should().BeGreaterThan(sweep.Tile.X, "the wall crosses the board left to right");
+            sweep.SweptTo.Value.X.Should().BeGreaterThan(sweep.Tile.X, "the wall crosses the board left to right");
             (sweep.Tile.Y + (sweep.Tile.Height / 2)).Should().BeApproximately(390f, 6f, "the flames stand on the board's bottom edge (their art's base), so they never rise over the HUD");
             host.Effects.CommandsOf<PresetPlayedCommand>().Count(command => command.PresetId == FxPresetIds.DiceTumble).Should().BeGreaterThan(0);
         }

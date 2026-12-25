@@ -119,7 +119,11 @@ public sealed class ArcadeHubViewModel : ViewModelBase, IEscapeHandler, IDisposa
     /// <summary>Gets a value indicating whether the progress is still loading.</summary>
     public bool IsLoading
     {
-        get => _isLoading;
+        get
+        {
+            return _isLoading;
+        }
+
         private set
         {
             if (SetProperty(ref _isLoading, value))
@@ -132,7 +136,11 @@ public sealed class ArcadeHubViewModel : ViewModelBase, IEscapeHandler, IDisposa
     /// <summary>Gets the player's stars across every world.</summary>
     public int TotalStars
     {
-        get => _totalStars;
+        get
+        {
+            return _totalStars;
+        }
+
         private set
         {
             if (SetProperty(ref _totalStars, value))
@@ -151,7 +159,11 @@ public sealed class ArcadeHubViewModel : ViewModelBase, IEscapeHandler, IDisposa
     /// <summary>Gets the coins held.</summary>
     public int Coins
     {
-        get => _coins;
+        get
+        {
+            return _coins;
+        }
+
         private set
         {
             if (SetProperty(ref _coins, value))

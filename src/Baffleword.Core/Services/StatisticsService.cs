@@ -109,13 +109,17 @@ public sealed class StatisticsService : IStatisticsService
     public async Task<GameStatistics> GetStatisticsAsync(PlayStyle? style, GameMode? board, GameVariants? displayVariant)
     {
         IReadOnlyList<StatisticRecord> records = await _repository.GetAllAsync().ConfigureAwait(false);
-        return Combine(
-            records,
-            scope => (style is not { } wantedStyle || (scope.TryGetStyle(out PlayStyle scopeStyle) && scopeStyle == wantedStyle))
-                && (board is not { } wantedBoard || (scope.TryGetBoard(out GameMode scopeBoard) && scopeBoard == wantedBoard))
-                && (displayVariant is not { } wantedVariant
-                    || (scope.TryGetVariants(out GameVariants scopeVariants) && VariantRules.DisplayVariantOf(scopeVariants) == wantedVariant)),
-            rankedBestsOnly: style is null);
+        return Combine(records, scope => Matches(scope, style, board, displayVariant), rankedBestsOnly: style is null);
+    }
+
+    // A filter that is not set matches every scope; one that is set never matches a scope whose key this build can't read.
+    private static bool Matches(StatisticsScope scope, PlayStyle? style, GameMode? board, GameVariants? displayVariant)
+    {
+        bool styleMatches = style is null || (scope.TryGetStyle(out PlayStyle scopeStyle) && scopeStyle == style);
+        bool boardMatches = board is null || (scope.TryGetBoard(out GameMode scopeBoard) && scopeBoard == board);
+        bool variantMatches = displayVariant is null
+            || (scope.TryGetVariants(out GameVariants scopeVariants) && VariantRules.DisplayVariantOf(scopeVariants) == displayVariant);
+        return styleMatches && boardMatches && variantMatches;
     }
 
     private static GameStatistics Combine(IReadOnlyList<StatisticRecord> records, Func<StatisticsScope, bool> include, bool rankedBestsOnly)

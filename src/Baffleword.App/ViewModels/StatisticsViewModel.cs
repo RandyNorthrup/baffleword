@@ -198,7 +198,11 @@ public sealed class StatisticsViewModel : ViewModelBase, IEscapeHandler
     /// </summary>
     public bool IsLoading
     {
-        get => _isLoading;
+        get
+        {
+            return _isLoading;
+        }
+
         private set
         {
             if (SetProperty(ref _isLoading, value))
@@ -219,7 +223,11 @@ public sealed class StatisticsViewModel : ViewModelBase, IEscapeHandler
     /// </summary>
     public bool LoadFailed
     {
-        get => _loadFailed;
+        get
+        {
+            return _loadFailed;
+        }
+
         private set
         {
             if (SetProperty(ref _loadFailed, value))
