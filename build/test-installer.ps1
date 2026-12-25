@@ -63,6 +63,9 @@ $env:BAFFLEWORD_PROFILE_DIR = Join-Path $env:RUNNER_TEMP 'profile'
 $running = Start-Process "$game\Baffleword.exe" -PassThru
 Start-Sleep 15
 Confirm-That 'the installer leaves a running game alone' (((Install-Game) -ne 0) -and -not $running.HasExited)
+Start-Process "$game\unins000.exe" -ArgumentList $silent -Wait
+Start-Sleep 5
+Confirm-That 'the uninstaller leaves a running game alone' ((Test-Path "$game\Baffleword.exe") -and -not $running.HasExited)
 $running.Kill()
 $running.WaitForExit()
 

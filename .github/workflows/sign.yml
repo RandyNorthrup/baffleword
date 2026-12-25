@@ -21,6 +21,13 @@ on:
         description: The artifact to keep the result as
         required: true
         type: string
+    secrets:
+      AZURE_CLIENT_ID:
+        description: The identity that may sign, from the "release" environment
+        required: false
+      AZURE_TENANT_ID:
+        description: The directory that identity is in, from the same environment
+        required: false
 
 permissions: {}
 

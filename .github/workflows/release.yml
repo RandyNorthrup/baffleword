@@ -141,7 +141,9 @@ jobs:
     with:
       from: unsigned-game
       to: signed-game
-    secrets: inherit # the environment's secrets reach a called workflow only this way
+    secrets: # empty here; the names let the environment's own values through
+      AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+      AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
 
   # Without the right to sign, because it runs code from the repository.
   installer:
@@ -205,7 +207,9 @@ jobs:
     with:
       from: unsigned-installer
       to: download-win-x64
-    secrets: inherit # the environment's secrets reach a called workflow only this way
+    secrets: # empty here; the names let the environment's own values through
+      AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+      AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
 
   windows:
     name: Check the Windows downloads
