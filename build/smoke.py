@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: MIT
 """Unpack a download the way a player would, start the game and check that it reaches its title and keeps running.
 
-Usage: python build/smoke.py <archive> [--seconds 30]
+Usage: python build/smoke.py <archive, or the folder of an installed game> [--seconds 30]
 
 The game's saves and log go to a folder of the test's own. Its log must say that the game started, and must have
 no error.
@@ -25,6 +25,8 @@ OPENED = "Baffleword application started"
 
 
 def unpack(archive: pathlib.Path, folder: pathlib.Path) -> pathlib.Path:
+    if archive.is_dir():
+        return archive / "Baffleword.exe"
     if sys.platform == "darwin":
         subprocess.run(["ditto", "-x", "-k", str(archive), str(folder)], check=True)
         # A Mac refuses a download whose seal is broken as "damaged".

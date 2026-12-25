@@ -2,6 +2,14 @@
 
 What changed for players and builders in each release. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.2.2 - 2026-12-25
+
+- **A Windows installer.** It puts Baffleword in the Start menu and, if you like, on the desktop. It needs no
+  administrator, updates an older version in place, and removes the game from Windows' list of apps without touching
+  your saved game. The zip is still there for playing without installing.
+- If you still have the installed version 1.5.7 or older, the new installer takes it out and keeps your saved game. Don't
+  uninstall the old version yourself, because that deletes the save.
+
 ## 0.2.1 - 2026-12-24
 
 - **Signed Windows programs.** Windows can now show that Baffleword comes from Randy Northrup. It can still ask before the

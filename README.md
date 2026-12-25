@@ -24,17 +24,20 @@
 
 | System | Download |
 | --- | --- |
-| Windows 10 and 11 (x64) | [Baffleword-windows-x64.zip](https://github.com/RandyNorthrup/baffleword/releases/latest/download/Baffleword-windows-x64.zip) |
+| Windows 10 and 11 (x64) | [Baffleword-windows-x64-setup.exe](https://github.com/RandyNorthrup/baffleword/releases/latest/download/Baffleword-windows-x64-setup.exe) |
 | macOS 14 or later, Apple silicon | [Baffleword-macos-apple-silicon.zip](https://github.com/RandyNorthrup/baffleword/releases/latest/download/Baffleword-macos-apple-silicon.zip) |
 | macOS 14 or later, Intel | [Baffleword-macos-intel.zip](https://github.com/RandyNorthrup/baffleword/releases/latest/download/Baffleword-macos-intel.zip) |
 | Linux (x64) | [Baffleword-linux-x64.tar.gz](https://github.com/RandyNorthrup/baffleword/releases/latest/download/Baffleword-linux-x64.tar.gz) |
 
-Unpack the download and start **Baffleword**. There is nothing to install, no account to make and nothing to pay.
-Your progress is kept in your user profile, so a new version picks it up.
+On Windows, run the installer. It needs no administrator, and it updates an older version in place. To play without
+installing, take the [zip](https://github.com/RandyNorthrup/baffleword/releases/latest/download/Baffleword-windows-x64.zip)
+instead. On macOS and Linux, unpack the download and start **Baffleword**.
+
+There is no account to make and nothing to pay. Your progress is kept in your user profile, so a new version picks it up.
 
 Your system may ask before the first start:
 
-- **Windows:** the programs are signed by Randy Northrup, but Windows can still ask while a version is new. Choose
+- **Windows:** the installer and the game are signed by Randy Northrup, but Windows can still ask while a version is new. Choose
   **More info**, then **Run anyway**.
 - **macOS:** the app isn't signed with a paid Apple certificate. Open it once, then go to **System Settings → Privacy &
   Security** and choose **Open Anyway**.

@@ -52,21 +52,21 @@ shasum -a 256 --check --ignore-missing SHA256SUMS    # macOS
 ```
 
 ```powershell
-Get-FileHash .\Baffleword-windows-x64.zip -Algorithm SHA256
+Get-FileHash .\Baffleword-windows-x64-setup.exe -Algorithm SHA256
 ```
 
 The [GitHub CLI](https://cli.github.com/) can also confirm that GitHub built the file from this repository's release
 workflow:
 
 ```bash
-gh attestation verify Baffleword-windows-x64.zip --repo RandyNorthrup/baffleword
+gh attestation verify Baffleword-windows-x64-setup.exe --repo RandyNorthrup/baffleword
 ```
 
-On Windows, the **Digital Signatures** tab in the properties of `Baffleword.exe` names Randy Northrup. PowerShell 7 can
-check every program in the download with a script from this repository:
+On Windows, the **Digital Signatures** tab in the properties of the installer and of `Baffleword.exe` names Randy
+Northrup. PowerShell 7 can check the installer, or every program in the zip, with a script from this repository:
 
 ```powershell
-./build/check-signatures.ps1 Baffleword-windows-x64.zip
+./build/check-signatures.ps1 Baffleword-windows-x64-setup.exe
 ```
 
 The Mac app isn't signed with an Apple certificate, which is why macOS asks before the first start.

@@ -1,9 +1,9 @@
 # SPDX-FileCopyrightText: 2025-2026 Randy Northrup
 # SPDX-License-Identifier: MIT
 #
-# A version tag builds the download for each system, starts each one, signs the Windows programs, and publishes the
-# downloads with checksums, a list of components and signed statements of where they came from (docs/releasing.md).
-# Started by hand from a branch, it does everything but sign and publish.
+# A version tag builds the download for each system, starts each one, signs the Windows programs and their installer, and
+# publishes the downloads with checksums, a list of components and signed statements of where they came from
+# (docs/releasing.md). Started by hand from a branch, it does everything but sign and publish.
 name: Release
 
 on:
@@ -104,10 +104,26 @@ jobs:
           dotnet CycloneDX src/Baffleword.App/Baffleword.App.csproj --set-name Baffleword --set-version "$version" \
             --output artifacts/release --filename Baffleword.cdx.json --output-format Json
 
-      - name: Keep the files
+      # The installer carries its uninstaller inside, so that one has to be signed first, with the game.
+      - name: Take the uninstaller out
+        if: matrix.runtime == 'win-x64'
+        run: python build/installer.py artifacts/release/stage-win-x64/Baffleword --uninstaller-to artifacts/release/stage-win-x64/uninstaller.exe
+
+      - name: Keep the Windows game
+        if: matrix.runtime == 'win-x64'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: ${{ matrix.runtime == 'win-x64' && 'unsigned' || 'download' }}-${{ matrix.runtime }}
+          name: unsigned-game
+          path: artifacts/release/stage-win-x64
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+
+      - name: Keep the files
+        if: matrix.runtime != 'win-x64'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: download-${{ matrix.runtime }}
           path: |
             artifacts/release/Baffleword-${{ matrix.file }}
             artifacts/release/Baffleword.cdx.json
@@ -115,83 +131,90 @@ jobs:
           retention-days: 7
           compression-level: 0
 
-  # Signs the Windows programs with Azure Artifact Signing, as CN=Randy Northrup. No password is stored anywhere: Azure
-  # accepts GitHub's token for this repository's "release" environment only, which only version tags can use, and lets it
-  # do nothing but sign with this one certificate. Every step of a job in that environment can sign, so this one runs
-  # only pinned actions and the commands below, and never the game or anything else from the repository.
-  sign:
-    name: Sign the Windows programs
+  sign-game:
+    name: Sign the Windows game
     if: github.ref_type == 'tag'
     needs: build
-    runs-on: windows-latest
-    timeout-minutes: 20
-    environment: release
     permissions:
       id-token: write # signs in to Azure
+    uses: ./.github/workflows/sign.yml
+    with:
+      from: unsigned-game
+      to: signed-game
+
+  # Without the right to sign, because it runs code from the repository.
+  installer:
+    name: Build the Windows installer
+    needs: [build, sign-game]
+    if: ${{ !failure() && !cancelled() }}
+    runs-on: windows-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read # checkout
+    env:
+      SIGNED: ${{ github.ref_type == 'tag' }}
     steps:
-      - name: Get the download
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: Get the game
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: unsigned-win-x64
-          path: ${{ runner.temp }}\unsigned
+          name: ${{ github.ref_type == 'tag' && 'signed-game' || 'unsigned-game' }}
+          path: game
 
-      # Microsoft's and Avalonia's own signatures stay. The rest is ours, or lost its signature when it was compiled.
-      - name: List the programs without a signature
+      - name: Build the installer and the zip
         shell: pwsh
         run: |
-          Expand-Archive "$env:RUNNER_TEMP\unsigned\Baffleword-windows-x64.zip" "$env:RUNNER_TEMP\game"
-          $files = Get-ChildItem "$env:RUNNER_TEMP\game" -Recurse -File -Include *.exe, *.dll |
-            Where-Object { (Get-AuthenticodeSignature -LiteralPath $_.FullName).Status -eq 'NotSigned' }
-          if ('Baffleword.exe' -notin $files.Name) { throw 'Baffleword.exe is not among the files to sign.' }
-          $files | ForEach-Object { [IO.Path]::GetRelativePath($env:RUNNER_TEMP, $_.FullName) } |
-            Tee-Object "$env:RUNNER_TEMP\to-sign.txt"
+          $uninstaller = $env:SIGNED -eq 'true' ? @('--uninstaller', 'game/uninstaller.exe') : @()
+          python build/installer.py game/Baffleword @uninstaller
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python build/package.py win-x64 --from game/Baffleword
 
-      - name: Sign in to Azure
-        uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
-        with:
-          client-id: ${{ secrets.AZURE_CLIENT_ID }}
-          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
-          allow-no-subscriptions: true
-
-      - name: Sign the programs
-        uses: azure/artifact-signing-action@c7ab2a863ab5f9a846ddb8265964877ef296ee82 # v2.0.0
-        with:
-          endpoint: https://wus.codesigning.azure.net/
-          signing-account-name: scnetsolutions
-          certificate-profile-name: SAKUtility
-          files-catalog: ${{ runner.temp }}\to-sign.txt
-          file-digest: SHA256
-          timestamp-rfc3161: http://timestamp.acs.microsoft.com
-          timestamp-digest: SHA256
-          description: Baffleword
-          description-url: https://baffleword.com
-          exclude-environment-credential: true
-          # A build job could write to the cache that this would take its signing tools from.
-          cache-dependencies: false
-
-      - name: Pack the signed download
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory "$env:RUNNER_TEMP\signed" | Out-Null
-          [IO.Compression.ZipFile]::CreateFromDirectory("$env:RUNNER_TEMP\game", "$env:RUNNER_TEMP\signed\Baffleword-windows-x64.zip", 'SmallestSize', $false)
-
-      - name: Keep the signed download
+      - name: Keep the downloads
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: download-win-x64
-          path: ${{ runner.temp }}\signed\Baffleword-windows-x64.zip
+          name: unsigned-installer
+          path: |
+            artifacts/release/Baffleword-windows-x64-setup.exe
+            artifacts/release/Baffleword-windows-x64.zip
           if-no-files-found: error
           retention-days: 7
           compression-level: 0
 
-  # On a machine of its own, without the right to sign.
-  signed:
-    name: Check the signed download
-    needs: sign
+  sign-installer:
+    name: Sign the Windows installer
+    if: github.ref_type == 'tag'
+    needs: installer
+    permissions:
+      id-token: write # signs in to Azure
+    uses: ./.github/workflows/sign.yml
+    with:
+      from: unsigned-installer
+      to: download-win-x64
+
+  windows:
+    name: Check the Windows downloads
+    needs: [installer, sign-installer]
+    if: ${{ !failure() && !cancelled() }}
     runs-on: windows-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     permissions:
       contents: read # checkout
+    env:
+      SIGNED: ${{ github.ref_type == 'tag' }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -203,24 +226,27 @@ jobs:
         with:
           python-version: "3.13"
 
-      - name: Get the download
+      - name: Get the downloads
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: download-win-x64
-          path: ${{ runner.temp }}\signed
+          name: ${{ github.ref_type == 'tag' && 'download-win-x64' || 'unsigned-installer' }}
+          path: ${{ runner.temp }}\downloads
 
-      - name: Every program has a valid signature
+      - name: Install, start, update and remove the game
         shell: pwsh
-        run: ./build/check-signatures.ps1 "$env:RUNNER_TEMP\signed\Baffleword-windows-x64.zip"
+        run: ./build/test-installer.ps1 "$env:RUNNER_TEMP\downloads\Baffleword-windows-x64-setup.exe" -Signed:($env:SIGNED -eq 'true')
 
-      - name: Start the game from the download
+      - name: Check the zip
         shell: pwsh
-        run: python build/smoke.py "$env:RUNNER_TEMP\signed\Baffleword-windows-x64.zip"
+        run: |
+          $zip = "$env:RUNNER_TEMP\downloads\Baffleword-windows-x64.zip"
+          if ($env:SIGNED -eq 'true') { ./build/check-signatures.ps1 $zip }
+          python build/smoke.py $zip
 
   publish:
     name: Publish
     if: github.ref_type == 'tag'
-    needs: signed
+    needs: windows
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -243,7 +269,7 @@ jobs:
       - name: Write the checksums
         working-directory: release
         run: |
-          test "$(find . -name 'Baffleword-*' | wc -l)" -eq 4
+          test "$(find . -name 'Baffleword-*' | wc -l)" -eq 5
           sha256sum Baffleword* > SHA256SUMS
           cat SHA256SUMS
 
