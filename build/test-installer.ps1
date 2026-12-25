@@ -20,8 +20,8 @@ $data = "$env:LOCALAPPDATA\Baffleword"
 $apps = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall'
 $shortcuts = "$([Environment]::GetFolderPath('Programs'))\Baffleword.lnk", "$([Environment]::GetFolderPath('Desktop'))\Baffleword.lnk"
 
-function Confirm-That([string]$What, [bool]$True) {
-    if (-not $True) { throw "Not so: $What." }
+function Confirm-That([string]$What, [bool]$Holds) {
+    if (-not $Holds) { throw "Not so: $What." }
     Write-Output "ok: $What"
 }
 
