@@ -3,16 +3,16 @@
 GitHub Actions makes every release from a tag. Nothing on the release page comes from a personal computer.
 
 1. Set the version in `Directory.Build.props` and describe the changes under that version in
-   [CHANGELOG.md](../CHANGELOG.md). Raise the major version when a saved game or the online service of the old version no
-   longer works with the new one.
+   [CHANGELOG.md](../CHANGELOG.md). When a saved game or the online service of the old version no longer works with the
+   new one, raise the minor version before 1.0.0 and the major version after it.
 2. If the word list, the rules or the server changed, deploy `server/` first (see [its README](../server/README.md)).
    Ranked play needs the game and the service to have the same word list.
 3. Merge to `main` and wait for every check.
 4. Tag that commit and push the tag:
 
    ```bash
-   git tag --annotate v2.0.1 --message "Baffleword 2.0.1"
-   git push origin v2.0.1
+   git tag --annotate v0.2.1 --message "Baffleword 0.2.1"
+   git push origin v0.2.1
    ```
 
 5. The [release workflow](../.github/workflows/release.yml) checks that the tag matches the version and has notes. It
