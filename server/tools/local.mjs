@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 Randy Northrup
+// SPDX-License-Identifier: MIT
 import { randomBytes } from "node:crypto";
 import { appendFile, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";

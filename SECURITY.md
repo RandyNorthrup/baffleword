@@ -40,7 +40,7 @@ The [assurance case](docs/assurance-case.md) has the threat model and the reason
 - The server checks every ranked score against the board it dealt.
 - Every change is scanned for secrets, known vulnerabilities and risky code. Dependencies are pinned.
 - Releases are built by GitHub Actions from a protected tag, with checksums, a list of components and a signed statement
-  of where they came from.
+  of where they came from. The Windows programs are signed.
 
 ## Check a download
 
@@ -62,4 +62,11 @@ workflow:
 gh attestation verify Baffleword-windows-x64.zip --repo RandyNorthrup/baffleword
 ```
 
-The programs aren't signed with a Windows or Apple certificate yet, which is why the systems ask before the first start.
+On Windows, the **Digital Signatures** tab in the properties of `Baffleword.exe` names Randy Northrup. PowerShell 7 can
+check every program in the download with a script from this repository:
+
+```powershell
+./build/check-signatures.ps1 Baffleword-windows-x64.zip
+```
+
+The Mac app isn't signed with an Apple certificate yet, which is why macOS asks before the first start.

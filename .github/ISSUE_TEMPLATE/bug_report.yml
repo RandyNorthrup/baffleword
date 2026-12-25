@@ -20,7 +20,7 @@ body:
     attributes:
       label: Baffleword version
       description: Shown on the title screen.
-      placeholder: "0.2.0"
+      placeholder: "0.2.1"
     validations:
       required: true
   - type: dropdown

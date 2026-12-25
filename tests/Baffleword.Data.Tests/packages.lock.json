@@ -231,7 +231,7 @@
       "baffleword.data": {
         "type": "Project",
         "dependencies": {
-          "Baffleword.Core": "[0.2.0, )",
+          "Baffleword.Core": "[0.2.1, )",
           "Microsoft.Data.Sqlite": "[10.0.16, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.16, )",
           "SQLitePCLRaw.bundle_e_sqlite3": "[2.1.14, )"

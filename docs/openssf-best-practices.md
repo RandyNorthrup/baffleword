@@ -1,7 +1,7 @@
 # OpenSSF Best Practices evidence
 
-This page links each area of the [OpenSSF Best Practices](https://www.bestpractices.dev/) criteria to where the project
-meets it, and says plainly where it doesn't.
+The project has the passing badge: [its entry](https://www.bestpractices.dev/projects/18689) answers every criterion.
+This page links each area to where the project meets it, and says plainly where it doesn't.
 
 ## Passing
 
@@ -23,12 +23,12 @@ meets it, and says plainly where it doesn't.
 | --- | --- |
 | Sign-off by contributors | Developer Certificate of Origin, [checked](../tools/ci/check-signoff.sh) on every pull request |
 | Governance, roles, code of conduct | [GOVERNANCE](../GOVERNANCE.md), [MAINTAINERS](../MAINTAINERS.md), [CODE_OF_CONDUCT](../CODE_OF_CONDUCT.md) |
-| Continuity | Everything needed to build, host and release is in the repository; GOVERNANCE says what happens without the maintainer |
+| Continuity | **Not met.** Everything needed to build and host the game is in the repository, so anyone can carry on with a copy, but nobody else can publish a release here |
 | Roadmap and architecture | [ROADMAP](../ROADMAP.md), [architecture](architecture.md) |
 | Accessibility and translation | Keyboard play, contrast tests, reduced motion, UI size. The game is in English only, because its word list is |
 | Dependencies | Listed in lock files and in each release's component list; Dependabot proposes updates |
 | Coverage | CI fails below 90% of lines and 80% of branches |
-| Signed releases | Each file has a signed provenance statement, and release tags can't be moved; [how to check](../SECURITY.md#check-a-download) |
+| Signed releases | Each file has a signed provenance statement, the Windows programs are signed, and release tags can't be moved; [how to check](../SECURITY.md#check-a-download) |
 | Input checks and hardening | [Assurance case](assurance-case.md) |
 
 ## Gold

@@ -13,6 +13,7 @@
   <a href="https://github.com/RandyNorthrup/baffleword/actions/workflows/ci.yml"><img src="https://github.com/RandyNorthrup/baffleword/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
   <a href="https://github.com/RandyNorthrup/baffleword/actions/workflows/codeql.yml"><img src="https://github.com/RandyNorthrup/baffleword/actions/workflows/codeql.yml/badge.svg?branch=main" alt="CodeQL"></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/RandyNorthrup/baffleword"><img src="https://api.scorecard.dev/projects/github.com/RandyNorthrup/baffleword/badge" alt="OpenSSF Scorecard"></a>
+  <a href="https://www.bestpractices.dev/projects/18689"><img src="https://www.bestpractices.dev/projects/18689/badge" alt="OpenSSF Best Practices"></a>
   <a href="https://github.com/RandyNorthrup/baffleword/releases/latest"><img src="https://img.shields.io/github/v/release/RandyNorthrup/baffleword" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-7c3aed.svg" alt="Code: MIT license"></a>
 </p>
@@ -31,10 +32,12 @@
 Unpack the download and start **Baffleword**. There is nothing to install, no account to make and nothing to pay.
 Your progress is kept in your user profile, so a new version picks it up.
 
-The programs aren't signed with a paid certificate, so your system asks before the first start:
+Your system may ask before the first start:
 
-- **Windows:** choose **More info**, then **Run anyway**.
-- **macOS:** open the app once, then go to **System Settings → Privacy & Security** and choose **Open Anyway**.
+- **Windows:** the programs are signed by Randy Northrup, but Windows can still ask while a version is new. Choose
+  **More info**, then **Run anyway**.
+- **macOS:** the app isn't signed with a paid Apple certificate. Open it once, then go to **System Settings → Privacy &
+  Security** and choose **Open Anyway**.
 
 [How to check a download](SECURITY.md#check-a-download) shows how to confirm that a file is the one GitHub built from
 this source.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 Randy Northrup
+// SPDX-License-Identifier: MIT
 import { randomBytes } from "node:crypto";
 import { spawn } from "node:child_process";
 import { setTimeout as delay } from "node:timers/promises";

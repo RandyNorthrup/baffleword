@@ -11,6 +11,8 @@ describe("account recovery and public records", () => {
     it("verifies an address and redeems a one-time code on a different device", async () => {
         const { env, db } = profile();
         const mailbox: string[] = [];
+        // A code can begin or end with a hyphen, so it is found by its place in the mail, on a line of its own.
+        const mailedCode = () => mailbox.pop()!.split("\n\n")[1];
         env.EMAIL_FROM = "game@example.invalid";
         env.EMAIL = {
             send: async (message) => {
@@ -34,10 +36,10 @@ describe("account recovery and public records", () => {
                 await api("players", { handle: "Ferncloud", deviceProof: randomToken(), consent: CONSENT })
             ).json()) as any;
             await api("me/email", { address: "player@example.invalid" }, login.access);
-            const verify = mailbox.pop()!.match(/\b[A-Za-z0-9_-]{43}\b/)![0];
+            const verify = mailedCode();
             expect((await api("me/email/verify", { code: verify }, login.access)).status).toBe(200);
             await api("recovery/email", { address: "player@example.invalid" });
-            const code = mailbox.pop()!.split("\n\n")[1],
+            const code = mailedCode(),
                 proof = randomToken();
             const recovered = (await (
                 await api("recovery/redeem", { code, deviceProof: proof })

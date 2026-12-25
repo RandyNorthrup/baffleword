@@ -2,6 +2,12 @@
 
 What changed for players and builders in each release. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.2.1 - 2026-12-24
+
+- **Signed Windows programs.** Windows can now show that Baffleword comes from Randy Northrup. It can still ask before the
+  first start while a version is new.
+- The list of components names the game and its version.
+
 ## 0.2.0 - 2026-12-24
 
 The first open-source release, and close to a new game. Version numbers start again here, so 0.2.0 is newer than 1.5.7.
