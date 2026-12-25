@@ -69,6 +69,10 @@ export default {
         if (asset.ok && LONG_CACHE.test(url.pathname)) {
             response.headers.set("Cache-Control", "public, max-age=86400");
         }
+        // Cloudflare adds its analytics script to pages it is allowed to change. The privacy page promises none.
+        if (response.headers.get("Content-Type")?.startsWith("text/html")) {
+            response.headers.append("Cache-Control", "no-transform");
+        }
         return response;
     },
 };
