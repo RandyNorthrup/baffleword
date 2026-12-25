@@ -51,13 +51,18 @@ SignedUninstallerDir={#SignedUninstallerDir}
 
 [Messages]
 WelcomeLabel1=Welcome to Baffleword
-WelcomeLabel2=This installs Baffleword [version] for you on this computer.%n%nIf you have an older version, your high scores, achievements and settings carry over.
+WelcomeLabel2=This installs [name/ver] for you on this computer.%n%nIf you have an older version, your high scores, achievements and settings carry over.
+WizardSelectTasks=Shortcuts
+SelectTasksDesc=Where do you want to find Baffleword?
+SelectTasksLabel2=Baffleword always goes in the Start menu.
 FinishedHeadingLabel=Baffleword is ready
 FinishedLabel=You can start it from the Start menu.
+SetupAppRunningError=%1 is still running.%n%nClose the game, then click OK to go on.
+UninstallAppRunningError=%1 is still running.%n%nClose the game, then click OK to go on.
 ConfirmUninstall=Do you want to remove %1 from this computer?%n%nYour high scores, achievements and settings stay in your user profile, in case you come back.
 
 [Tasks]
-Name: desktop; Description: "Put Baffleword on the desktop"
+Name: desktop; Description: "Put it on the desktop too"
 
 [InstallDelete]
 ; The game reads its art folder by folder, so an update must not leave old art behind.
@@ -94,6 +99,17 @@ begin
   RegDeleteKeyIncludingSubkeys(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Uninstall\Baffleword');
   DeleteFile(ExpandConstant('{userprograms}\Baffleword.lnk'));
   DeleteFile(ExpandConstant('{userdesktop}\Baffleword.lnk'));
+end;
+
+{ The shortcuts are the last question. Without the "ready" page after it, Setup would call the button Next. }
+procedure CurPageChanged(CurPageID: Integer);
+begin
+  if CurPageID in [wpSelectTasks, wpReady] then
+    WizardForm.NextButton.Caption := SetupMessage(msgButtonInstall)
+  else if CurPageID = wpFinished then
+    WizardForm.NextButton.Caption := SetupMessage(msgButtonFinish)
+  else
+    WizardForm.NextButton.Caption := SetupMessage(msgButtonNext);
 end;
 
 procedure CurStepChanged(CurStep: TSetupStep);

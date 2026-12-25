@@ -5,7 +5,8 @@
   <venv python> -I build_installer_art.py [--check]
 
 build/windows/side.png is the title scene around the dragon, under the logo. The wizard shows it at 164:314, and at
-534 x 1022 on a screen set to 250%, which is the size it's drawn at. build/windows/icon.png is the app's icon.
+534 x 1022 on a screen set to 250%, which is the size it's drawn at. build/windows/icon.png is the app's icon, with
+the room around it that the wizard's corner doesn't give.
 --check compares the pictures with the shipped ones.
 """
 
@@ -22,6 +23,7 @@ LOOK = REPO / "src/Baffleword.App/Assets/Looks/tabletop"
 OUT = REPO / "build/windows"
 SIDE = (534, 1022)
 ICON = (160, 160)
+ICON_ART = 124
 # The left edge of the cut in the 3344-pixel scene: the dragon's face, wing and claw, and the tile it points at.
 DRAGON_LEFT = 1210
 LOGO_WIDTH = 486
@@ -40,7 +42,10 @@ def side() -> Image.Image:
 
 
 def icon() -> Image.Image:
-    return Image.open(REPO / "docs/assets/app-icon.png").convert("RGBA").resize(ICON, Image.Resampling.LANCZOS)
+    art = Image.open(REPO / "docs/assets/app-icon.png").convert("RGBA").resize((ICON_ART, ICON_ART), Image.Resampling.LANCZOS)
+    picture = Image.new("RGBA", ICON)
+    picture.paste(art, ((ICON[0] - ICON_ART) // 2, (ICON[1] - ICON_ART) // 2))
+    return picture
 
 
 def main() -> None:
