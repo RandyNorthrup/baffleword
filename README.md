@@ -13,6 +13,7 @@
   <a href="https://github.com/RandyNorthrup/baffleword/actions/workflows/ci.yml"><img src="https://github.com/RandyNorthrup/baffleword/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
   <a href="https://github.com/RandyNorthrup/baffleword/actions/workflows/codeql.yml"><img src="https://github.com/RandyNorthrup/baffleword/actions/workflows/codeql.yml/badge.svg?branch=main" alt="CodeQL"></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/RandyNorthrup/baffleword"><img src="https://api.scorecard.dev/projects/github.com/RandyNorthrup/baffleword/badge" alt="OpenSSF Scorecard"></a>
+  <a href="https://www.bestpractices.dev/projects/18689"><img src="https://www.bestpractices.dev/projects/18689/badge" alt="OpenSSF Best Practices"></a>
   <a href="https://github.com/RandyNorthrup/baffleword/releases/latest"><img src="https://img.shields.io/github/v/release/RandyNorthrup/baffleword" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-7c3aed.svg" alt="Code: MIT license"></a>
 </p>
