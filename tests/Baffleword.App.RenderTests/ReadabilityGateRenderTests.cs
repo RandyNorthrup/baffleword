@@ -116,25 +116,25 @@ public sealed class ReadabilityGateRenderTests(ReadabilityGateFixture gate) : IC
     [Theory(Timeout = 60_000)]
     [MemberData(nameof(ScreensSizesAndThemes))]
     public Task EveryScreen_KeepsItsTextLargeEnough_AndReadableOnWhatIsDrawnBehindIt(string screenId, int width, int height, string themeName) =>
-        InspectScreenAsync(screenId, width, height, themeName);
+        InspectScreenAsync(screenId, width, height, themeName, TestContext.Current.CancellationToken);
 
     [Theory(Timeout = 300_000)]
     [Trait(LookGates.Size, LookGates.Large)]
     [MemberData(nameof(ScreensOnOtherShapes))]
     public Task EveryScreen_KeepsItsTextLargeEnough_AndReadable_OnFourByThreeAndUltrawideWindows(string screenId, int width, int height, string themeName) =>
-        InspectScreenAsync(screenId, width, height, themeName);
+        InspectScreenAsync(screenId, width, height, themeName, TestContext.Current.CancellationToken);
 
     [Theory(Timeout = 300_000)]
     [Trait(LookGates.Size, LookGates.FourK)]
     [MemberData(nameof(ScapePickersAtFourK))]
     public Task ThePlayHubsScapePickers_KeepTheirTextLargeEnough_AndReadable_AtFourK(string screenId, string themeName) =>
-        InspectScreenAsync(screenId, 3840, 2160, themeName);
+        InspectScreenAsync(screenId, 3840, 2160, themeName, TestContext.Current.CancellationToken);
 
     [Theory(Timeout = 300_000)]
     [Trait(LookGates.Size, LookGates.FourK)]
     [MemberData(nameof(ChangedScreensAtFourK))]
     public Task TheChangedScreens_KeepTheirTextLargeEnough_AndReadable_AtFourK(string screenId, string themeName) =>
-        InspectScreenAsync(screenId, 3840, 2160, themeName);
+        InspectScreenAsync(screenId, 3840, 2160, themeName, TestContext.Current.CancellationToken);
 
     [Theory(Timeout = 60_000)]
     [MemberData(nameof(RoundScreensScapesSizesAndThemes))]
@@ -170,55 +170,55 @@ public sealed class ReadabilityGateRenderTests(ReadabilityGateFixture gate) : IC
     [Trait(LookGates.Size, LookGates.Small)]
     [MemberData(nameof(LookGates.RoundAndArcadeAtTheSmallSizes), MemberType = typeof(LookGates))]
     public Task EveryLooksRoundAndArcadeScreens_KeepTheirTextLargeEnough_ReadableAndFitting_AtTheSmallSizes(string lookId, string screenId, int width, int height, string themeName) =>
-        InspectLookAsync(lookId, screenId, width, height, themeName);
+        InspectLookAsync(lookId, screenId, width, height, themeName, TestContext.Current.CancellationToken);
 
     [Theory(Timeout = 300_000)]
     [Trait(LookGates.Size, LookGates.Large)]
     [MemberData(nameof(LookGates.RoundAndArcadeAtFullHd), MemberType = typeof(LookGates))]
     public Task EveryLooksRoundAndArcadeScreens_KeepTheirTextLargeEnough_ReadableAndFitting_AtFullHd(string lookId, string screenId, int width, int height, string themeName) =>
-        InspectLookAsync(lookId, screenId, width, height, themeName);
+        InspectLookAsync(lookId, screenId, width, height, themeName, TestContext.Current.CancellationToken);
 
     [Theory(Timeout = 600_000)]
     [Trait(LookGates.Size, LookGates.FourK)]
     [MemberData(nameof(LookGates.RoundAndArcadeAtFourK), MemberType = typeof(LookGates))]
     public Task EveryLooksRoundAndArcadeScreens_KeepTheirTextLargeEnough_ReadableAndFitting_AtFourK(string lookId, string screenId, int width, int height, string themeName) =>
-        InspectLookAsync(lookId, screenId, width, height, themeName);
+        InspectLookAsync(lookId, screenId, width, height, themeName, TestContext.Current.CancellationToken);
 
     [Theory(Timeout = 120_000)]
     [Trait(LookGates.Size, LookGates.Small)]
     [MemberData(nameof(LookGates.GameplayAtTheSmallSizes), MemberType = typeof(LookGates))]
     public Task EveryLooksGameplay_KeepsItsTextLargeEnough_ReadableAndFitting_AtTheSmallSizes(string lookId, string screenId, int width, int height, string themeName) =>
-        InspectLookAsync(lookId, screenId, width, height, themeName);
+        InspectLookAsync(lookId, screenId, width, height, themeName, TestContext.Current.CancellationToken);
 
     [Theory(Timeout = 300_000)]
     [Trait(LookGates.Size, LookGates.Large)]
     [MemberData(nameof(LookGates.GameplayAtFullHd), MemberType = typeof(LookGates))]
     public Task EveryLooksGameplay_KeepsItsTextLargeEnough_ReadableAndFitting_AtFullHd(string lookId, string screenId, int width, int height, string themeName) =>
-        InspectLookAsync(lookId, screenId, width, height, themeName);
+        InspectLookAsync(lookId, screenId, width, height, themeName, TestContext.Current.CancellationToken);
 
     [Theory(Timeout = 600_000)]
     [Trait(LookGates.Size, LookGates.FourK)]
     [MemberData(nameof(LookGates.GameplayAtFourK), MemberType = typeof(LookGates))]
     public Task EveryLooksGameplay_KeepsItsTextLargeEnough_ReadableAndFitting_AtFourK(string lookId, string screenId, int width, int height, string themeName) =>
-        InspectLookAsync(lookId, screenId, width, height, themeName);
+        InspectLookAsync(lookId, screenId, width, height, themeName, TestContext.Current.CancellationToken);
 
     [Theory(Timeout = 120_000)]
     [Trait(LookGates.Size, LookGates.Small)]
     [MemberData(nameof(LookGates.IntroCardAtTheSmallSizes), MemberType = typeof(LookGates))]
     public Task TheIntroCard_InTheWorldsThatBringItsTiles_KeepsItsTextLargeEnough_ReadableAndFitting_AtTheSmallSizes(string lookId, string screenId, int width, int height, string themeName) =>
-        InspectLookAsync(lookId, screenId, width, height, themeName);
+        InspectLookAsync(lookId, screenId, width, height, themeName, TestContext.Current.CancellationToken);
 
     [Theory(Timeout = 300_000)]
     [Trait(LookGates.Size, LookGates.Large)]
     [MemberData(nameof(LookGates.IntroCardAtFullHd), MemberType = typeof(LookGates))]
     public Task TheIntroCard_InTheWorldsThatBringItsTiles_KeepsItsTextLargeEnough_ReadableAndFitting_AtFullHd(string lookId, string screenId, int width, int height, string themeName) =>
-        InspectLookAsync(lookId, screenId, width, height, themeName);
+        InspectLookAsync(lookId, screenId, width, height, themeName, TestContext.Current.CancellationToken);
 
     [Theory(Timeout = 600_000)]
     [Trait(LookGates.Size, LookGates.FourK)]
     [MemberData(nameof(LookGates.IntroCardAtFourK), MemberType = typeof(LookGates))]
     public Task TheIntroCard_InTheWorldsThatBringItsTiles_KeepsItsTextLargeEnough_ReadableAndFitting_AtFourK(string lookId, string screenId, int width, int height, string themeName) =>
-        InspectLookAsync(lookId, screenId, width, height, themeName);
+        InspectLookAsync(lookId, screenId, width, height, themeName, TestContext.Current.CancellationToken);
 
     // The window removes a toast five seconds after it arrives. Inside one case the dispatcher only runs that timer
     // while a frame is slow to render, as at the 3840 x 2160 layout, where the toast case takes longer than five
@@ -342,7 +342,7 @@ public sealed class ReadabilityGateRenderTests(ReadabilityGateFixture gate) : IC
         }
     }
 
-    private async Task InspectScreenAsync(string screenId, int width, int height, string themeName)
+    private async Task InspectScreenAsync(string screenId, int width, int height, string themeName, CancellationToken cancellationToken)
     {
         ScreenSpec screen = Screens.All.Single(s => s.Id == screenId);
         string label = $"{screen.Id} at {width} x {height} ({themeName})";
@@ -355,7 +355,7 @@ public sealed class ReadabilityGateRenderTests(ReadabilityGateFixture gate) : IC
                 problems.AddRange(RenderLogSink.Instance.Drain().Select(entry => $"{label}: {entry}"));
                 return (problems, measured);
             },
-            TestContext.Current.CancellationToken);
+            cancellationToken);
 
         gate.Record(Path.Combine("readability", $"margins-{width}x{height}-{themeName}.txt"), $"every screen at {width} x {height}, {themeName}", label, readings);
         failures.Should().BeEmpty();
@@ -363,7 +363,7 @@ public sealed class ReadabilityGateRenderTests(ReadabilityGateFixture gate) : IC
 
     // One look gate: the look shown, one of its screens judged at one size and theme, its key parts inside the window,
     // and its readings added to the look's margin report.
-    private async Task InspectLookAsync(string lookId, string screenId, int width, int height, string themeName)
+    private async Task InspectLookAsync(string lookId, string screenId, int width, int height, string themeName, CancellationToken cancellationToken)
     {
         string label = $"{screenId} in {lookId} at {width} x {height} ({themeName})";
         (List<string> failures, List<TextContrastReading> readings) = await RenderHost.Session.Dispatch(
@@ -385,7 +385,7 @@ public sealed class ReadabilityGateRenderTests(ReadabilityGateFixture gate) : IC
                 problems.AddRange(RenderLogSink.Instance.Drain().Select(entry => $"{label}: {entry}"));
                 return (problems, measured);
             },
-            TestContext.Current.CancellationToken);
+            cancellationToken);
 
         gate.Record(LookGates.MarginReport(lookId, themeName), $"{lookId}'s gameplay screens at every size, {themeName}", label, readings);
         failures.Should().BeEmpty();

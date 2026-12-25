@@ -86,17 +86,17 @@ public sealed class ArcadeTileSkinRenderTests
     [Theory(Timeout = 120_000)]
     [MemberData(nameof(LooksAndThemes))]
     public Task EveryTilesSkinOrBadge_Draws_AndItsLetterStaysReadable(string lookId, string themeName) =>
-        JudgeSkinsAsync(lookId, themeName, SkinSpawns, _skinned, 7, SetStates, "skins");
+        JudgeSkinsAsync(lookId, themeName, SkinSpawns, _skinned, 7, SetStates, "skins", TestContext.Current.CancellationToken);
 
     [Theory(Timeout = 120_000)]
     [MemberData(nameof(WeatherLooksAndThemes))]
     public Task IncrementBsSkins_DrawUnderTheirLetters_WhichStayReadable(string lookId, string themeName) =>
-        JudgeSkinsAsync(lookId, themeName, WeatherSpawns, _weatherSkinned, 8, SetFuseShort, "weather-skins");
+        JudgeSkinsAsync(lookId, themeName, WeatherSpawns, _weatherSkinned, 8, SetFuseShort, "weather-skins", TestContext.Current.CancellationToken);
 
     [Theory(Timeout = 120_000)]
     [MemberData(nameof(WeatherLooksAndThemes))]
     public Task IncrementCsTricks_ShowRoundTheirLetters_WhichStayReadable(string lookId, string themeName) =>
-        JudgeSkinsAsync(lookId, themeName, TrickSpawns, _tricks, 4, SetFaded, "trick-skins");
+        JudgeSkinsAsync(lookId, themeName, TrickSpawns, _tricks, 4, SetFaded, "trick-skins", TestContext.Current.CancellationToken);
 
     [Theory(Timeout = 60_000)]
     [InlineData(false)]
@@ -152,7 +152,7 @@ public sealed class ArcadeTileSkinRenderTests
         }
     }
 
-    private static async Task JudgeSkinsAsync(string lookId, string themeName, string spawns, string[] skinnedIds, int count, Action<ArcadeGameViewModel> setStates, string folder)
+    private static async Task JudgeSkinsAsync(string lookId, string themeName, string spawns, string[] skinnedIds, int count, Action<ArcadeGameViewModel> setStates, string folder, CancellationToken cancellationToken)
     {
         (List<string> problems, List<string> report) = await RenderHost.Session.Dispatch(
             () =>
@@ -215,12 +215,12 @@ public sealed class ArcadeTileSkinRenderTests
                     HeadlessTestApp.Looks.Show(LookContext.Menus);
                 }
             },
-            TestContext.Current.CancellationToken);
+            cancellationToken);
 
         await File.WriteAllLinesAsync(
             Path.Combine(Directory.CreateDirectory(Path.Combine(RenderHost.CaptureDirectory, "arcade", folder)).FullName, $"{lookId}-{themeName}.txt"),
             report,
-            TestContext.Current.CancellationToken);
+            cancellationToken);
         problems.Should().BeEmpty();
     }
 
