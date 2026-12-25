@@ -1,6 +1,6 @@
 # OpenSSF Best Practices evidence
 
-The project has the passing badge: [its entry](https://www.bestpractices.dev/projects/18689) answers every criterion.
+The project has the silver badge: [its entry](https://www.bestpractices.dev/projects/18689) answers every criterion.
 This page links each area to where the project meets it, and says plainly where it doesn't.
 
 ## Passing
