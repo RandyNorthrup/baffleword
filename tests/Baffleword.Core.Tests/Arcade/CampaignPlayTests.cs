@@ -86,6 +86,7 @@ public sealed class CampaignPlayTests
             TimeSpan limit = world.Levels[level - 1].Timer * LongestPlay;
             while (!session.IsOver && session.Timer.Elapsed < limit)
             {
+                TestContext.Current.CancellationToken.ThrowIfCancellationRequested();
                 session.Advance(TimeSpan.FromSeconds(3));
                 if (session.IsOver)
                 {

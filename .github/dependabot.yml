@@ -12,6 +12,9 @@ updates:
     cooldown: { default-days: 7 }
     open-pull-requests-limit: 3
     groups:
+      # The test framework and its runner go up together, whole versions too.
+      xunit:
+        patterns: ["xunit*"]
       nuget:
         update-types: [minor, patch]
     # .NET 10 has long-term support. A move to the next one is planned work, not an update. Microsoft.Data.Sqlite and

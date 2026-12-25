@@ -68,19 +68,19 @@ public sealed class WeatherRenderTests
     [Trait(LookGates.Size, LookGates.Small)]
     [MemberData(nameof(AtTheSmallSizes))]
     public Task EachWeather_KeepsTheBoardsLettersAndTheHudsText_Readable_AtTheSmallSizes(string lookId, string themeName, int width, int height) =>
-        JudgeAsync(lookId, themeName, width, height);
+        JudgeAsync(lookId, themeName, width, height, TestContext.Current.CancellationToken);
 
     [Theory(Timeout = 900_000)]
     [Trait(LookGates.Size, LookGates.Large)]
     [MemberData(nameof(AtFullHd))]
     public Task EachWeather_KeepsTheBoardsLettersAndTheHudsText_Readable_AtFullHd(string lookId, string themeName, int width, int height) =>
-        JudgeAsync(lookId, themeName, width, height);
+        JudgeAsync(lookId, themeName, width, height, TestContext.Current.CancellationToken);
 
     [Theory(Timeout = 1_800_000)]
     [Trait(LookGates.Size, LookGates.FourK)]
     [MemberData(nameof(AtFourK))]
     public Task EachWeather_KeepsTheBoardsLettersAndTheHudsText_Readable_AtFourK(string lookId, string themeName, int width, int height) =>
-        JudgeAsync(lookId, themeName, width, height);
+        JudgeAsync(lookId, themeName, width, height, TestContext.Current.CancellationToken);
 
     [Fact(Timeout = 120_000)]
     public async Task UnderReducedMotion_TheBannerAndSkyStay_NoParticlesFall_AndTheBandsHoldStill()
@@ -292,7 +292,7 @@ public sealed class WeatherRenderTests
         return data;
     }
 
-    private static async Task JudgeAsync(string lookId, string themeName, int width, int height)
+    private static async Task JudgeAsync(string lookId, string themeName, int width, int height, CancellationToken cancellationToken)
     {
         (List<string> problems, List<string> report) = await RenderHost.Session.Dispatch(
             () =>
@@ -341,12 +341,12 @@ public sealed class WeatherRenderTests
                     HeadlessTestApp.Looks.Show(LookContext.Menus);
                 }
             },
-            TestContext.Current.CancellationToken);
+            cancellationToken);
 
         await File.WriteAllLinesAsync(
             Path.Combine(Directory.CreateDirectory(Path.Combine(RenderHost.CaptureDirectory, "weather")).FullName, string.Create(CultureInfo.InvariantCulture, $"{lookId}-{themeName}-{width}x{height}.txt")),
             report,
-            TestContext.Current.CancellationToken);
+            cancellationToken);
         problems.Should().BeEmpty();
     }
 

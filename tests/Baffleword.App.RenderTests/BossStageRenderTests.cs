@@ -43,19 +43,19 @@ public sealed class BossStageRenderTests
     [Trait(LookGates.Size, LookGates.Small)]
     [MemberData(nameof(AtTheSmallSizes))]
     public Task TheBossesHpAndCountdown_PassTheReadabilityGates_AtTheSmallSizes(string lookId, string themeName, int width, int height) =>
-        JudgeStageAsync(lookId, themeName, width, height);
+        JudgeStageAsync(lookId, themeName, width, height, TestContext.Current.CancellationToken);
 
     [Theory(Timeout = 600_000)]
     [Trait(LookGates.Size, LookGates.Large)]
     [MemberData(nameof(AtFullHd))]
     public Task TheBossesHpAndCountdown_PassTheReadabilityGates_AtFullHd(string lookId, string themeName, int width, int height) =>
-        JudgeStageAsync(lookId, themeName, width, height);
+        JudgeStageAsync(lookId, themeName, width, height, TestContext.Current.CancellationToken);
 
     [Theory(Timeout = 900_000)]
     [Trait(LookGates.Size, LookGates.FourK)]
     [MemberData(nameof(AtFourK))]
     public Task TheBossesHpAndCountdown_PassTheReadabilityGates_AtFourK(string lookId, string themeName, int width, int height) =>
-        JudgeStageAsync(lookId, themeName, width, height);
+        JudgeStageAsync(lookId, themeName, width, height, TestContext.Current.CancellationToken);
 
     [Theory(Timeout = 120_000)]
     [InlineData("mole-king", false)]
@@ -341,7 +341,7 @@ public sealed class BossStageRenderTests
         return data;
     }
 
-    private static async Task JudgeStageAsync(string lookId, string themeName, int width, int height)
+    private static async Task JudgeStageAsync(string lookId, string themeName, int width, int height, CancellationToken cancellationToken)
     {
         string bossId = _looks.Single(pair => pair.Look == lookId).Boss;
         List<string> problems = await RenderHost.Session.Dispatch(
@@ -394,7 +394,7 @@ public sealed class BossStageRenderTests
                     HeadlessTestApp.Looks.Show(LookContext.Menus);
                 }
             },
-            TestContext.Current.CancellationToken);
+            cancellationToken);
 
         problems.Should().BeEmpty();
     }
