@@ -8,6 +8,7 @@ using AwesomeAssertions;
 using Baffleword.App.Services;
 using Baffleword.Core.Achievements;
 using Baffleword.Core.Models;
+using Baffleword.Tests.Shared;
 using Xunit;
 
 /// <summary>
@@ -19,7 +20,7 @@ public sealed class AchievementBadgesTests
 {
     private static readonly AchievementCatalog _catalog = AchievementCatalog.Default;
 
-    private static string BadgeFolder => Path.Combine(RepositoryRoot(), "src", "Baffleword.App", "Assets", "Achievements");
+    private static string BadgeFolder => Path.Combine(Repository.Root, "src", "Baffleword.App", "Assets", "Achievements");
 
     [Theory]
     [InlineData(1, "avares://Baffleword/Assets/Achievements/ach_01.png")]
@@ -134,16 +135,5 @@ public sealed class AchievementBadgesTests
 
         shipped.Should().HaveCount(215, "the catalog badges, the original alternate and the locked badge");
         shipped.Where(file => !used.Contains(file)).Should().BeEmpty("every badge is mapped to an achievement or explicitly reserved");
-    }
-
-    private static string RepositoryRoot()
-    {
-        DirectoryInfo? directory = new(AppContext.BaseDirectory);
-        while (directory is not null && !File.Exists(Path.Combine(directory.FullName, "Baffleword.sln")))
-        {
-            directory = directory.Parent;
-        }
-
-        return directory?.FullName ?? throw new InvalidOperationException("Baffleword.sln not found");
     }
 }

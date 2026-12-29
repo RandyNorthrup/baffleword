@@ -34,4 +34,8 @@
     <ProjectReference Include="..\..\src\Baffleword.App\Baffleword.App.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Compile Include="..\Shared\Repository.cs" Link="Shared\Repository.cs" />
+  </ItemGroup>
+
 </Project>

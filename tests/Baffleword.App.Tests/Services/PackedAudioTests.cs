@@ -9,6 +9,7 @@ using System.Text.Json;
 using AwesomeAssertions;
 using Baffleword.Audio;
 using Baffleword.Audio.Decoding;
+using Baffleword.Tests.Shared;
 using Xunit;
 
 /// <summary>
@@ -60,7 +61,7 @@ public sealed class PackedAudioTests
     [Fact]
     public void AudioMadeWithElevenLabs_IsOnlyInThePack()
     {
-        string root = RepositoryRoot(new DirectoryInfo(AppContext.BaseDirectory))!.FullName;
+        string root = Repository.Find(new DirectoryInfo(AppContext.BaseDirectory))!.FullName;
         using JsonDocument credits = JsonDocument.Parse(File.ReadAllText(Path.Combine(root, "src", "Baffleword.App", "Assets", "Credits", "audio.json")));
         List<string> generated = [
             .. credits.RootElement.EnumerateArray()
@@ -101,23 +102,12 @@ public sealed class PackedAudioTests
     {
         var output = new DirectoryInfo(AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
         DirectoryInfo? configuration = output.Parent;
-        if (configuration is null || RepositoryRoot(configuration) is not { } root)
+        if (configuration is null || Repository.Find(configuration) is not { } root)
         {
             return null;
         }
 
         string game = Path.Combine(root.FullName, "src", "Baffleword.App", "bin", configuration.Name, output.Name);
         return Directory.Exists(game) ? game : null;
-    }
-
-    private static DirectoryInfo? RepositoryRoot(DirectoryInfo from)
-    {
-        DirectoryInfo? root = from;
-        while (root is not null && !File.Exists(Path.Combine(root.FullName, "Baffleword.sln")))
-        {
-            root = root.Parent;
-        }
-
-        return root;
     }
 }

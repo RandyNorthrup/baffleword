@@ -5,6 +5,7 @@
 namespace Baffleword.Fx.Tests;
 
 using Baffleword.Fx.Engine;
+using Baffleword.Tests.Shared;
 
 /// <summary>
 /// The sprite sheets and icons the game ships, read from the repository (<c>src/Baffleword.App/Assets</c>), so the
@@ -51,13 +52,6 @@ internal static class ShippedSprites
 
     private static string FindAssets()
     {
-        DirectoryInfo? directory = new(AppContext.BaseDirectory);
-        while (directory is not null && !File.Exists(Path.Combine(directory.FullName, "Baffleword.sln")))
-        {
-            directory = directory.Parent;
-        }
-
-        string root = directory?.FullName ?? throw new InvalidOperationException("Baffleword.sln not found");
-        return Path.Combine(root, "src", "Baffleword.App", "Assets");
+        return Path.Combine(Repository.Root, "src", "Baffleword.App", "Assets");
     }
 }

@@ -27,4 +27,8 @@
     <ProjectReference Include="..\..\src\Baffleword.Audio\Baffleword.Audio.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Compile Include="..\Shared\Repository.cs" Link="Shared\Repository.cs" />
+  </ItemGroup>
+
 </Project>

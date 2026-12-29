@@ -14,6 +14,7 @@ using Baffleword.App.Credits;
 using Baffleword.App.Navigation;
 using Baffleword.App.Services;
 using Baffleword.App.ViewModels;
+using Baffleword.Tests.Shared;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
@@ -430,7 +431,7 @@ public sealed class AboutViewModelTests
     [Fact]
     public void ShippedCreditsFiles_AreValid_AndCreditTheArtFontsAndData_ButNoLibraries()
     {
-        string creditsFolder = Path.Combine(RepositoryRoot(), "src", "Baffleword.App", "Assets", "Credits");
+        string creditsFolder = Path.Combine(Repository.Root, "src", "Baffleword.App", "Assets", "Credits");
         List<(string Name, string Json)> files = Directory.EnumerateFiles(creditsFolder, "*.json")
             .Order(StringComparer.Ordinal)
             .Select(path => (Path.GetFileName(path), File.ReadAllText(path)))
@@ -467,7 +468,7 @@ public sealed class AboutViewModelTests
         string shipped = Path.Combine(AppContext.BaseDirectory, "THIRD-PARTY-NOTICES.md");
 
         File.Exists(shipped).Should().BeTrue("the full notices must ship next to the executable");
-        File.ReadAllBytes(shipped).Should().Equal(File.ReadAllBytes(Path.Combine(RepositoryRoot(), "THIRD-PARTY-NOTICES.md")), "the shipped notices are the repository's notices");
+        File.ReadAllBytes(shipped).Should().Equal(File.ReadAllBytes(Path.Combine(Repository.Root, "THIRD-PARTY-NOTICES.md")), "the shipped notices are the repository's notices");
     }
 
     [Fact]
@@ -477,8 +478,8 @@ public sealed class AboutViewModelTests
         // be in the shipped notices. Left out: the analyzers (Directory.Build.props, PrivateAssets all), Avalonia's build
         // tasks, and the WebAssembly native assets, which no desktop build carries.
         string[] buildOnly = ["StyleCop.Analyzers", "StyleCop.Analyzers.Unstable", "SonarAnalyzer.CSharp", "Avalonia.BuildServices"];
-        string notices = File.ReadAllText(Path.Combine(RepositoryRoot(), "THIRD-PARTY-NOTICES.md"));
-        using JsonDocument lockFile = JsonDocument.Parse(File.ReadAllText(Path.Combine(RepositoryRoot(), "src", "Baffleword.App", "packages.lock.json")));
+        string notices = File.ReadAllText(Path.Combine(Repository.Root, "THIRD-PARTY-NOTICES.md"));
+        using JsonDocument lockFile = JsonDocument.Parse(File.ReadAllText(Path.Combine(Repository.Root, "src", "Baffleword.App", "packages.lock.json")));
         List<string> shipped = [
             .. lockFile.RootElement.GetProperty("dependencies").EnumerateObject()
                 .SelectMany(target => target.Value.EnumerateObject())
@@ -501,7 +502,7 @@ public sealed class AboutViewModelTests
         // notices name it by the major version the game targets, read from the game's own assembly.
         string framework = typeof(AboutViewModel).Assembly.GetCustomAttribute<TargetFrameworkAttribute>()!.FrameworkName;
         string major = Regex.Match(framework, @"Version=v(\d+)\.", RegexOptions.CultureInvariant).Groups[1].Value;
-        string notices = File.ReadAllText(Path.Combine(RepositoryRoot(), "THIRD-PARTY-NOTICES.md"));
+        string notices = File.ReadAllText(Path.Combine(Repository.Root, "THIRD-PARTY-NOTICES.md"));
 
         System.Text.RegularExpressions.Match row = Regex.Match(notices, @"^\| \.NET (\d+) runtime \| ([^|]+) \|", RegexOptions.Multiline | RegexOptions.CultureInvariant);
 
@@ -520,17 +521,6 @@ public sealed class AboutViewModelTests
         source.Setup(s => s.GetFiles()).Returns(
             files.Select(f => new CreditsFile(f.Name, () => new MemoryStream(Encoding.UTF8.GetBytes(f.Json)))).ToList());
         return source.Object;
-    }
-
-    private static string RepositoryRoot()
-    {
-        DirectoryInfo? directory = new(AppContext.BaseDirectory);
-        while (directory is not null && !File.Exists(Path.Combine(directory.FullName, "Baffleword.sln")))
-        {
-            directory = directory.Parent;
-        }
-
-        return directory?.FullName ?? throw new InvalidOperationException("Baffleword.sln not found");
     }
 
     private AboutViewModel CreateSut(params (string Name, string Json)[] files) => CreateSut(new CountingNotices("# Notices"), files);

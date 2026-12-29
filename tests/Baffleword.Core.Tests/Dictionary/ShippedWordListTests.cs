@@ -8,6 +8,7 @@ using System.Security.Cryptography;
 using System.Text;
 using AwesomeAssertions;
 using Baffleword.Core.Dictionary;
+using Baffleword.Tests.Shared;
 using Microsoft.Extensions.Logging.Abstractions;
 using Xunit;
 
@@ -171,7 +172,7 @@ public sealed class ShippedWordListTests
 
         public static ShippedList Load()
         {
-            string path = Path.Combine(RepositoryRoot(), "src", "Baffleword.App", "Assets", "WordLists", "english.txt");
+            string path = Path.Combine(Repository.Root, "src", "Baffleword.App", "Assets", "WordLists", "english.txt");
 
             // Strict decoding: invalid UTF-8 throws instead of turning into replacement characters.
             string text = File.ReadAllText(path, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false, throwOnInvalidBytes: true));
@@ -190,17 +191,6 @@ public sealed class ShippedWordListTests
             var trie = new TrieDictionaryProvider();
             trie.LoadWords(loadedWords);
             return new ShippedList(text, Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(path))), lines, loadedWords, trie);
-        }
-
-        private static string RepositoryRoot()
-        {
-            DirectoryInfo? directory = new(AppContext.BaseDirectory);
-            while (directory is not null && !File.Exists(Path.Combine(directory.FullName, "Baffleword.sln")))
-            {
-                directory = directory.Parent;
-            }
-
-            return directory?.FullName ?? throw new InvalidOperationException("Baffleword.sln not found");
         }
     }
 }
