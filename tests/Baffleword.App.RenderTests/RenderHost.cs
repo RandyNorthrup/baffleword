@@ -15,6 +15,7 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 using Baffleword.App.Controls;
 using Baffleword.App.Services;
+using Baffleword.Tests.Shared;
 
 /// <summary>
 /// The shared headless Avalonia session and helpers for showing, pumping, inspecting and capturing
@@ -55,19 +56,7 @@ internal static class RenderHost
     /// <summary>
     /// Gets the repository root (the folder that contains Baffleword.sln).
     /// </summary>
-    public static string RepositoryRoot
-    {
-        get
-        {
-            DirectoryInfo? directory = new(AppContext.BaseDirectory);
-            while (directory is not null && !File.Exists(Path.Combine(directory.FullName, "Baffleword.sln")))
-            {
-                directory = directory.Parent;
-            }
-
-            return directory?.FullName ?? throw new InvalidOperationException("Baffleword.sln not found above " + AppContext.BaseDirectory);
-        }
-    }
+    public static string RepositoryRoot => Repository.Root;
 
     /// <summary>
     /// Gets the lower-case name of a theme variant for file names and messages.

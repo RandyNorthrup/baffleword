@@ -4,6 +4,8 @@
 
 namespace Baffleword.Fx.Tests.Tools;
 
+using Baffleword.Tests.Shared;
+
 /// <summary>
 /// Where the explicit tools write their evidence: <c>BAFFLEWORD_FX_REPORT_DIR</c>, or
 /// <c>artifacts/fx</c> in the repository that contains the test binaries.
@@ -18,11 +20,7 @@ internal static class ReportPaths
             return Directory.CreateDirectory(overridden).FullName;
         }
 
-        var folder = new DirectoryInfo(AppContext.BaseDirectory);
-        while (folder is not null && !File.Exists(Path.Combine(folder.FullName, "Baffleword.sln")))
-        {
-            folder = folder.Parent;
-        }
+        DirectoryInfo? folder = Repository.Find(new DirectoryInfo(AppContext.BaseDirectory));
 
         if (folder is null)
         {

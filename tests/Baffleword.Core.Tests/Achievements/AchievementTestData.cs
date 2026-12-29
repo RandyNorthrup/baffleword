@@ -8,6 +8,7 @@ using Baffleword.Core.Achievements;
 using Baffleword.Core.Models;
 using Baffleword.Core.Services;
 using Baffleword.Core.Setup;
+using Baffleword.Tests.Shared;
 using Microsoft.Extensions.Logging.Abstractions;
 
 /// <summary>
@@ -19,19 +20,7 @@ internal static class AchievementTestData
     public static DateTimeOffset Start { get; } = new(2026, 10, 20, 9, 30, 0, TimeSpan.Zero);
 
     /// <summary>Gets the repository root (the folder that contains Baffleword.sln).</summary>
-    public static string RepositoryRoot
-    {
-        get
-        {
-            DirectoryInfo? directory = new(AppContext.BaseDirectory);
-            while (directory is not null && !File.Exists(Path.Combine(directory.FullName, "Baffleword.sln")))
-            {
-                directory = directory.Parent;
-            }
-
-            return directory?.FullName ?? throw new InvalidOperationException("Baffleword.sln not found");
-        }
-    }
+    public static string RepositoryRoot => Repository.Root;
 
     public static AchievementService Service(
         IAchievementStore? store = null,

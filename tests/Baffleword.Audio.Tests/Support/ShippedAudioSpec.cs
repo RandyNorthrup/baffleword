@@ -4,6 +4,8 @@
 
 namespace Baffleword.Audio.Tests.Support;
 
+using Baffleword.Tests.Shared;
+
 /// <summary>
 /// The expected tier (and trim) of every shipped audio file, and where to find the assets.
 /// </summary>
@@ -349,7 +351,7 @@ internal static class ShippedAudioSpec
         ["Sounds/lightning_rod_use.ogg"] = (TimeSpan.FromMilliseconds(1100), "the rod slides up, then charges with a crackle"),
     };
 
-    public static string AssetsRoot { get; } = Path.Combine(FindRepositoryRoot(), "src", "Baffleword.App", "Assets");
+    public static string AssetsRoot { get; } = Path.Combine(Repository.Root, "src", "Baffleword.App", "Assets");
 
     /// <summary>
     /// Gets the game's audio bank as the source tree holds it: the cue manifest <c>Assets/audio-cues.json</c> over the
@@ -395,16 +397,5 @@ internal static class ShippedAudioSpec
     {
         using FileStream stream = File.OpenRead(Path.Combine(AssetsRoot, "Audio", "generated.pack"));
         return AudioPack.Read(stream);
-    }
-
-    private static string FindRepositoryRoot()
-    {
-        DirectoryInfo? directory = new(AppContext.BaseDirectory);
-        while (directory is not null && !File.Exists(Path.Combine(directory.FullName, "Baffleword.sln")))
-        {
-            directory = directory.Parent;
-        }
-
-        return directory?.FullName ?? throw new InvalidOperationException("Baffleword.sln not found above the test output directory.");
     }
 }
